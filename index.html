@@ -154,7 +154,7 @@ td.nx { white-space:pre-line; }
 </head>
 <body>
 <!-- PAGE TITLE. The small grey 'prototype RTnn' is the version of this page; it goes up by one with every change. -->
-<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT60</small></h1>
+<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT61</small></h1>
 
 
 
@@ -271,6 +271,8 @@ td.nx { white-space:pre-line; }
 <li>A line such as <i>Group 1</i> that is really a heading, not an ingredient: press its <b>H</b> button. Its text becomes the heading of the ingredient lines below it (they are in the same group until the next heading), and the line itself is removed. A group heading bar then shows above each group: change its text to rename the group, or press <b>Remove heading</b> to take it off the lines.</li></ul>
 <h3>Moving and inserting steps</h3>
 <ul><li>In the Edit steps window each row has a dotted <b>drag handle</b> at the right end of the row. Drag it up or down and drop it: a blue line shows where the step will land. The <b>+</b> button beside the handle inserts a blank step below that row (Shift+click inserts it above) and puts the cursor in it. Dragging needs a browser with drag and drop (Chrome, Edge, Safari or Firefox on a computer). On a touch screen, where dragging does not work, up and down arrows appear beside the handle and move a step one place. There is no separate Add step button: press the + on the last row to add a step at the end. The cross deletes the step; <b>Undo delete</b> at the bottom of the window puts back the steps you deleted, most recent first, each in the place it came from (it also undoes <b>Clear all</b>). It forgets them when you close the window.</li></ul>
+<h3>Where the Import buttons open</h3>
+<ul><li><b>Import recipes...</b> (toolbar) and <b>Import recipe...</b> (steps window) open the file chooser in your <b>Recipes folder</b> every time, not in the folder you used last. You can still pick a file from another folder; the next time the chooser opens in the Recipes folder again. This works in Chrome and Edge once a recipes folder has been chosen. Safari and Firefox have no way to be told which folder to open and always use the folder they remember.</li></ul>
 <h3>Reading Word and PDF files</h3>
 <ul><li>In the Draft recipe window press <b>Choose a file (text, Word or PDF)...</b>. A Word <b>.docx</b> file is read by this page alone (an older .doc file must first be saved as .docx). A <b>PDF</b> is read with the free PDF.js library, which the page loads from the internet the first time you choose a PDF, so it needs a connection; recipes laid out in two columns are read column by column. A scanned PDF is only a picture and has no text to read.</li>
 <li>The text goes in the top box. Look it over, then press <b>Make draft</b>. PDFs can still mix up the order, especially with unusual layouts, so check the draft.</li></ul>
@@ -1486,10 +1488,17 @@ sbReset.onclick = function () {
 };
 // Importing recipe files. 'Import recipes...' in the toolbar loads each chosen file into the next empty timer row (isEmptyTimer). 'Import recipe...' in the steps window loads one file into THIS timer: if the timer already has steps it asks whether to replace them or add the recipe at the end. Reading and checking the file is done by readTextFile() and parseRecipeText(); problems are shown by importInfo().
 var sbImport = document.getElementById('sbImport'), sbFile = document.getElementById('sbFile');
-document.getElementById('importAll').onclick = function () { document.getElementById('importFiles').click(); };
-document.getElementById('importFiles').onchange = function () {
-  var inp = this, files = Array.prototype.slice.call(inp.files || []);
-  if (!files.length) { return; }
+// recipePick(multiple, handle, fallback): the Import buttons' file chooser. In Chrome and Edge it uses the browser's file picker and, when a recipes folder has been chosen (rfRoot), always opens it in THAT folder, whatever folder you chose files from last time (the picker is given no id, so the browser does not substitute the folder it remembers). With no recipes folder chosen it opens in Documents and remembers the last folder (id recipeOpen). handle(files) gets an array of File objects. Cancelling does nothing; if the picker cannot be used, or the browser has none (Safari, Firefox), fallback() clicks the ordinary hidden file input instead.
+function recipePick(multiple, handle, fallback) {
+  var o = { multiple: multiple, types: [{ description: 'Recipe files', accept: { 'application/json': ['.json'], 'text/plain': ['.txt'] } }] };
+  if (rfRoot) { o.startIn = rfRoot; } else { o.id = 'recipeOpen'; o.startIn = 'documents'; }
+  if (window.showOpenFilePicker) {
+    window.showOpenFilePicker(o).then(function (hs) { return Promise.all(hs.map(function (h) { return h.getFile(); })); }).then(handle).catch(function (e) { if (!e || e.name !== 'AbortError') { fallback(); } });
+  } else { fallback(); }
+}
+// importRecipeFiles(files, done): the toolbar's Import recipes...: reads each file, and loads each good recipe into the next empty timer row; the message box lists what happened to every file. done() runs at the end.
+function importRecipeFiles(files, done) {
+  if (!files.length) { if (done) { done(); } return; }
   Promise.all(files.map(function (f) {
     return readTextFile(f).then(function (txt) { return { name: f.name, rec: parseRecipeText(txt) }; }, function () { return { name: f.name, rec: 'The file could not be read.' }; });
   })).then(function (res) {
@@ -1499,23 +1508,37 @@ document.getElementById('importFiles').onchange = function () {
       else if (k >= free.length) { lines.push(r.name + ': no empty timer row left, so it was not loaded.'); }
       else { applyRecipe(free[k], r.rec); lines.push(r.name + ': loaded into timer ' + (free[k].i + 1) + ' (' + r.rec.w.rows.length + ' steps).'); k++; }
     });
-    inp.value = '';
+    if (done) { done(); }
     importInfo('Import recipes', lines.join('\n'));
   });
-};
-sbImport.onclick = function () { if (stepW) { sbFile.click(); } };
-sbFile.onchange = function () {
-  var f = sbFile.files && sbFile.files[0];
-  if (!f || !stepW) { return; }
+}
+// importRecipeFile(f, done): the steps window's Import recipe...: reads one file into THIS timer. When the timer already has steps a message box asks whether to replace them or add the recipe at the end. done() runs once the file has been read.
+function importRecipeFile(f, done) {
+  if (!f || !stepW) { if (done) { done(); } return; }
   readTextFile(f).then(function (txt) {
     var rec = parseRecipeText(txt), n = stepW ? stepClean(stepW).length : 0;
-    sbFile.value = '';
+    if (done) { done(); }
     if (!stepT || !stepW) { return; }
     if (typeof rec === 'string') { importInfo('Import recipe', f.name + ': ' + rec); return; }
     if (!n) { stepReplace(rec); return; }
     cfAsk('Import recipe', 'This timer already has ' + n + (n === 1 ? ' step' : ' steps') + '. Replace them with the recipe, or add the recipe at the end?',
       [{ t: 'Cancel' }, { t: 'Replace the ' + n + (n === 1 ? ' step' : ' steps'), c: 'n', f: function () { stepReplace(rec); } }, { t: 'Add to the end', c: 'y', f: function () { stepAddEnd(rec); } }]);
-  }, function () { sbFile.value = ''; importInfo('Import recipe', 'The file could not be read.'); });
+  }, function () { if (done) { done(); } importInfo('Import recipe', 'The file could not be read.'); });
+}
+document.getElementById('importAll').onclick = function () {
+  recipePick(true, function (fs) { importRecipeFiles(fs); }, function () { document.getElementById('importFiles').click(); });
+};
+// The ordinary file input behind it, used only when the picker above is not available.
+document.getElementById('importFiles').onchange = function () {
+  var inp = this, files = Array.prototype.slice.call(inp.files || []);
+  importRecipeFiles(files, function () { inp.value = ''; });
+};
+sbImport.onclick = function () {
+  if (stepW) { recipePick(false, function (fs) { importRecipeFile(fs[0]); }, function () { sbFile.click(); }); }
+};
+sbFile.onchange = function () {
+  var f = sbFile.files && sbFile.files[0];
+  importRecipeFile(f, function () { sbFile.value = ''; });
 };
 // Closing the steps window: a click on the dark area outside the window, the red X, or the Escape key (when no ingredients or source window is open on top of it).
 sbBox.onclick = function (e) { if (e.target === sbBox) { closeSteps('a click outside the window'); } };

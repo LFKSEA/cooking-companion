@@ -77,7 +77,7 @@ input.ev[hidden], select.evu[hidden], textarea.act[hidden], .stb[hidden], .stsum
 .stb { margin-top:2px; } .stsum { display:none !important; }
 /* STEPS WINDOW (#stepBox): a full-screen dark layer (z-index 45) holding the panel .sb, a white box with a blue border that scrolls inside itself when it is taller than the window. .sbh is its header row of buttons; .sbnx the line with the time to the next alarm. */
 #stepBox { position:fixed; inset:0; background:rgba(0,0,0,0.45); display:flex; align-items:center; justify-content:center; z-index:45; } #stepBox[hidden] { display:none; }
-.sb { background:#fff; border:3px solid #2f6fb3; border-radius:12px; padding:16px 20px; width:1150px; max-width:96vw; max-height:88vh; display:flex; flex-direction:column; box-shadow:0 8px 40px rgba(0,0,0,0.4); }
+.sb { background:#fff; border:3px solid #2f6fb3; border-radius:12px; padding:16px 20px; width:1260px; max-width:96vw; max-height:88vh; display:flex; flex-direction:column; box-shadow:0 8px 40px rgba(0,0,0,0.4); }
 .sb h2 { margin:0; color:#2f6fb3; font-size:22px; } .sbh { display:flex; align-items:center; gap:18px; margin:0 0 8px; } .sb button.sbx { width:34px; height:34px; padding:0; font-size:20px; line-height:1; font-weight:700; background-color:#d62828; border-color:#9b1c1c; border-radius:4px; color:#fff; flex:none; } .sb button.sbx:hover { background-color:#b81e1e; } .sbo { display:flex; flex-wrap:wrap; gap:14px; align-items:center; margin-bottom:8px; } .sbt { overflow:auto; }
 /* #sbTab is the table of steps. textarea.sa is the plain text box used to edit a step; input.sv the time box; td.n the row number; td.k the cell with the clock time and the Tick / Dismiss / Mute buttons. */
 /* The last column heading is long, so unlike the other headings (which never wrap) it may wrap onto several lines above the three buttons. */
@@ -94,10 +94,15 @@ input.ev[hidden], select.evu[hidden], textarea.act[hidden], .stb[hidden], .stsum
 /* Reading view of a step (see paintStep): plain black text on the row colour, each bracketed ingredient amount in bold dark red, and the tip in italics. Done and skipped rows go grey; the current row is marked by its light green row, not by bold text. */
 .icx { margin-top:10px; padding-top:8px; border-top:1px solid #c9d2dc; font-size:13px; color:#333; }
 /* Reading view of a step (.sview, built by paintStep): plain text; .stepamt = an ingredient amount (bold dark red); .tip = the tip (italic). In done and skipped rows the amounts turn grey too. */
-/* Drag handle and + button in the first column of the steps table, and the blue drop line while a step is dragged. */
-#sbTab td.n { width:36px; } #sbTab .sdh { display:block; cursor:grab; user-select:none; -webkit-user-select:none; color:#2f6fb3; font-size:20px; line-height:1; padding:6px 0 2px; } #sbTab .sdh:active { cursor:grabbing; } #sbTab .sin { display:block; margin:4px auto 0; padding:0 7px; font-weight:700; } #sbTab tr.sdrag { opacity:0.45; } #sbTab tr.sdropb td { box-shadow:inset 0 4px 0 #1a56c4; } #sbTab tr.sdropa td { box-shadow:inset 0 -4px 0 #1a56c4; }
+/* Drag handle, + button and delete button in the last column of the steps table, and the blue drop line while a step is dragged. The up and down arrows (.smv) show only on touch screens. */
+#sbTab td.b { white-space:nowrap; } #sbTab .sdh { display:inline-block; vertical-align:middle; cursor:grab; user-select:none; -webkit-user-select:none; color:#2f6fb3; font-size:20px; line-height:1; padding:0 6px; } #sbTab .sdh:active { cursor:grabbing; } #sbTab .sin { vertical-align:middle; margin:0 4px; padding:0 9px; font-weight:700; } #sbTab tr.sdrag { opacity:0.45; } #sbTab tr.sdropb td { box-shadow:inset 0 4px 0 #1a56c4; } #sbTab tr.sdropa td { box-shadow:inset 0 -4px 0 #1a56c4; }
+@media (hover: hover) and (pointer: fine) { #sbTab .smv { display:none; } }
+/* The step that Undo delete has just put back flashes orange. */
+@keyframes srestf { from { box-shadow:inset 0 0 0 4px #f5a623; } to { box-shadow:inset 0 0 0 4px rgba(245,166,35,0); } } #sbTab tr.srest td { animation:srestf 1.6s ease-out; }
 #sbTab .sview { font:inherit; border:1px solid transparent; border-radius:4px; padding:3px 4px; background:transparent; color:#000000; font-weight:400; width:100%; min-width:400px; box-sizing:border-box; display:block; line-height:1.45; white-space:pre-wrap; overflow-wrap:anywhere; cursor:text; min-height:26px; } #sbTab .sview:hover { border-color:#9aa5b1; } #sbTab .sview .stepamt { font-weight:700; color:#B02A1C; } #sbTab .sview .tip { font-style:italic; font-weight:400; margin-top:6px; }
 #sbTab tr.sdone .sview, #sbTab tr.sskip .sview { color:#8c8c8c; } #sbTab tr.sdone .sview .stepamt, #sbTab tr.sskip .sview .stepamt { color:#8c8c8c; } #sbTab tr.sskip .sview { text-decoration:line-through; }
+/* The step text may get narrower so the whole table fits in the window without sideways scrolling (the first column holds the drag handle and the + button). */
+#sbTab textarea.sa, #sbTab .sview { min-width:230px; }
 /* Ingredients and Source pop-ups of the Edit steps window */
 /* INGREDIENTS (#ingBox) and SOURCE (#srcBox) pop-ups: full-screen dark layers (z-index 48, above the steps window) with a white panel each. NOTE: the panel's class name is 'ing' (and 'srcp'), so no other element may be given the class 'ing'; it would be drawn as a boxed window. */
 #ingBox, #srcBox { position:fixed; inset:0; background:rgba(0,0,0,0.45); display:flex; align-items:center; justify-content:center; z-index:48; } #ingBox[hidden], #srcBox[hidden] { display:none; }
@@ -143,7 +148,7 @@ td.nx { white-space:pre-line; }
 </head>
 <body>
 <!-- PAGE TITLE. The small grey 'prototype RTnn' is the version of this page; it goes up by one with every change. -->
-<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT53</small></h1>
+<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT56</small></h1>
 
 
 
@@ -205,7 +210,7 @@ td.nx { white-space:pre-line; }
 <h3>Step table</h3>
 <ul>
 <li>Choose <b>Step table</b> in Ring Timing when a recipe has steps at uneven times, for example saute the onions, add the eggplant 5 minutes later and the zucchini 15 minutes after that. Equal intervals (every 5 minutes) stay under Equal interval.</li>
-<li>The Interval Time box is replaced by an <b>Edit steps</b> button. It opens a table with one row per step: type what to do in the Step column and its time in the next column. Press Enter in the last time box, or press <b>Add step</b>, to add a row at the end. The arrows move a row and the cross deletes it. A recipe can carry a short tip with a step; it shows as a small grey line under the step in this window. Tick <b>Skip</b> beside any step to leave it out, before or after the timer starts: a skipped Timed step is dropped and every later step moves earlier by its length, with the reminders inside it. Untick it to put the step back. On the current step, Skip asks first, because the time already used cannot be given back. To close the window press the red <b>X</b> at the top left, press Escape, or click outside it; your steps are saved when it closes.</li>
+<li>The Interval Time box is replaced by an <b>Edit steps</b> button. It opens a table with one row per step: type what to do in the Step column and its time in the next column. Press Enter in the last time box, or press <b>Add step</b>, to add a row at the end. The dotted handle drags a row to a new place, the + inserts a blank row and the cross deletes it. A recipe can carry a short tip with a step; it shows as a small grey line under the step in this window. Tick <b>Skip</b> beside any step to leave it out, before or after the timer starts: a skipped Timed step is dropped and every later step moves earlier by its length, with the reminders inside it. Untick it to put the step back. On the current step, Skip asks first, because the time already used cannot be given back. To close the window press the red <b>X</b> at the top left, press Escape, or click outside it; your steps are saved when it closes.</li>
 <li>At the top of the table choose the <b>time unit</b> (seconds, minutes or hours) and how the times are counted. <b>The wait after the previous step</b> (the default) means each number is the wait since the step before, so 0, 5, 15 rings at 5 and 20 minutes. <b>Counted from the start</b> means each number is measured from when you press Start, so 0, 5, 15 rings at 5 and 15 minutes. The <b>Rings at</b> column shows the real time of each alarm so you can check it.</li>
 <li>A time with a colon is always hours and minutes: 1:30 is 1 hour 30 minutes. A plain number uses the unit you chose.</li>
 <li>A first time of 0 is the <b>starting step</b>. It does not ring. It shows as Now so you know what to do first. The Next alarm in column and the floating window show Now and Next while the timer runs.</li>
@@ -259,7 +264,7 @@ td.nx { white-space:pre-line; }
 <ul><li>In the steps window press <b>Ingredients</b>, then <b>Edit list</b>. Each ingredient is a row of boxes (quantity, unit, ingredient, preparation, alternate measure, note, group). The buttons move a line up or down, delete it, or turn it into a group heading.</li>
 <li>A line such as <i>Group 1</i> that is really a heading, not an ingredient: press its <b>H</b> button. Its text becomes the heading of the ingredient lines below it (they are in the same group until the next heading), and the line itself is removed. A group heading bar then shows above each group: change its text to rename the group, or press <b>Remove heading</b> to take it off the lines.</li></ul>
 <h3>Moving and inserting steps</h3>
-<ul><li>In the Edit steps window each row has a dotted <b>drag handle</b> under its number. Drag it up or down and drop it: a blue line shows where the step will land. The <b>+</b> button under the handle inserts a blank step below that row (Shift+click inserts it above) and puts the cursor in it. The up and down arrows at the right still move a step one place. Dragging needs a browser with drag and drop (Chrome, Edge, Safari or Firefox on a computer); on a phone use the arrows and +.</li></ul>
+<ul><li>In the Edit steps window each row has a dotted <b>drag handle</b> at the right end of the row. Drag it up or down and drop it: a blue line shows where the step will land. The <b>+</b> button beside the handle inserts a blank step below that row (Shift+click inserts it above) and puts the cursor in it. Dragging needs a browser with drag and drop (Chrome, Edge, Safari or Firefox on a computer). On a touch screen, where dragging does not work, up and down arrows appear beside the handle and move a step one place. The cross deletes the step; <b>Undo delete</b> at the bottom of the window puts back the steps you deleted, most recent first, each in the place it came from (it also undoes <b>Clear all</b>). It forgets them when you close the window.</li></ul>
 <h3>Reading Word and PDF files</h3>
 <ul><li>In the Draft recipe window press <b>Choose a file (text, Word or PDF)...</b>. A Word <b>.docx</b> file is read by this page alone (an older .doc file must first be saved as .docx). A <b>PDF</b> is read with the free PDF.js library, which the page loads from the internet the first time you choose a PDF, so it needs a connection; recipes laid out in two columns are read column by column. A scanned PDF is only a picture and has no text to read.</li>
 <li>The text goes in the top box. Look it over, then press <b>Make draft</b>. PDFs can still mix up the order, especially with unusual layouts, so check the draft.</li></ul>
@@ -285,9 +290,9 @@ td.nx { white-space:pre-line; }
 <div id="stepBox" hidden><div class="sb"><div class="sbh"><button type="button" class="sbx" id="sbClose" title="Close this window (your steps are saved)" aria-label="Close">&#10005;</button><h2 id="sbTitle">Steps</h2><button type="button" class="st" id="sbStart" title="Start this timer">Start</button><button type="button" class="pz" id="sbPause" title="Pause this timer">Pause</button><button type="button" class="st" id="sbTick" hidden>Tick</button><button type="button" id="sbDismiss" title="Silence the sound and close the big alert. The timer keeps waiting for you." hidden>Dismiss</button><button type="button" id="sbMute" title="Stop this Check from repeating its sound" hidden>Mute</button><button type="button" class="sp" id="sbStop" title="Stop this timer">Stop</button><button type="button" id="sbReset" title="Stop this timer and clear its steps and label">Reset</button><button type="button" id="sbImport" title="Fill this table from a recipe file (.json)">Import recipe...</button><button type="button" id="sbSave" title="Save this recipe (the steps, ingredients, source and notes) as a recipe file">Save recipe file...</button><input type="file" id="sbFile" accept=".json,application/json" hidden></div>
 <div class="sbnx" id="sbNext"></div>
 <div class="sbo"><label>Time unit <select id="sbUnit"><option value="seconds">seconds</option><option value="minutes">minutes</option><option value="hours">hours</option></select></label> <label>Times are <select id="sbBasis"><option value="gap">the wait after the previous step</option><option value="start">counted from the start</option></select></label><span class="sbi"><button type="button" id="sbIng" title="Show the ingredients, with a tick box for each one you have prepared, or edit the list">Ingredients</button><button type="button" id="sbSrc" title="Recipe title, yield, notes and where the recipe comes from (you can edit them)">Source and notes</button></span></div>
-<div class="sbt"><table id="sbTab"><thead><tr><th>#</th><th>Type</th><th>Skip</th><th>Step (action)</th><th id="sbHd">Wait</th><th>Rings at</th><th>Clock time</th><th class="cb">Change order or delete step</th></tr></thead><tbody id="sbBody"></tbody></table></div>
-<div class="sbn" id="sbNote"></div><div class="sbn" id="sbLive" hidden></div><div class="sbn" id="sbMarkNote">To mark text related to an ingredient, select the text and hit Ctrl+Shift+M (the Control key, also on a Mac). To move a step, drag the dotted handle under its number to a new place. The + under it inserts a blank step below that row (Shift+click: above it).</div>
-<div class="sbb"><span><button type="button" id="sbAdd">Add step</button> <button type="button" id="sbClear">Clear all</button> <button type="button" id="sbMark" title="Select text in a step, then press this to show it in bold dark red as an ingredient (Ctrl+Shift+M). Press again on marked text to take the mark off.">Mark ingredient (Ctrl+Shift+M)</button></span></div></div></div>
+<div class="sbt"><table id="sbTab"><thead><tr><th>#</th><th>Type</th><th>Skip</th><th>Step (action)</th><th id="sbHd">Wait</th><th>Rings at</th><th>Clock time</th><th class="cb">Move, insert or delete step</th></tr></thead><tbody id="sbBody"></tbody></table></div>
+<div class="sbn" id="sbNote"></div><div class="sbn" id="sbLive" hidden></div><div class="sbn" id="sbMarkNote">To mark text related to an ingredient, select the text and hit Ctrl+Shift+M (the Control key, also on a Mac). To move a step, drag the dotted handle at the right end of its row to a new place. The + beside it inserts a blank step below that row (Shift+click: above it).</div>
+<div class="sbb"><span><button type="button" id="sbAdd">Add step</button> <button type="button" id="sbClear">Clear all</button> <button type="button" id="sbUndo" disabled>Undo delete</button> <button type="button" id="sbMark" title="Select text in a step, then press this to show it in bold dark red as an ingredient (Ctrl+Shift+M). Press again on marked text to take the mark off.">Mark ingredient (Ctrl+Shift+M)</button></span></div></div></div>
 <!-- INGREDIENTS WINDOW. Title and count, the list (#ingList, built by ingBuild), Tick all / Clear all and Close. -->
 <div id="ingBox" hidden><div class="ing"><div class="ingh"><button type="button" class="ibx" id="ingClose" title="Close" aria-label="Close">&#10005;</button><h2 id="ingTitle">Ingredients</h2><span class="ic" id="ingCount"></span></div><div class="ingl" id="ingList"></div><div class="ingb"><span><button type="button" id="ingEdit" title="Edit the ingredient list: quantity, unit, ingredient, preparation, alternate measure, note and group">Edit list</button> <button type="button" id="ingAdd" hidden>Add ingredient</button> <button type="button" id="ingAll">Tick all</button> <button type="button" id="ingNone">Clear all</button></span><button type="button" class="go" id="ingDone">Close</button></div></div></div>
 <!-- SOURCE WINDOW. Where the recipe came from (#srcBody is built by openSrc). -->
@@ -826,7 +831,7 @@ function stepProgress() {
   }
   if (ok && !sbBox.hidden && cur !== stepCurShown) {
     stepCurShown = cur;
-    if (cur >= 0) { for (i = 0; i < stepW.rows.length; i++) { if (cidx[i] === cur && stepRefs[i]) { try { stepRefs[i].tr.scrollIntoView({ block: 'center' }); } catch (e) {} break; } } }
+    if (cur >= 0) { for (i = 0; i < stepW.rows.length; i++) { if (cidx[i] === cur && stepRefs[i]) { try { stepScrollTo(stepRefs[i].tr, true); } catch (e) {} break; } } }
   }
 }
 // ----- Live display in the steps window -----
@@ -1183,8 +1188,61 @@ function paintStep(view, r) {
   view.appendChild(main);
   if (r && r.d) { tp = document.createElement('div'); tp.className = 'tip'; tp.textContent = r.d; view.appendChild(tp); }
 }
+// stepScrollTo(tr, center): scrolls the steps table's own scroll box (the .sbt box around the table) up or down so that row tr is in view: centred when center is true, otherwise only as far as needed. It never scrolls sideways. (scrollIntoView() can also scroll sideways when the table is a little wider than the window, which pushed the first column, with the number, drag handle and + button, out of sight.)
+function stepScrollTo(tr, center) {
+  var box = sbBody.parentNode && sbBody.parentNode.parentNode, top, bot;
+  if (!box || !tr) { return; }
+  top = tr.offsetTop; bot = top + tr.offsetHeight;
+  if (center) { box.scrollTop = Math.max(0, top - (box.clientHeight - tr.offsetHeight) / 2); }
+  else if (top < box.scrollTop) { box.scrollTop = top; }
+  else if (bot > box.scrollTop + box.clientHeight) { box.scrollTop = bot - box.clientHeight; }
+}
+// ----- Deleting steps and undoing it -----
+// The cross on a row deletes that step. Every deleted step (and Clear all) is remembered in stepUndo, so the Undo delete button at the bottom of the window can bring it back. Each press of Undo delete puts back the most recent one, in the place it was deleted from; up to 30 are remembered. The list is forgotten when the steps window is opened again and on Reset. A deleted step that was still blank is not worth remembering and is not recorded.
+// stepUndo = [{ kind: 'one', row, at } or { kind: 'all', rows }], oldest first. sbUndo = the button.
+var stepUndo = [], sbUndo = document.getElementById('sbUndo');
+// stepUndoUI(): the button shows how many steps can be put back, is greyed out when there are none, and its tooltip names the step that would come back.
+function stepUndoUI() {
+  var u = stepUndo[stepUndo.length - 1], nm = '';
+  if (!sbUndo) { return; }
+  if (u) { nm = (u.kind === 'all') ? 'all the steps that Clear all removed' : '\u201c' + plainText(String(u.row.a || '')).slice(0, 40) + '\u201d'; }
+  sbUndo.disabled = !u;
+  sbUndo.textContent = u ? 'Undo delete (' + stepUndo.length + ')' : 'Undo delete';
+  sbUndo.title = u ? ('Put back ' + nm) : 'Nothing has been deleted in this window.';
+}
+// stepDelete(i): deletes step i (leaving one blank step when it was the last) and remembers it for Undo delete.
+function stepDelete(i) {
+  var row = stepW.rows.splice(i, 1)[0];
+  if (row && !stepBlankRow(row)) { stepUndo.push({ kind: 'one', row: row, at: i }); if (stepUndo.length > 30) { stepUndo.shift(); } }
+  if (!stepW.rows.length) { stepW.rows.push(stepBlank()); }
+  stepRender();
+}
+// stepClearAll(): Clear all: replaces the steps with three blank ones and remembers the old steps (if there were any) for Undo delete.
+function stepClearAll() {
+  var had = stepW.rows.filter(function (r) { return !stepBlankRow(r); });
+  if (had.length) { stepUndo.push({ kind: 'all', rows: stepW.rows }); if (stepUndo.length > 30) { stepUndo.shift(); } }
+  stepW.rows = [stepBlank(), stepBlank(), stepBlank()];
+  stepRender();
+}
+// stepUndoLast(): puts back the most recently deleted step at the place it came from (a blank leftover row is replaced by it). For a Clear all, the old steps come back as they were; if new steps have been typed since, the old ones are put in front of them. The restored step is scrolled into view and flashes orange for a moment.
+function stepUndoLast() {
+  var u = stepUndo.pop(), at = 0, onlyBlank, restored;
+  if (!u || !stepW) { stepUndoUI(); return; }
+  onlyBlank = stepW.rows.every(function (r) { return stepBlankRow(r); });
+  if (u.kind === 'all') { stepW.rows = onlyBlank ? u.rows : u.rows.concat(stepW.rows.filter(function (r) { return !stepBlankRow(r); })); }
+  else if (onlyBlank && stepW.rows.length === 1) { stepW.rows = [u.row]; }
+  else { at = Math.min(u.at, stepW.rows.length); stepW.rows.splice(at, 0, u.row); }
+  stepRender();
+  restored = stepRefs[at] && stepRefs[at].tr;
+  if (restored) {
+    try { stepScrollTo(restored, false); } catch (e) { /* not important */ }
+    restored.classList.add('srest');
+    setTimeout(function () { restored.classList.remove('srest'); }, 1600);
+  }
+}
+if (sbUndo) { sbUndo.onclick = stepUndoLast; }
 // ----- Moving and inserting steps -----
-// Each step row has, in its first column under the number, a drag handle (the six dots) and a + button. Drag the handle to another place and drop it: a blue line shows where the step will land (above or below the row you are over, depending on which half of the row the pointer is in). Pressing + inserts a blank step below that row (Shift+click: above it) and puts the cursor in it. The up and down arrows still move a step one place. Dragging uses the browser's own drag and drop, so it works with a mouse or a trackpad on a computer; where a browser has no drag and drop (for example on an iPhone), use the arrows and +.
+// Each step row has, in its last column, a drag handle (the six dots), a + button and the delete button. Drag the handle to another place and drop it: a blue line shows where the step will land (above or below the row you are over, depending on which half of the row the pointer is in). Pressing + inserts a blank step below that row (Shift+click: above it) and puts the cursor in it. The up and down arrows (class smv) are hidden on computers with a mouse or trackpad and shown on touch screens, where dragging does not work. Dragging uses the browser's own drag and drop.
 // stepDragFrom = the index of the row being dragged, or -1 when nothing is being dragged.
 var stepDragFrom = -1;
 // stepDropMark(i, before): shows the drop line above (before true) or below row i, and clears it from every other row.
@@ -1208,7 +1266,7 @@ function stepMoveTo(from, to) {
   if (to > from) { to--; }
   stepW.rows.splice(to, 0, x);
   stepRender();
-  if (stepRefs[to] && stepRefs[to].tr && stepRefs[to].tr.scrollIntoView) { try { stepRefs[to].tr.scrollIntoView({ block: 'nearest' }); } catch (e) { /* not important */ } }
+  if (stepRefs[to] && stepRefs[to].tr) { try { stepScrollTo(stepRefs[to].tr, false); } catch (e) { /* not important */ } }
   return true;
 }
 // stepInsert(at): puts a blank step at position at (0 is the top, the number of steps is the end), redraws the table and puts the cursor in the new step's text box.
@@ -1220,7 +1278,7 @@ function stepInsert(at) {
   if (stepRefs[at] && stepRefs[at].a) { stepRefs[at].a.focus(); }
 }
 // stepRow(i): builds table row i of the steps window from stepW.rows[i] and stores its parts in stepRefs[i].
-//   Columns: number, Type menu (Timed / Check / Reminder), Skip box, the step text, the time box, the 'Rings at' text, the clock-time cell with the Tick / Dismiss / Mute buttons, and the move up / move down / delete buttons.
+//   Columns: number, Type menu (Timed / Check / Reminder), Skip box, the step text, the time box, the 'Rings at' text, the clock-time cell with the Tick / Dismiss / Mute buttons, and the last column: the move up / move down arrows (touch screens only), the drag handle, the + (insert) button and the delete button.
 //   The step text exists twice: a plain text area (for editing) and a formatted reading view (paintStep). Normally the reading view shows; clicking or tabbing into it switches to the text area, and leaving the text area switches back. Empty rows stay in edit mode. In the text area the first line is the step text and any lines below it are the tip (Shift+Enter starts a new line; Enter moves to the time box).
 function stepRow(i) {
   var r = stepW.rows[i], tr = document.createElement('tr'), c0 = document.createElement('td'), c1 = document.createElement('td'), c2 = document.createElement('td'), c3 = document.createElement('td'), c4 = document.createElement('td'), ct = document.createElement('td'), ts = document.createElement('select');
@@ -1233,14 +1291,14 @@ function stepRow(i) {
   ts.onchange = function () { stepW.rows[i].k = ts.value; stepRefresh(); };
   var cs = document.createElement('td'), sc = document.createElement('input'); cs.className = 'skc'; sc.type = 'checkbox'; sc.className = 'skx'; sc.checked = !!r.s; sc.title = 'Skip this step: it is left out. For a Timed step every later step moves earlier by its length. You can tick this before or after the timer starts.'; sc.onchange = function () { stepToggleSkip(i, sc.checked); }; cs.appendChild(sc);
   at.className = 'sr'; var ckc = document.createElement('td'), ck = document.createElement('span'); ckc.className = 'k'; ck.className = 'sc'; ckc.appendChild(ck); var kb = document.createElement('div'); kb.className = 'kb'; ckc.appendChild(kb); var tb = document.createElement('button'); tb.type = 'button'; tb.textContent = 'Tick'; tb.className = 'tkb'; tb.hidden = true; tb.onclick = function () { if (stepT) { tickGate(stepT); tick(); stepClockRefresh(); } }; kb.appendChild(tb); var dm = document.createElement('button'); dm.type = 'button'; dm.textContent = 'Dismiss'; dm.className = 'dmb'; dm.hidden = true; dm.title = 'Silence the sound and close the big alert. The timer keeps waiting for you to tick.'; dm.onclick = function () { if (stepT) { dismissSound(stepT); tick(); stepClockRefresh(); } }; kb.appendChild(dm); var mb = document.createElement('button'); mb.type = 'button'; mb.textContent = 'Mute'; mb.className = 'mub'; mb.hidden = true; mb.title = 'Mute the sound of this Check only. The next Check will sound as usual.'; mb.onclick = function () { if (stepT && stepT.gate) { muteGate(stepT); tick(); stepClockRefresh(); } }; kb.appendChild(mb); var sk = document.createElement('button'); sk.type = 'button'; sk.textContent = 'Skip'; sk.className = 'skb'; sk.hidden = true; sk.title = 'Skip this step: it is dropped and every later step moves earlier'; sk.onclick = function () { if (stepT) { askSkip(stepT); } }; kb.appendChild(sk);
-  bu.type = 'button'; bu.textContent = '\u25B2'; bu.title = 'Move up'; bd.type = 'button'; bd.textContent = '\u25BC'; bd.title = 'Move down'; bx.type = 'button'; bx.textContent = '\u2715'; bx.title = 'Delete this step';
+  bu.type = 'button'; bu.className = 'smv'; bu.textContent = '\u25B2'; bu.title = 'Move up one place'; bd.type = 'button'; bd.className = 'smv'; bd.textContent = '\u25BC'; bd.title = 'Move down one place'; bx.type = 'button'; bx.textContent = '\u2715'; bx.title = 'Delete this step';
   a.oninput = function () { var p = a.value.split(/\r?\n/), head = p.shift(); stepW.rows[i].a = head; stepW.rows[i].d = p.join(' ').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, ''); stepGrow(a); stepRefresh(); };
   v.oninput = function () { stepW.rows[i].v = v.value; stepRefresh(); };
   a.onkeydown = function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); v.focus(); } };
   v.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); if (i === stepW.rows.length - 1) { stepAdd(true); } else { stepRefs[i + 1].a.focus(); } } };
   bu.onclick = function () { var x; if (i > 0) { x = stepW.rows[i]; stepW.rows[i] = stepW.rows[i - 1]; stepW.rows[i - 1] = x; stepRender(); } };
   bd.onclick = function () { var x; if (i < stepW.rows.length - 1) { x = stepW.rows[i]; stepW.rows[i] = stepW.rows[i + 1]; stepW.rows[i + 1] = x; stepRender(); } };
-  bx.onclick = function () { stepW.rows.splice(i, 1); if (!stepW.rows.length) { stepW.rows.push(stepBlank()); } stepRender(); };
+  bx.onclick = function () { stepDelete(i); };
   var view = document.createElement('div'), nf = a.focus; view.className = 'sview'; view.tabIndex = 0; view.title = 'Click to edit. Bracketed ingredient amounts show in bold dark red; the tip shows in italics.';
   var showEdit = function () { if (a.style.display === 'none') { view.style.display = 'none'; a.style.display = ''; stepGrow(a); if (a.setSelectionRange) { a.setSelectionRange(a.value.length, a.value.length); } } };
   a.focus = function () { showEdit(); nf.call(a); };
@@ -1253,10 +1311,9 @@ function stepRow(i) {
   dh2.ondragend = stepDragClear;
   ib2.type = 'button'; ib2.className = 'sin'; ib2.textContent = '+'; ib2.title = 'Insert a blank step below this one (Shift+click: above it)';
   ib2.onclick = function (e) { stepInsert(e && e.shiftKey ? i : i + 1); };
-  c0.appendChild(dh2); c0.appendChild(ib2);
   tr.ondragover = function (e) { var rc; if (stepDragFrom < 0) { return; } e.preventDefault(); try { e.dataTransfer.dropEffect = 'move'; } catch (e2) { /* ignore */ } rc = tr.getBoundingClientRect(); stepDropMark(i, e.clientY < rc.top + rc.height / 2); };
   tr.ondrop = function (e) { var rc, from = stepDragFrom; if (from < 0) { return; } e.preventDefault(); rc = tr.getBoundingClientRect(); stepDragClear(); stepMoveTo(from, e.clientY < rc.top + rc.height / 2 ? i : i + 1); };
-  c1.appendChild(view); c1.appendChild(a); c2.appendChild(v); c3.appendChild(at); c4.appendChild(bu); c4.appendChild(bd); c4.appendChild(bx);
+  c1.appendChild(view); c1.appendChild(a); c2.appendChild(v); c3.appendChild(at); c4.appendChild(bu); c4.appendChild(bd); c4.appendChild(dh2); c4.appendChild(ib2); c4.appendChild(bx);
   tr.appendChild(c0); ct.appendChild(ts); tr.appendChild(ct); tr.appendChild(cs); tr.appendChild(c1); tr.appendChild(c2); tr.appendChild(c3); tr.appendChild(ckc); tr.appendChild(c4);
   sbBody.appendChild(tr);
   stepRefs[i] = { a: a, v: v, at: at, ck: ck, tb: tb, ts: ts, tr: tr, sk: sk, dm: dm, mb: mb, sc: sc };
@@ -1270,6 +1327,7 @@ function stepRender() {
   for (i = 0; i < stepW.rows.length; i++) { stepRow(i); }
   stepRefresh();
   stepGrowAll();
+  stepUndoUI();
 }
 // stepAdd(focus): adds an empty row at the end and (when focus is true) puts the cursor in its text box.
 function stepAdd(focus) {
@@ -1283,8 +1341,10 @@ function openSteps(t) {
   stepT = t; stepLast = t; stepW = t.steps ? stepCopy(t.steps) : stepDefault();
   sbUnit.value = stepW.unit; sbBasis.value = stepW.basis;
   sbTitle.textContent = 'Steps for ' + label(t);
+  stepUndo = [];
   stepRender();
   sbBox.hidden = false;
+  if (sbBody.parentNode && sbBody.parentNode.parentNode) { sbBody.parentNode.parentNode.scrollLeft = 0; sbBody.parentNode.parentNode.scrollTop = 0; }
   stepGrowAll();
   stepCurShown = -2; stepProgress();
   for (k = 0; k < stepRefs.length; k++) { if (stepRefs[k].a.value === '') { stepRefs[k].a.focus(); break; } }
@@ -1332,7 +1392,7 @@ function stepSwitchBasis(nb) {
 sbUnit.onchange = function () { if (stepW) { stepW.unit = sbUnit.value; stepRefresh(); } };
 sbBasis.onchange = function () { if (stepW) { stepSwitchBasis(sbBasis.value); } };
 document.getElementById('sbAdd').onclick = function () { if (stepW) { stepAdd(true); } };
-document.getElementById('sbClear').onclick = function () { if (stepW) { stepW.rows = [stepBlank(), stepBlank(), stepBlank()]; stepRender(); } };
+document.getElementById('sbClear').onclick = function () { if (stepW) { stepClearAll(); } };
 sbPause.onclick = function () { if (stepT && !stepT.gate && (stepT.phase === 'running' || stepT.phase === 'paused')) { pauseResume(stepT); tick(); stepClockRefresh(); } };
 sbTick.onclick = function () { if (stepT && stepT.gate) { tickGate(stepT); tick(); stepClockRefresh(); } };
 // ----- Start from the steps window -----
@@ -1420,7 +1480,7 @@ sbReset.onclick = function () {
   cfAsk('Reset this timer?', label(t) + ' will be stopped, and its steps, label and progress cleared. The Ring Sound is kept. This cannot be undone.',
     [{ t: 'Keep it', c: 'y' }, { t: 'Reset', c: 'n', f: function () {
       resetTimer(t); t.q('.mode').value = 'Step table'; applyMode(t);
-      stepW = stepDefault(); sbUnit.value = stepW.unit; sbBasis.value = stepW.basis;
+      stepUndo = []; stepW = stepDefault(); sbUnit.value = stepW.unit; sbBasis.value = stepW.basis;
       sbTitle.textContent = 'Steps for ' + label(t);
       stepRender(); save(); tick(); stepClockRefresh();
     } }]);

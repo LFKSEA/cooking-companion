@@ -110,6 +110,9 @@ input.ev[hidden], select.evu[hidden], textarea.act[hidden], .stb[hidden], .stsum
 .svp { background:#fff; border:3px solid #2f6fb3; border-radius:12px; padding:16px 20px; width:760px; max-width:94vw; max-height:92vh; overflow:auto; display:flex; flex-direction:column; box-shadow:0 8px 40px rgba(0,0,0,0.4); } .svp h2 { margin:0; color:#2f6fb3; font-size:21px; flex:1; }
 #svText { font:12px Menlo, 'Courier New', monospace; width:100%; box-sizing:border-box; border:1px solid #bbb; border-radius:4px; padding:6px; resize:vertical; background:var(--fill); color:#0000cc; } .svl { display:block; margin:10px 0 4px; font-weight:600; } #svName { width:min(420px, 80%); }
 .svs { margin:8px 0; font-size:14px; min-height:20px; color:#333333; } .svs.ok { color:#0E3F22; font-weight:600; } .svs.bad { color:#c0392b; font-weight:600; }
+/* DRAFT A RECIPE window (#drBox, panel .drp): same look as the other windows. #drSrc and #drText are the pasted text and the editable draft (small fixed-width font); .drl lists problems (.bad red) and checks (.warn amber), and clicking one jumps to its line in the draft; #drGuide is the format guide. */
+#drBox { position:fixed; inset:0; background:rgba(0,0,0,0.45); display:flex; align-items:center; justify-content:center; z-index:48; } #drBox[hidden] { display:none; } .drp { background:#fff; border:3px solid #2f6fb3; border-radius:12px; padding:16px 20px; width:940px; max-width:96vw; max-height:94vh; overflow:auto; box-shadow:0 8px 40px rgba(0,0,0,0.4); } .drp h2 { margin:0; color:#2f6fb3; font-size:21px; flex:1; }
+#drSrc, #drText { font:12px Menlo, 'Courier New', monospace; width:100%; box-sizing:border-box; border:1px solid #bbb; border-radius:4px; padding:6px; resize:vertical; display:block; } .drb { margin:6px 0 10px; display:flex; gap:10px; flex-wrap:wrap; } .drl { margin:6px 0; max-height:150px; overflow:auto; font-size:13px; } .drl div { padding:2px 4px; cursor:pointer; border-radius:3px; } .drl div:hover { background:#eef3f8; } .drl .bad { color:#c0392b; } .drl .warn { color:#7A4B00; } #drGuide { background:#f3f6fa; border:1px solid #c9d2dc; border-radius:6px; padding:8px 12px; font-size:13px; margin:6px 0; white-space:pre-wrap; } #drGuide[hidden] { display:none; }
 /* CONFIRMATION BOX (#cfBox, panel .cf): the question box used for 'Stop the timer?' and similar. Its z-index (70) is the highest of all the windows, so it always appears on top, even over the steps window or the big alert. .cfb holds its buttons. */
 #cfBox { position:fixed; inset:0; background:rgba(0,0,0,0.45); display:flex; align-items:center; justify-content:center; z-index:70; } #cfBox[hidden] { display:none; }
 .cf { background:#fff; border:3px solid #c97a5f; border-radius:12px; padding:16px 20px; width:520px; max-width:92vw; box-shadow:0 8px 40px rgba(0,0,0,0.4); } .cf h2 { margin:0 0 8px; color:#9b3d1f; font-size:21px; } .cf p { margin:0 0 16px; font-size:16px; line-height:1.4; white-space:pre-line; }
@@ -133,7 +136,7 @@ td.nx { white-space:pre-line; }
 </head>
 <body>
 <!-- PAGE TITLE. The small grey 'prototype RTnn' is the version of this page; it goes up by one with every change. -->
-<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT39</small></h1>
+<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT42</small></h1>
 
 
 
@@ -157,7 +160,7 @@ td.nx { white-space:pre-line; }
   <label>Gap between repeats <input type="number" id="gap" class="num" min="0" max="10" step="0.1" placeholder="auto"> s</label>
   <label><input type="checkbox" id="chkPrev" checked> Preview sound when chosen</label>
   <label><input type="checkbox" id="chkAutoPop" checked> Open floating window on Start</label>
-  <label><input type="checkbox" id="chkBig" checked> Big alert on screen</label>
+  <label><input type="checkbox" id="chkBig"> Big alert on screen</label>
   <label><input type="checkbox" id="chkNote" checked> Pop-up notification</label>
   <label><input type="checkbox" id="chkWake"> Keep screen awake</label>
 </div>
@@ -176,7 +179,7 @@ td.nx { white-space:pre-line; }
   <button type="button" id="rfRe" hidden>Reconnect</button>
   <span id="rfName" class="file">No folder chosen</span>
   <select id="rfSel" hidden title="Pick a recipe to load it into the next empty timer row"></select>
-  <button type="button" id="rfRefresh" hidden title="Read the folder again to see new or changed recipe files">Refresh list</button><button type="button" id="svOpen" title="Paste the text of a recipe file and save it as a .json file">Save recipe...</button>
+  <button type="button" id="rfRefresh" hidden title="Read the folder again to see new or changed recipe files">Refresh list</button><button type="button" id="drOpen" title="Paste recipe text, make an editable draft, then convert it to a recipe file">Draft recipe...</button><button type="button" id="svOpen" title="Paste the text of a recipe file, or pick a .json or .txt recipe file, and save it as a .json file">Save recipe...</button>
   <span id="rfNote" class="file"></span>
 </div>
 <!-- HOW TO USE WINDOW (hidden until the yellow button is pressed). It is plain HTML text in sections: Setting up a timer, Step table, Starting, stopping and resetting, The columns on the right, Choosing a sound, Picking a song from your music, When an alarm rings, Good to know. Edit the wording here when a feature changes. -->
@@ -206,7 +209,7 @@ td.nx { white-space:pre-line; }
 <h3>Starting, stopping and resetting</h3>
 <ul>
 <li><b>Start</b> begins that timer. Once a timer has run, finished or been stopped, the button reads <b>Restart</b>: it runs the timer again from the beginning with the same settings, or with any changes you make to the boxes first. If a choice is missing, a message under Status says which one.</li>
-<li><b>Pause</b> freezes a running timer, for example when a step is taking longer than planned. Status shows Paused, any ringing alarm is silenced, and the countdowns stand still. Press <b>Resume</b> (the same button) and every remaining alarm moves later by the time you spent paused, so the gaps between the remaining steps stay the same. You can pause and resume as often as you like. A paused timer is not kept if you reload the page. The Pause button stays visible all the time (greyed out when nothing is running). While a Check waits for you, the clock is already held, so Pause is greyed out and a green <b>Tick</b> button sits beside it. If a button in the Edit steps window cannot do its job, a message box now says why instead of doing nothing. While a Check waits, <b>Dismiss</b> silences only the sound that is playing (it comes back about a minute later), and <b>Mute</b> stops the repeating sound for that Check until you press Unmute or tick it. The same Mute button also sits on the waiting step's own row in the Edit steps table, and it mutes only that Check: the next Check will sound as usual. A Check that comes up stays silent for its first minute (the big alert still shows, and the waiting line counts down to the sound); then it sounds, and repeats about once a minute until you tick it.</li>
+<li><b>Pause</b> freezes a running timer, for example when a step is taking longer than planned. Status shows Paused, any ringing alarm is silenced, and the countdowns stand still. Press <b>Resume</b> (the same button) and every remaining alarm moves later by the time you spent paused, so the gaps between the remaining steps stay the same. You can pause and resume as often as you like. A paused timer is not kept if you reload the page. The Pause button stays visible all the time (greyed out when nothing is running). While a Check waits for you, the clock is already held, so Pause is greyed out and a green <b>Tick</b> button sits beside it. If a button in the Edit steps window cannot do its job, a message box now says why instead of doing nothing. While a Check waits, <b>Dismiss</b> silences only the sound that is playing (it comes back about a minute later), and <b>Mute</b> stops the repeating sound for that Check until you press Unmute or tick it. The same Mute button also sits on the waiting step's own row in the Edit steps table, and it mutes only that Check: the next Check will sound as usual. A Check that comes up stays silent for its first minute (the big alert, if you have ticked it, still shows at once, and the waiting line counts down to the sound); then it sounds, and repeats about once a minute until you tick it.</li>
 <li><b>Stop</b> ends the timer and silences it. It also ends a paused timer. If the timer is running or paused, a warning asks first, with the safe choice highlighted: for a paused timer choose <b>Resume</b> to carry on, for a running timer choose <b>Keep running</b> or <b>Pause instead</b>. <b>Restart</b> and <b>Stop all</b> ask in the same way. Press Escape to close a warning without changing anything. To skip the warning, hold <b>Shift</b> while you click <b>Stop</b>, <b>Restart</b> or <b>Stop all</b>: it then acts at once. Shift+click does not work on a touch screen.</li>
 <li><b>Reset</b> stops the timer, clears its progress and empties Timer Label, Action, Interval Time (or the steps), Total Time and the unit boxes. It sets Ring Timing to At the end only and Ring Repeat to Until silenced, and keeps the Ring Sound. The small ▾ button beside Reset opens two choices: <b>Reset, keep sound</b> (same as Reset) and <b>Reset + sound</b>, which also clears the Ring Sound, any chosen audio file or web address, and the Stop after boxes (back to 15 s).</li>
 <li><b>Start all</b>, <b>Stop all</b>, <b>Reset all</b> and <b>Silence all</b> in the top bar work on every timer. The small ▾ beside <b>Reset all</b> offers the same two choices for every timer: keep the sounds, or clear them too.</li>
@@ -238,13 +241,16 @@ td.nx { white-space:pre-line; }
 </ul>
 <h3>When an alarm rings</h3>
 <ul>
-<li>A <b>big alert</b> covers the page and stays until you press Dismiss. Untick Big alert on screen to turn it off.</li>
+<li>With <b>Big alert on screen</b> ticked, a <b>big alert</b> covers the page and stays until you press Dismiss. It is off by default: tick Big alert on screen in the toolbar to turn it on.</li>
 <li>The <b>floating window</b> is a small window that stays on top of other pages and apps, showing your running timers and a red alert with a Dismiss button. It opens when you press Start, or press Show floating window. It works in Chrome, Brave and Edge. It starts small and grows taller as more timers run. If it does not shrink again when timers end, click once inside it. Leave it in a corner of the screen. If you close it, press the button again.</li>
 <li><b>Pop-up notification</b> shows a banner on your computer for each alarm, and it stays until you click it. It is ticked by default. Your browser will ask permission the first time you press Start; choose Allow. If you choose Block, untick the box or change the site's notification setting in the browser.</li>
 <li><b>Speak label after sound</b> makes every alarm speak after its sound: the Action text at each interval, and The (label) is finished when the timer ends.</li>
 <li><b>Volume</b> and <b>Gap between repeats</b> in the top bar adjust loudness and the pause between repeats. Leave the gap blank for the automatic pause.</li>
 <li><b>Keep screen awake</b> asks the browser not to dim the screen while timers run.</li>
 </ul>
+<h3>Drafting a recipe from text</h3>
+<ul><li>Press <b>Draft recipe...</b> (beside Save recipe...). Paste the recipe text, or choose a text file, and press <b>Make draft</b>. The page makes a first draft in the recipe text format by simple rules: it finds the title, the ingredients and the steps, marks a step <b>[timed n]</b> when it contains a time (the shortest time of a range) and <b>[check]</b> otherwise, and puts each ingredient's amount in brackets in the first step that names it. Lines starting with # say what it guessed.</li>
+<li>Edit the draft in the box. Problems that stop the conversion are listed in red under it, checks in amber; click one to go to its line. <b>Show or hide the format guide</b> shows the format. When there are no problems press <b>Convert to recipe file</b>: the Save recipe window opens with the finished recipe file, ready to save.</li></ul>
 <h3>Good to know</h3>
 <ul>
 <li>Keep this page open. Another tab or app in front is fine, but closing the tab, or putting the computer to sleep, stops the timers.</li>
@@ -267,7 +273,26 @@ td.nx { white-space:pre-line; }
 <!-- SOURCE WINDOW. Where the recipe came from (#srcBody is built by openSrc). -->
 <div id="srcBox" hidden><div class="srcp"><div class="ingh"><button type="button" class="ibx" id="srcClose" title="Close" aria-label="Close">&#10005;</button><h2 id="srcTitle">Source</h2></div><div class="srcl" id="srcBody"></div><div class="ingb"><span></span><button type="button" class="go" id="srcDone">Close</button></div></div></div>
 <!-- SAVE A RECIPE WINDOW. Paste the recipe text, check the file name, then Save to a file... or Download. The status line says whether the text is a valid recipe. -->
-<div id="svBox" hidden><div class="svp"><div class="ingh"><button type="button" class="ibx" id="svClose" title="Close (the text stays until you press Clear)" aria-label="Close">&#10005;</button><h2>Save a recipe file</h2></div><div class="sbn">Paste the whole recipe text (it starts with { and ends with }). The page checks it, then saves it as a .json file. Nothing is sent anywhere.</div><textarea id="svText" rows="14" spellcheck="false" placeholder="Paste the recipe text here"></textarea><label class="svl" for="svName">File name</label><input type="text" id="svName" placeholder="double-crust-chicken-pot-pie.json"><div class="svs" id="svStatus"></div><div class="ingb"><span><button type="button" id="svClear">Clear</button></span><span><button type="button" class="go" id="svSave" title="Opens the Save window. The page can write only the one file you choose there.">Save to a file...</button> <button type="button" id="svDl" title="Downloads the file to your Downloads folder. No permission needed.">Download</button></span></div></div></div>
+<div id="svBox" hidden><div class="svp"><div class="ingh"><button type="button" class="ibx" id="svClose" title="Close (the text stays until you press Clear)" aria-label="Close">&#10005;</button><h2>Save a recipe file</h2></div><div class="sbn">Paste the whole recipe text (it starts with { and ends with }), or press Choose a file... to read a recipe file (.json or .txt) into this box. The page checks it, then saves it as a .json file. It can only save text that is already in the recipe file format; nothing is sent anywhere.</div><textarea id="svText" rows="14" spellcheck="false" placeholder="Paste the recipe text here, or press Choose a file..."></textarea><label class="svl" for="svName">File name</label><input type="text" id="svName" placeholder="double-crust-chicken-pot-pie.json"><div class="svs" id="svStatus"></div><div class="ingb"><span><button type="button" id="svPick" title="Pick a recipe file (.json or .txt) and read its text into the box above">Choose a file...</button> <button type="button" id="svClear">Clear</button><input type="file" id="svFile" accept=".json,.txt,text/plain,application/json" hidden></span><span><button type="button" class="go" id="svSave" title="Opens the Save window. The page can write only the one file you choose there.">Save to a file...</button> <button type="button" id="svDl" title="Downloads the file to your Downloads folder. No permission needed.">Download</button></span></div></div></div>
+<!-- DRAFT A RECIPE WINDOW. Top box: pasted recipe text. Make draft fills the second box with a draft in the recipe text format; the person edits it; problems are listed under it (drCheck). Convert to recipe file puts the JSON in the Save recipe window. -->
+<div id="drBox" hidden><div class="drp"><div class="ingh"><button type="button" class="ibx" id="drClose" title="Close (your text stays until you clear it)" aria-label="Close">&#10005;</button><h2>Draft a recipe from text</h2></div>
+<div class="sbn">1. Paste the recipe text below (or choose a text file). 2. Press Make draft. 3. Edit the draft: look at each # note and the problems listed under it. 4. Press Convert to recipe file; the Save recipe window opens with the result. Nothing is sent anywhere.</div>
+<label class="svl" for="drSrc">Recipe text</label>
+<textarea id="drSrc" rows="7" spellcheck="false" placeholder="Paste the recipe text here"></textarea>
+<div class="drb"><button type="button" id="drPick" title="Pick a plain text file and read it into the box above">Choose a text file...</button><button type="button" class="go" id="drMake">Make draft</button><button type="button" id="drSrcClear">Clear</button><input type="file" id="drFile" accept=".txt,.md,.text,.json,text/plain" hidden></div>
+<label class="svl" for="drText">Draft (edit this)</label>
+<textarea id="drText" rows="16" spellcheck="false" placeholder="The draft appears here. You can also type or paste a draft in the recipe text format."></textarea>
+<div class="svs" id="drStatus"></div><div class="drl" id="drList"></div>
+<div id="drGuide" hidden>Recipe text format (one item per line)
+TITLE: name    YIELD: Serves 4    NOTE: text    SOURCE AUTHOR: / SOURCE PUBLICATION: / SOURCE TITLE: / SOURCE PUBLISHED: / SOURCE URL: / SOURCE NOTE: / SOURCE FILE:
+INGREDIENTS, then one line each:   quantity | unit | ingredient | preparation | alternate measure | note
+   (GROUP: name starts a group. Leave a field empty by writing nothing between the bars. Only the first three fields are required.)
+STEPS, then one line each:   [check] text    [timed 5] text    [reminder] text
+   Indented under a [timed] step:   [reminder at 2.5] text    [reminder every 2] text
+   Put each ingredient amount in (round brackets) after its name, for example: Cut the butter (12 tablespoons, unsalted, chilled)
+   TIP: text is the tip of the step above it (indent more lines to continue it).
+Lines starting with # are comments and are ignored.</div>
+<div class="ingb"><span><button type="button" id="drFmt">Show or hide the format guide</button> <button type="button" id="drTextClear">Clear draft</button></span><span><button type="button" class="go" id="drConvert">Convert to recipe file</button></span></div></div></div>
 <!-- TOOLTIP used to explain greyed-out Interval boxes (shown and moved by showIvTip). -->
 <div id="ivTip" hidden></div>
 <!-- BIG ALERT. The list #abList is rebuilt by showAlerts() whenever a timer needs attention; 'Dismiss all' silences every timer. -->
@@ -293,7 +318,7 @@ td.nx { white-space:pre-line; }
 //      t.gate   the Check step the clock is currently held on (null when nothing is waiting); t.ring is the alarm sound being played; t.ack means 'show the big alert'
 // 3. THE CLOCK. A background worker (end of script) posts a message every 250 ms, and an ordinary 1-second timer is kept as a backup (the worker keeps time even when the tab is hidden; without workers an ordinary 250 ms timer is used). Each message calls tick(): for every timer it calls serve() (is something due?), starts the sound of a waiting Check when its minute is up, calls serviceRing() (plays or repeats the alarm sound) and draw() (updates the row on screen). tick() then refreshes the steps window, the big alert and the floating window.
 // 4. THE STEPS WINDOW. 'Edit steps' opens #stepBox. The table in it is rebuilt from stepW (a working copy of t.steps) by stepRender(); the window is closed by closeSteps(), which saves the edits back to t.steps. While a timer runs, stepClockRefresh() fills in the Rings at / Clock time columns and stepProgress() greys finished steps and shades the current one green.
-// 5. RECIPES. A recipe file is JSON. recipeToSteps() turns it into steps; applyRecipe() loads it into a timer. Files come from the Import button or from the recipes folder; the Save recipe window writes a file back out.
+// 5. RECIPES. A recipe file is JSON. recipeToSteps() turns it into steps; applyRecipe() loads it into a timer. Files come from the Import button or from the recipes folder; the Save recipe window writes a file back out. The Draft recipe window (drMakeDraft, drToJson, near the end of the script) turns pasted recipe text into an editable draft in a structured text format and then, strictly by rules, into the recipe file.
 // 6. SAVING. save() writes every timer's settings and steps to localStorage; restore() reads them back at start-up. Audio files you pick are kept in IndexedDB (putFile/loadFiles). Folder choices are kept as IndexedDB handles.
 //
 // Version notes: the heading says 'prototype RTnn'. Each change to this page increments that number.
@@ -1484,7 +1509,7 @@ function askSkip(t) {
 //   { "format": "cooking-timer-recipe", "version": 1, "title": "...",
 //     "source": { "author", "publication", "title", "published", "url", "note", "file" },
 //     "ingredients": [ { "amount": "1/2", "unit": "cup", "alt": "120 g", "item": "sour cream", "prep": "chilled", "note": "...", "group": "Dough" }, ... ],
-//     "steps": [ { "type": "check" | "timer", "text": "what to do", "minutes": 5 (timers only), "detail": "tip shown with the step", "during": [ { "text": "stir", "every_minutes": 2 } or { "text": "flip", "at_minutes": 3 } ] } ],
+//     "steps": [ { "type": "check" | "timer" | "reminder", "text": "what to do", "minutes": 5 (timers only), "detail": "tip shown with the step", "during": [ { "text": "stir", "every_minutes": 2 } or { "text": "flip", "at_minutes": 3 } ] } ],
 //     "notes": [ ... ] }
 //   A 'check' step holds the clock until you tick it. A 'timer' step runs for 'minutes'. 'during' reminders sound inside a timer step and never hold the clock.
 /* ---------- ingredients and source of a recipe ---------- */
@@ -1658,9 +1683,19 @@ srcBox.onclick = function (e) { if (e.target === srcBox) { closeSrc(); } };
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { if (!ingBox.hidden) { closeIng(); } if (!srcBox.hidden) { closeSrc(); } } });
 // rnum(x): a number rounded to three decimals, as text (for times in minutes).
 function rnum(x) { return String(Math.round(x * 1000) / 1000); }
+// stepToGap(rows): converts rows whose times are minutes counted from the start (already in time order) into rows whose times are the wait after the previous step: each row's time minus the one before it (the first row's wait is its own time). All other fields of a row (text, kind, tip, skip) are copied. Recipes load this way, so the steps window opens on 'the wait after the previous step'.
+function stepToGap(rows) {
+  var out = [], prev = 0, i, t, o, k;
+  for (i = 0; i < rows.length; i++) {
+    t = Number(rows[i].v); o = {};
+    for (k in rows[i]) { if (Object.prototype.hasOwnProperty.call(rows[i], k)) { o[k] = rows[i][k]; } }
+    o.v = rnum(Math.max(0, t - prev)); prev = t; out.push(o);
+  }
+  return out;
+}
 // recipeToSteps(obj): converts a parsed recipe file into { title, w: step list, rcp: ingredients and sources } or an error STRING.
-//   All times are counted from the start, in minutes. A running total T is kept: a 'check' step sits at the current T and does not add time; a 'timer' step adds its minutes to T and sits at the new T. 'during' reminders become 'rem' rows inside the timer (every_minutes repeats, at_minutes once), up to 300 of them.
-//   Finally the rows are sorted by time (keeping file order for equal times). Each problem found gives a plain-language message that names the step.
+//   Times are first worked out counted from the start, in minutes, then converted to waits (stepToGap) so the steps window opens on 'the wait after the previous step'. A running total T is kept: a 'check' step sits at the current T and does not add time; a 'timer' step adds its minutes to T and sits at the new T. 'during' reminders become 'rem' rows inside the timer (every_minutes repeats, at_minutes once), up to 300 of them.
+//   Finally the rows are sorted by time (keeping file order for equal times) and converted to waits. Each problem found gives a plain-language message that names the step.
 function recipeToSteps(obj) {
   var rows = [], T = 0, T0, i, j, s, m, d, text, ev, x, at, ee, n = 0, title;
   if (!obj || typeof obj !== 'object' || !Array.isArray(obj.steps) || !obj.steps.length) { return 'This file has no "steps" list. Is it a recipe file for this timer?'; }
@@ -1668,10 +1703,11 @@ function recipeToSteps(obj) {
   title = String(obj.title || '').replace(/^\s+|\s+$/g, '');
   for (i = 0; i < obj.steps.length; i++) {
     s = obj.steps[i];
-    if (!s || (s.type !== 'check' && s.type !== 'timer')) { return 'Step ' + (i + 1) + ' needs "type": "check" or "timer".'; }
+    if (!s || (s.type !== 'check' && s.type !== 'timer' && s.type !== 'reminder')) { return 'Step ' + (i + 1) + ' needs "type": "check", "timer" or "reminder".'; }
     text = String(s.text || '').replace(/^\s+|\s+$/g, '');
     if (!text) { return 'Step ' + (i + 1) + ' has no "text".'; }
     d = String(s.detail || '');
+    if (s.type === 'reminder') { rows.push({ a: text, v: rnum(T), k: 'rem', d: d }); continue; }
     if (s.type === 'check') { rows.push({ a: text, v: rnum(T), k: 'check', d: d }); continue; }
     m = Number(s.minutes);
     if (!(m * 60 >= MIN_SEC)) { return 'Step ' + (i + 1) + ' (' + text + ') needs "minutes" of at least ' + MIN_SEC + ' seconds.'; }
@@ -1691,7 +1727,7 @@ function recipeToSteps(obj) {
     }
   }
   rows = rows.map(function (r, idx) { return { r: r, idx: idx, t: Number(r.v) }; }).sort(function (p, q) { return (p.t - q.t) || (p.idx - q.idx); }).map(function (p) { return p.r; });
-  var rc = rcpFromObj(obj, title); if (typeof rc === 'string') { return rc; } return { title: title, w: { unit: 'minutes', basis: 'start', rows: rows }, rcp: rc };
+  var rc = rcpFromObj(obj, title); if (typeof rc === 'string') { return rc; } return { title: title, w: { unit: 'minutes', basis: 'gap', rows: stepToGap(rows) }, rcp: rc };
 }
 // parseRecipeText(txt): reads recipe file text: JSON.parse, then recipeToSteps(). Returns the recipe or an error STRING.
 function parseRecipeText(txt) {
@@ -1719,15 +1755,15 @@ function applyRecipe(t, rec) {
 // stepReplace(rec): inside the open steps window, replaces the steps (and ingredients and title) with the recipe's.
 function stepReplace(rec) {
   if (!stepT || !stepW) { return; }
-  stepW.unit = 'minutes'; stepW.basis = 'start'; stepW.rows = rec.w.rows;
-  sbUnit.value = 'minutes'; sbBasis.value = 'start';
+  stepW.unit = 'minutes'; stepW.basis = rec.w.basis; stepW.rows = rec.w.rows;
+  sbUnit.value = 'minutes'; sbBasis.value = rec.w.basis;
   if (rec.title) { stepT.q('.lab').value = rec.title; sbTitle.textContent = 'Steps for ' + label(stepT); }
   stepT.recipe = rec.rcp || null;
   stepRender();
 }
-// stepAddEnd(rec): inside the open steps window, adds the recipe after the steps already there: the existing steps are converted to times counted from the start (the file's times are moved later by the last existing time), and the ingredients are merged with rcpMerge().
+// stepAddEnd(rec): inside the open steps window, adds the recipe after the steps already there: the existing steps are converted to times counted from the start, the recipe's waits are added up and moved later by the last existing time, the rows are merged in time order, and the result is shown as waits again. The ingredients are merged with rcpMerge().
 function stepAddEnd(rec) {
-  var abs, i, r, last = 0, nr = [];
+  var abs, i, r, last = 0, nr = [], run;
   if (!stepT || !stepW) { return; }
   abs = stepTimes(stepW);
   for (i = 0; i < stepW.rows.length; i++) {
@@ -1737,9 +1773,10 @@ function stepAddEnd(rec) {
     if (abs[i] > last) { last = abs[i]; }
     nr.push({ a: r.a, v: rnum(abs[i] / 60000), k: rk(r), d: r.d || '', s: !!r.s });
   }
-  rec.w.rows.forEach(function (x) { nr.push({ a: x.a, v: rnum(Number(x.v) + last / 60000), k: x.k, d: x.d }); });
-  stepW.unit = 'minutes'; stepW.basis = 'start'; stepW.rows = nr;
-  sbUnit.value = 'minutes'; sbBasis.value = 'start';
+  run = 0; rec.w.rows.forEach(function (x) { run += Number(x.v); nr.push({ a: x.a, v: rnum(run + last / 60000), k: x.k, d: x.d }); });
+  nr = nr.map(function (x, n) { return { x: x, n: n }; }).sort(function (p, q) { return (Number(p.x.v) - Number(q.x.v)) || (p.n - q.n); }).map(function (p) { return p.x; });
+  stepW.unit = 'minutes'; stepW.basis = 'gap'; stepW.rows = stepToGap(nr);
+  sbUnit.value = 'minutes'; sbBasis.value = 'gap';
   if (rec.title && stepT.q('.lab').value.replace(/\s+/g, '') === '') { stepT.q('.lab').value = rec.title; sbTitle.textContent = 'Steps for ' + label(stepT); }
   rcpMerge(stepT, rec.rcp);
   stepRender();
@@ -2364,7 +2401,7 @@ rfSel.onchange = async function () {
 if (!CAN_DIR) { rfPick.hidden = true; rfSetNote('This browser cannot browse a folder. Use Import recipes... instead.'); }
 rfUpdate();
 // ----- Save a recipe file -----
-// The 'Save recipe...' window: paste the text of a recipe (JSON), the page checks it as you type (svCheck), and 'Save to a file...' writes it through the browser's Save window (showSaveFilePicker). The Save window is the permission: the page can write only the one file you pick there. 'Download' is the fallback that saves to the Downloads folder.
+// The 'Save recipe...' window: paste the text of a recipe (JSON), or pick a .json or .txt file whose text is read in (svLoadFile). The page checks it as you type (svCheck), and 'Save to a file...' writes it through the browser's Save window (showSaveFilePicker). The Save window is the permission: the page can write only the one file you pick there. 'Download' is the fallback that saves to the Downloads folder.
 /* ---------- save a recipe file ---------- */
 /* Paste the text of a recipe file, check it, and save it with the system Save window. The Save window IS the permission: the page can write only the one file you pick there, and gets no write access to the folder (the recipes folder stays read-only). Download needs no permission at all: the browser puts the file in Downloads. The text is never sent anywhere. */
 var svBox = document.getElementById('svBox'), svText = document.getElementById('svText'), svName = document.getElementById('svName'), svStatus = document.getElementById('svStatus');
@@ -2446,6 +2483,370 @@ svName.oninput = function () { svNameEdited = true; };
 svName.onchange = function () { if (svName.value.replace(/\s+/g, '') !== '') { svName.value = svFixName(svName.value); } svNameEdited = true; };
 svBox.onclick = function (e) { if (e.target === svBox) { svCloseBox(); } };
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !svBox.hidden) { svCloseBox(); } });
+
+// Choose a file...: instead of pasting, pick a recipe file (.json or .txt, for example one that TextEdit saved as .txt) and its text is read into the box. The file name box is filled with the file's name ending in .json, so saving writes a .json copy beside it. The text is then checked exactly as pasted text is (svCheck). The window can only save text that is already in the recipe file format; it does not convert other kinds of recipe text or PDFs, and says so when it is given one.
+var svPick = document.getElementById('svPick'), svFile = document.getElementById('svFile');
+// svLoadFile(f): reads file f into the text box. Files over 2 MB are refused. Rich text (.rtf) and PDF files are recognised and explained; anything that is not valid recipe JSON gets the usual error plus a reminder of what this window can do.
+function svLoadFile(f) {
+  if (!f) { return; }
+  if (f.size > 2000000) { svOk = false; svGood = ''; svSay(f.name + ' is too large to be a recipe file.', 'bad'); return; }
+  readTextFile(f).then(function (txt) {
+    svText.value = txt; svName.value = svFixName(f.name); svNameEdited = true;
+    if (/^\s*\{\\rtf/i.test(txt)) { svOk = false; svGood = ''; svSay(f.name + ' is rich text, which cannot be read. Open it in TextEdit, choose Format > Make Plain Text, save it, then choose it again.', 'bad'); return; }
+    if (/^%PDF/.test(txt)) { svOk = false; svGood = ''; svSay(f.name + ' is a PDF. This window can only save text that is already in the recipe file format (JSON); a PDF recipe has to be converted to that format first.', 'bad'); return; }
+    svCheck();
+    if (!svOk) { svSay(svStatus.textContent + ' This window can only save text that is already in the recipe file format; it does not convert other recipe text.', 'bad'); }
+  }, function () { svOk = false; svGood = ''; svSay('The file could not be read.', 'bad'); });
+}
+// The Choose a file... button: the browser's file picker (starting in the recipes folder when one is chosen), or a plain hidden file input on browsers without showOpenFilePicker or when the picker cannot be used.
+svPick.onclick = function () {
+  var o = { multiple: false, types: [{ description: 'Recipe files', accept: { 'text/plain': ['.json', '.txt'], 'application/json': ['.json'] } }] };
+  if (rfRoot) { o.startIn = rfRoot; } else { o.id = 'recipeOpen'; o.startIn = 'documents'; }
+  if (window.showOpenFilePicker) {
+    window.showOpenFilePicker(o).then(function (hs) { return hs[0].getFile(); }).then(svLoadFile).catch(function (e) { if (!e || e.name !== 'AbortError') { svFile.click(); } });
+  } else { svFile.click(); }
+};
+svFile.onchange = function () { var f = svFile.files && svFile.files[0]; svFile.value = ''; svLoadFile(f); };
+// ----- Recipe draft window: from pasted recipe text to a recipe file -----
+// This section adds the 'Draft recipe...' window. It works in three stages, so that a person checks the result of each:
+//   1. drMakeDraft(text): reads ordinary recipe text (pasted, or from a .txt file) and writes a DRAFT in the structured recipe text format (see the RecipeText_Template sheet): header lines, an INGREDIENTS block with one 'quantity | unit | ingredient | preparation | alternate measure | note' line each, and a STEPS block with one step per line starting with its type: [check], [timed n] or [reminder]. It uses plain rules, not judgment, so it is only a first draft: lines starting with # explain what it guessed, and the person is meant to edit the draft.
+//   2. The person edits the draft in the window. After every change drToJson() checks it and lists problems by line number (click a problem to jump to that line).
+//   3. drToJson(text): converts the draft to the recipe file JSON, strictly by the format's rules, with no guessing. 'Convert to recipe file' then puts the JSON in the Save recipe window, which checks it again and saves the .json file.
+// The draft and the source text are kept in localStorage, so closing the window or reloading the page does not lose them.
+
+// DR_NUM: the text of one quantity: '1 1/2', '3/4', '2', '1.5', '2' + a vulgar fraction (2 and a half as one character), or a lone vulgar fraction. DR_QTY: a quantity (or a range such as '2 to 3' or '1-2') at the start of a line, followed by a space or the end.
+var DR_NUM = '(?:\\d+\\s+\\d+\\/\\d+|\\d+\\/\\d+|\\d+(?:\\.\\d+)?[\\u00bc-\\u00be\\u2150-\\u215e]?|[\\u00bc-\\u00be\\u2150-\\u215e])';
+var DR_QTY = new RegExp('^(' + DR_NUM + '(?:\\s*(?:-|to|\\u2013)\\s*' + DR_NUM + ')?)(?=\\s|$)');
+// DR_UNIT: measure words recognised at the start of an ingredient after its quantity. DR_ALT: text that counts as an alternate measure when it is in brackets (for example '354 grams', '14-ounce').
+var DR_UNIT = /^(cups?|tablespoons?|tbsp\.?|tbs\.?|teaspoons?|tsp\.?|ounces?|oz\.?|pounds?|lbs?\.?|grams?|g|kg|kilograms?|milliliters?|ml|liters?|litres?|pints?|quarts?|gallons?|sticks?|cloves?|pinch(?:es)?|dash(?:es)?|cans?|slices?|sprigs?|bunch(?:es)?|heads?|stalks?|pieces?|packages?|handfuls?|large|medium|small)(?=\s|$|,)/i;
+var DR_ALT = /\b(?:cups?|tablespoons?|tbsp|teaspoons?|tsp|ounces?|oz|pounds?|lbs?|grams?|g|kg|ml|liters?|litres?|quarts?|pints?|sticks?)\b/i;
+// Headings that start a section of pasted recipe text.
+var DR_H_ING = /^ingredients?\b[\s:]*(?:before you begin)?$/i;
+var DR_H_INS = /^(?:instructions?|directions?|method|preparation|steps?|procedure)\s*:?$/i;
+var DR_H_NOTE = /^(?:notes?|tips?|why this works|before you begin|chef.?s? notes?|recipe notes?|variations?)\s*:?$/i;
+// DR_TIME: a time inside a step ('about 5 minutes', '2 to 3 minutes longer', '30 seconds', '1 hour'); the first number is the shortest of a range.
+var DR_TIME = /(\d+(?:\.\d+)?)(?:\s*(?:to|-|\u2013|or)\s*(\d+(?:\.\d+)?))?\s*(hours?|hrs?|minutes?|mins?|seconds?|secs?)\b/i;
+function drTrim(s) { return String(s === undefined || s === null ? '' : s).replace(/^\s+|\s+$/g, ''); }
+
+// drIngredient(line): splits one pasted ingredient line into { amount, unit, item, prep, alt, note }.
+//   The quantity is taken from the start; text in brackets becomes the alternate measure when it holds a measure ('(354 grams)'), otherwise a note ('(1 to 1 1/2 inches in diameter)'); a unit word after the quantity is the unit; the rest is the ingredient, and anything after the first comma is the preparation ('trimmed and halved'). 'salt to taste' becomes item 'salt' with preparation 'to taste'.
+function drIngredient(line) {
+  var s = String(line).replace(/^[\s\u2022*\-]+/, '').replace(/\s+/g, ' '), q = '', u = '', alt = '', note = [], m, c, item, prep = '';
+  s = drTrim(s);
+  m = DR_QTY.exec(s);
+  if (m) { q = m[1]; s = drTrim(s.slice(m[0].length)); }
+  s = s.replace(/\(([^()]*)\)/g, function (all, inner) {
+    inner = drTrim(inner);
+    if (!alt && /[0-9\u00bc-\u00be\u2150-\u215e]/.test(inner) && DR_ALT.test(inner)) { alt = inner; } else if (inner) { note.push(inner); }
+    return ' ';
+  });
+  s = drTrim(s.replace(/\s+/g, ' '));
+  m = DR_UNIT.exec(s);
+  if (m && q) { u = m[1]; s = drTrim(s.slice(m[0].length).replace(/^of\s+/i, '')); }
+  c = s.indexOf(',');
+  if (c >= 0) { item = drTrim(s.slice(0, c)); prep = drTrim(s.slice(c + 1)); } else { item = s; }
+  m = /^(.*?)\s+(to taste)$/i.exec(item);
+  if (m) { item = m[1]; prep = prep ? 'to taste, ' + prep : 'to taste'; }
+  return { amount: q, unit: u, item: item, prep: prep, alt: alt, note: note.join('; ') };
+}
+// drIngLine(it): one ingredient as a line of the draft: fields separated by bars, trailing empty fields left off.
+function drIngLine(it) {
+  var f = [it.amount, it.unit, it.item, it.prep, it.alt, it.note];
+  while (f.length > 3 && f[f.length - 1] === '') { f.pop(); }
+  return drTrim(f.join(' | '));
+}
+// drAmountText(it): the text that goes in brackets after the ingredient's name in a step: quantity and unit, then ' / ' the alternate measure, then ', ' the preparation. With nothing to show: 'the recipe gives no amount'.
+function drAmountText(it) {
+  var b = [it.amount, it.unit].filter(Boolean).join(' ');
+  if (it.alt) { b = b ? b + ' / ' + it.alt : it.alt; }
+  if (it.prep) { b = b ? b + ', ' + it.prep : it.prep; }
+  return b || 'the recipe gives no amount';
+}
+// drSentences(p): splits a paragraph into sentences at . ! or ? followed by a space and a capital letter or digit, but never inside brackets and not after common abbreviations (oz. tbsp. tsp. lb. min. sec.).
+function drSentences(p) {
+  var out = [], buf = '', depth = 0, i, ch;
+  for (i = 0; i < p.length; i++) {
+    ch = p.charAt(i); buf += ch;
+    if (ch === '(') { depth++; } else if (ch === ')') { if (depth > 0) { depth--; } }
+    else if (depth === 0 && (ch === '.' || ch === '!' || ch === '?') && p.charAt(i + 1) === ' ' && /[A-Z0-9"\u201c(]/.test(p.charAt(i + 2)) && !/\b(?:oz|tbsp|tsp|lb|lbs|approx|min|sec|e\.g|i\.e)\.$/i.test(buf)) { out.push(buf); buf = ''; i++; }
+  }
+  if (drTrim(buf) !== '') { out.push(buf); }
+  return out.map(drTrim);
+}
+// drAddAmounts(steps, ings): puts each ingredient's amount in brackets in the FIRST step that names it. An ingredient is found by the last useful word of its name (so 'sour cream' is found at 'cream', 'small brussels sprouts' at 'sprouts'), matched with the same word-matching the steps window uses (stepNameWords / stepWM). If the amount is already written in the step ('1/4 teaspoon salt') nothing is added and the ingredient counts as used. Each word in a step is used for at most one ingredient. Sets it.used on each ingredient.
+function drAddAmounts(steps, ings) {
+  var claimed = {}, k, j, it, keys, last, re, m, txt, hit, before;
+  for (k = 0; k < ings.length; k++) {
+    it = ings[k]; hit = false;
+    keys = stepNameWords(it.item, false); if (!keys.length) { keys = stepNameWords(it.item, true); }
+    if (!keys.length) { continue; }
+    last = keys[keys.length - 1];
+    for (j = 0; j < steps.length && !hit; j++) {
+      txt = steps[j].text; re = /[A-Za-z\u00e0-\u00ff]+/g;
+      while ((m = re.exec(txt)) !== null) {
+        if (!stepWM(stepStem(m[0].toLowerCase()), last) || claimed[j + ':' + m.index]) { continue; }
+        claimed[j + ':' + m.index] = true; hit = true;
+        before = txt.slice(Math.max(0, m.index - 30), m.index);
+        if (!/^\s*\(/.test(txt.slice(m.index + m[0].length)) && !/[0-9\u00bc-\u00be\u2150-\u215e]\s*[A-Za-z.]*\s*(?:of\s+)?$/.test(before)) { steps[j].ins.push({ at: m.index + m[0].length, text: ' (' + drAmountText(it) + ')' }); }
+        break;
+      }
+    }
+    it.used = hit;
+  }
+  steps.forEach(function (st) {
+    st.ins.sort(function (a, b) { return b.at - a.at; });
+    st.ins.forEach(function (x) { st.text = st.text.slice(0, x.at) + x.text + st.text.slice(x.at); });
+  });
+}
+// drMakeDraft(text): the first stage. Returns { draft: text in the structured format, summary: a sentence }.
+//   Sections are found by their headings (Ingredients, Instructions / Directions / Method, Notes / Tips / Before You Begin). Without headings, a line that starts with a quantity is an ingredient and any other line after the first is a step. The first line is the title; lines before the ingredients are read as 'By ...' (author), a web address (source url), 'Published ...', 'Serves / Yield ...' (yield) or kept as notes.
+//   Steps: numbering is removed, wrapped lines are joined, each paragraph is split into sentences and each sentence is one step. A sentence that starts 'Note:' or 'Tip:' becomes a tip of the step before it. A step containing a time becomes [timed n] with the SHORTEST time of a range (the range is added as a tip); every other step is [check]. Ingredient amounts are added in brackets by drAddAmounts().
+//   Text that already contains [check] / [timed] / [reminder] lines and an INGREDIENTS heading is returned unchanged.
+function drMakeDraft(text) {
+  var raw = String(text || '').replace(/\r\n?/g, '\n').replace(/\u00a0/g, ' '), lines, head = [], ingL = [], stepL = [], noteL = [], mode = 'head', hasIng = false, hasIns = false, i, l, m, started;
+  var title = '', yld = '', author = '', pub = '', url = '', notes = [], ings = [], steps = [], paras = [], cur = null, group = '', out = [], tm, mins, nTimed = 0, flags;
+  if (/^\s*\[(check|timed|reminder)\b/im.test(raw) && /^\s*INGREDIENTS\s*:?\s*$/im.test(raw)) { return { draft: drTrim(raw), summary: 'This text is already in the draft format, so it was left as it is.' }; }
+  lines = raw.split('\n').map(drTrim);
+  for (i = 0; i < lines.length; i++) { if (DR_H_ING.test(lines[i])) { hasIng = true; } if (DR_H_INS.test(lines[i])) { hasIns = true; } }
+  started = false;
+  for (i = 0; i < lines.length; i++) {
+    l = lines[i];
+    if (l === '') { if (mode === 'steps') { stepL.push(''); } continue; }
+    if (/^https?:\/\/\S+(?:\s+\d+\/\d+)?$/.test(l)) { if (!url) { url = l.split(/\s+/)[0]; } continue; }
+    if (DR_H_ING.test(l)) { mode = 'ing'; continue; }
+    if (DR_H_INS.test(l)) { mode = 'steps'; continue; }
+    if (DR_H_NOTE.test(l) && started) { mode = 'notes'; continue; }
+    if (!started) { title = l.replace(/^title\s*:\s*/i, ''); started = true; if (!hasIng && !hasIns) { mode = 'loose'; } continue; }
+    if (mode === 'head') { head.push(l); }
+    else if (mode === 'ing') { ingL.push(l); }
+    else if (mode === 'steps') { stepL.push(l); }
+    else if (mode === 'notes') { noteL.push(l); }
+    else if (DR_QTY.test(l)) { ingL.push(l); } else { stepL.push(l); }
+  }
+  head.forEach(function (h) {
+    if (/^(?:by|author)\b\s*[:\s]\s*(.+)$/i.test(h)) { author = h.replace(/^(?:by|author)\b\s*[:\s]\s*/i, ''); }
+    else if (/^published\b/i.test(h)) { pub = h; }
+    else if (/^(?:serves|servings?|yield|makes)\b/i.test(h)) { yld = h.replace(/^yield\s*:?\s*/i, ''); }
+    else { notes.push(h); }
+  });
+  noteL.forEach(function (n) { notes.push(n); });
+  ingL.forEach(function (x) {
+    var it;
+    if (!DR_QTY.test(x) && (/:$/.test(x) || /^for the\b/i.test(x) || (x === x.toUpperCase() && /[A-Z]/.test(x)))) { group = x.replace(/:$/, ''); return; }
+    it = drIngredient(x); it.group = group; ings.push(it);
+  });
+  stepL.forEach(function (x) {
+    var mm = /^(?:step\s*)?\d+\s*[.):]\s*(.*)$/i.exec(x);
+    if (x === '') { cur = null; return; }
+    if (mm) { cur = { t: mm[1] }; paras.push(cur); return; }
+    if (cur && !/[.!?:]["')\u201d]?$/.test(cur.t)) { cur.t += ' ' + x; return; }
+    cur = { t: x.replace(/^[\u2022*\-]\s*/, '') }; paras.push(cur);
+  });
+  paras.forEach(function (p) {
+    drSentences(p.t).forEach(function (s) {
+      var mt = /^(?:note|tip|why this works|chef.?s? note|variation|make ahead|to make ahead|storage)\s*[:\-]\s*(.*)$/i.exec(s);
+      if (mt) { if (steps.length) { steps[steps.length - 1].tips.push(mt[1]); } else { notes.push(s); } return; }
+      steps.push({ text: s.replace(/\.$/, ''), tips: [], ins: [], timed: 0, flags: [] });
+    });
+  });
+  steps.forEach(function (st) {
+    tm = DR_TIME.exec(st.text);
+    if (!tm) { return; }
+    mins = parseFloat(tm[1]) * (/^h/i.test(tm[3]) ? 60 : (/^s/i.test(tm[3]) ? 1 / 60 : 1));
+    mins = Math.round(mins * 1000) / 1000;
+    if (mins * 60 < 10) { st.flags.push('A time of ' + tm[0] + ' is too short to time, so this step is a [check].'); return; }
+    st.timed = mins; nTimed++;
+    if (tm[2]) { st.tips.unshift('The recipe says ' + tm[0].replace(/\s+/g, ' ') + '. The shortest time, ' + tm[1] + ', is used; check and cook longer if needed.'); st.flags.push('Time range ' + tm[0] + ': the shortest is used.'); }
+  });
+  drAddAmounts(steps, ings);
+  out.push('# Draft made from pasted recipe text. Everything here is a guess from simple rules: check it, edit freely, then press Convert.');
+  out.push('# Lines starting with # are ignored when the draft is converted. Delete the ones you no longer need.');
+  out.push('TITLE: ' + title);
+  if (yld) { out.push('YIELD: ' + yld); }
+  if (author) { out.push('SOURCE AUTHOR: ' + author); }
+  if (pub) { out.push('SOURCE PUBLISHED: ' + pub); }
+  if (url) { out.push('SOURCE URL: ' + url); }
+  notes.forEach(function (n) { out.push('NOTE: ' + n); });
+  out.push(''); out.push('INGREDIENTS'); out.push('# quantity | unit | ingredient | preparation | alternate measure (optional) | note (optional)');
+  group = '';
+  ings.forEach(function (it) {
+    if (it.group && it.group !== group) { out.push('GROUP: ' + it.group); group = it.group; }
+    if (!it.amount) { out.push('# No quantity was found on the next line.'); }
+    out.push(drIngLine(it));
+    if (!it.used) { out.push('# This ingredient was not found in any step, so its amount is not in a step yet.'); }
+  });
+  out.push(''); out.push('STEPS'); out.push('# [check] waits until you tick it   [timed 5] runs 5 minutes   [reminder] sounds once and never holds the clock');
+  out.push('# Under a [timed] step: [reminder at 2.5] or [reminder every 2]. A TIP: line belongs to the step above it.');
+  steps.forEach(function (st) {
+    st.flags.forEach(function (f) { out.push('# ' + f); });
+    out.push((st.timed ? '[timed ' + st.timed + '] ' : '[check] ') + st.text);
+    st.tips.forEach(function (t) { out.push('TIP: ' + t); });
+  });
+  return { draft: out.join('\n'), summary: 'Draft made: ' + ings.length + ' ingredients and ' + steps.length + ' steps (' + nTimed + ' timed). Check the # lines, edit, then press Convert.' };
+}
+// drToJson(text): the strict converter (stage 3). Reads the structured format and returns { json, errors, warnings, nIng, nSteps }. Each error or warning is { line, text } (line 0 = about the whole text). json is '' when there are errors.
+//   Header lines (TITLE, YIELD, SOURCE AUTHOR / PUBLICATION / TITLE / PUBLISHED / URL / NOTE / FILE, NOTE) may appear anywhere. INGREDIENTS and STEPS start the two blocks. GROUP: name starts an ingredient group.
+//   Ingredient line: quantity | unit | ingredient | preparation | alternate measure | note (first three required, the ingredient name must not be empty).
+//   Step line: [check] text, [timed n] text (n minutes; '2 hours' also allowed), [reminder] text. Inside a timed step an indented [reminder at n] or [reminder every n] line is a reminder during that step. TIP: text (and indented lines after it) is the tip of the step above.
+//   After the lines are read, the JSON is built, checked with recipeToSteps() (the same check the timer applies when it loads a file) and cross-checked: a bracket that looks like an amount but matches no ingredient is a warning, and so is an ingredient no step uses.
+function drToJson(text) {
+  var lines = String(text || '').replace(/\r\n?/g, '\n').split('\n'), errs = [], warns = [], o = { format: 'cooking-timer-recipe', version: 1, title: '', source: {}, yield: '', ingredients: [], steps: [], notes: [] };
+  var mode = 'head', group = '', lastStep = null, lastTimed = null, inTip = false, ingLine = [], stepLine = [], i, l, t, m, f, st, ing, type, arg, txt, mm, key, val, SRC = { 'SOURCE AUTHOR': 'author', 'SOURCE PUBLICATION': 'publication', 'SOURCE TITLE': 'title', 'SOURCE PUBLISHED': 'published', 'SOURCE URL': 'url', 'SOURCE NOTE': 'note', 'SOURCE FILE': 'file' };
+  function bad(n, s) { errs.push({ line: n, text: s }); }
+  for (i = 0; i < lines.length; i++) {
+    l = lines[i]; t = drTrim(l);
+    if (t === '' || t.charAt(0) === '#') { continue; }
+    if (/^ingredients\s*:?$/i.test(t)) { mode = 'ing'; inTip = false; continue; }
+    if (/^steps\s*:?$/i.test(t)) { mode = 'steps'; inTip = false; continue; }
+    m = /^([A-Za-z][A-Za-z ]*?)\s*:\s*(.*)$/.exec(t);
+    key = m ? m[1].toUpperCase().replace(/\s+/g, ' ') : ''; val = m ? drTrim(m[2]) : '';
+    if (m && (key === 'TITLE' || key === 'YIELD' || key === 'NOTE' || SRC[key])) {
+      if (key === 'TITLE') { o.title = val; } else if (key === 'YIELD') { o.yield = val; } else if (key === 'NOTE') { if (val) { o.notes.push(val); } } else { o.source[SRC[key]] = val; }
+      inTip = false; continue;
+    }
+    if (mode === 'head') { warns.push({ line: i + 1, text: 'This line is not a recognised header line, so it was ignored: ' + t.slice(0, 60) }); continue; }
+    if (mode === 'ing') {
+      m = /^group\s*:\s*(.*)$/i.exec(t);
+      if (m) { group = drTrim(m[1]); continue; }
+      f = t.split('|').map(drTrim);
+      if (f.length < 3) { bad(i + 1, 'An ingredient line needs at least: quantity | unit | ingredient (leave a field empty by writing nothing between the bars).'); continue; }
+      if (f.length > 6) { bad(i + 1, 'An ingredient line has at most six fields: quantity | unit | ingredient | preparation | alternate measure | note.'); continue; }
+      if (f[2] === '') { bad(i + 1, 'This ingredient line has no ingredient name (the third field).'); continue; }
+      ing = { amount: f[0], unit: f[1], item: f[2] };
+      if (f[3]) { ing.prep = f[3]; } if (f[4]) { ing.alt = f[4]; } if (f[5]) { ing.note = f[5]; } if (group) { ing.group = group; }
+      o.ingredients.push(ing); ingLine.push(i + 1); continue;
+    }
+    m = /^\[\s*(check|timed|reminder)\b\s*([^\]]*)\]\s*(.*)$/i.exec(t);
+    if (m) {
+      type = m[1].toLowerCase(); arg = drTrim(m[2]); txt = drTrim(m[3]); inTip = false;
+      if (!txt) { bad(i + 1, 'This step has no text after its [type].'); continue; }
+      if (type === 'reminder' && arg !== '') {
+        mm = /^(at|every)\s+(\d+(?:\.\d+)?)$/i.exec(arg);
+        if (!mm) { bad(i + 1, 'A reminder inside a timed step is written [reminder at 2.5] or [reminder every 2].'); continue; }
+        if (!lastTimed) { bad(i + 1, 'A [reminder at ...] or [reminder every ...] line must come right after a [timed] step (or its tip or other reminders).'); continue; }
+        if (!lastTimed.during) { lastTimed.during = []; }
+        lastTimed.during.push(mm[1].toLowerCase() === 'at' ? { at_minutes: parseFloat(mm[2]), text: txt } : { every_minutes: parseFloat(mm[2]), text: txt });
+        continue;
+      }
+      st = { id: 's' + (o.steps.length + 1), type: type === 'timed' ? 'timer' : type, text: txt };
+      if (type === 'timed') {
+        mm = /^(\d+(?:\.\d+)?)\s*(hours?|hrs?|h|minutes?|mins?|m)?$/i.exec(arg);
+        if (!mm) { bad(i + 1, 'A timed step needs its minutes, for example [timed 5] or [timed 1.5].'); continue; }
+        st.minutes = Math.round(parseFloat(mm[1]) * (mm[2] && /^h/i.test(mm[2]) ? 60 : 1) * 1000) / 1000;
+      } else if (arg !== '') { bad(i + 1, 'A [' + type + '] step takes no number.'); continue; }
+      o.steps.push(st); stepLine.push(i + 1); lastStep = st; lastTimed = (type === 'timed') ? st : null;
+      continue;
+    }
+    mm = /^TIP\s*:\s*(.*)$/i.exec(t);
+    if (mm) {
+      if (!lastStep) { bad(i + 1, 'A TIP: line needs a step above it.'); continue; }
+      lastStep.detail = (lastStep.detail ? lastStep.detail + ' ' : '') + drTrim(mm[1]); inTip = true; continue;
+    }
+    if (inTip && lastStep && /^\s/.test(l)) { lastStep.detail += ' ' + t; continue; }
+    bad(i + 1, 'This line is in the STEPS block but does not start with [check], [timed n], [reminder] or TIP: : ' + t.slice(0, 50));
+  }
+  if (!o.title) { bad(0, 'There is no TITLE: line.'); }
+  if (!o.steps.length) { bad(0, 'There are no steps. Put the steps after a STEPS line.'); }
+  Object.keys(o.source).forEach(function (k) { if (!o.source[k]) { delete o.source[k]; } });
+  if (!Object.keys(o.source).length) { delete o.source; }
+  if (!o.yield) { delete o.yield; }
+  if (!o.notes.length) { delete o.notes; }
+  if (!o.ingredients.length) { delete o.ingredients; }
+  var json = '', seen = {};
+  if (!errs.length) {
+    json = JSON.stringify(o, null, 2);
+    mm = parseRecipeText(json);
+    if (typeof mm === 'string') { bad(0, mm); json = ''; }
+  }
+  if (!errs.length && o.ingredients) {
+    o.steps.forEach(function (s, k) {
+      stepAmtScan(s.text, o.ingredients).forEach(function (seg) {
+        seg.hits.forEach(function (h) { seen[h] = true; });
+        if (seg.t.charAt(0) === '(' && !seg.ing && /[0-9\u00bc-\u00be\u2150-\u215e]/.test(seg.t) && STEP_MEASURE.test(seg.t)) { warns.push({ line: stepLine[k], text: seg.t + ' looks like an amount but matches no ingredient.' }); }
+      });
+    });
+    o.ingredients.forEach(function (x, k) { if (!seen[k]) { warns.push({ line: ingLine[k], text: x.item + ' is not shown with a bracketed amount in any step.' }); } });
+  }
+  return { json: json, errors: errs, warnings: warns, nIng: o.ingredients ? o.ingredients.length : 0, nSteps: o.steps.length };
+}
+// ----- The window itself -----
+var drBox = document.getElementById('drBox'), drSrc = document.getElementById('drSrc'), drText = document.getElementById('drText'), drStatus = document.getElementById('drStatus'), drList = document.getElementById('drList'), drGuide = document.getElementById('drGuide'), drFile = document.getElementById('drFile');
+// drSay(text, cls): the status line under the draft ('ok' green, 'bad' red).
+function drSay(text, cls) { drStatus.textContent = text; drStatus.className = 'svs' + (cls ? ' ' + cls : ''); }
+// drSave(): keeps the source text and the draft in localStorage so they survive closing the window or reloading the page.
+function drSave() { try { localStorage.setItem('recipeTimer.draftSrc', drSrc.value); localStorage.setItem('recipeTimer.draft', drText.value); } catch (e) {} }
+// drGo(n): selects line n of the draft and scrolls to it (used when a listed problem is clicked).
+function drGo(n) {
+  var ls = drText.value.split('\n'), pos = 0, k;
+  if (n < 1) { return; }
+  for (k = 0; k < n - 1 && k < ls.length; k++) { pos += ls[k].length + 1; }
+  drText.focus(); drText.setSelectionRange(pos, pos + (ls[n - 1] || '').length); drText.scrollTop = Math.max(0, (n - 3) * 16);
+}
+// drCheck(): runs drToJson() on the draft and shows the result: red lines for problems that stop the conversion, amber lines for warnings, and a status line. Returns the result (or null when the draft is empty).
+function drCheck() {
+  var r, i, d, all;
+  while (drList.firstChild) { drList.removeChild(drList.firstChild); }
+  if (drText.value.replace(/\s+/g, '') === '') { drSay('Paste recipe text above and press Make draft, or type a draft here in the recipe text format.', ''); return null; }
+  r = drToJson(drText.value);
+  all = r.errors.map(function (x) { return { x: x, c: 'bad', p: 'Problem' }; }).concat(r.warnings.map(function (x) { return { x: x, c: 'warn', p: 'Check' }; }));
+  all.forEach(function (a) {
+    d = document.createElement('div'); d.className = a.c;
+    d.textContent = a.p + (a.x.line ? ' (line ' + a.x.line + '): ' : ': ') + a.x.text;
+    d.onclick = (function (n) { return function () { drGo(n); }; })(a.x.line);
+    drList.appendChild(d);
+  });
+  if (r.errors.length) { drSay(r.errors.length + (r.errors.length === 1 ? ' problem' : ' problems') + ' to fix before the draft can be converted. Click one to go to its line.', 'bad'); }
+  else { drSay('Ready to convert: ' + r.nIng + ' ingredients, ' + r.nSteps + ' steps' + (r.warnings.length ? ', ' + r.warnings.length + ' to check (listed below)' : '') + '.', 'ok'); }
+  return r;
+}
+function drOpen() { drBox.hidden = false; drCheck(); }
+function drClose() { drBox.hidden = true; }
+// drLoadSrc(f): reads a .txt (or other plain text) file into the source box. Rich text and PDF files are recognised and explained.
+function drLoadSrc(f) {
+  if (!f) { return; }
+  if (f.size > 2000000) { drSay(f.name + ' is too large to be a recipe.', 'bad'); return; }
+  readTextFile(f).then(function (txt) {
+    if (/^\s*\{\\rtf/i.test(txt)) { drSay(f.name + ' is rich text, which cannot be read. Open it in TextEdit, choose Format > Make Plain Text, save it, then choose it again.', 'bad'); return; }
+    if (/^%PDF/.test(txt)) { drSay(f.name + ' is a PDF, which this window cannot read. Copy the recipe text from the PDF and paste it into the box.', 'bad'); return; }
+    drSrc.value = txt; drSave(); drSay('Read ' + f.name + '. Press Make draft.', 'ok');
+  }, function () { drSay('The file could not be read.', 'bad'); });
+}
+document.getElementById('drOpen').onclick = drOpen;
+document.getElementById('drClose').onclick = drClose;
+// Choose a file...: the browser's file picker (starting in the recipes folder when one is chosen), or a plain hidden file input where that is not available.
+document.getElementById('drPick').onclick = function () {
+  var o = { multiple: false, types: [{ description: 'Text files', accept: { 'text/plain': ['.txt', '.md', '.text', '.json'] } }] };
+  if (rfRoot) { o.startIn = rfRoot; } else { o.id = 'recipeOpen'; o.startIn = 'documents'; }
+  if (window.showOpenFilePicker) { window.showOpenFilePicker(o).then(function (hs) { return hs[0].getFile(); }).then(drLoadSrc).catch(function (e) { if (!e || e.name !== 'AbortError') { drFile.click(); } }); } else { drFile.click(); }
+};
+drFile.onchange = function () { var f = drFile.files && drFile.files[0]; drFile.value = ''; drLoadSrc(f); };
+// Make draft: runs drMakeDraft() on the source text. If the draft box already has text it asks before replacing it.
+document.getElementById('drMake').onclick = function () {
+  var r, apply;
+  if (drSrc.value.replace(/\s+/g, '') === '') { drSay('Paste the recipe text in the top box first.', 'bad'); return; }
+  r = drMakeDraft(drSrc.value);
+  apply = function () { drText.value = r.draft; drSave(); drCheck(); drSay(r.summary + ' ' + drStatus.textContent, drStatus.className.replace('svs', '').replace(/^\s+|\s+$/g, '')); };
+  if (drText.value.replace(/\s+/g, '') !== '' && drText.value !== r.draft) { cfAsk('Replace the draft?', 'The draft box already has text. Replace it with a new draft made from the source text above? Your edits to the old draft would be lost.', [{ t: 'Keep my draft', c: 'y' }, { t: 'Replace it', c: 'n', f: apply }]); } else { apply(); }
+};
+document.getElementById('drSrcClear').onclick = function () { drSrc.value = ''; drSave(); };
+document.getElementById('drTextClear').onclick = function () { drText.value = ''; drSave(); drCheck(); };
+document.getElementById('drFmt').onclick = function () { drGuide.hidden = !drGuide.hidden; };
+// Editing the draft: save it and check it again at once.
+drText.oninput = function () { drSave(); drCheck(); };
+drSrc.oninput = drSave;
+// Convert to recipe file: only when the draft has no problems. The JSON goes into the Save recipe window's text box (which checks it again, suggests a file name from the title, and saves or downloads the .json file).
+document.getElementById('drConvert').onclick = function () {
+  var r = drCheck();
+  if (!r) { return; }
+  if (r.errors.length) { return; }
+  svText.value = r.json; svName.value = ''; svNameEdited = false;
+  drBox.hidden = true; svOpenBox();
+};
+drBox.onclick = function (e) { if (e.target === drBox) { drClose(); } };
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !drBox.hidden && cfBox.hidden && svBox.hidden) { drClose(); } });
+// Bring back the source text and the draft from the last visit.
+try { drSrc.value = localStorage.getItem('recipeTimer.draftSrc') || ''; drText.value = localStorage.getItem('recipeTimer.draft') || ''; } catch (eD) {}
+
 
 // ----- Keeping the screen awake -----
 /* ---------- screen wake lock ---------- */

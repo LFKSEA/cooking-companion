@@ -75,6 +75,7 @@ input.ev[hidden], select.evu[hidden], textarea.act[hidden], .stb[hidden], .stsum
 .stip { font-size:12px; line-height:1.3; color:#6b6b6b; font-style:italic; margin-top:3px; } .stip:empty { display:none; } #sbTab tr.scur .stip { color:#2c5a38; } #sbTab td.skc { text-align:center; width:44px; } #sbTab td.skc input { width:20px; height:20px; cursor:pointer; } #sbTab td.skc input:disabled { cursor:not-allowed; } #sbTab tr.sskip td { background:#f0f0f0; color:#8c8c8c; } #sbTab tr.sskip textarea.sa { background:#e6e6e6; color:#8c8c8c; text-decoration:line-through; border-color:#cfcfcf; } #sbTab tr.sskip input.sv, #sbTab tr.sskip select { background:#e6e6e6; color:#8c8c8c; border-color:#cfcfcf; } #sbTab tr.sskip .sr, #sbTab tr.sskip .sc { color:#8c8c8c; font-weight:400; }
 #sbTab tr.scur td { background:#cdeed2; } #sbTab tr.scur td:first-child { box-shadow:inset 6px 0 0 #2e9d4a; } #sbTab tr.scur textarea.sa, #sbTab tr.scur input.sv, #sbTab tr.scur select { background:#eaf9ec; border-color:#7fc58e; } #sbTab tr.scur textarea.sa { font-weight:600; }
 /* Reading view of a step (see paintStep): plain black text on the row colour, each bracketed ingredient amount in bold dark red, and the tip in italics. Done and skipped rows go grey; the current row is marked by its light green row, not by bold text. */
+.icx { margin-top:10px; padding-top:8px; border-top:1px solid #c9d2dc; font-size:13px; color:#333; }
 #sbTab .sview { font:inherit; border:1px solid transparent; border-radius:4px; padding:3px 4px; background:transparent; color:#000000; font-weight:400; width:100%; min-width:400px; box-sizing:border-box; display:block; line-height:1.45; white-space:pre-wrap; overflow-wrap:anywhere; cursor:text; min-height:26px; } #sbTab .sview:hover { border-color:#9aa5b1; } #sbTab .sview .stepamt { font-weight:700; color:#B02A1C; } #sbTab .sview .tip { font-style:italic; font-weight:400; margin-top:6px; }
 #sbTab tr.sdone .sview, #sbTab tr.sskip .sview { color:#8c8c8c; } #sbTab tr.sdone .sview .stepamt, #sbTab tr.sskip .sview .stepamt { color:#8c8c8c; } #sbTab tr.sskip .sview { text-decoration:line-through; }
 /* Ingredients and Source pop-ups of the Edit steps window */
@@ -108,7 +109,7 @@ td.nx { white-space:pre-line; }
 </style>
 </head>
 <body>
-<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT36</small></h1>
+<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT37</small></h1>
 
 
 
@@ -809,16 +810,55 @@ function stepToggleSkip(i, val) {
   if (msgText) { sr.s = old; r.s = old; rf.sc.checked = old; cfAsk('Skip', msgText, [{ t: 'OK', c: 'y' }]); return; }
   updateStepSummary(t); syncStepTotal(t); save(); tick(); stepRefresh();
 }
-/* How a step reads when you are not typing in it: the step text with each bracketed amount (for example (12 tablespoons, unsalted, chilled)) in bold dark red, and its tip, if any, in italics underneath. Clicking it, or tabbing into it, switches to the plain text box to edit. */
-function paintStep(view, r) {
-  var txt = String((r && r.a) || ''), re = /\([^()]*\)/g, last = 0, m, sp, main = document.createElement('span'), tp;
-  while (view.firstChild) { view.removeChild(view.firstChild); }
+/* Which bracketed text in a step is an ingredient amount. When the timer has a recipe ingredient list, a bracket is an ingredient amount only if it is cross-checked against that list: (1) an ingredient's name appears among the last few words before the bracket AND the bracket holds a measure (a number with a unit such as cups, tablespoons, ounces, grams, large, cloves) or says 'no amount' / 'to taste'; or (2) the bracket holds an ingredient's own amount and unit from the list. Without a list, a bracket with a number and a measure counts. Brackets such as (12-inch skillet) or (the covered round on the baking sheet) stay plain. */
+var STEP_MEASURE = /(^|[^a-z])(cups?|tablespoons?|teaspoons?|tbsp|tsp|ounces?|oz|grams?|g|kg|ml|liters?|litres?|pounds?|lbs?|lb|pints?|quarts?|sticks?|cloves?|slices?|sprigs?|bunch(es)?|cans?|large|medium|small|pinch(es)?|dash(es)?|handfuls?)([^a-z]|$)/i;
+var STEP_SKIPW = { large: 1, small: 1, medium: 1, fresh: 1, freshly: 1, ground: 1, whole: 1, extra: 1, virgin: 1, unsalted: 1, salted: 1, cold: 1, chilled: 1, warm: 1, hot: 1, dried: 1, dry: 1, kosher: 1, table: 1, plain: 1, sea: 1, light: 1, dark: 1, unbleached: 1, boneless: 1, skinless: 1, and: 1, the: 1, for: 1, with: 1, plus: 1, cut: 1, chopped: 1, sliced: 1, minced: 1, diced: 1, finely: 1, coarsely: 1, packed: 1 };
+function stepStem(w) { w = w.toLowerCase(); if (w.length > 4 && /ies$/.test(w)) { return w.slice(0, -3) + 'y'; } if (w.length > 3 && /s$/.test(w) && !/ss$/.test(w)) { return w.slice(0, -1); } return w; }
+function stepWM(a, b) { return a === b || (a.length >= 4 && b.length >= 4 && (a.indexOf(b) === 0 || b.indexOf(a) === 0)); }
+function stepNameWords(s, keepAll) { return (String(s).toLowerCase().match(/[a-z\u00e0-\u00ff]+/g) || []).filter(function (w) { return w.length >= 3 && (keepAll || !STEP_SKIPW[w]); }).map(stepStem); }
+function stepEsc(s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+function stepAmtMatch(it, inner) {
+  var a = String(it.amount || ''), u = String(it.unit || '').toLowerCase().replace(/s$/, ''), ra;
+  if (!a || !u) { return false; }
+  ra = new RegExp('(^|[^0-9.\\/\\u00bc-\\u00be\\u2153-\\u215e])' + stepEsc(a) + '(?![0-9.\\/\\u00bc-\\u00be\\u2153-\\u215e])');
+  return ra.test(inner) && inner.toLowerCase().indexOf(u) >= 0;
+}
+/* Splits step text into pieces: { t: text, ing: is it an ingredient amount, hits: [indexes of ingredients matched by name], names: text for the tooltip }. */
+function stepAmtScan(txt, ings) {
+  var re = /\([^()]*\)/g, segs = [], last = 0, m, pre, pw, inner, hasNum, hasMeasure, noAmt, hits, k, it, keys, nameHit, amtAny, a, u, ra, isIng, names;
+  txt = String(txt || '');
   while ((m = re.exec(txt)) !== null) {
-    if (m.index > last) { main.appendChild(document.createTextNode(txt.slice(last, m.index))); }
-    sp = document.createElement('span'); sp.className = 'stepamt'; sp.textContent = m[0]; main.appendChild(sp);
+    if (m.index > last) { segs.push({ t: txt.slice(last, m.index), ing: false, hits: [], names: '' }); }
+    pre = txt.slice(last, m.index); pw = stepNameWords(pre.split(/[.;:!?]/).pop(), false).slice(-8);
+    inner = m[0].slice(1, -1); hasNum = /[0-9\u00bc-\u00be\u2153-\u215e]/.test(inner); hasMeasure = STEP_MEASURE.test(inner); noAmt = /(no amount|to taste)/i.test(inner);
+    hits = []; amtAny = false;
+    if (ings && ings.length) {
+      for (k = 0; k < ings.length; k++) {
+        it = ings[k]; keys = stepNameWords(it.item, false); nameHit = false;
+        pw.forEach(function (w) { keys.forEach(function (kk) { if (stepWM(w, kk)) { nameHit = true; } }); });
+        if (nameHit && ((hasNum && hasMeasure) || noAmt)) { hits.push(k); }
+        if (stepAmtMatch(it, inner)) { amtAny = true; }
+      }
+      if (hits.length > 1) {
+        a = hits.filter(function (h) { return stepAmtMatch(ings[h], inner); });
+        if (a.length) { hits = a; } else if (noAmt) { u = hits.filter(function (h) { return !ings[h].amount; }); if (u.length) { hits = u; } }
+      }
+      isIng = hits.length > 0 || amtAny;
+    } else { isIng = hasNum && hasMeasure; }
+    names = hits.map(function (h) { return ings[h].item; }).join(', ');
+    segs.push({ t: m[0], ing: isIng, hits: hits, names: names });
     last = m.index + m[0].length;
   }
-  if (last < txt.length) { main.appendChild(document.createTextNode(txt.slice(last))); }
+  if (last < txt.length) { segs.push({ t: txt.slice(last), ing: false, hits: [], names: '' }); }
+  return segs;
+}
+function paintStep(view, r) {
+  var ings = stepT && stepT.recipe && stepT.recipe.ingredients && stepT.recipe.ingredients.length ? stepT.recipe.ingredients : null, segs = stepAmtScan((r && r.a) || '', ings), main = document.createElement('span'), tp, sp;
+  while (view.firstChild) { view.removeChild(view.firstChild); }
+  segs.forEach(function (s) {
+    if (s.ing) { sp = document.createElement('span'); sp.className = 'stepamt'; sp.textContent = s.t; sp.title = s.names ? ('Ingredient: ' + s.names) : 'Ingredient amount'; main.appendChild(sp); }
+    else { main.appendChild(document.createTextNode(s.t)); }
+  });
   view.appendChild(main);
   if (r && r.d) { tp = document.createElement('div'); tp.className = 'tip'; tp.textContent = r.d; view.appendChild(tp); }
 }
@@ -1302,6 +1342,15 @@ function ingCountRefresh() {
   for (i = 0; i < r.ingredients.length; i++) { if (r.ingredients[i].done) { d++; } }
   ingCount.textContent = d + ' of ' + r.ingredients.length + ' prepared';
 }
+/* Cross-check of the ingredient list against the steps: which ingredients are found in a bracketed amount in at least one step (by name, as in stepAmtScan), and which are not. */
+function ingCrossCheck(r) {
+  var rows = stepW ? stepClean(stepW) : [], seen = {}, miss = [], n = 0, i, tx;
+  rows.forEach(function (row) { stepAmtScan(row.a, r.ingredients).forEach(function (s) { s.hits.forEach(function (h) { seen[h] = true; }); }); });
+  for (i = 0; i < r.ingredients.length; i++) { if (seen[i]) { n++; } else { miss.push(r.ingredients[i].item); } }
+  tx = document.createElement('div'); tx.className = 'icx';
+  tx.textContent = 'Cross-check with the steps: ' + n + ' of ' + r.ingredients.length + ' ingredients appear as a red amount in a step.' + (miss.length ? ' Not found in any step: ' + miss.join('; ') + '.' : ' Every ingredient is in a step.');
+  ingList.appendChild(tx);
+}
 function ingBuild() {
   var r = stepT && stepT.recipe, last = '', i, it, row, cb, tx, nt, hd;
   if (!r) { return; }
@@ -1317,6 +1366,7 @@ function ingBuild() {
     cb.onchange = (function (item, rw, box) { return function () { item.done = box.checked; rw.className = 'ii' + (item.done ? ' done' : ''); ingCountRefresh(); save(); stepClockRefresh(); }; })(it, row, cb);
     ingList.appendChild(row);
   }
+  ingCrossCheck(r);
   ingCountRefresh();
 }
 function openIng() {

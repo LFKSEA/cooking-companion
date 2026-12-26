@@ -71,15 +71,17 @@ tr.ring { background:#fdecea; }
 .ab button { font-size:16px; padding:8px 16px; }
 .abtn { margin-top:14px; text-align:right; }
 .ai .ac { font-size:22px; font-weight:700; color:#c0392b; }
-/* The Action box and the 'Edit steps' button with its short summary (.stsum) in the timer row. The [hidden] rule makes the 'hidden' attribute win over other display rules. */
+/* The Action box and the 'Edit steps' button in the timer row. The step list that used to show under the button (.stsum) is no longer shown: .stsum is always hidden. The [hidden] rule makes the 'hidden' attribute win over other display rules. */
 textarea.act { font:inherit; border:1px solid #bbb; border-radius:4px; padding:3px 4px; background:var(--fill); color:#0000cc; width:170px; box-sizing:border-box; resize:none; margin-top:4px; vertical-align:top; }
 input.ev[hidden], select.evu[hidden], textarea.act[hidden], .stb[hidden], .stsum[hidden] { display:none !important; }
-.stb { margin-top:2px; } .stsum { font-size:12px; color:#000000; max-width:190px; margin-top:4px; }
+.stb { margin-top:2px; } .stsum { display:none !important; }
 /* STEPS WINDOW (#stepBox): a full-screen dark layer (z-index 45) holding the panel .sb, a white box with a blue border that scrolls inside itself when it is taller than the window. .sbh is its header row of buttons; .sbnx the line with the time to the next alarm. */
 #stepBox { position:fixed; inset:0; background:rgba(0,0,0,0.45); display:flex; align-items:center; justify-content:center; z-index:45; } #stepBox[hidden] { display:none; }
 .sb { background:#fff; border:3px solid #2f6fb3; border-radius:12px; padding:16px 20px; width:1150px; max-width:96vw; max-height:88vh; display:flex; flex-direction:column; box-shadow:0 8px 40px rgba(0,0,0,0.4); }
 .sb h2 { margin:0; color:#2f6fb3; font-size:22px; } .sbh { display:flex; align-items:center; gap:18px; margin:0 0 8px; } .sb button.sbx { width:34px; height:34px; padding:0; font-size:20px; line-height:1; font-weight:700; background-color:#d62828; border-color:#9b1c1c; border-radius:4px; color:#fff; flex:none; } .sb button.sbx:hover { background-color:#b81e1e; } .sbo { display:flex; flex-wrap:wrap; gap:14px; align-items:center; margin-bottom:8px; } .sbt { overflow:auto; }
 /* #sbTab is the table of steps. textarea.sa is the plain text box used to edit a step; input.sv the time box; td.n the row number; td.k the cell with the clock time and the Tick / Dismiss / Mute buttons. */
+/* The last column heading is long, so unlike the other headings (which never wrap) it may wrap onto several lines above the three buttons. */
+#sbTab th.cb { white-space:normal; min-width:90px; max-width:150px; line-height:1.2; font-size:13px; }
 #sbTab { width:100%; } #sbTab textarea.sa { font:inherit; border:1px solid #bbb; border-radius:4px; padding:3px 4px; background:var(--fill); color:#0000cc; width:100%; min-width:400px; box-sizing:border-box; resize:none; overflow:hidden; display:block; line-height:1.3; } #sbTab input.sv { width:90px; } #sbTab td.n { width:28px; text-align:center; } #sbTab td.b { white-space:nowrap; } #sbTab td.k { white-space:nowrap; } .sc { font-weight:600; color:#0E3F22; } .sc.done { font-weight:400; color:#777777; } #sbTab td.r { white-space:nowrap; }
 /* Edit steps window while the recipe runs: finished steps are greyed out and the current step is shaded light green. */
 /* Alternate row shading, as in the main timer table: first row white, second light blue. The grey (done, skipped) and green (current) rules below come later, so they win. */
@@ -131,7 +133,7 @@ td.nx { white-space:pre-line; }
 </head>
 <body>
 <!-- PAGE TITLE. The small grey 'prototype RTnn' is the version of this page; it goes up by one with every change. -->
-<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT38</small></h1>
+<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT39</small></h1>
 
 
 
@@ -257,7 +259,7 @@ td.nx { white-space:pre-line; }
 <div id="stepBox" hidden><div class="sb"><div class="sbh"><button type="button" class="sbx" id="sbClose" title="Close this window (your steps are saved)" aria-label="Close">&#10005;</button><h2 id="sbTitle">Steps</h2><button type="button" class="st" id="sbStart" title="Start this timer">Start</button><button type="button" class="pz" id="sbPause" title="Pause this timer">Pause</button><button type="button" class="st" id="sbTick" hidden>Tick</button><button type="button" id="sbDismiss" title="Silence the sound and close the big alert. The timer keeps waiting for you." hidden>Dismiss</button><button type="button" id="sbMute" title="Stop this Check from repeating its sound" hidden>Mute</button><button type="button" class="sp" id="sbStop" title="Stop this timer">Stop</button><button type="button" id="sbReset" title="Stop this timer and clear its steps and label">Reset</button><button type="button" id="sbImport" title="Fill this table from a recipe file (.json)">Import recipe...</button><input type="file" id="sbFile" accept=".json,application/json" hidden></div>
 <div class="sbnx" id="sbNext"></div>
 <div class="sbo"><label>Time unit <select id="sbUnit"><option value="seconds">seconds</option><option value="minutes">minutes</option><option value="hours">hours</option></select></label> <label>Times are <select id="sbBasis"><option value="gap">the wait after the previous step</option><option value="start">counted from the start</option></select></label><span class="sbi"><button type="button" id="sbIng" title="Show the ingredients, with a tick box for each one you have prepared" disabled>Ingredients</button><button type="button" id="sbSrc" title="Show where this recipe comes from" disabled>Source</button></span></div>
-<div class="sbt"><table id="sbTab"><thead><tr><th>#</th><th>Type</th><th>Skip</th><th>Step (action)</th><th id="sbHd">Wait</th><th>Rings at</th><th>Clock time</th><th></th></tr></thead><tbody id="sbBody"></tbody></table></div>
+<div class="sbt"><table id="sbTab"><thead><tr><th>#</th><th>Type</th><th>Skip</th><th>Step (action)</th><th id="sbHd">Wait</th><th>Rings at</th><th>Clock time</th><th class="cb">Change order or delete step</th></tr></thead><tbody id="sbBody"></tbody></table></div>
 <div class="sbn" id="sbNote"></div><div class="sbn" id="sbLive" hidden></div>
 <div class="sbb"><span><button type="button" id="sbAdd">Add step</button> <button type="button" id="sbClear">Clear all</button></span></div></div></div>
 <!-- INGREDIENTS WINDOW. Title and count, the list (#ingList, built by ingBuild), Tick all / Clear all and Close. -->
@@ -704,14 +706,13 @@ function parseSteps(t) {
   if (out.length > MAX_ALARMS) { return 'That is more than ' + MAX_ALARMS + ' alarms.'; }
   return { list: out.map(function (e) { return { ms: e.ms, act: e.act, kd: e.kd, k: e.k }; }), gap: gap, note: note.join(' '), startAct: startAct };
 }
-// updateStepSummary(t): updates the 'Edit steps (n)' button and the short summary under it in the main row: the first four step names, how many are skipped, and whether times are waits or counted from Start.
+// updateStepSummary(t): updates the 'Edit steps (n)' button in the main row (with the number skipped, for example 'Edit steps (36, 2 skipped)'). The list of step names that used to appear under the button is no longer shown: the steps are read and edited in the steps window. The .stsum element under the button is kept but left empty and hidden by the style sheet.
 function updateStepSummary(t) {
-  var w = t.steps, n = w ? w.rows.length : 0, names = [], i, sk = 0;
-  t.q('.stb').textContent = n ? 'Edit steps (' + n + ')' : 'Add steps...';
-  if (!n) { t.q('.stsum').textContent = ''; return; }
+  var w = t.steps, n = w ? w.rows.length : 0, i, sk = 0;
+  t.q('.stsum').textContent = '';
+  if (!n) { t.q('.stb').textContent = 'Add steps...'; return; }
   for (i = 0; i < n; i++) { if (w.rows[i].s) { sk++; } }
-  for (i = 0; i < n && i < 4; i++) { names.push(w.rows[i].a || '(no name)'); }
-  t.q('.stsum').textContent = names.join(', ') + (n > 4 ? ', ...' : '') + (sk ? ' (' + sk + ' skipped)' : '') + ' - ' + (w.basis === 'gap' ? 'wait after previous, ' : 'from start, ') + w.unit;
+  t.q('.stb').textContent = 'Edit steps (' + n + (sk ? ', ' + sk + ' skipped' : '') + ')';
 }
 // syncStepTotal(t): fills the Total Time box (and its unit) with the time of the last Timed step in the plan, in whole hours, minutes or seconds.
 function syncStepTotal(t) {

@@ -6,11 +6,15 @@
 <title>Recipe Timer</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='9' y='3' width='46' height='6' rx='3' fill='%23333'/%3E%3Crect x='9' y='55' width='46' height='6' rx='3' fill='%23333'/%3E%3Cpath d='M17 9C17 24 29 28 29 32C29 36 17 40 17 55M47 9C47 24 35 28 35 32C35 36 47 40 47 55' fill='none' stroke='%23333' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M21 17Q32 12 43 17C41 24 35 28 33 31H31C29 28 23 24 21 17Z' fill='%23333'/%3E%3Crect x='31' y='30' width='2' height='9' fill='%23333'/%3E%3Cpath d='M20 52C23 43 29 40 32 38C35 40 41 43 44 52Z' fill='%23333'/%3E%3C/svg%3E">
 <style>
+/* STYLE SHEET. Colours are set once here as three variables: --bd = border grey, --fill = the pale yellow of boxes you type in, --ac = the blue accent. */
 :root { --bd:#d0d5dd; --fill:#fff9db; --ac:#2f6fb3; }
+/* Page basics: font, margins and background. h1 is the page title; .note is small grey text. */
 body { font:14px/1.4 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; margin:20px; color:#222; background:#fafafa; }
 h1 { margin:0 0 4px; font-size:22px; }
 .note { color:#666; margin:2px 0; }
+/* .bar = a toolbar row: its items sit in a line and wrap to the next line when the window is narrow. */
 .bar { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin:14px 0; }
+/* Buttons. The plain button is white with a grey border; the classes below colour the important ones: .go blue, .stop red, #infoBtn yellow (How to Use), .pz amber (Pause), .st green (Start), .sp salmon (Stop), .tkm green (Tick). :hover and :disabled variants dim or darken them. */
 button { font:inherit; padding:5px 10px; border:1px solid #9aa5b1; border-radius:6px; background:#fff; cursor:pointer; }
 button:hover { background:#eef3f8; }
 button.go { background:var(--ac); color:#fff; border-color:var(--ac); }
@@ -23,15 +27,18 @@ button.sp, #stopAll { background:#F7B09A; border-color:#c97a5f; color:#000; font
 :root { --bev: linear-gradient(to bottom, rgba(255,255,255,0.65) 0%, rgba(255,255,255,0.15) 48%, rgba(0,0,0,0.00) 52%, rgba(0,0,0,0.10) 100%); --bevp: linear-gradient(to bottom, rgba(0,0,0,0.16), rgba(0,0,0,0.03)); }
 button, button:hover, button.go, button.stop, button.st, button.sp, button.pz, #infoBtn, #startAll, #stopAll, #infoBtn:hover, #startAll:hover, #stopAll:hover { background-image: var(--bev); box-shadow: inset 0 1px 0 rgba(255,255,255,0.85), inset 0 -2px 0 rgba(0,0,0,0.22), 0 2px 3px rgba(0,0,0,0.30); }
 button:active, button.go:active, button.stop:active, button.st:active, button.sp:active, button.pz:active, #infoBtn:active, #startAll:active, #stopAll:active { background-image: var(--bevp); box-shadow: inset 0 2px 5px rgba(0,0,0,0.40); transform: translateY(1px); }
+/* Main tables. The header cells (th) are dark blue with white bold text; cells have thin borders. The same table styles are used for the timer table and for the table in the steps window. */
 table { border-collapse:collapse; background:#fff; width:100%; }
 th, td { border:1px solid var(--bd); padding:5px 6px; vertical-align:middle; text-align:left; }
 th { background:#000DCC; color:#fff; font-weight:700; white-space:nowrap; text-align:center; }
+/* Boxes you type in (text, number, drop-down) have the pale yellow --fill background and blue text, so inputs stand out. Greyed (disabled) boxes turn grey. textarea.lab is the Timer Label box and textarea.act the Action box. */
 input[type=text], input[type=number], select { font:inherit; border:1px solid #bbb; border-radius:4px; padding:3px 4px; background:var(--fill); color:#0000cc; }
 input.num { width:64px; }
 input[type=number]:disabled, input[type=text]:disabled, select:disabled, textarea:disabled { background:#d2d2d2 !important; color:#777777 !important; -webkit-text-fill-color:#777777; border-color:#a8a8a8; opacity:1; cursor:not-allowed; }
 input.ev:disabled, select.evu:disabled, textarea.act:disabled { pointer-events:none; } td.offc { cursor:not-allowed; }
 #ivTip { position:fixed; z-index:60; background:#333333; color:#ffffff; padding:8px 12px; border-radius:6px; font-size:14px; max-width:290px; box-shadow:0 3px 12px rgba(0,0,0,0.35); } #ivTip[hidden] { display:none; }
 textarea.lab { font:inherit; border:1px solid #bbb; border-radius:4px; padding:3px 4px; background:var(--fill); color:#0000cc; width:150px; box-sizing:border-box; resize:none; vertical-align:middle; }
+/* Status column: each status word has its own colour (.s-Running green, .s-Ringing red and blinking, .s-Finished red, .s-Stopped brown, .s-Paused amber, .s-Waiting orange). The blink animation is switched off for people whose system asks for reduced motion. */
 .stt { font-weight:600; }
 .s-Running { color:#0E3F22; }
 .s-Ringing { color:#c0392b; animation: ia-blink 1s steps(1, end) infinite; }
@@ -40,6 +47,7 @@ textarea.lab { font:inherit; border:1px solid #bbb; border-radius:4px; padding:3
 progress { width:76px; height:14px; vertical-align:middle; }
 .msg { color:#651E17; font-size:12px; }
 .file { font-size:12px; color:#000000; }
+/* Timer rows: odd rows white, even rows light blue (#rows is the table body the script fills). A row that is ringing turns light red, and its Status cell turns yellow. */
 tr.ring { background:#fdecea; }
 #rows tr:nth-child(odd) td { background:#ffffff; }
 #rows tr:nth-child(even) td { background:#C4DFFA; }
@@ -48,8 +56,10 @@ tr.ring { background:#fdecea; }
 @keyframes ia-blink { 0% { opacity:1; } 50% { opacity:0; } 100% { opacity:1; } }
 @media (prefers-reduced-motion: reduce) { .s-Ringing { animation:none; } }
 .filebox { margin-top:4px; }
+/* The Reset button is a pair: the button itself and a small arrow (.rsm) that opens the menu #rsMenu with 'Reset, keep sound' and 'Reset + sound'. */
 .rsg { white-space:nowrap; } .rsg .rs { border-radius:6px 0 0 6px; } .rsg .rsm { border-radius:0 6px 6px 0; margin-left:-1px; padding:5px 7px; }
 #rsMenu { position:absolute; z-index:30; background:#fff; border:1px solid #9aa5b1; border-radius:6px; box-shadow:0 4px 14px rgba(0,0,0,0.25); padding:4px; display:flex; flex-direction:column; gap:4px; } #rsMenu[hidden] { display:none; } #rsMenu button { text-align:left; white-space:nowrap; }
+/* BIG ALERT (#alertBox): a full-screen dark layer (position fixed, covering the whole window) with a white panel .ab in the middle. It sits above the steps window (z-index 50 against 45). Each alerting timer is one .ai row: name (.nm), step text (.ac, big red), time (.dt) and a button. The 'hidden' attribute hides it: #alertBox[hidden] sets display none. */
 #alertBox { position:fixed; inset:0; background:rgba(0,0,0,0.55); display:flex; align-items:center; justify-content:center; z-index:50; }
 #alertBox[hidden] { display:none; }
 .ab { background:#fff; border:4px solid #c0392b; border-radius:12px; padding:20px 26px; min-width:380px; max-width:92vw; max-height:86vh; overflow:auto; box-shadow:0 8px 40px rgba(0,0,0,0.5); }
@@ -61,24 +71,31 @@ tr.ring { background:#fdecea; }
 .ab button { font-size:16px; padding:8px 16px; }
 .abtn { margin-top:14px; text-align:right; }
 .ai .ac { font-size:22px; font-weight:700; color:#c0392b; }
+/* The Action box and the 'Edit steps' button with its short summary (.stsum) in the timer row. The [hidden] rule makes the 'hidden' attribute win over other display rules. */
 textarea.act { font:inherit; border:1px solid #bbb; border-radius:4px; padding:3px 4px; background:var(--fill); color:#0000cc; width:170px; box-sizing:border-box; resize:none; margin-top:4px; vertical-align:top; }
 input.ev[hidden], select.evu[hidden], textarea.act[hidden], .stb[hidden], .stsum[hidden] { display:none !important; }
 .stb { margin-top:2px; } .stsum { font-size:12px; color:#000000; max-width:190px; margin-top:4px; }
+/* STEPS WINDOW (#stepBox): a full-screen dark layer (z-index 45) holding the panel .sb, a white box with a blue border that scrolls inside itself when it is taller than the window. .sbh is its header row of buttons; .sbnx the line with the time to the next alarm. */
 #stepBox { position:fixed; inset:0; background:rgba(0,0,0,0.45); display:flex; align-items:center; justify-content:center; z-index:45; } #stepBox[hidden] { display:none; }
 .sb { background:#fff; border:3px solid #2f6fb3; border-radius:12px; padding:16px 20px; width:1150px; max-width:96vw; max-height:88vh; display:flex; flex-direction:column; box-shadow:0 8px 40px rgba(0,0,0,0.4); }
 .sb h2 { margin:0; color:#2f6fb3; font-size:22px; } .sbh { display:flex; align-items:center; gap:18px; margin:0 0 8px; } .sb button.sbx { width:34px; height:34px; padding:0; font-size:20px; line-height:1; font-weight:700; background-color:#d62828; border-color:#9b1c1c; border-radius:4px; color:#fff; flex:none; } .sb button.sbx:hover { background-color:#b81e1e; } .sbo { display:flex; flex-wrap:wrap; gap:14px; align-items:center; margin-bottom:8px; } .sbt { overflow:auto; }
+/* #sbTab is the table of steps. textarea.sa is the plain text box used to edit a step; input.sv the time box; td.n the row number; td.k the cell with the clock time and the Tick / Dismiss / Mute buttons. */
 #sbTab { width:100%; } #sbTab textarea.sa { font:inherit; border:1px solid #bbb; border-radius:4px; padding:3px 4px; background:var(--fill); color:#0000cc; width:100%; min-width:400px; box-sizing:border-box; resize:none; overflow:hidden; display:block; line-height:1.3; } #sbTab input.sv { width:90px; } #sbTab td.n { width:28px; text-align:center; } #sbTab td.b { white-space:nowrap; } #sbTab td.k { white-space:nowrap; } .sc { font-weight:600; color:#0E3F22; } .sc.done { font-weight:400; color:#777777; } #sbTab td.r { white-space:nowrap; }
 /* Edit steps window while the recipe runs: finished steps are greyed out and the current step is shaded light green. */
 /* Alternate row shading, as in the main timer table: first row white, second light blue. The grey (done, skipped) and green (current) rules below come later, so they win. */
 #sbTab tr:nth-child(even) td { background:#C4DFFA; }
+/* Row states set by the script (stepProgress): tr.sdone = step finished (grey), tr.sskip = skipped (grey, struck through), tr.scur = the current step (light green, with a darker green bar at its left edge). They come after the alternating white/blue rule on purpose, so they win. */
 #sbTab tr.sdone td { background:#f0f0f0; color:#8c8c8c; } #sbTab tr.sdone textarea.sa, #sbTab tr.sdone input.sv, #sbTab tr.sdone select { background:#e6e6e6; color:#8c8c8c; border-color:#cfcfcf; } #sbTab tr.sdone .sr, #sbTab tr.sdone .sc { color:#8c8c8c; font-weight:400; }
+/* .stip was the separate tip line under a step; the current page keeps the tip inside the step text, so .stip is no longer used. td.skc is the Skip tick box column. */
 .stip { font-size:12px; line-height:1.3; color:#6b6b6b; font-style:italic; margin-top:3px; } .stip:empty { display:none; } #sbTab tr.scur .stip { color:#2c5a38; } #sbTab td.skc { text-align:center; width:44px; } #sbTab td.skc input { width:20px; height:20px; cursor:pointer; } #sbTab td.skc input:disabled { cursor:not-allowed; } #sbTab tr.sskip td { background:#f0f0f0; color:#8c8c8c; } #sbTab tr.sskip textarea.sa { background:#e6e6e6; color:#8c8c8c; text-decoration:line-through; border-color:#cfcfcf; } #sbTab tr.sskip input.sv, #sbTab tr.sskip select { background:#e6e6e6; color:#8c8c8c; border-color:#cfcfcf; } #sbTab tr.sskip .sr, #sbTab tr.sskip .sc { color:#8c8c8c; font-weight:400; }
 #sbTab tr.scur td { background:#cdeed2; } #sbTab tr.scur td:first-child { box-shadow:inset 6px 0 0 #2e9d4a; } #sbTab tr.scur textarea.sa, #sbTab tr.scur input.sv, #sbTab tr.scur select { background:#eaf9ec; border-color:#7fc58e; } #sbTab tr.scur textarea.sa { font-weight:600; }
 /* Reading view of a step (see paintStep): plain black text on the row colour, each bracketed ingredient amount in bold dark red, and the tip in italics. Done and skipped rows go grey; the current row is marked by its light green row, not by bold text. */
 .icx { margin-top:10px; padding-top:8px; border-top:1px solid #c9d2dc; font-size:13px; color:#333; }
+/* Reading view of a step (.sview, built by paintStep): plain text; .stepamt = an ingredient amount (bold dark red); .tip = the tip (italic). In done and skipped rows the amounts turn grey too. */
 #sbTab .sview { font:inherit; border:1px solid transparent; border-radius:4px; padding:3px 4px; background:transparent; color:#000000; font-weight:400; width:100%; min-width:400px; box-sizing:border-box; display:block; line-height:1.45; white-space:pre-wrap; overflow-wrap:anywhere; cursor:text; min-height:26px; } #sbTab .sview:hover { border-color:#9aa5b1; } #sbTab .sview .stepamt { font-weight:700; color:#B02A1C; } #sbTab .sview .tip { font-style:italic; font-weight:400; margin-top:6px; }
 #sbTab tr.sdone .sview, #sbTab tr.sskip .sview { color:#8c8c8c; } #sbTab tr.sdone .sview .stepamt, #sbTab tr.sskip .sview .stepamt { color:#8c8c8c; } #sbTab tr.sskip .sview { text-decoration:line-through; }
 /* Ingredients and Source pop-ups of the Edit steps window */
+/* INGREDIENTS (#ingBox) and SOURCE (#srcBox) pop-ups: full-screen dark layers (z-index 48, above the steps window) with a white panel each. NOTE: the panel's class name is 'ing' (and 'srcp'), so no other element may be given the class 'ing'; it would be drawn as a boxed window. */
 #ingBox, #srcBox { position:fixed; inset:0; background:rgba(0,0,0,0.45); display:flex; align-items:center; justify-content:center; z-index:48; } #ingBox[hidden], #srcBox[hidden] { display:none; }
 .ing, .srcp { background:#fff; border:3px solid #2f6fb3; border-radius:12px; padding:16px 20px; width:640px; max-width:94vw; max-height:86vh; display:flex; flex-direction:column; box-shadow:0 8px 40px rgba(0,0,0,0.4); }
 .ingh { display:flex; align-items:center; gap:14px; margin:0 0 10px; } .ing h2, .srcp h2 { margin:0; color:#2f6fb3; font-size:21px; flex:1; } .ic { font-weight:700; color:#0E3F22; white-space:nowrap; } button.ibx { width:34px; height:34px; padding:0; font-size:20px; line-height:1; font-weight:700; background-color:#d62828; border-color:#9b1c1c; border-radius:4px; color:#fff; flex:none; }
@@ -86,15 +103,18 @@ input.ev[hidden], select.evu[hidden], textarea.act[hidden], .stb[hidden], .stsum
 .ingb { display:flex; justify-content:space-between; gap:10px; margin-top:12px; } .sg { margin:0 0 14px; } .sg h3 { margin:0 0 6px; font-size:18px; } .sl { margin:4px 0; font-size:16px; line-height:1.4; } .sl a { color:#0000cc; word-break:break-all; } .srcc { margin-left:10px; font-size:13px; padding:2px 10px; }
 .sbi { margin-left:auto; display:flex; gap:10px; } .sbi button:disabled { opacity:0.45; cursor:not-allowed; }
 /* Save a recipe file pop-up */
+/* SAVE A RECIPE window (#svBox, class .svp): the pasted-text box (#svText, small fixed-width font), the file-name box and the status line (.svs, green when .ok, red when .bad). */
 #svBox { position:fixed; inset:0; background:rgba(0,0,0,0.45); display:flex; align-items:center; justify-content:center; z-index:48; } #svBox[hidden] { display:none; }
 .svp { background:#fff; border:3px solid #2f6fb3; border-radius:12px; padding:16px 20px; width:760px; max-width:94vw; max-height:92vh; overflow:auto; display:flex; flex-direction:column; box-shadow:0 8px 40px rgba(0,0,0,0.4); } .svp h2 { margin:0; color:#2f6fb3; font-size:21px; flex:1; }
 #svText { font:12px Menlo, 'Courier New', monospace; width:100%; box-sizing:border-box; border:1px solid #bbb; border-radius:4px; padding:6px; resize:vertical; background:var(--fill); color:#0000cc; } .svl { display:block; margin:10px 0 4px; font-weight:600; } #svName { width:min(420px, 80%); }
 .svs { margin:8px 0; font-size:14px; min-height:20px; color:#333333; } .svs.ok { color:#0E3F22; font-weight:600; } .svs.bad { color:#c0392b; font-weight:600; }
+/* CONFIRMATION BOX (#cfBox, panel .cf): the question box used for 'Stop the timer?' and similar. Its z-index (70) is the highest of all the windows, so it always appears on top, even over the steps window or the big alert. .cfb holds its buttons. */
 #cfBox { position:fixed; inset:0; background:rgba(0,0,0,0.45); display:flex; align-items:center; justify-content:center; z-index:70; } #cfBox[hidden] { display:none; }
 .cf { background:#fff; border:3px solid #c97a5f; border-radius:12px; padding:16px 20px; width:520px; max-width:92vw; box-shadow:0 8px 40px rgba(0,0,0,0.4); } .cf h2 { margin:0 0 8px; color:#9b3d1f; font-size:21px; } .cf p { margin:0 0 16px; font-size:16px; line-height:1.4; white-space:pre-line; }
 .cfb { display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end; } .cfb button { font-size:15px; padding:6px 14px; } .cfb button:focus { outline:3px solid #2f6fb3; outline-offset:2px; } .cfb button.y { background:#FFE08A; border-color:#c9a227; font-weight:600; } .cfb button.n { background:#F7B09A; border-color:#c97a5f; font-weight:600; }
 .sr { font-weight:600; } .sr.bad { color:#c0392b; } .sbn { margin:8px 0; font-size:13px; color:#333; } .sbb { display:flex; gap:10px; justify-content:space-between; } #sbTick[hidden], .tkm[hidden], #sbMute[hidden], .mu[hidden], .mub[hidden] { display:none; } #sbDiag { color:#b00020; font-weight:bold; font-size:14px; padding:2px 6px; } #sbDiag[hidden] { display:none; } .tkm { background:#A8E6B0; border-color:#5aa866; color:#000; font-weight:600; background-image:var(--bev); box-shadow:inset 0 1px 0 rgba(255,255,255,0.85), inset 0 -2px 0 rgba(0,0,0,0.22), 0 2px 3px rgba(0,0,0,0.30); } #sbDismiss[hidden], .dm[hidden], .dmb[hidden] { display:none; } #sbDismiss:disabled, .dm:disabled, .dmb:disabled { opacity:0.5; cursor:not-allowed; } #sbStop:disabled { background:#d2d2d2; background-image:none; border-color:#a8a8a8; color:#777777; box-shadow:none; cursor:not-allowed; } button.pz.tick { background:#A8E6B0; border-color:#5aa866; } .tkb { background:#A8E6B0; border-color:#5aa866; font-weight:600; } .tkb[hidden] { display:none; } .skb { background:#FFE08A; border-color:#c9a227; font-weight:600; } .skb[hidden] { display:none; } #sbTab td.k .sc { display:block; } #sbTab td.k .kb { display:flex; flex-wrap:wrap; gap:6px; } #sbTab td.k .kb > button:not([hidden]) { margin-top:4px; } .sbnx { font-size:18px; font-weight:700; color:#0E3F22; margin:0 0 10px; padding:8px 12px; border:2px solid #2e9d4a; border-radius:8px; background:#f1faf2; } .sbnx.w { color:#9b3d1f; border-color:#c0392b; background:#fdecea; } .sbnx:empty { display:none; } #sbImport { margin-left:auto; } #sbBody select { font:inherit; } .sb button { font-size:15px; padding:6px 14px; }
 td.nx { white-space:pre-line; }
+/* HELP WINDOW (#infoBox, panel .ib): the 'How to Use' text. .itxt is the scrolling text area with its h3 headings and bullet lists. */
 #infoBox { position:fixed; inset:0; background:rgba(0,0,0,0.45); display:flex; align-items:center; justify-content:center; z-index:40; }
 #infoBox[hidden] { display:none; }
 .ib { background:#fff; border:3px solid #2f6fb3; border-radius:12px; padding:18px 24px; width:640px; max-width:94vw; max-height:88vh; display:flex; flex-direction:column; box-shadow:0 8px 40px rgba(0,0,0,0.4); }
@@ -104,12 +124,14 @@ td.nx { white-space:pre-line; }
 .itxt ul { margin:4px 0 4px 20px; padding:0; }
 .itxt li { margin:3px 0; }
 .ib button { font-size:15px; padding:6px 16px; }
+/* Album menu in a timer row; and the recipes-folder bar (#rfBar) and starting-folder bar (#mfBar), whose [hidden] items must stay hidden. */
 .albbox { margin-bottom:4px; } .albbox select { max-width:230px; margin-top:2px; }
 #rfBar { margin-top:6px; } #rfBar [hidden] { display:none !important; } #rfBar select { max-width:420px; } #mfBar { margin-top:6px; } #mfBar [hidden], .albbox[hidden] { display:none !important; } #mfBar input[type=text] { font-size:12px; }
 </style>
 </head>
 <body>
-<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT37</small></h1>
+<!-- PAGE TITLE. The small grey 'prototype RTnn' is the version of this page; it goes up by one with every change. -->
+<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT38</small></h1>
 
 
 
@@ -117,6 +139,7 @@ td.nx { white-space:pre-line; }
 
 
 
+<!-- TOOLBAR (first row). Every button and box has an id the script finds with document.getElementById. How to Use opens the help window; Start all / Stop all / Silence all / Import recipes / Reset all act on all ten timers; Show floating window opens the always-on-top window; the rest are sound, speech and notification settings (volume, speak the label, voice, speech speed, gap between repeats, preview sound, open floating window on Start, big alert, pop-up notification, keep screen awake). -->
 <div class="bar">
   <button type="button" id="infoBtn">How to Use</button>
   <button type="button" class="go" id="startAll">Start all</button>
@@ -136,6 +159,7 @@ td.nx { white-space:pre-line; }
   <label><input type="checkbox" id="chkNote" checked> Pop-up notification</label>
   <label><input type="checkbox" id="chkWake"> Keep screen awake</label>
 </div>
+<!-- STARTING FOLDER BAR: choose the folder that holds your music (used by the Album and Song menus in each row). Reconnect appears when a remembered folder needs permission again. The name and notes are filled in by the script. -->
 <div class="bar" id="mfBar">
   <b>Starting folder</b>
   <button type="button" id="mfPick">Choose starting folder...</button>
@@ -143,6 +167,7 @@ td.nx { white-space:pre-line; }
   <span id="mfName" class="file">No folder chosen</span>
   <span id="mfNote" class="file"></span>
 </div>
+<!-- RECIPES FOLDER BAR: choose the folder that holds your recipe files; the drop-down lists the recipes found, Refresh list reads the folder again, and Save recipe... opens the save window. The bar is filled in by the script. -->
 <div class="bar" id="rfBar">
   <b>Recipes folder</b>
   <button type="button" id="rfPick">Choose recipes folder...</button>
@@ -152,6 +177,7 @@ td.nx { white-space:pre-line; }
   <button type="button" id="rfRefresh" hidden title="Read the folder again to see new or changed recipe files">Refresh list</button><button type="button" id="svOpen" title="Paste the text of a recipe file and save it as a .json file">Save recipe...</button>
   <span id="rfNote" class="file"></span>
 </div>
+<!-- HOW TO USE WINDOW (hidden until the yellow button is pressed). It is plain HTML text in sections: Setting up a timer, Step table, Starting, stopping and resetting, The columns on the right, Choosing a sound, Picking a song from your music, When an alarm rings, Good to know. Edit the wording here when a feature changes. -->
 <div id="infoBox" hidden><div class="ib"><h2>How to use Recipe Timer</h2><div class="itxt">
 <p>Up to 10 timers can run at the same time. Each one sounds an alarm for you, either at regular intervals to inform you as to when to take actions for a dish (e.g. stirring) or once when its total time is up.</p>
 <h3>Setting up a timer</h3>
@@ -225,28 +251,60 @@ td.nx { white-space:pre-line; }
 <li>Reload the page (Cmd+Shift+R on a Mac) if it looks out of date. The version number is beside the title.</li>
 </ul>
 </div><div class="abtn"><button type="button" class="go" id="infoClose">Close</button></div></div></div>
+<!-- CONFIRMATION BOX. Empty frame; the script fills in the title, message and buttons each time cfAsk() is called. -->
 <div id="cfBox" hidden><div class="cf"><h2 id="cfTitle"></h2><p id="cfMsg"></p><div class="cfb" id="cfBtns"></div></div></div>
+<!-- STEPS WINDOW. Header buttons (close, Start/Restart, Pause/Resume, Tick, Dismiss, Mute, Stop, Reset, Import recipe), then the 'next alarm' line, the Time unit and Times are menus with the Ingredients and Source buttons, the steps table (its body #sbBody is filled by the script), a notes line and the Add step / Clear all buttons. -->
 <div id="stepBox" hidden><div class="sb"><div class="sbh"><button type="button" class="sbx" id="sbClose" title="Close this window (your steps are saved)" aria-label="Close">&#10005;</button><h2 id="sbTitle">Steps</h2><button type="button" class="st" id="sbStart" title="Start this timer">Start</button><button type="button" class="pz" id="sbPause" title="Pause this timer">Pause</button><button type="button" class="st" id="sbTick" hidden>Tick</button><button type="button" id="sbDismiss" title="Silence the sound and close the big alert. The timer keeps waiting for you." hidden>Dismiss</button><button type="button" id="sbMute" title="Stop this Check from repeating its sound" hidden>Mute</button><button type="button" class="sp" id="sbStop" title="Stop this timer">Stop</button><button type="button" id="sbReset" title="Stop this timer and clear its steps and label">Reset</button><button type="button" id="sbImport" title="Fill this table from a recipe file (.json)">Import recipe...</button><input type="file" id="sbFile" accept=".json,application/json" hidden></div>
 <div class="sbnx" id="sbNext"></div>
 <div class="sbo"><label>Time unit <select id="sbUnit"><option value="seconds">seconds</option><option value="minutes">minutes</option><option value="hours">hours</option></select></label> <label>Times are <select id="sbBasis"><option value="gap">the wait after the previous step</option><option value="start">counted from the start</option></select></label><span class="sbi"><button type="button" id="sbIng" title="Show the ingredients, with a tick box for each one you have prepared" disabled>Ingredients</button><button type="button" id="sbSrc" title="Show where this recipe comes from" disabled>Source</button></span></div>
 <div class="sbt"><table id="sbTab"><thead><tr><th>#</th><th>Type</th><th>Skip</th><th>Step (action)</th><th id="sbHd">Wait</th><th>Rings at</th><th>Clock time</th><th></th></tr></thead><tbody id="sbBody"></tbody></table></div>
 <div class="sbn" id="sbNote"></div><div class="sbn" id="sbLive" hidden></div>
 <div class="sbb"><span><button type="button" id="sbAdd">Add step</button> <button type="button" id="sbClear">Clear all</button></span></div></div></div>
+<!-- INGREDIENTS WINDOW. Title and count, the list (#ingList, built by ingBuild), Tick all / Clear all and Close. -->
 <div id="ingBox" hidden><div class="ing"><div class="ingh"><button type="button" class="ibx" id="ingClose" title="Close" aria-label="Close">&#10005;</button><h2 id="ingTitle">Ingredients</h2><span class="ic" id="ingCount"></span></div><div class="ingl" id="ingList"></div><div class="ingb"><span><button type="button" id="ingAll">Tick all</button> <button type="button" id="ingNone">Clear all</button></span><button type="button" class="go" id="ingDone">Close</button></div></div></div>
+<!-- SOURCE WINDOW. Where the recipe came from (#srcBody is built by openSrc). -->
 <div id="srcBox" hidden><div class="srcp"><div class="ingh"><button type="button" class="ibx" id="srcClose" title="Close" aria-label="Close">&#10005;</button><h2 id="srcTitle">Source</h2></div><div class="srcl" id="srcBody"></div><div class="ingb"><span></span><button type="button" class="go" id="srcDone">Close</button></div></div></div>
+<!-- SAVE A RECIPE WINDOW. Paste the recipe text, check the file name, then Save to a file... or Download. The status line says whether the text is a valid recipe. -->
 <div id="svBox" hidden><div class="svp"><div class="ingh"><button type="button" class="ibx" id="svClose" title="Close (the text stays until you press Clear)" aria-label="Close">&#10005;</button><h2>Save a recipe file</h2></div><div class="sbn">Paste the whole recipe text (it starts with { and ends with }). The page checks it, then saves it as a .json file. Nothing is sent anywhere.</div><textarea id="svText" rows="14" spellcheck="false" placeholder="Paste the recipe text here"></textarea><label class="svl" for="svName">File name</label><input type="text" id="svName" placeholder="double-crust-chicken-pot-pie.json"><div class="svs" id="svStatus"></div><div class="ingb"><span><button type="button" id="svClear">Clear</button></span><span><button type="button" class="go" id="svSave" title="Opens the Save window. The page can write only the one file you choose there.">Save to a file...</button> <button type="button" id="svDl" title="Downloads the file to your Downloads folder. No permission needed.">Download</button></span></div></div></div>
+<!-- TOOLTIP used to explain greyed-out Interval boxes (shown and moved by showIvTip). -->
 <div id="ivTip" hidden></div>
+<!-- BIG ALERT. The list #abList is rebuilt by showAlerts() whenever a timer needs attention; 'Dismiss all' silences every timer. -->
 <div id="alertBox" hidden><div class="ab"><h2>Time is up</h2><div id="abList"></div><div class="abtn"><button type="button" class="go" id="abAll">Dismiss all</button></div></div></div>
+<!-- THE TIMER TABLE. The header names the thirteen columns; the body (#rows) is empty here and filled with ten rows by addRow() when the script starts. -->
 <table>
 <thead><tr><th>#</th><th>Timer Label</th><th>Interval Time</th><th>Total Time</th><th>Ring Timing</th><th>Ring Repeat</th><th>Ring Sound</th><th>Controls</th><th>Status</th><th>Progress</th><th>Next alarm in</th><th>Time left</th><th>Finishes at</th></tr></thead>
 <tbody id="rows"></tbody>
 </table>
+<!-- THE SCRIPT. All behaviour is in this one script; see the overview at its top. -->
 <script>
+// RECIPE TIMER: HOW THE SCRIPT WORKS (overview)
+//
+// The whole script sits inside one function that runs at once ((function () { ... })();), so none of its names leak into the page's global scope. 'use strict' makes JavaScript report careless mistakes such as using a variable that was never declared.
+//
+// 1. THE PAGE. The HTML above is only a frame: a toolbar, the two folder bars (starting folder for music, recipes folder), an empty table body (<tbody id="rows">) and several hidden pop-up windows (steps window #stepBox, ingredients #ingBox, source #srcBox, save-recipe #svBox, confirmation box #cfBox, big alert #alertBox, help #infoBox). Pop-ups are shown and hidden by setting their 'hidden' property.
+// 2. THE TIMERS. addRow(i) (near the end) builds one table row for each of the N timers and returns a 'timer object' t. t.q('.selector') finds an element inside that row. The timer objects live in the array 'timers'. Everything a timer remembers while running is stored as properties on t:
+//      t.phase  'ready' | 'running' | 'paused' | 'finished' | 'stopped'
+//      t.start  the time (ms) the clock started; t.nextDue is when the next scheduled item is due; t.n is the position of the next item in t.sched
+//      t.sched  the schedule: a list of { ms: time from start, act: step text, kd: 'timed' | 'check' | 'rem', k: step number } built by parseSteps()
+//      t.steps  the steps table the user edited { unit, basis, rows: [{ a: text, v: time, k: kind, d: tip, s: skipped }] }
+//      t.recipe the recipe's ingredient list and sources (see the ingredients section)
+//      t.gate   the Check step the clock is currently held on (null when nothing is waiting); t.ring is the alarm sound being played; t.ack means 'show the big alert'
+// 3. THE CLOCK. A background worker (end of script) posts a message every 250 ms, and an ordinary 1-second timer is kept as a backup (the worker keeps time even when the tab is hidden; without workers an ordinary 250 ms timer is used). Each message calls tick(): for every timer it calls serve() (is something due?), starts the sound of a waiting Check when its minute is up, calls serviceRing() (plays or repeats the alarm sound) and draw() (updates the row on screen). tick() then refreshes the steps window, the big alert and the floating window.
+// 4. THE STEPS WINDOW. 'Edit steps' opens #stepBox. The table in it is rebuilt from stepW (a working copy of t.steps) by stepRender(); the window is closed by closeSteps(), which saves the edits back to t.steps. While a timer runs, stepClockRefresh() fills in the Rings at / Clock time columns and stepProgress() greys finished steps and shades the current one green.
+// 5. RECIPES. A recipe file is JSON. recipeToSteps() turns it into steps; applyRecipe() loads it into a timer. Files come from the Import button or from the recipes folder; the Save recipe window writes a file back out.
+// 6. SAVING. save() writes every timer's settings and steps to localStorage; restore() reads them back at start-up. Audio files you pick are kept in IndexedDB (putFile/loadFiles). Folder choices are kept as IndexedDB handles.
+//
+// Version notes: the heading says 'prototype RTnn'. Each change to this page increments that number.
 (function () {
 'use strict';
+// ----- Constants and shared state -----
+// N = number of timer rows on the page. MIN_SEC = shortest allowed gap between alarms, in seconds. MAX_ALARMS = safety limit on the number of alarms one timer may schedule. STORE = the localStorage key under which every timer's settings are saved.
 var N = 10, MIN_SEC = 10, MAX_ALARMS = 5000, STORE = 'recipeTimer.v1';
+// Seconds in each time unit. Used to turn the unit the user picked ('minutes', 'hours' ...) into milliseconds.
 var UNIT = { seconds: 1, minutes: 60, hours: 3600, days: 86400 };
+// SOUNDS = the names offered in the Ring Sound menu. Most are made by the computer with Web Audio (see schedule()); 'Spoken label' reads text aloud; 'Online sound' and 'My audio file' play recorded audio.
 var SOUNDS = ['Beep', 'Chime', 'Bell', 'Alarm clock', 'Westminster', 'Ode to Joy', 'Twinkle', 'Frere Jacques', 'Fanfare', 'Cuckoo', 'Spoken label', 'Online sound', 'My audio file'];  var TONES = SOUNDS.slice(0, 10).sort(function (a, b) { return a.localeCompare(b); });
+// TUNES = the built-in melodies. Each is name: [beat length in milliseconds, 'NOTE:beats NOTE:beats ...']. R means a rest. schedule() reads these with noteHz() and tone().
 var TUNES = {
   'Westminster': [450, 'G#4:1 F#4:1 E4:1 B3:2 R:0.5 E4:1 G#4:1 F#4:1 B3:2 R:0.5 E4:1 F#4:1 G#4:1 E4:3'],
   'Ode to Joy': [380, 'E4:1 E4:1 F4:1 G4:1 G4:1 F4:1 E4:1 D4:1 C4:1 C4:1 D4:1 E4:1 E4:1.5 D4:0.5 D4:2'],
@@ -255,16 +313,26 @@ var TUNES = {
   'Fanfare': [180, 'C5:1 E5:1 G5:1 C6:3 R:1 G5:1 C6:4'],
   'Cuckoo': [350, 'G5:1.5 E5:2 R:1 G5:1.5 E5:2']
 };
+// vol = master volume (0 to 1). ctx and master = the Web Audio context and master volume control (made on first use by audio()). timers = the array of timer objects, one per row. db = the IndexedDB database that stores chosen audio files. wl = the screen wake-lock handle.
 var vol = 0.8, ctx = null, master = null, timers = [], db = null, wl = null;
+// The <tbody> that addRow() fills with the timer rows.
 var rowsEl = document.getElementById('rows');
+// chkBig = the 'Big alert on screen' checkbox. abSig = a signature of the alerts now on screen, so showAlerts() redraws the big alert only when something changes.
 var chkBig = document.getElementById('chkBig'), abSig = '';
+// Tones: short sound files hosted online beside the older multi-timer page. TONE_SITE is where the files are; TONE_API lists them. The rest of this line defines isTone() and the other helpers for these tones.
 var toneList = [], toneLoaded = false, TONE_SITE = 'https://lfksea.github.io/multi-timer/tones/', TONE_API = 'https://api.github.com/repos/LFKSEA/multi-timer/contents/tones'; function isTone(n) { return String(n).indexOf('T:') === 0; } function toneUrlOf(x) { var n = String(x).replace(/^T:/, ''), i; for (i = 0; i < toneList.length; i++) { if (toneList[i].name === n) { return toneList[i].url; } } return ''; }
+// showErr is deliberately empty: errors caught inside the tick loop are ignored so one failing timer cannot stop the others. (Errors that escape are reported by the 'error' listener near cfAsk.)
 function showErr(m) { }
+// voiceTier(name): ranks a speech voice by the quality shown in its name: (Premium) = 3, (Enhanced) = 2, anything else = 1.
 function voiceTier(n) { return /\(Premium\)/i.test(n) ? 3 : (/\(Enhanced\)/i.test(n) ? 2 : 1); }
+// chkNote = the 'Pop-up notification' checkbox; chkWake = the 'Keep screen awake' checkbox.
 var chkNote = document.getElementById('chkNote'), chkWake = document.getElementById('chkWake');
+// askNote(): the first time a timer starts, ask the browser for permission to show notifications (only if the box is ticked and the question has not been asked before).
 var noteAsked = false; function askNote() { if (chkNote.checked && window.Notification && Notification.permission === 'default' && !noteAsked) { noteAsked = true; try { Notification.requestPermission(); } catch (e) {} } }
+// voiceBase(name): a voice name without its (Premium)/(Enhanced) suffix, in lower case, so the same voice in different qualities can be matched.
 function voiceBase(n) { return String(n).replace(/\s*\((Premium|Enhanced)\)\s*$/i, '').toLowerCase(); }
 /* ---------- audio ---------- */
+// audio(): makes the Web Audio context and master volume control the first time sound is needed (browsers only allow this after a click), wakes it if the browser suspended it, and returns it. Returns null if the browser has no Web Audio.
 function audio() {
   if (!ctx) {
     var AC = window.AudioContext || window.webkitAudioContext;
@@ -277,12 +345,14 @@ function audio() {
   if (ctx.state === 'suspended') { ctx.resume(); }
   return ctx;
 }
+// noteHz(name): turns a note name such as G#4 or Bb3 into a frequency in hertz, counting semitones from A4 = 440 Hz.
 function noteHz(nm) {
   var m = /^([A-G])([#b]?)(\d)$/.exec(nm);
   var s = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[m[1]];
   if (m[2] === '#') { s++; } else if (m[2] === 'b') { s--; }
   return 440 * Math.pow(2, ((parseInt(m[3], 10) + 1) * 12 + s - 69) / 12);
 }
+// tone(bus, f, t0, d, type, g): plays ONE note on an audio bus: an oscillator with waveform 'type' at frequency f, starting at audio time t0 for d seconds. The volume rises to g in 12 ms and then fades out exponentially so there is no click.
 function tone(bus, f, t0, d, type, g) {
   var o = ctx.createOscillator(), e = ctx.createGain();
   o.type = type;
@@ -295,6 +365,7 @@ function tone(bus, f, t0, d, type, g) {
   o.start(t0);
   o.stop(t0 + d + 0.05);
 }
+// schedule(name, bus, t0): lays out a built-in sound on the audio bus from time t0 and returns its length in seconds (0 if the name is unknown). Beep, Chime, Bell (four partials of one bell) and Alarm clock (four square-wave bursts) are written out here; any name in TUNES is played note by note.
 function schedule(name, bus, t0) {
   var i, P, T, toks, p, len, t, beat;
   if (name === 'Beep') { tone(bus, 880, t0, 0.3, 'sine', 0.5); return 0.35; }
@@ -327,6 +398,11 @@ function schedule(name, bus, t0) {
   }
   return 0;
 }
+// startSound(t, fin): start ONE play of timer t's chosen Ring Sound and return a handle h = { endAt: when it will finish (ms), fail: true if it could not start, stop(): cut it off }.
+//   'Spoken label': say the text with the browser voice. 'My audio file': play the decoded file in t.buffer (cut short at the 'stop after' seconds if set).
+//   'Online sound' or a tone: play t.webBuf if it has loaded; if not, start loading it and play the Chime this time.
+//   Anything else: make the sound with schedule().
+//   With 'Speak label after sound' ticked, the step text is spoken after the sound ends. fin is true for the last alarm of a timer, which makes the speech say it is finished.
 /* Starts one play of the timer's sound. Returns a handle with endAt (ms) and stop(). */
 function startSound(t, fin) {
   var c = audio(), h = { endAt: Date.now(), fail: false, stop: function () {} };
@@ -385,12 +461,15 @@ function startSound(t, fin) {
   };
   return h;
 }
+// fillOpts(sel, arr): empties a <select> and fills it with a blank option followed by one option for each string in arr.
 function fillOpts(sel, arr) { var i, o; sel.innerHTML = ''; o = document.createElement('option'); o.value = ''; sel.appendChild(o); for (i = 0; i < arr.length; i++) { o = document.createElement('option'); o.value = arr[i][1]; o.textContent = arr[i][0]; sel.appendChild(o); } } function toneItems() { var a = [], i, seen = {}; for (i = 0; i < toneList.length; i++) { a.push([toneList[i].name, 'T:' + toneList[i].name]); seen[toneList[i].name.toLowerCase()] = 1; } for (i = 0; i < TONES.length; i++) { if (!seen[TONES[i].toLowerCase()]) { a.push([TONES[i], TONES[i]]); } } a.sort(function (x, y) { return x[0].localeCompare(y[0]); }); return a; }
 /* ---------- ringing ---------- */
+// startRing(t, plays): begin an alarm on timer t. This only records the request in t.ring = { left: plays still to play, cur: the sound now playing, nextAt: earliest time for the next play }. serviceRing() does the real playing on every tick. plays can be Infinity ('Until silenced').
 function startRing(t, plays) {
   stopRing(t);
   t.ring = { left: plays, cur: null, nextAt: 0 };
 }
+// stopRing(t): silence timer t. Cuts off the sound now playing, clears t.ring and clears t.ack (the big-alert flag).
 function stopRing(t) {
   t.ack = false;
   if (t.ring) {
@@ -398,17 +477,22 @@ function stopRing(t) {
     t.ring = null;
   }
 }
+// Speech: synth is the browser's speech engine (null when the browser has none).
 var synth = null;
 try { synth = window.speechSynthesis || null; } catch (eS0) { synth = null; }
+// chkSpeak, voiceSel, rateEl = the 'Speak label after sound' box, the Voice menu and the Speech speed slider.
 var chkSpeak = document.getElementById('chkSpeak'), voiceSel = document.getElementById('voice'), rateEl = document.getElementById('rate');
+// speakText(t, fin): the words to speak for timer t: the current step text, or 'Time is up'. For the final alarm with no step text it says 'The <label> is finished.'
 function speakText(t, fin) {
   var lab = label(t), act = t.sched ? (t.action || '') : (t.q('.mode').value === 'At the end only' ? '' : t.q('.act').value).replace(/^\s+|\s+$/g, '');
   return (fin && !(t.sched && act)) ? 'The ' + lab + ' is finished.' : (act || 'Time is up');
 }
+// speechMs(text): a rough estimate, in milliseconds, of how long the speech will take (700 ms plus 420 ms per word, divided by the speed). Used to set a sound handle's end time.
 function speechMs(text) {
   var words = text.split(' ').length, r = parseFloat(rateEl.value) || 1;
   return (700 + 420 * words) / r;
 }
+// speakNow(text, onend): speak text with the chosen voice, speed and volume, after a 150 ms pause. Calls onend when the speech ends or fails (or at once if speech is unavailable).
 function speakNow(text, onend) {
   var u, vs, i;
   if (!synth || !window.SpeechSynthesisUtterance) { if (onend) { onend(); } return; }
@@ -421,6 +505,7 @@ function speakNow(text, onend) {
   u.onerror = function (ev) { var er = (ev && ev.error) ? ev.error : ''; if (er && er !== 'canceled' && er !== 'interrupted') { showErr('speech error: ' + er); } if (onend) { onend(); } };
   setTimeout(function () { try { if (synth.paused) { synth.resume(); } } catch (eR) {} synth.speak(u); }, 150);
 }
+// fillVoices(): rebuilds the Voice menu from the voices the browser reports, keeping English (US/GB) voices without the novelty ones, and puts back the previous choice.
 function fillVoices() {
   var vs = synth ? synth.getVoices() : [], cur = voiceSel.value, i, o, best = {};
   if (cur === '' && voiceSel.getAttribute('data-want')) { cur = voiceSel.getAttribute('data-want'); }
@@ -438,12 +523,18 @@ function fillVoices() {
   voiceSel.value = cur;
   if (voiceSel.value !== cur) { voiceSel.value = ''; }
 }
+// gapEl = the 'Gap between repeats' box (seconds; blank means automatic).
 var gapEl = document.getElementById('gap');
+// gapMs(def): the pause between repeated plays of an alarm, in ms: the value in the box (at most 10 seconds) or def when the box is blank.
 function gapMs(def) {
   var v = parseFloat(gapEl.value);
   if (!(v >= 0)) { return def; }
   return Math.min(10, v) * 1000;
 }
+// serviceRing(t, now): runs every tick for every timer and drives an alarm's repeats.
+//   When the sound now playing has ended: count that play off and set the pause before the next (1.5 s when repeating forever, 0.5 s otherwise).
+//   When nothing is playing, plays remain and the pause is over: start the next play.
+//   When no plays remain: clear t.ring.
 function serviceRing(t, now) {
   var r = t.ring;
   if (!r) { return; }
@@ -459,11 +550,13 @@ function serviceRing(t, now) {
   }
   if (!r.cur && r.left <= 0) { t.ring = null; }
 }
+// prev / prevTimer = the short preview of a sound when it is picked from the Ring Sound menu.
 var prev = null, prevTimer = null;
 function stopPreview() {
   if (prevTimer) { clearTimeout(prevTimer); prevTimer = null; }
   if (prev) { prev.stop(); prev = null; }
 }
+// previewSound(t): plays the chosen sound for up to 6 seconds when it is picked, if 'Preview sound when chosen' is ticked. An online sound that has not loaded yet is previewed once it arrives (t.previewWhenReady).
 function previewSound(t) {
   var name = t.q('.snd').value;
   stopPreview();
@@ -475,11 +568,13 @@ function previewSound(t) {
   if (prev.fail) { prev = null; return; }
   prevTimer = setTimeout(stopPreview, 6000);
 }
+// actionFor(t): the text for the alarm now due: the current step's text when the timer has a step table, otherwise the Action box text ('' for 'At the end only').
 function actionFor(t) {
   var s;
   if (t.sched) { s = t.sched[t.n]; return s ? s.act : ''; }
   return t.q('.mode').value === 'At the end only' ? '' : t.q('.act').value.replace(/^\s+|\s+$/g, '');
 }
+// ringNow(t): an alarm is due. Records the action text, starts the ring (repeat count from the Ring Repeat menu: a number or forever), notes whether it is the final alarm (ring.fin), builds the 'Alarm n of m at time' text, raises the big-alert flag t.ack when that option is ticked, and sends a browser notification when allowed.
 function ringNow(t) {
   var rep = t.q('.rep').value;
   var n;
@@ -493,18 +588,30 @@ function ringNow(t) {
     } catch (e) {}
   }
 }
+// label(t): the timer's name from its Timer Label box, or 'Timer n' when that is blank.
 function label(t) { return t.q('.lab').value || ('Timer ' + (t.i + 1)); }
+// fillTones(t): rebuilds the sound menu in row t so the online tones appear in it, keeping the current choice.
 function fillTones(t) { var it = toneItems(), sel = t.q('.snd'), prevTone = t.q('.tone').value, want = (sel.value !== '') ? sel.value : (t.sndWanted !== undefined ? t.sndWanted : ''); if (want.indexOf('T:') !== 0 && TONES.indexOf(want) >= 0 && toneUrlOf(want)) { want = 'T:' + want; } fillOpts(sel, it.concat([['Spoken label', 'Spoken label'], ['Online sound', 'Online sound'], ['My audio file', 'My audio file']])); fillOpts(t.q('.tone'), it); t.q('.tone').value = prevTone; sel.value = want; if (sel.value !== want) { sel.value = ''; if (want.indexOf('T:') === 0 && !toneLoaded) { t.sndWanted = want; } else { t.sndWanted = undefined; if (want.indexOf('T:') === 0) { msg(t, 'The tone ' + want.slice(2) + ' was not found in the tones folder.'); } } } else { t.sndWanted = undefined; } showFile(t); }
 /* ---------- timers ---------- */
+// msg(t, text): shows a small message in row t's controls cell (class .msg); an empty text clears it.
 function msg(t, text) { t.q('.msg').textContent = text || ''; }
 /* Step table: a list of steps, each with an action and a time (the wait after the previous step, or counted from Start). */
+// ----- Steps window: state -----
+// stepT = the timer whose steps window is open (null when closed). stepW = the working copy of that timer's steps that the window edits. stepRefs = for each table row, the elements and handles of that row (text box, time box, buttons). stepLast = the timer the window was last opened for. stepWhy = how and when the window was last closed (for the red diagnostic line).
 var stepT = null, stepW = null, stepRefs = [], stepLast = null, stepWhy = '';
+// Handles on the steps window's own elements: the window (sbBox), the table body (sbBody) and the Time unit / Times are menus.
 var sbBox = document.getElementById('stepBox'), sbBody = document.getElementById('sbBody'), sbUnit = document.getElementById('sbUnit'), sbBasis = document.getElementById('sbBasis');
+// More handles on the steps window's buttons and text lines (Mute, Tick, Reset, Dismiss, the 'Next alarm' line, Stop and so on).
 var sbMute = document.getElementById('sbMute'), sbTick = document.getElementById('sbTick'), sbReset = document.getElementById('sbReset'), sbDismiss = document.getElementById('sbDismiss'), sbNext = document.getElementById('sbNext'), sbStop = document.getElementById('sbStop'), sbStart = document.getElementById('sbStart'), sbPause = document.getElementById('sbPause'), sbLive = document.getElementById('sbLive'), sbNote = document.getElementById('sbNote'), sbTitle = document.getElementById('sbTitle'), sbHd = document.getElementById('sbHd');
+// rk(r): the kind of a step row: 'check' (waits for you to tick it), 'rem' (a one-time reminder) or 'timed' (rings at its time). Anything else counts as 'timed'.
 function rk(r) { return (r && (r.k === 'check' || r.k === 'rem')) ? r.k : 'timed'; }
+// stepBlank(): a new empty step row. a = step text, v = time as typed, k = kind, d = tip text, s = skipped?
 function stepBlank() { return { a: '', v: '', k: 'timed', d: '', s: false }; }
+// stepDefault(): a new empty step list: minutes, 'wait after previous step', three blank rows.
 function stepDefault() { return { unit: 'minutes', basis: 'gap', rows: [stepBlank(), stepBlank(), stepBlank()] }; }
+// stepCopy(w): a deep copy of a step list, so the window can be edited without changing the saved steps until it is closed or Start is pressed.
 function stepCopy(w) { return { unit: w.unit, basis: w.basis, rows: w.rows.map(function (r) { return { a: r.a, v: r.v, k: rk(r), d: r.d || '', s: !!r.s }; }) }; }
+// stepSanitize(x): cleans a step list read from saved settings or a file: makes every field the right type, defaults unknown units to minutes and the basis to 'gap', and returns null if there are no rows.
 function stepSanitize(x) {
   var rows;
   if (!x || !Array.isArray(x.rows)) { return null; }
@@ -512,12 +619,14 @@ function stepSanitize(x) {
   if (!rows.length) { return null; }
   return { unit: (x.unit === 'seconds' || x.unit === 'hours') ? x.unit : 'minutes', basis: (x.basis === 'start') ? 'start' : 'gap', rows: rows };
 }
+// stepFromOld(o): converts an older saved timer (a comma-separated list of times plus action text) into a step list, so timers saved by earlier versions still load.
 function stepFromOld(o) {
   var tk = String(o.tms || '').split(','), ac = String(o.act || ''), acts = ac.indexOf(';') >= 0 ? ac.split(';') : null, rows = [], i;
   for (i = 0; i < tk.length; i++) { if (tk[i].replace(/\s+/g, '') === '') { continue; } rows.push({ a: (acts ? (acts[rows.length] || '') : ac).replace(/^\s+|\s+$/g, ''), v: tk[i].replace(/\s+/g, '') }); }
   if (!rows.length) { return null; }
   return { unit: (o.evu === 'seconds' || o.evu === 'hours') ? o.evu : 'minutes', basis: o.mode === 'Gaps between actions' ? 'gap' : 'start', rows: rows };
 }
+// stepMs(tk, unit): turns a typed time into milliseconds. Accepts h:mm (for example 1:30) or a number in the chosen unit (decimals allowed). Returns null for anything else, including minutes over 59 in h:mm.
 function stepMs(tk, unit) {
   var s = String(tk).replace(/\s+/g, ''), m;
   if (s === '') { return null; }
@@ -529,8 +638,11 @@ function stepMs(tk, unit) {
   if (/^\d+(\.\d+)?$/.test(s)) { return Math.round(parseFloat(s) * (UNIT[unit] || 60) * 1000); }
   return null;
 }
+// stepBlankRow(r): true when a row has neither text nor a time (such rows are ignored).
 function stepBlankRow(r) { return String(r.a).replace(/\s+/g, '') === '' && String(r.v).replace(/\s+/g, '') === ''; }
+// stepClean(w): the list's rows without the blank ones. The 'k' index used throughout means a row's position in this cleaned list.
 function stepClean(w) { return w.rows.filter(function (r) { return !stepBlankRow(r); }); }
+// stepTimes(w): each row's time in ms counted from Start (null if it cannot be read). In 'gap' mode each typed time is a wait after the previous step, so the waits are added up as it goes.
 function stepTimes(w) {
   var out = [], run = 0, i, ms;
   for (i = 0; i < w.rows.length; i++) {
@@ -540,6 +652,9 @@ function stepTimes(w) {
   }
   return out;
 }
+// stepPlan(w) walks the steps in time order and returns { eff: each step's effective time after skips, drop: which steps are skipped }.
+//   Skipping a Timed step also drops the reminders inside it and moves every later step earlier by that step's length (shift).
+//   Skipping a Check or a Reminder removes only that step.
 /* Skipped steps are left out of the plan. Skipping a Timed step also drops the reminders inside it (the ones between the step before it and its own time) and moves every later step earlier by the length of the skipped step. Skipping a Check or a Reminder removes only that one. eff = the time of each row in the plan (the original time less what was skipped before it); drop = the row is skipped. */
 function stepPlan(w) {
   var abs = stepTimes(w), eff = [], drop = [], order = [], pend = [], shift = 0, prev = 0, i, j, r, kd;
@@ -556,6 +671,9 @@ function stepPlan(w) {
   }
   return { eff: eff, drop: drop };
 }
+// parseSteps(t): turns timer t's steps into the schedule the clock runs on. Returns an error STRING (shown to the user) or { list: [{ ms, act, kd, k }], gap, note, startAct }.
+//   Checks every time is readable, applies skips with stepPlan(), sorts by time when times are counted from Start, treats a first Timed step at 0 as the 'starting step' (it does not ring), and checks Timed alarms are at least MIN_SEC seconds apart and not more than MAX_ALARMS in total. Checks and reminders may share a time with anything.
+//   list = the schedule; gap = the shortest gap between Timed alarms (used for default repeats); startAct = the label of the starting step.
 function parseSteps(t) {
   var w = t.steps, rows, out = [], i, ms, run = 0, gaps, startAct = '', keep, dropped, cut, tv, prev, gap = Infinity, note = [], r, tk, nt;
   var MS = MIN_SEC * 1000;
@@ -586,6 +704,7 @@ function parseSteps(t) {
   if (out.length > MAX_ALARMS) { return 'That is more than ' + MAX_ALARMS + ' alarms.'; }
   return { list: out.map(function (e) { return { ms: e.ms, act: e.act, kd: e.kd, k: e.k }; }), gap: gap, note: note.join(' '), startAct: startAct };
 }
+// updateStepSummary(t): updates the 'Edit steps (n)' button and the short summary under it in the main row: the first four step names, how many are skipped, and whether times are waits or counted from Start.
 function updateStepSummary(t) {
   var w = t.steps, n = w ? w.rows.length : 0, names = [], i, sk = 0;
   t.q('.stb').textContent = n ? 'Edit steps (' + n + ')' : 'Add steps...';
@@ -594,6 +713,7 @@ function updateStepSummary(t) {
   for (i = 0; i < n && i < 4; i++) { names.push(w.rows[i].a || '(no name)'); }
   t.q('.stsum').textContent = names.join(', ') + (n > 4 ? ', ...' : '') + (sk ? ' (' + sk + ' skipped)' : '') + ' - ' + (w.basis === 'gap' ? 'wait after previous, ' : 'from start, ') + w.unit;
 }
+// syncStepTotal(t): fills the Total Time box (and its unit) with the time of the last Timed step in the plan, in whole hours, minutes or seconds.
 function syncStepTotal(t) {
   var w = t.steps, abs, pl, last = 0, i, u, v;
   if (w) { pl = stepPlan(w); abs = pl.eff; for (i = 0; i < abs.length; i++) { if (!pl.drop[i] && abs[i] !== null && abs[i] > last) { last = abs[i]; } } }
@@ -602,6 +722,7 @@ function syncStepTotal(t) {
   v = last / (UNIT[u] * 1000);
   t.q('.tot').value = String(Math.round(v * 1000) / 1000); t.q('.totu').value = u;
 }
+// stepKey(w): a text fingerprint of a step list: unit, basis and each row's kind, text and time. When the fingerprint of the window's steps equals t.runKey, the window shows the same steps the timer was started with.
 function stepKey(w) {
   return JSON.stringify([w.unit, w.basis, stepClean(w).map(function (r) { return [rk(r), String(r.a).replace(/^\s+|\s+$/g, ''), String(r.v).replace(/\s+/g, '')]; })]);
 }
@@ -609,12 +730,14 @@ function stepKey(w) {
 function stepShape(w) {
   return JSON.stringify([w.unit, w.basis, stepClean(w).map(function (r) { return [rk(r), String(r.v).replace(/\s+/g, '')]; })]);
 }
+// clockText(ms): a time of day as text for the Clock time column, with the weekday added when it is not today.
 function clockText(ms) {
   var d = new Date(ms), s = d.toLocaleTimeString();
   if (d.toDateString() !== new Date().toDateString()) { s = d.toLocaleDateString(undefined, { weekday: 'short' }) + ' ' + s; }
   return s;
 }
 /* Pauses: t.pauses holds each completed pause as { at: active time elapsed when it began, len: how long it lasted }. A pause moves every step that rings AFTER it began; steps that had already rung stay where they were. */
+// pauseShift(t, a, now): how many ms later than planned a step due at active time a will ring, because of pauses that began before it (including a pause still in progress).
 function pauseShift(t, a, now) {
   var s = 0, i, p = t.pauses || [];
   for (i = 0; i < p.length; i++) { if (p[i].at < a) { s += p[i].len; } }
@@ -623,9 +746,11 @@ function pauseShift(t, a, now) {
 }
 /* Rings at and Clock time columns for a running or paused timer: both include the time spent paused. */
 /* Progress shading: a step is finished once its alarm has rung or its Check has been ticked; the current step is the next Timed or Check step still to come (reminders are never "current"). Only while the table is the one the timer is running. */
+// stepCurShown = the schedule position whose row was last scrolled into view, so the window scrolls only when the current step changes (-2 = nothing shown yet).
 var stepCurShown = -2;
 /* When a timer is running but the progress shading cannot be drawn, say why in the red line (once per reason) instead of silently showing none. */
 var stepShadeWhy = '';
+// stepShadeNote(t, ok): when the timer runs but the progress shading cannot be drawn, say why on the red line, once per reason.
 function stepShadeNote(t, ok) {
   var why = '';
   if (!ok && (t.phase === 'running' || t.phase === 'paused')) {
@@ -633,6 +758,9 @@ function stepShadeNote(t, ok) {
   }
   if (why !== stepShadeWhy) { stepShadeWhy = why; if (why) { sdiag(why); } }
 }
+// stepProgress(): shades the rows of the steps window while the timer runs the table that is on screen.
+//   ok = the timer has a schedule, is running, paused or finished, and the window's steps match the ones that were started (same fingerprint, or the same kinds and times when only the wording changed).
+//   Each row gets a class: 'sdone' (grey: already rung or ticked), 'sskip' (skipped), 'scur' (light green: the next Timed or Check step still to come) or none. The Skip tick box is offered only on the current Timed step. The current row is scrolled into view when it changes.
 function stepProgress() {
   var t = stepT, i, rf, ok, cidx = [], cc = 0, cur = -1, pos = {}, p, c, st, curKd = '';
   if (!t || !stepW) { return; }
@@ -655,7 +783,9 @@ function stepProgress() {
     if (cur >= 0) { for (i = 0; i < stepW.rows.length; i++) { if (cidx[i] === cur && stepRefs[i]) { try { stepRefs[i].tr.scrollIntoView({ block: 'center' }); } catch (e) {} break; } } }
   }
 }
+// ----- Live display in the steps window -----
 /* The line at the top of the Edit steps window: the time until the timer's next alarm, or what it is waiting for. */
+// stepNextText(t): the line at the top of the steps window: what a waiting Check is waiting for (with how long, and the countdown to its first sound or 'sound muted'), or the time until the next alarm (with its clock time and name), or Paused / Finished / Stopped / Not started yet.
 function stepNextText(t) {
   var now = Date.now(), e, kind, ref;
   if (t.gate) { return 'Waiting for you: ' + t.gate.act + '   (waiting ' + fmt(now - t.pausedAt) + ')' + (t.gateMute ? ' - sound muted' : ((!t.ring && t.gateNext > now) ? ' - sound in ' + fmt(t.gateNext - now) : '')); }
@@ -670,6 +800,10 @@ function stepNextText(t) {
   if (t.phase === 'stopped') { return 'Stopped.'; }
   return 'Not started yet. Press Start.';
 }
+// stepClockRefresh(): run every tick while the steps window is open (and after most actions). It brings the whole window up to date with the running timer.
+//   live = the timer is running or paused with a schedule. same = and the window shows the same steps it was started with. Only when 'same' is true can per-row times and states be shown.
+//   For every row: lock the Skip box for steps already done or skipped; show 'skipped', 'Started', 'Check at ...', 'Reminder at ...' or the ring time (planned time plus time paused, minus time skipped), and in the Clock time column 'done', 'waiting for you' or the real time of day it will happen; show the Tick, Dismiss and Mute buttons only on the Check that is waiting.
+//   Then the window's buttons: Pause/Resume, Tick, Start/Restart, Stop, Dismiss, Mute, the 'Next alarm' line, the Ingredients/Source buttons, the progress shading and the text-box re-fit.
 function stepClockRefresh() {
   var t = stepT, live, same, abs, plan, c, lock, now, ref, i, rf, a, off, done = 0, orig, lastIdx = -1, last = 0, p, k, cidx = [], cc = 0, kd, isG, pos = {};
   if (!t || !stepW) { return; }
@@ -728,6 +862,7 @@ function stepClockRefresh() {
   stepProgress();
   stepGrowCheck();
 }
+// stepRefresh(): run after every edit in the table. Recomputes each row's 'Rings at' text from the plan (blank rows empty, unreadable times marked in red, skipped rows, Check and Reminder times, the starting step, the last Timed step marked 'cooking finished'), writes the count line at the bottom ('n steps, n alarms, cooking finished at ...') and remembers each row's planned text in rf.plan. Ends with stepClockRefresh().
 function stepRefresh() {
   var pl = stepPlan(stepW), abs = pl.eff, i, rf, r, bad = 0, n = 0, alarms = 0, last = 0, lastIdx = -1, kd, skN = 0;
   for (i = 0; i < stepW.rows.length; i++) {
@@ -748,11 +883,16 @@ function stepRefresh() {
   for (i = 0; i < stepRefs.length; i++) { if (stepRefs[i]) { stepRefs[i].plan = stepRefs[i].at.textContent; } }
   stepClockRefresh();
 }
+// ----- Text box sizing -----
 /* The step text box is a text area that grows to show the whole step. It is measured only while the window is open. */
+// stepGrow(a): makes a text area exactly as tall as its text (reset to auto, then set to the scroll height). Skipped while the box is hidden.
 function stepGrow(a) { if (a.style.display === 'none') { return; } a.style.height = 'auto'; a.style.height = (a.scrollHeight + 2) + 'px'; }
+// stepGrowAll(): re-fits every step text box (only while the window is open).
 function stepGrowAll() { var i; if (sbBox.hidden) { return; } for (i = 0; i < stepRefs.length; i++) { if (stepRefs[i]) { stepGrow(stepRefs[i].a); } } }
 /* The text boxes were sized when the table was drawn. When the layout changes (the current row turns bold, a waiting Check shows Tick, Dismiss and Mute beside it, or the window is resized) the text can wrap onto more lines, so re-fit all boxes when that signature changes, and grow any box whose text no longer fits. */
+// stepGrowSig = a signature of the layout (current step, waiting Check, phase, window width). When it changes the boxes are re-fitted.
 var stepGrowSig = '';
+// stepGrowCheck(): called from stepClockRefresh(). Re-fits all boxes when the layout signature changes, and otherwise grows any single box whose text no longer fits.
 function stepGrowCheck() {
   var sig, i, a;
   if (sbBox.hidden || !stepT) { return; }
@@ -762,13 +902,16 @@ function stepGrowCheck() {
 }
 window.addEventListener('resize', function () { stepGrowSig = ''; stepGrowAll(); });
 window.addEventListener('resize', stepGrowAll);
+// ----- Skip boxes -----
 /* The Skip box of a step. Before the timer runs it only changes the table. While the timer runs or is paused it changes the plan at once: a coming step is taken out of (or put back into) the schedule; the step in progress, or a Check that is waiting, asks first and then skips like the Skip and Tick buttons. Steps that are already behind the timer cannot be changed. */
+// stepNonBlankIndex(i): the position of table row i among the non-blank rows (its 'k' number in the schedule), or -1 if the row is blank.
 function stepNonBlankIndex(i) {
   var k = 0, j;
   if (stepBlankRow(stepW.rows[i])) { return -1; }
   for (j = 0; j < i; j++) { if (!stepBlankRow(stepW.rows[j])) { k++; } }
   return k;
 }
+// stepRebuildLive(t): after a Skip is ticked or cleared while the timer runs, rebuild the schedule with parseSteps() and carry on from the same place. Refuses (returns a message) if the change would reach a step that is already behind the clock, or the steps cannot be read. Otherwise swaps in the new schedule, recounts, finds the new next-due time and, if a Check is waiting, points t.gate at its new schedule entry. Returns '' on success.
 function stepRebuildLive(t) {
   var ps = parseSteps(t), done = {}, old = t.sched, nl, i, m = 0, g, behind = 'That step is already behind the timer, so it cannot be changed.';
   if (typeof ps === 'string') { return ps; }
@@ -782,6 +925,7 @@ function stepRebuildLive(t) {
   else { t.nextDue = t.start + nl[m].ms; }
   return '';
 }
+// askSkipCheck(t): confirmation box for skipping the Check that is waiting. Choosing 'Skip check' records it in t.skipped and ticks it, so the timer carries on.
 function askSkipCheck(t) {
   var g = t.gate;
   if (!g) { return; }
@@ -790,6 +934,9 @@ function askSkipCheck(t) {
       if (t.gate && t.gate.k === g.k) { if (!t.skipped) { t.skipped = {}; } t.skipped[g.k] = true; tickGate(t); tick(); stepClockRefresh(); }
     } }]);
 }
+// stepToggleSkip(i, val): the Skip tick box of row i was ticked or cleared.
+//   Timer not running (or window not showing the running steps): just change the table and refresh.
+//   Timer running: steps already behind the clock cannot be changed; skipping the CURRENT Timed step or the waiting Check asks first (askSkip / askSkipCheck); any other coming step is taken out of (or put back into) the live schedule at once via stepRebuildLive(), and is put back to how it was if that fails.
 function stepToggleSkip(i, val) {
   var t = stepT, r, c, live, p = -1, q, cr = null, msgText, sr, old, rf;
   if (!t || !stepW) { return; }
@@ -810,13 +957,20 @@ function stepToggleSkip(i, val) {
   if (msgText) { sr.s = old; r.s = old; rf.sc.checked = old; cfAsk('Skip', msgText, [{ t: 'OK', c: 'y' }]); return; }
   updateStepSummary(t); syncStepTotal(t); save(); tick(); stepRefresh();
 }
+// ----- Telling ingredient amounts from other bracketed text in a step -----
+// A step's text carries each ingredient amount in brackets, for example 'Cut the butter (12 tablespoons, unsalted, chilled)'. The steps window shows only genuine ingredient amounts in bold dark red. Because brackets are also used for other things (a 12-inch skillet, the covered round on the baking sheet), each bracket is cross-checked against the recipe's ingredient list. The helper functions below do that.
 /* Which bracketed text in a step is an ingredient amount. When the timer has a recipe ingredient list, a bracket is an ingredient amount only if it is cross-checked against that list: (1) an ingredient's name appears among the last few words before the bracket AND the bracket holds a measure (a number with a unit such as cups, tablespoons, ounces, grams, large, cloves) or says 'no amount' / 'to taste'; or (2) the bracket holds an ingredient's own amount and unit from the list. Without a list, a bracket with a number and a measure counts. Brackets such as (12-inch skillet) or (the covered round on the baking sheet) stay plain. */
 var STEP_MEASURE = /(^|[^a-z])(cups?|tablespoons?|teaspoons?|tbsp|tsp|ounces?|oz|grams?|g|kg|ml|liters?|litres?|pounds?|lbs?|lb|pints?|quarts?|sticks?|cloves?|slices?|sprigs?|bunch(es)?|cans?|large|medium|small|pinch(es)?|dash(es)?|handfuls?)([^a-z]|$)/i;
 var STEP_SKIPW = { large: 1, small: 1, medium: 1, fresh: 1, freshly: 1, ground: 1, whole: 1, extra: 1, virgin: 1, unsalted: 1, salted: 1, cold: 1, chilled: 1, warm: 1, hot: 1, dried: 1, dry: 1, kosher: 1, table: 1, plain: 1, sea: 1, light: 1, dark: 1, unbleached: 1, boneless: 1, skinless: 1, and: 1, the: 1, for: 1, with: 1, plus: 1, cut: 1, chopped: 1, sliced: 1, minced: 1, diced: 1, finely: 1, coarsely: 1, packed: 1 };
+// stepStem(w): a crude singular form of a word (cookies -> cooky, eggs -> egg, but not 'ss' words) so plural and singular names match.
 function stepStem(w) { w = w.toLowerCase(); if (w.length > 4 && /ies$/.test(w)) { return w.slice(0, -3) + 'y'; } if (w.length > 3 && /s$/.test(w) && !/ss$/.test(w)) { return w.slice(0, -1); } return w; }
+// stepWM(a, b): do two word stems match? Equal, or one is a start of the other (at least four letters), so tomato matches tomatoes and cheese matches chees.
 function stepWM(a, b) { return a === b || (a.length >= 4 && b.length >= 4 && (a.indexOf(b) === 0 || b.indexOf(a) === 0)); }
+// stepNameWords(s, keepAll): the useful words of an ingredient or step phrase, lower case, at least 3 letters, stemmed, with the little words in STEP_SKIPW removed (large, unsalted, chopped, the, and ...). keepAll keeps them.
 function stepNameWords(s, keepAll) { return (String(s).toLowerCase().match(/[a-z\u00e0-\u00ff]+/g) || []).filter(function (w) { return w.length >= 3 && (keepAll || !STEP_SKIPW[w]); }).map(stepStem); }
+// stepEsc(s): puts a backslash before characters that have a special meaning in a regular expression, so text can be searched for literally.
 function stepEsc(s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+// stepAmtMatch(it, inner): does the bracket text hold this ingredient's own amount and unit from the list (for example '12' and 'tablespoon')? The amount must stand alone, so '1' does not match inside '12' or '1/2'.
 function stepAmtMatch(it, inner) {
   var a = String(it.amount || ''), u = String(it.unit || '').toLowerCase().replace(/s$/, ''), ra;
   if (!a || !u) { return false; }
@@ -824,6 +978,8 @@ function stepAmtMatch(it, inner) {
   return ra.test(inner) && inner.toLowerCase().indexOf(u) >= 0;
 }
 /* Splits step text into pieces: { t: text, ing: is it an ingredient amount, hits: [indexes of ingredients matched by name], names: text for the tooltip }. */
+// stepAmtScan(txt, ings): splits a step's text into pieces, one per bracket and one per stretch of text between brackets, and says which brackets are ingredient amounts. Each piece is { t: the text, ing: true/false, hits: the ingredients matched by name, names: those names for the tooltip }.
+//   With an ingredient list, a bracket is an amount when (a) an ingredient's name is among the last eight useful words before it AND the bracket holds a number with a measure word (or says 'no amount' / 'to taste'), or (b) it holds an ingredient's own amount and unit. When several ingredients match by name, those whose amount is in the bracket win. Without a list, a number plus a measure word is enough.
 function stepAmtScan(txt, ings) {
   var re = /\([^()]*\)/g, segs = [], last = 0, m, pre, pw, inner, hasNum, hasMeasure, noAmt, hits, k, it, keys, nameHit, amtAny, a, u, ra, isIng, names;
   txt = String(txt || '');
@@ -852,6 +1008,7 @@ function stepAmtScan(txt, ings) {
   if (last < txt.length) { segs.push({ t: txt.slice(last), ing: false, hits: [], names: '' }); }
   return segs;
 }
+// paintStep(view, r): draws the reading view of one step in the steps window: the step text with each ingredient amount in a bold dark red span (class stepamt, with a tooltip naming the ingredient), and the tip, if there is one, in italics underneath. The pieces are made with createElement/textContent, never innerHTML, so recipe text cannot inject HTML.
 function paintStep(view, r) {
   var ings = stepT && stepT.recipe && stepT.recipe.ingredients && stepT.recipe.ingredients.length ? stepT.recipe.ingredients : null, segs = stepAmtScan((r && r.a) || '', ings), main = document.createElement('span'), tp, sp;
   while (view.firstChild) { view.removeChild(view.firstChild); }
@@ -862,6 +1019,9 @@ function paintStep(view, r) {
   view.appendChild(main);
   if (r && r.d) { tp = document.createElement('div'); tp.className = 'tip'; tp.textContent = r.d; view.appendChild(tp); }
 }
+// stepRow(i): builds table row i of the steps window from stepW.rows[i] and stores its parts in stepRefs[i].
+//   Columns: number, Type menu (Timed / Check / Reminder), Skip box, the step text, the time box, the 'Rings at' text, the clock-time cell with the Tick / Dismiss / Mute buttons, and the move up / move down / delete buttons.
+//   The step text exists twice: a plain text area (for editing) and a formatted reading view (paintStep). Normally the reading view shows; clicking or tabbing into it switches to the text area, and leaving the text area switches back. Empty rows stay in edit mode. In the text area the first line is the step text and any lines below it are the tip (Shift+Enter starts a new line; Enter moves to the time box).
 function stepRow(i) {
   var r = stepW.rows[i], tr = document.createElement('tr'), c0 = document.createElement('td'), c1 = document.createElement('td'), c2 = document.createElement('td'), c3 = document.createElement('td'), c4 = document.createElement('td'), ct = document.createElement('td'), ts = document.createElement('select');
   var a = document.createElement('textarea'), v = document.createElement('input'), at = document.createElement('span'), bu = document.createElement('button'), bd = document.createElement('button'), bx = document.createElement('button');
@@ -892,6 +1052,7 @@ function stepRow(i) {
   sbBody.appendChild(tr);
   stepRefs[i] = { a: a, v: v, at: at, ck: ck, tb: tb, ts: ts, tr: tr, sk: sk, dm: dm, mb: mb, sc: sc };
 }
+// stepRender(): empties the table and rebuilds every row from stepW, then refreshes and re-fits the text boxes.
 function stepRender() {
   var i;
   while (sbBody.firstChild) { sbBody.removeChild(sbBody.firstChild); }
@@ -901,11 +1062,13 @@ function stepRender() {
   stepRefresh();
   stepGrowAll();
 }
+// stepAdd(focus): adds an empty row at the end and (when focus is true) puts the cursor in its text box.
 function stepAdd(focus) {
   stepW.rows.push(stepBlank());
   stepRender();
   if (focus) { stepRefs[stepW.rows.length - 1].a.focus(); }
 }
+// openSteps(t): opens the steps window for timer t. Makes a working copy of its steps (or a blank list), sets the unit and basis menus and the title, draws the table, shows the window, fits the text boxes and puts the cursor in the first empty row.
 function openSteps(t) {
   var k;
   stepT = t; stepLast = t; stepW = t.steps ? stepCopy(t.steps) : stepDefault();
@@ -917,6 +1080,7 @@ function openSteps(t) {
   stepCurShown = -2; stepProgress();
   for (k = 0; k < stepRefs.length; k++) { if (stepRefs[k].a.value === '') { stepRefs[k].a.focus(); break; } }
 }
+// closeSteps(why): closes the steps window and saves its edits: drops blank rows, puts the rows in time order when times are counted from Start (only if every time is readable), stores them in t.steps, updates the main row's summary and Total Time, saves, hides the window and clears stepT / stepW. why says how it was closed (red X, a click outside, or the Escape key) for the diagnostic line.
 function closeSteps(why) {
   var w, ts, i, ok = true, idx = [];
   stepWhy = (why || 'unknown') + ' at ' + new Date().toLocaleTimeString();
@@ -932,6 +1096,7 @@ function closeSteps(why) {
   sbBox.hidden = true; stepT = null; stepW = null;
 }
 /* Changing "Times are" converts the numbers already in the table, so every step keeps its place: from "counted from the start" to "the wait after the previous step" each time becomes the gap since the step before, and back again each wait is added up. Rows are put in time order when switching to waits. */
+// stepSwitchBasis(nb): the 'Times are' menu changed. Instead of re-reading the numbers, every step is converted so it keeps its place in time: from 'counted from the start' to 'the wait after the previous step' each time becomes the gap since the step before; back again each wait is added up. Blank times stay blank. If any time cannot be read it refuses and asks you to fix the red rows first.
 function stepSwitchBasis(nb) {
   var ob = stepW.basis, abs, items, bad = 0, prev = 0, k = UNIT[stepW.unit] * 1000;
   if (nb === ob) { return; }
@@ -953,12 +1118,16 @@ function stepSwitchBasis(nb) {
   stepW.basis = nb;
   stepRender();
 }
+// ----- Buttons and menus of the steps window -----
+// Each line below connects an element of the window to what it does.
 sbUnit.onchange = function () { if (stepW) { stepW.unit = sbUnit.value; stepRefresh(); } };
 sbBasis.onchange = function () { if (stepW) { stepSwitchBasis(sbBasis.value); } };
 document.getElementById('sbAdd').onclick = function () { if (stepW) { stepAdd(true); } };
 document.getElementById('sbClear').onclick = function () { if (stepW) { stepW.rows = [stepBlank(), stepBlank(), stepBlank()]; stepRender(); } };
 sbPause.onclick = function () { if (stepT && !stepT.gate && (stepT.phase === 'running' || stepT.phase === 'paused')) { pauseResume(stepT); tick(); stepClockRefresh(); } };
 sbTick.onclick = function () { if (stepT && stepT.gate) { tickGate(stepT); tick(); stepClockRefresh(); } };
+// ----- Start from the steps window -----
+// stepApply(): first step of Start: takes the table as it now is (drops blank rows, puts rows in time order when counted from Start), saves it as the timer's steps, updates the summary and Total Time, and redraws the table.
 /* Start from the steps window: the steps shown here are applied first (blank rows dropped, times put in order), then the timer starts exactly as the Start button on the main page does. */
 function stepApply() {
   var w = stepW, ts, i, ok = true, idx = [];
@@ -973,12 +1142,14 @@ function stepApply() {
   updateStepSummary(stepT); syncStepTotal(stepT); save();
   stepRender();
 }
+// winFail(what, e): something failed inside the steps window. Show what failed and the error text in the message box (and in the browser console) instead of doing nothing.
 /* If something goes wrong inside the Edit steps window, say what, in the message box, instead of doing nothing. */
 function winFail(what, e) {
   var m = (e && e.message) ? e.message : String(e), st = (e && e.stack) ? String(e.stack).split('\n').slice(0, 3).join('\n') : '';
   if (window.console && console.error) { console.error(what + ' failed:', e); }
   try { cfAsk(what + ' did not work', m + (st ? '\n' + st : ''), [{ t: 'OK', c: 'y' }]); } catch (e2) { window.alert(what + ' did not work: ' + m); }
 }
+// ----- Keeping the steps window attached to its timer, and the red status line -----
 /* A red line under the Next-alarm line that says what Start is doing, step by step, so a Start that seems to do nothing still tells us where it stopped. */
 /* If the Edit steps window is on screen but has lost its timer (stepT is empty), reattach it to the timer it was last opened for and rebuild the table from that timer's saved steps, so Start and the other buttons work. The red line says when and how the window was last closed. This runs before any click, key press or focus inside the window. */
 function stepEnsure() {
@@ -998,6 +1169,7 @@ function sdiag(m) {
     sbDiag.hidden = false; sbDiag.textContent = m;
   } catch (e) { /* nothing more we can do */ }
 }
+// Start button: sdiag() writes each stage of Start on the red line. If the window has no timer or no steps it says so. Otherwise go() applies the steps (stepApply), then start(t) validates and starts the timer; on success it saves, ticks and refreshes. If start() refuses, its reason is shown on the red line and in a message box. If the timer is not 'ready' (already started), askRestart() asks first.
 sbStart.onclick = function () {
   var t = stepT, go;
   sdiag('Start pressed at ' + new Date().toLocaleTimeString() + '.');
@@ -1017,18 +1189,22 @@ sbStart.onclick = function () {
     if (t.phase === 'ready') { go(); } else { askRestart(t, go); }
   } catch (e) { sdiag('Start error: ' + ((e && e.message) ? e.message : String(e))); winFail('Start', e); }
 };
+// Stop button: only while running or paused. Shift+click stops at once; otherwise askStop() asks first.
 sbStop.onclick = function (e) {
   var t = stepT;
   if (!t || (t.phase !== 'running' && t.phase !== 'paused')) { return; }
   if (e && e.shiftKey) { stopTimer(t); tick(); stepClockRefresh(); } else { askStop(t); }
 };
+// Dismiss button: silences the sound that is playing (and closes the big alert); the timer carries on waiting.
 sbDismiss.onclick = function () {
   var t = stepT;
   if (!t) { return; }
   dismissSound(t);
   tick(); stepClockRefresh();
 };
+// Mute button: mutes or unmutes the repeating sound of the Check that is waiting (muteGate).
 sbMute.onclick = function () { var t = stepT; if (!t || !t.gate) { return; } muteGate(t); tick(); stepClockRefresh(); };
+// Reset button: after a warning, stops the timer and clears its steps, label and progress (the Ring Sound is kept), then shows a fresh blank table in the window.
 sbReset.onclick = function () {
   var t = stepT;
   if (!t) { return; }
@@ -1040,6 +1216,7 @@ sbReset.onclick = function () {
       stepRender(); save(); tick(); stepClockRefresh();
     } }]);
 };
+// Importing recipe files. 'Import recipes...' in the toolbar loads each chosen file into the next empty timer row (isEmptyTimer). 'Import recipe...' in the steps window loads one file into THIS timer: if the timer already has steps it asks whether to replace them or add the recipe at the end. Reading and checking the file is done by readTextFile() and parseRecipeText(); problems are shown by importInfo().
 var sbImport = document.getElementById('sbImport'), sbFile = document.getElementById('sbFile');
 document.getElementById('importAll').onclick = function () { document.getElementById('importFiles').click(); };
 document.getElementById('importFiles').onchange = function () {
@@ -1072,9 +1249,13 @@ sbFile.onchange = function () {
       [{ t: 'Cancel' }, { t: 'Replace the ' + n + (n === 1 ? ' step' : ' steps'), c: 'n', f: function () { stepReplace(rec); } }, { t: 'Add to the end', c: 'y', f: function () { stepAddEnd(rec); } }]);
   }, function () { sbFile.value = ''; importInfo('Import recipe', 'The file could not be read.'); });
 };
+// Closing the steps window: a click on the dark area outside the window, the red X, or the Escape key (when no ingredients or source window is open on top of it).
 sbBox.onclick = function (e) { if (e.target === sbBox) { closeSteps('a click outside the window'); } };
 document.getElementById('sbClose').onclick = function () { closeSteps('the red X'); };
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !sbBox.hidden && ingBox.hidden && srcBox.hidden) { closeSteps('the Escape key'); } });
+// start(t): starts timer t after checking its settings. Each failed check writes a reason into the row's message (msg) and returns false: Ring Timing chosen; a sound chosen (an online sound or tone also needs its address, and loadWeb() begins loading it); Ring Repeat chosen; then, by Ring Timing:
+//   'Step table': parseSteps() turns the steps into the schedule. 'At the end only': one alarm after the Total Time. Otherwise ('Equal interval'): an alarm every Interval Time until the Total Time (or forever with 'No limit'), with limits on the interval and on the number of alarms.
+// On success it sets up the run: wakes the audio, stops any old ring, stores the schedule (t.sched), the run key and shape (fingerprints of the steps, used by the steps window), the final time, t.start = now, resets the counters (n, rung, missed, pauses, gate, skipped), sets nextDue to the first item's time, sets phase 'running', keeps the screen awake and opens the floating window if that option is ticked.
 function start(t) {
   var iv, ims, totu = t.q('.totu').value, cnt = 0, tv, sch = null;
   askNote();
@@ -1127,10 +1308,13 @@ function start(t) {
   if (document.getElementById('chkAutoPop').checked && !pip) { openPop(true); }
   return true;
 }
+// stopTimer(t): silences timer t; a running or paused timer becomes 'stopped' (no next alarm, no waiting Check).
 function stopTimer(t) {
   stopRing(t);
   if (t.phase === 'running' || t.phase === 'paused') { t.phase = 'stopped'; t.nextDue = 0; t.pausedAt = 0; t.gate = null; t.gateMute = false; }
 }
+// ----- Confirmation message box (cfBox) -----
+// cfAsk(title, msg, choices): shows the box with a title, a message and one button per choice { t: text, c: style class, f: what to do }. The FIRST choice is the safe one and gets the focus. Clicking a button closes the box and then runs its f. Escape or a click outside also closes it (doing nothing).
 /* Warning pop-up: asks before a running or paused timer is stopped or restarted. Each choice is { t: button text, c: style class, f: what to do }. The FIRST button is the safe one and has the focus. Escape or a click outside closes the pop-up and changes nothing. It does not freeze the page, so the timers keep running while it is open. */
 var cfBox = document.getElementById('cfBox'), cfTitle = document.getElementById('cfTitle'), cfMsg = document.getElementById('cfMsg'), cfBtns = document.getElementById('cfBtns');
 function cfClose() { cfBox.hidden = true; }
@@ -1149,6 +1333,8 @@ function cfAsk(title, msg, choices) {
 }
 cfBox.onclick = function (e) { if (e.target === cfBox) { cfClose(); } };
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !cfBox.hidden) { cfClose(); } });
+// ----- Error reporting -----
+// Any error the page does not catch itself is shown once in the message box (up to three different ones), so a button that does nothing says why.
 /* Any other error the page hits is shown once in the message box (up to three different ones), so a button that does nothing says why. */
 var errSeen = {}, errCount = 0;
 window.addEventListener('error', function (ev) {
@@ -1157,8 +1343,10 @@ window.addEventListener('error', function (ev) {
   errSeen[m] = true; errCount++;
   try { cfAsk('The page hit an error', m + (ev && ev.lineno ? '\n(page line ' + ev.lineno + ')' : ''), [{ t: 'OK', c: 'y' }]); } catch (e2) {}
 });
+// cfResume(t) and cfPause(t) return functions for the 'Resume' and 'Pause instead' buttons of the stop/restart warnings.
 function cfResume(t) { return function () { if (t.phase === 'paused' && !t.gate) { pauseResume(t); tick(); } }; }
 function cfPause(t) { return function () { if (t.phase === 'running') { pauseResume(t); tick(); } }; }
+// askStop(t): Stop with a warning. A timer that is not running or paused stops at once. A waiting Check, a running timer and a paused timer each get a warning that stopping loses your place, with a safer alternative (Keep waiting, Resume, Pause instead).
 function askStop(t) {
   var p = (t.phase === 'paused');
   if (t.gate) { cfAsk('Stop the timer?', label(t) + ' is waiting for you to tick "' + t.gate.act + '". Stopping ends it and you would lose your place.', [{ t: 'Keep waiting' }, { t: 'Stop timer', c: 'n', f: function () { stopTimer(t); tick(); } }]); return; }
@@ -1168,6 +1356,7 @@ function askStop(t) {
     p ? [{ t: 'Resume', c: 'y', f: cfResume(t) }, { t: 'Keep paused' }, { t: 'Stop timer', c: 'n', f: function () { stopTimer(t); tick(); } }]
       : [{ t: 'Keep running' }, { t: 'Pause instead', c: 'y', f: cfPause(t) }, { t: 'Stop timer', c: 'n', f: function () { stopTimer(t); tick(); } }]);
 }
+// askRestart(t, goFn): Restart with a warning, like askStop. goFn is what 'Restart from the start' does (default: start(t) then save). A timer that is not running or paused restarts at once.
 function askRestart(t, goFn) {
   var p = (t.phase === 'paused'), go = goFn || function () { start(t); save(); };
   if (t.gate) { cfAsk('Restart the timer?', label(t) + ' is waiting for you to tick "' + t.gate.act + '". Restart begins again from the start.', [{ t: 'Keep waiting' }, { t: 'Restart from the start', c: 'n', f: go }]); return; }
@@ -1177,6 +1366,7 @@ function askRestart(t, goFn) {
     p ? [{ t: 'Resume', c: 'y', f: cfResume(t) }, { t: 'Keep paused' }, { t: 'Restart from the start', c: 'n', f: go }]
       : [{ t: 'Keep running' }, { t: 'Restart from the start', c: 'n', f: go }]);
 }
+// askStopAll(): 'Stop all' with a warning that says how many timers are running and paused; with none running it simply resets them to stopped.
 function askStopAll() {
   var run = 0, pau = 0;
   timers.forEach(function (t) { if (t.phase === 'running') { run++; } else if (t.phase === 'paused') { pau++; } });
@@ -1184,7 +1374,9 @@ function askStopAll() {
   cfAsk('Stop all timers?', 'Timers running: ' + run + '. Timers paused: ' + pau + '. Stopping ends them, and each one would have to be restarted from the start.',
     [{ t: 'Keep going' }, { t: 'Stop all', c: 'n', f: function () { timers.forEach(stopTimer); tick(); } }]);
 }
+// ----- Pause and reset -----
 /* Pause / Resume: while paused the clock stands still; on Resume every remaining alarm moves later by the time spent paused. */
+// pauseResume(t): one button for both. A waiting Check is ticked instead (its clock is already held). Running -> paused: silence, record the pause time. Paused -> running: record how long the pause lasted in t.pauses, and move the start and next-due time later by that length, so every remaining alarm moves later by the same amount.
 function pauseResume(t) {
   var d;
   if (t.gate) { tickGate(t); return; }
@@ -1195,6 +1387,7 @@ function pauseResume(t) {
     t.phase = 'running'; t.pausedAt = 0;
   }
 }
+// resetTimer(t, withSound): puts timer t back to a blank 'ready' state: stops it and clears the label, action, steps, recipe, interval and total times; sets Ring Timing to 'At the end only' and Ring Repeat to 'Until silenced'. With withSound it also clears the chosen sound and audio file. Then redraws the row and saves.
 function resetTimer(t, withSound) {
   stopRing(t);
   t.phase = 'ready'; t.pausedAt = 0; t.gate = null; t.gateMute = false;
@@ -1216,6 +1409,7 @@ function resetTimer(t, withSound) {
   save();
 }
 /* ---------- recipes: hold-and-tick steps, reminders and import ---------- */
+// remindNow(t, e): a Reminder step is due: remember its text, play the sound once and show 'Reminder: ...' in the row. It never holds the clock.
 /* A Check row holds the clock like an automatic pause until you tick it; then every later step moves later by the wait. A Reminder row sounds at its time and never holds anything up. */
 function remindNow(t, e) {
   t.action = e.act;
@@ -1224,6 +1418,7 @@ function remindNow(t, e) {
 }
 /* How long a waiting Check stays silent before its first sound, and the gap between its repeats (milliseconds). */
 var GATE_WAIT_MS = 60000;
+// gateStart(t, e): a Check step e is reached. The clock is held like an automatic pause: the timer's phase becomes 'paused' with t.gate = e and t.pausedAt = the moment the step was due. The first sound is NOT started now; t.gateNext is set GATE_WAIT_MS ahead and tick() starts the sound when that time passes (and repeats it each GATE_WAIT_MS). The big-alert flag and the browser notification still come at once.
 function gateStart(t, e) {
   var now = Date.now();
   t.gate = e; t.gateMute = false; t.phase = 'paused'; t.pausedAt = t.nextDue;
@@ -1238,6 +1433,7 @@ function gateStart(t, e) {
 function dismissSound(t) { stopRing(t); }
 /* Mute: stop a waiting Check from repeating its sound, and silence what is playing. Press it again (Unmute) to bring the sound back (the next repeat is a minute later). Ticking, Stop, Restart and Reset clear it, so the next Check sounds as usual. */
 function muteGate(t) { if (!t.gate) { return; } t.gateMute = !t.gateMute; if (t.gateMute) { stopRing(t); } else { t.gateNext = Date.now() + GATE_WAIT_MS; } }
+// tickGate(t): you ticked the waiting Check. Silences the sound, records how long the wait lasted in t.pauses, moves the start later by that wait (so every later step moves later by it), clears the gate and moves on to the next schedule item, or finishes the timer if that was the last.
 function tickGate(t) {
   var d;
   if (!t.gate || t.phase !== 'paused') { return; }
@@ -1251,6 +1447,7 @@ function tickGate(t) {
   else { t.nextDue = t.start + t.sched[t.n].ms; }
 }
 /* Skip a Timed step: the clock jumps to the end of the current Timed step, the step (and any reminders inside it) is dropped, and every later step moves earlier by the time that was left. */
+// skipTarget(t): what 'Skip step' would skip: the next Timed entry in the schedule, when the timer is running or paused with no Check waiting and that step still has time left. Returns { e: the entry, p: its position, rem: ms left on it, ref: the reference time } or null.
 function skipTarget(t) {
   var p, e = null, ref, rem;
   if (!t.sched || t.gate || (t.phase !== 'running' && t.phase !== 'paused')) { return null; }
@@ -1261,6 +1458,7 @@ function skipTarget(t) {
   if (rem <= 0) { return null; }
   return { e: e, p: p, rem: rem, ref: ref };
 }
+// skipStep(t): skips the current Timed step: silences, marks it and any reminders inside it as skipped, pulls the clock forward by the time that was left (recorded as a negative pause so the later steps move earlier), and moves on to the next item (or finishes).
 function skipStep(t) {
   var s = skipTarget(t), i;
   if (!s) { return false; }
@@ -1274,15 +1472,25 @@ function skipStep(t) {
   else { t.nextDue = t.start + t.sched[t.n].ms; }
   return true;
 }
+// askSkip(t): confirmation for skipping the current Timed step, saying about how much time is left on it.
 function askSkip(t) {
   var s = skipTarget(t);
   if (!s) { return; }
   cfAsk('Skip this step?', 'Skip "' + (s.e.act || 'this step') + '"? About ' + fmt(s.rem) + ' is left on it. The step is dropped and every later step moves ' + fmt(s.rem) + ' earlier. This cannot be undone: you would have to restart the timer.',
     [{ t: 'Keep the step', c: 'y' }, { t: 'Skip step', c: 'n', f: function () { if (skipStep(t)) { tick(); stepClockRefresh(); } } }]);
 }
+// RECIPE FILE FORMAT (what recipeToSteps() reads). A recipe file is JSON text, saved with the ending .json (or .txt):
+//   { "format": "cooking-timer-recipe", "version": 1, "title": "...",
+//     "source": { "author", "publication", "title", "published", "url", "note", "file" },
+//     "ingredients": [ { "amount": "1/2", "unit": "cup", "alt": "120 g", "item": "sour cream", "prep": "chilled", "note": "...", "group": "Dough" }, ... ],
+//     "steps": [ { "type": "check" | "timer", "text": "what to do", "minutes": 5 (timers only), "detail": "tip shown with the step", "during": [ { "text": "stir", "every_minutes": 2 } or { "text": "flip", "at_minutes": 3 } ] } ],
+//     "notes": [ ... ] }
+//   A 'check' step holds the clock until you tick it. A 'timer' step runs for 'minutes'. 'during' reminders sound inside a timer step and never hold the clock.
 /* ---------- ingredients and source of a recipe ---------- */
 /* t.recipe = { title, ingredients: [{ amount, unit, alt, item, prep, note, group, done }], sources: [{ title, author, publication, published, url, note, file }] }. It is saved with the timer, so the ticks survive a reload and a Restart. Reset or importing a new recipe replaces it. */
+// rs(x, max): cleans a value into short text: empty for null/undefined, runs of white space become one space, trimmed, cut to max characters (default 300).
 function rs(x, max) { return String(x === undefined || x === null ? '' : x).replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '').slice(0, max || 300); }
+// rcpIngredient(x, i): checks one ingredient and returns it in full form { amount, unit, alt, item, prep, note, group, done }, or an error STRING. A plain text ingredient becomes { item: text }. An ingredient record must have an item.
 function rcpIngredient(x, i) {
   var o;
   if (typeof x === 'string') { o = rs(x, 300); return o ? { amount: '', unit: '', alt: '', item: o, prep: '', note: '', group: '', done: false } : 'Ingredient ' + (i + 1) + ' is empty.'; }
@@ -1290,6 +1498,7 @@ function rcpIngredient(x, i) {
   if (!rs(x.item)) { return 'Ingredient ' + (i + 1) + ' needs an "item" (for example "onion").'; }
   return { amount: rs(x.amount, 40), unit: rs(x.unit, 40), alt: rs(x.alt, 60), item: rs(x.item, 200), prep: rs(x.prep, 200), note: rs(x.note, 300), group: rs(x.group, 80), done: x.done === true };
 }
+// rcpSource(s): cleans one source record (title, author, publication, published, url, note, file) or returns null if it has none of them. A plain text source counts as the publication.
 function rcpSource(s) {
   var o;
   if (typeof s === 'string') { s = { publication: s }; }
@@ -1297,6 +1506,7 @@ function rcpSource(s) {
   o = { title: rs(s.title, 200), author: rs(s.author, 120), publication: rs(s.publication || s.site, 200), published: rs(s.published || s.date, 120), url: rs(s.url, 500), note: rs(s.note, 600), file: rs(s.file, 300) };
   return (o.title || o.author || o.publication || o.published || o.url || o.note || o.file) ? o : null;
 }
+// rcpFromObj(obj, title): builds t.recipe = { title, ingredients, sources } from a recipe file. Returns an error STRING if the ingredient list is malformed, or null if the file has neither ingredients nor a source.
 function rcpFromObj(obj, title) {
   var ing = [], srcs = [], i, r, s;
   if (obj.ingredients !== undefined && obj.ingredients !== null) {
@@ -1307,6 +1517,7 @@ function rcpFromObj(obj, title) {
   if (!ing.length && !srcs.length) { return null; }
   return { title: title || '', ingredients: ing, sources: srcs };
 }
+// rcpSanitize(x): the same cleaning for a recipe read back from saved settings (invalid entries are dropped rather than reported).
 function rcpSanitize(x) {
   var ing = [], srcs = [], i, r, s;
   if (!x || typeof x !== 'object') { return null; }
@@ -1314,6 +1525,7 @@ function rcpSanitize(x) {
   if (Array.isArray(x.sources)) { for (i = 0; i < x.sources.length && i < 20; i++) { s = rcpSource(x.sources[i]); if (s) { srcs.push(s); } } }
   return (ing.length || srcs.length) ? { title: rs(x.title, 200), ingredients: ing, sources: srcs } : null;
 }
+// rcpMerge(t, add): adds a second recipe's ingredients and sources to the one already on timer t (used by 'Add to the end'). Ingredients without a group are filed under their recipe's title so the two lists stay apart.
 function rcpMerge(t, add) {
   var old = t.recipe;
   if (!add) { return; }
@@ -1322,20 +1534,24 @@ function rcpMerge(t, add) {
   add.ingredients.forEach(function (it) { if (!it.group && add.title) { it.group = add.title; } });
   old.ingredients = old.ingredients.concat(add.ingredients); old.sources = old.sources.concat(add.sources);
 }
+// ingText(it): one ingredient as a line of text: amount, unit, (alternative amount), item, then ', preparation'.
 function ingText(it) {
   var h = [it.amount, it.unit].filter(Boolean).join(' ');
   if (it.alt) { h += (h ? ' ' : '') + '(' + it.alt + ')'; }
   return (h ? h + ' ' : '') + it.item + (it.prep ? ', ' + it.prep : '');
 }
+// stepInfoButtons(t): updates the Ingredients button (shows 'Ingredients (prepared/total)', disabled with no list) and the Source button (disabled with no source).
 function stepInfoButtons(t) {
   var r = t.recipe, n = r ? r.ingredients.length : 0, d = 0, i;
   for (i = 0; i < n; i++) { if (r.ingredients[i].done) { d++; } }
   sbIng.disabled = !n; sbIng.textContent = n ? 'Ingredients (' + d + '/' + n + ')' : 'Ingredients';
   sbSrc.disabled = !(r && r.sources.length);
 }
+// Handles on the Ingredients window (ingBox) and the Source window (srcBox) and their parts.
 var sbIng = document.getElementById('sbIng'), sbSrc = document.getElementById('sbSrc');
 var ingBox = document.getElementById('ingBox'), ingList = document.getElementById('ingList'), ingCount = document.getElementById('ingCount'), ingTitle = document.getElementById('ingTitle');
 var srcBox = document.getElementById('srcBox'), srcBody = document.getElementById('srcBody'), srcTitle = document.getElementById('srcTitle');
+// ingCountRefresh(): rewrites the 'n of m prepared' count in the Ingredients window.
 function ingCountRefresh() {
   var r = stepT && stepT.recipe, d = 0, i;
   if (!r) { return; }
@@ -1351,6 +1567,7 @@ function ingCrossCheck(r) {
   tx.textContent = 'Cross-check with the steps: ' + n + ' of ' + r.ingredients.length + ' ingredients appear as a red amount in a step.' + (miss.length ? ' Not found in any step: ' + miss.join('; ') + '.' : ' Every ingredient is in a step.');
   ingList.appendChild(tx);
 }
+// ingBuild(): draws the ingredient list in the Ingredients window: a group heading whenever the group changes, then one row per ingredient with a tick box ('prepared'), its text and its note, then the cross-check line. Ticking a box records it in the ingredient (it.done), updates the counts and saves, so the ticks survive a reload.
 function ingBuild() {
   var r = stepT && stepT.recipe, last = '', i, it, row, cb, tx, nt, hd;
   if (!r) { return; }
@@ -1369,12 +1586,14 @@ function ingBuild() {
   ingCrossCheck(r);
   ingCountRefresh();
 }
+// openIng(): opens the Ingredients window for the timer whose steps window is open (only when it has a recipe with ingredients).
 function openIng() {
   var t = stepT;
   if (!t || !t.recipe || !t.recipe.ingredients.length) { return; }
   ingTitle.textContent = 'Ingredients for ' + label(t);
   ingBuild(); ingBox.hidden = false;
 }
+// ingSetAll(v): 'Tick all' / 'Clear all': sets every ingredient's prepared flag to v, redraws, saves.
 function ingSetAll(v) {
   var r = stepT && stepT.recipe;
   if (!r) { return; }
@@ -1382,12 +1601,14 @@ function ingSetAll(v) {
   ingBuild(); save(); stepClockRefresh();
 }
 function closeIng() { ingBox.hidden = true; }
+// srcLine(box, name, val): adds one 'Name: value' line to the Source window, if there is a value.
 function srcLine(box, name, val) {
   var p, b;
   if (!val) { return; }
   p = document.createElement('div'); p.className = 'sl'; b = document.createElement('b'); b.textContent = name + ': ';
   p.appendChild(b); p.appendChild(document.createTextNode(val)); box.appendChild(p);
 }
+// copyText(text, btn): copies text to the clipboard (the modern way, with a fallback using a hidden text area) and flashes 'Copied' on the button.
 function copyText(text, btn) {
   var ok = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1500); };
   var fb = function () {
@@ -1398,6 +1619,7 @@ function copyText(text, btn) {
   };
   if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(ok, fb); } else { fb(); }
 }
+// srcUrl(box, url): adds the web address line. Only http and https addresses become links (opening in a new tab); anything else is shown as plain text. A Copy button copies the address.
 function srcUrl(box, url) {
   var p = document.createElement('div'), b = document.createElement('b'), a, cp;
   p.className = 'sl'; b.textContent = 'Web address: '; p.appendChild(b);
@@ -1407,6 +1629,7 @@ function srcUrl(box, url) {
   cp.onclick = function () { copyText(url, cp); };
   p.appendChild(cp); box.appendChild(p);
 }
+// openSrc(): fills the Source window from t.recipe.sources (title, author, where it appears, published, web address, note, file it was saved from) and shows it.
 function openSrc() {
   var t = stepT, r = t && t.recipe;
   if (!r || !r.sources.length) { return; }
@@ -1424,6 +1647,7 @@ function openSrc() {
   srcBox.hidden = false;
 }
 function closeSrc() { srcBox.hidden = true; }
+// Buttons of the Ingredients and Source windows: open, close, Tick all / Clear all, a click outside closes, Escape closes whichever is open.
 sbIng.onclick = openIng; sbSrc.onclick = openSrc;
 document.getElementById('ingClose').onclick = closeIng; document.getElementById('ingDone').onclick = closeIng;
 document.getElementById('ingAll').onclick = function () { ingSetAll(true); }; document.getElementById('ingNone').onclick = function () { ingSetAll(false); };
@@ -1431,7 +1655,11 @@ document.getElementById('srcClose').onclick = closeSrc; document.getElementById(
 ingBox.onclick = function (e) { if (e.target === ingBox) { closeIng(); } };
 srcBox.onclick = function (e) { if (e.target === srcBox) { closeSrc(); } };
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { if (!ingBox.hidden) { closeIng(); } if (!srcBox.hidden) { closeSrc(); } } });
+// rnum(x): a number rounded to three decimals, as text (for times in minutes).
 function rnum(x) { return String(Math.round(x * 1000) / 1000); }
+// recipeToSteps(obj): converts a parsed recipe file into { title, w: step list, rcp: ingredients and sources } or an error STRING.
+//   All times are counted from the start, in minutes. A running total T is kept: a 'check' step sits at the current T and does not add time; a 'timer' step adds its minutes to T and sits at the new T. 'during' reminders become 'rem' rows inside the timer (every_minutes repeats, at_minutes once), up to 300 of them.
+//   Finally the rows are sorted by time (keeping file order for equal times). Each problem found gives a plain-language message that names the step.
 function recipeToSteps(obj) {
   var rows = [], T = 0, T0, i, j, s, m, d, text, ev, x, at, ee, n = 0, title;
   if (!obj || typeof obj !== 'object' || !Array.isArray(obj.steps) || !obj.steps.length) { return 'This file has no "steps" list. Is it a recipe file for this timer?'; }
@@ -1464,11 +1692,13 @@ function recipeToSteps(obj) {
   rows = rows.map(function (r, idx) { return { r: r, idx: idx, t: Number(r.v) }; }).sort(function (p, q) { return (p.t - q.t) || (p.idx - q.idx); }).map(function (p) { return p.r; });
   var rc = rcpFromObj(obj, title); if (typeof rc === 'string') { return rc; } return { title: title, w: { unit: 'minutes', basis: 'start', rows: rows }, rcp: rc };
 }
+// parseRecipeText(txt): reads recipe file text: JSON.parse, then recipeToSteps(). Returns the recipe or an error STRING.
 function parseRecipeText(txt) {
   var o;
   try { o = JSON.parse(txt); } catch (e) { return 'The file is not valid JSON (' + e.message + ').'; }
   return recipeToSteps(o);
 }
+// readTextFile(f): reads a chosen file as text (f.text() where the browser has it, otherwise a FileReader). Returns a Promise.
 function readTextFile(f) {
   return new Promise(function (res, rej) {
     var fr;
@@ -1476,13 +1706,16 @@ function readTextFile(f) {
     fr = new FileReader(); fr.onload = function () { res(String(fr.result)); }; fr.onerror = function () { rej(fr.error); }; fr.readAsText(f);
   });
 }
+// isEmptyTimer(t): true for a timer row that has never been used (ready, no steps, no label, no interval or total), which is where an imported recipe goes.
 function isEmptyTimer(t) { return t.phase === 'ready' && !t.steps && t.q('.lab').value.replace(/\s+/g, '') === '' && t.q('.ev').value === '' && t.q('.tot').value === ''; }
+// applyRecipe(t, rec): loads a recipe into timer t: its steps, ingredients and sources, its title as the label, Ring Timing set to 'Step table', then redraws the row and saves.
 function applyRecipe(t, rec) {
   t.steps = rec.w; t.recipe = rec.rcp || null;
   if (rec.title) { t.q('.lab').value = rec.title; }
   t.q('.mode').value = 'Step table';
   applyMode(t); updateStepSummary(t); syncStepTotal(t); save();
 }
+// stepReplace(rec): inside the open steps window, replaces the steps (and ingredients and title) with the recipe's.
 function stepReplace(rec) {
   if (!stepT || !stepW) { return; }
   stepW.unit = 'minutes'; stepW.basis = 'start'; stepW.rows = rec.w.rows;
@@ -1491,6 +1724,7 @@ function stepReplace(rec) {
   stepT.recipe = rec.rcp || null;
   stepRender();
 }
+// stepAddEnd(rec): inside the open steps window, adds the recipe after the steps already there: the existing steps are converted to times counted from the start (the file's times are moved later by the last existing time), and the ingredients are merged with rcpMerge().
 function stepAddEnd(rec) {
   var abs, i, r, last = 0, nr = [];
   if (!stepT || !stepW) { return; }
@@ -1509,7 +1743,10 @@ function stepAddEnd(rec) {
   rcpMerge(stepT, rec.rcp);
   stepRender();
 }
+// importInfo(title, text): shows a message box with an OK button.
 function importInfo(title, text) { cfAsk(title, text, [{ t: 'OK', c: 'y' }]); }
+// ----- Running a timer -----
+// serve(t, now): called every tick for a running timer. While the next item is due: a 'check' item holds the clock (gateStart) and stops; a 'rem' (reminder) item sounds once; a timed item rings. An item more than 'grace' late (half the interval, at most two minutes, for example after the computer slept) counts as missed instead of ringing. Then it moves to the next item, or finishes the timer after the last.
 function serve(t, now) {
   var grace = Math.min(t.intervalMs / 2, 120000), e;
   while (t.phase === 'running' && t.nextDue && now >= t.nextDue) {
@@ -1522,19 +1759,26 @@ function serve(t, now) {
     else { t.nextDue = t.sched ? t.start + t.sched[t.n].ms : t.start + (t.n + 1) * t.intervalMs; }
   }
 }
+// fmt(ms): a duration as h:mm:ss (rounded up to the second, never negative).
 function fmt(ms) {
   var s = Math.max(0, Math.ceil(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
   return h + ':' + (m < 10 ? '0' : '') + m + ':' + (x < 10 ? '0' : '') + x;
 }
+// NAMES = the words shown in the Status column for each phase.
 var NAMES = { ready: 'Ready', running: 'Running', finished: 'Finished', stopped: 'Stopped', paused: 'Paused' };
+// endMsOf(t): how long the timer runs in total, in ms: the last schedule time, or the number of alarms times the interval.
 function endMsOf(t) { return t.sched ? t.endMs : t.count * t.intervalMs; }
+// nextAct(t): a new line 'Next: <step text>' for the item coming up (empty when none).
 function nextAct(t) { var s = t.sched ? t.sched[t.n] : null; return (s && s.act) ? '\nNext: ' + s.act : ''; }
+// nowAct(t): a new line 'Now: <step text>' for the step now in progress (empty when none).
 function nowAct(t) { return t.cur ? '\nNow: ' + t.cur : ''; }
+// endText(t): the clock time the timer will finish (start plus total time, plus any pause in progress), with the weekday when it is not today.
 function endText(t) {
   var d = new Date(t.start + endMsOf(t) + ((t.phase === 'paused' && t.pausedAt) ? Date.now() - t.pausedAt : 0)), s = d.toLocaleTimeString();
   if (d.toDateString() !== new Date().toDateString()) { s = d.toLocaleDateString(undefined, { weekday: 'short' }) + ' ' + s; }
   return s;
 }
+// paintRow(t): sets the row colour: light red while the timer is ringing, otherwise white or light blue alternating by row number. Does nothing if the colour has not changed.
 function paintRow(t) {
   var bg = t.ring ? '#fdecea' : ((t.i % 2) ? '#C4DFFA' : '#ffffff'), k, cells;
   if (t.bg === bg) { return; }
@@ -1542,6 +1786,7 @@ function paintRow(t) {
   cells = t.tr.children;
   for (k = 0; k < cells.length; k++) { cells[k].style.backgroundColor = bg; }
 }
+// draw(t, now): updates one timer's row on screen every tick: the Status word (Ready / Running / Waiting / Ringing / Paused / Finished / Stopped, with a colour class), the Pause/Resume and Tick buttons, the ring highlight, 'Finishes at', the progress bar and percentage, 'Time left', and 'Next alarm in' (or 'Waiting for you' with the Check's text). A paused timer is measured at the moment it paused, so its clocks stand still.
 function draw(t, now) {
   var st = t.gate ? 'Waiting' : (t.ring ? 'Ringing' : NAMES[t.phase]), ref = (t.phase === 'paused' && t.pausedAt) ? t.pausedAt : now, pz = (t.phase === 'paused');
   var live = (t.phase === 'running' || t.phase === 'finished' || pz);
@@ -1563,7 +1808,10 @@ function draw(t, now) {
   }
   t.q('.nx').textContent = t.gate ? ('Waiting for you:\n' + t.gate.act) : ((t.phase === 'running' || pz) && t.nextDue) ? (pz ? fmt(t.nextDue - ref) + ' (paused)' : fmt(t.nextDue - now) + ' (' + new Date(t.nextDue).toLocaleTimeString() + ')') + nowAct(t) + nextAct(t) : '';
 }
+// ----- Floating window (Document Picture-in-Picture) -----
+// pip = the floating window (null when closed); pipRows = its row elements, one per timer; popPending = a window is being opened; pipFitN / pipNeedFit = bookkeeping for resizing it.
 var pip = null, pipRows = [], popPending = false, pipFitN = -1, pipNeedFit = false;
+// openPop(auto): opens the always-on-top floating window with the browser's Document Picture-in-Picture feature. It has its own small style sheet and one hidden row per timer (name, status line, Dismiss/Tick and Dismiss buttons). If it is already open it is just brought forward. 'auto' means it was opened by pressing Start, so no error message is shown if the browser cannot do it.
 function openPop(auto) {
   var dpp = window.documentPictureInPicture;
   if (popPending) { return; }
@@ -1610,6 +1858,7 @@ function openPop(auto) {
     if (!auto) { window.alert('The floating window could not be opened. Press the button again, or use the pop-up notification.'); }
   });
 }
+// fitPop(force): resizes the floating window to the number of timers in use: small when nothing runs, 56 pixels taller for each active timer. Some browsers only allow resizing after a click, so a failed resize is retried on the next click (pipNeedFit).
 /* Fit the floating window to the number of timers shown: small when idle, taller as timers start. */
 function fitPop(force) {
   var n = 0, H, dh, w = pip;
@@ -1623,7 +1872,9 @@ function fitPop(force) {
   try { w.resizeTo(w.outerWidth, w.outerHeight + dh); } catch (e) {}
   setTimeout(function () { if (pip === w && !w.closed && Math.abs(H - w.innerHeight) > 6) { pipNeedFit = true; } }, 700);
 }
+// A click anywhere on the page retries a pending floating-window resize.
 document.addEventListener('click', function () { if (pipNeedFit) { fitPop(true); } });
+// updatePop(now): called every tick. Shows a row for each timer that is running, paused or alarming, with its name and current step, its status line (waiting time, alarm text, or time to the next alarm) and its buttons; hides the others, shows 'No timers running.' when none, and refits the window.
 function updatePop(now) {
   var any = false, d;
   if (pip && pip.closed) { pip = null; pipRows = []; }
@@ -1643,6 +1894,8 @@ function updatePop(now) {
   if (d) { d.style.display = any ? 'none' : 'block'; }
   fitPop(false);
 }
+// ----- Big alert -----
+// showAlerts(): builds the full-screen 'Time is up' box from every timer whose t.ack flag is set: name, step text, alarm time and a button ('Tick - done' for a waiting Check, 'Silence and dismiss' while a sound plays, else 'Dismiss'; a waiting Check also gets a Dismiss button for the sound only). A signature of the contents (abSig) means the box is rebuilt only when something changed. The box is hidden when no timer needs attention.
 function showAlerts() {
   var box = document.getElementById('alertBox'), list = document.getElementById('abList');
   var act = timers.filter(function (t) { return t.ack; });
@@ -1666,6 +1919,10 @@ function showAlerts() {
   });
   box.hidden = (act.length === 0);
 }
+// ----- The clock tick -----
+// tick(): the heartbeat, called several times a second by the worker (and a 1-second timer) and after most button presses.
+//   For each timer: serve() (anything due?); when a Check has waited its first minute (or each further minute) and is not muted, start its sound (startRing) and set the next time; serviceRing() (play or repeat the alarm sound); draw() (update the row). An error in one timer is caught so the others still run.
+//   Then: reattach the steps window to its timer if it lost it and refresh it, rebuild the big alert if needed, update the floating window, and set the browser tab title (ringing timer, 'Time is up', or the number of timers running).
 function tick() {
   var now = Date.now(), ringing = null;
   timers.forEach(function (t) {
@@ -1683,8 +1940,10 @@ function tick() {
   var nRun = timers.filter(function (t) { return t.phase === 'running'; }).length;
   document.title = ringing ? ('Ringing: ' + label(ringing)) : (abSig ? 'Time is up' : (nRun > 0 ? ('\u23F1 ' + nRun + (nRun === 1 ? ' timer' : ' timers') + ' running - Recipe Timer') : 'Recipe Timer'));
 }
+// loadToneList(): gets the list of online tones (cached for the session in sessionStorage so the site is asked only once).
 function loadToneList() { var cached = null; try { cached = JSON.parse(window.sessionStorage.getItem('rt.tones') || 'null'); } catch (e) { cached = null; } if (cached && cached.length) { toneList = cached; toneLoaded = true; timers.forEach(function (t) { fillTones(t); }); return; } if (!window.fetch) { toneLoaded = true; timers.forEach(function (t) { fillTones(t); }); return; } window.fetch(TONE_API).then(function (r) { return r.ok ? r.json() : []; }).then(function (a) { toneList = (Array.isArray(a) ? a : []).filter(function (x) { return x.type === 'file' && /\.(mp3|m4a|aac|wav|ogg|aif|aiff)$/i.test(x.name); }).map(function (x) { return { name: x.name.replace(/\.[^.]+$/, ''), url: TONE_SITE + encodeURIComponent(x.name) }; }); if (toneList.length) { try { window.sessionStorage.setItem('rt.tones', JSON.stringify(toneList)); } catch (e2) {} } toneLoaded = true; timers.forEach(function (t) { fillTones(t); }); }).catch(function () { toneLoaded = true; timers.forEach(function (t) { fillTones(t); }); }); }
 /* ---------- saving settings and audio files ---------- */
+// save(): writes every timer's settings to localStorage under STORE as one JSON list: label, interval, total, Ring Timing, Ring Repeat, sound, cut-off seconds, action text, steps (stp), recipe with its ticks (rcp), online-sound address and cut-off, and the chosen album and track. Running state is NOT saved; a timer that was running comes back as Ready.
 function save() {
   var a = timers.map(function (t) {
     return { lab: t.q('.lab').value, ev: t.q('.ev').value, evu: t.q('.evu').value, tot: t.q('.tot').value,
@@ -1693,6 +1952,7 @@ function save() {
   });
   try { localStorage.setItem(STORE, JSON.stringify(a)); } catch (e) {}
 }
+// restore(): at start-up, reads the saved settings back into each timer row: cleans the steps and recipe (stepSanitize, rcpSanitize), converts timers saved in older formats, refills the boxes, re-selects the sound, album and track, then updates the step summary and the row's layout.
 function restore() {
   var a;
   try { a = JSON.parse(localStorage.getItem(STORE) || 'null'); } catch (e) { a = null; }
@@ -1710,6 +1970,7 @@ function restore() {
     applyMode(t);
   });
 }
+// applyMode(t): shows or hides the boxes in row t that belong to the chosen Ring Timing. 'Step table': hide Interval and Action, show the 'Edit steps' button and summary, and lock Total Time (it is worked out from the steps). 'At the end only': Interval and Action are locked. Otherwise ('Equal interval') the interval, total and action boxes are all in use.
 function applyMode(t) {
   var m = t.q('.mode').value, endOnly = (m === 'At the end only'), stp = (m === 'Step table');
   t.q('.ev').hidden = stp; t.q('.evu').hidden = stp; t.q('.act').hidden = stp;
@@ -1720,18 +1981,23 @@ function applyMode(t) {
   t.q('.tot').disabled = stp; t.q('.totu').disabled = stp;
   if (stp) { t.totAuto = true; syncStepTotal(t); } else if (t.totAuto) { t.totAuto = false; t.q('.tot').value = ''; t.q('.totu').value = ''; }
 }
+// showFile(t): shows the sound controls that match the chosen sound: the file chooser for 'My audio file', the web-address controls for 'Online sound', and the Tones group when a tone is chosen.
 function showFile(t) {
   var s = t.q('.snd').value, g, w = t.sndWanted || ''; if (s !== '') { if (TONES.indexOf(s) >= 0 || isTone(s)) { t.q('.grp').value = 'Tones'; t.q('.tone').value = s; } else { t.q('.grp').value = s; } } else if (w !== '' && (isTone(w) || TONES.indexOf(w) >= 0)) { t.q('.grp').value = 'Tones'; } g = t.q('.grp').value; t.q('.tonebox').hidden = (g !== 'Tones');
   t.q('.filebox').hidden = (s !== 'My audio file');
   t.q('.webbox').hidden = (s !== 'Online sound');
 }
+// ----- Online sounds -----
+// webList = the online sounds found (name and address); webLoaded = the list has been asked for. WEB_SITE is where the sound files are; WEB_API is the GitHub address that lists them.
 var webList = [], webLoaded = false;
 var WEB_SITE = 'https://lfksea.github.io/multi-timer/sounds/';
 var WEB_API = 'https://api.github.com/repos/LFKSEA/multi-timer/contents/sounds';
+// webUrlOf(t): the web address of timer t's online sound: for a tone, the tone's address; otherwise the one picked in the Online sound menu, or the address typed in the box when 'Other web address...' is chosen.
 function webUrlOf(t) {
   var s = isTone(t.q('.snd').value) ? toneUrlOf(t.q('.snd').value) : t.q('.web').value; if (isTone(t.q('.snd').value)) { return s; }
   return s !== '' ? s : t.q('.url').value.replace(/^\s+|\s+$/g, '');
 }
+// fillWeb(t): fills row t's online-sound menu from webList plus 'Other web address...', keeps the earlier choice if it is still there, shows the typed-address box only for 'Other', and shows a status text while the list loads.
 function fillWeb(t) {
   var sel = t.q('.web'), want = (t.webWanted === undefined || t.webWanted === null) ? sel.value : t.webWanted, i, o;
   sel.innerHTML = '';
@@ -1750,6 +2016,7 @@ function fillWeb(t) {
   t.q('.url').hidden = (sel.value !== '');
   if (!t.webBuf) { t.q('.wmsg').textContent = webLoaded ? (webList.length ? '' : 'No online sounds found yet. Paste a web address below.') : 'Looking for online sounds...'; }
 }
+// loadWebList(): gets the list of online sounds once per session (cached in sessionStorage): asks GitHub's contents API, keeps the audio files (mp3, m4a, aac, wav, ogg, aif), and refills every row's menu. A failure just leaves the menu empty.
 function loadWebList() {
   var cached = null;
   timers.forEach(fillWeb);
@@ -1767,6 +2034,7 @@ function loadWebList() {
     timers.forEach(fillWeb);
   }).catch(function () { webLoaded = true; timers.forEach(fillWeb); });
 }
+// loadWeb(t): downloads timer t's online sound or tone with fetch(), decodes it with Web Audio (decodeAudioData) and keeps it in t.webBuf for startSound(). It does nothing if that address is already loaded or loading. When it is ready and a preview was waiting, the preview plays.
 function loadWeb(t) {
   var u = webUrlOf(t), c = audio();
   if (u === '') { msg(t, 'Choose an online sound or paste a web address.'); return; }
@@ -1791,6 +2059,8 @@ function loadWeb(t) {
     msg(t, 'That sound could not be loaded. Check the web address.');
   });
 }
+// ----- Remembering audio files (IndexedDB) -----
+// openDb(cb): opens the browser database 'recipeTimerFiles' (one store, 'f', keyed by timer number) and then calls cb. If the database is unavailable the page still works; chosen files just are not remembered.
 function openDb(cb) {
   try {
     var rq = indexedDB.open('recipeTimerFiles', 1);
@@ -1799,6 +2069,7 @@ function openDb(cb) {
     rq.onerror = function () { cb(); };
   } catch (e) { cb(); }
 }
+// putFile(i, blob, name): stores timer i's chosen audio file (and its name) in the database. delFile(i) removes it.
 function putFile(i, blob, name) {
   if (!db) { return; }
   try { db.transaction('f', 'readwrite').objectStore('f').put({ blob: blob, name: name }, i); } catch (e) {}
@@ -1807,11 +2078,13 @@ function delFile(i) {
   if (!db) { return; }
   try { db.transaction('f', 'readwrite').objectStore('f').delete(i); } catch (e) {}
 }
+// clearFile(t): forgets timer t's chosen audio file and any album or track choice.
 function clearFile(t) {
   t.buffer = null;
   t.q('.fname').textContent = 'No file chosen';
   delFile(t.i); t.albWanted = ''; t.trkWanted = ''; fillAlbum(t); save();
 }
+// loadFiles(): at start-up, reads every stored audio file from the database and decodes it back into its timer (setFile with store = false).
 function loadFiles() {
   if (!db) { return; }
   try {
@@ -1824,6 +2097,7 @@ function loadFiles() {
     };
   } catch (e) {}
 }
+// setFile(t, blob, name, store): decodes an audio file into t.buffer for playing, shows its name and length, and (when store is true, a newly chosen file) saves it to the database, selects 'My audio file' and previews it. A file that cannot be decoded gives a message.
 function setFile(t, blob, name, store) {
   var c = audio(), fr;
   if (!c) { msg(t, 'This browser cannot play sound.'); return; }
@@ -1844,23 +2118,33 @@ function setFile(t, blob, name, store) {
   fr.readAsArrayBuffer(blob);
 }
 
+// ----- Music: starting folder > album > song -----
+// The page can use your own music as a ring sound. You choose a 'starting folder' once (for example Music); the page remembers it (a folder handle kept in the IndexedDB database, see putRoot/loadRoot), finds every album folder inside it (scanAlbums) and offers Album and Song menus in each row. Only browsers that support the File System Access API (window.showDirectoryPicker) can do this; others just hide the button.
 /* ---------- starting folder > album > song ---------- */
+// CAN_DIR = this browser can pick folders. ALB_AUDIO = the file endings counted as audio.
 var CAN_DIR = !!window.showDirectoryPicker;
 var ALB_AUDIO = /\.(mp3|m4a|aac|wav|ogg|aif|aiff|caf|flac)$/i;
+// rootHandle = the chosen starting folder. albums = the albums found ({ label, h: folder handle }). albumsReady / scanning = scan state. scanId lets an older scan stop when a newer one starts.
 var rootHandle = null, albums = [], albumsReady = false, scanning = false, scanId = 0;
 var mfName = document.getElementById('mfName'), mfPick = document.getElementById('mfPick'), mfRe = document.getElementById('mfRe');
 var mfNote = document.getElementById('mfNote');
+// natCmp(a, b): natural sort of names (so 'Track 2' comes before 'Track 10', ignoring case).
 function natCmp(a, b) { return String(a).localeCompare(String(b), undefined, { numeric: true, sensitivity: 'base' }); }
+// setNote(s): the small status text beside the starting-folder button.
 function setNote(s) { mfNote.textContent = s; }
+// updateMf(): shows the folder name (or 'No folder chosen') and shows the Reconnect button only when a folder is remembered but not readable yet.
 function updateMf() {
   mfName.textContent = rootHandle ? 'Folder: ' + rootHandle.name : 'No folder chosen';
   mfRe.hidden = !(rootHandle && !albumsReady && !scanning);
 }
+// refreshAll(): refills the Album and Song menus of every row.
 function refreshAll() { timers.forEach(fillAlbum); }
+// putRoot(h): remembers the chosen starting folder's handle in the database.
 function putRoot(h) {
   if (!db) { return; }
   try { db.transaction('f', 'readwrite').objectStore('f').put(h, 'musicRoot'); } catch (e) {}
 }
+// dirInfo(h): looks inside folder h (skipping names that start with a dot) and returns whether it holds audio files and its sub-folders.
 async function dirInfo(h) {
   var audio = false, subs = [], e;
   for await (e of h.values()) {
@@ -1869,6 +2153,7 @@ async function dirInfo(h) {
   }
   return { audio: audio, subs: subs };
 }
+// scanAlbums(): finds the albums: the starting folder itself if it holds songs, and every sub-folder and sub-sub-folder that does. Reports progress as it goes, stops if a newer scan has started, sorts the albums by name and refills the menus. A folder it cannot read gives a message that suggests Reconnect.
 async function scanAlbums() {
   var id = ++scanId, list = [], top, a, b, i, j;
   scanning = true; albumsReady = false; albums = [];
@@ -1896,6 +2181,7 @@ async function scanAlbums() {
   setNote(list.length + (list.length === 1 ? ' album' : ' albums') + ' found');
   updateMf(); refreshAll();
 }
+// fillAlbum(t): fills row t's Album menu from the albums found, keeps the saved choice (even before the folder is read again), then fills the Song menu.
 function fillAlbum(t) {
   var sel = t.q('.alb'), want = t.albWanted || '', i, o, found = false;
   sel.innerHTML = '';
@@ -1910,6 +2196,7 @@ function fillAlbum(t) {
   if (!found && want !== '') { o = document.createElement('option'); o.value = 'saved'; o.textContent = want; o.selected = true; sel.appendChild(o); }
   fillTrack(t);
 }
+// fillTrack(t): fills row t's Song menu with the audio files in the chosen album (natural sort order). A token (t.trkTok) makes an old, slower request give way to a newer one.
 async function fillTrack(t) {
   var sel = t.q('.trk'), ai = t.q('.alb').value, want = t.trkWanted || '', list = [], e, o, i, found = false, tok;
   t.trkTok = (t.trkTok || 0) + 1; tok = t.trkTok; t.tracks = [];
@@ -1933,10 +2220,12 @@ async function fillTrack(t) {
   }
   if (!found && want !== '') { o = document.createElement('option'); o.value = 'saved'; o.textContent = want.replace(ALB_AUDIO, ''); o.selected = true; sel.appendChild(o); }
 }
+// otherFile(t, f): the 'Other file...' choice: uses a single audio file f picked outside the folders (clears any album or song choice).
 function otherFile(t, f) {
   t.albWanted = ''; t.trkWanted = ''; fillAlbum(t);
   audio(); setFile(t, f, f.name, true);
 }
+// connectRoot(ask): checks (or, with ask true, requests) permission to read the remembered folder again; when granted it scans the albums, otherwise it asks you to press Reconnect (browsers forget this permission between visits).
 async function connectRoot(ask) {
   var p;
   try {
@@ -1945,6 +2234,7 @@ async function connectRoot(ask) {
   if (p === 'granted') { await scanAlbums(); } else { setNote('Press Reconnect so this page can read your starting folder again.'); }
   updateMf(); refreshAll();
 }
+// loadRoot(): at start-up, gets the remembered starting folder from the database and tries to read it again.
 function loadRoot() {
   if (!CAN_DIR || !db) { updateMf(); return; }
   try {
@@ -1953,6 +2243,7 @@ function loadRoot() {
     };
   } catch (e) { updateMf(); }
 }
+// Choose starting folder button: opens the browser's folder picker (read only, starting in your Music folder the first time), remembers the choice and scans it.
 mfPick.onclick = async function () {
   var h;
   var po = { mode: 'read' }; if (rootHandle) { po.startIn = rootHandle; } else { po.id = 'musicRoot'; po.startIn = 'music'; }
@@ -1963,12 +2254,17 @@ mfPick.onclick = async function () {
 mfRe.onclick = function () { connectRoot(true); };
 if (!CAN_DIR) { mfPick.hidden = true; setNote('To use your music as a ring sound, press How to Use and follow the steps under Picking a song from your music.'); }
 updateMf();
+// ----- Recipes folder -----
+// Works like the music folder: you choose the folder that holds your recipe files once, the page remembers it (handle in IndexedDB under 'recipeRoot'), lists the recipe files in a drop-down, and loads the one you pick into the next empty timer row. Read-only access.
 /* ---------- recipes folder ---------- */
 /* Choose your recipes folder once (for example OneDrive > RecipeJSONs). The page remembers it, lists the .json files in a drop-down, and loads the one you pick into the next empty timer row. The browser may ask again for permission to read the folder at the start of each session: press Reconnect. */
+// rfRoot = the chosen recipes folder. rfList = the recipe files found ({ name, h: file handle, label }). rfReady = the list is read; rfBusy = it is being read.
 var rfRoot = null, rfList = [], rfReady = false, rfBusy = false;
 var rfPick = document.getElementById('rfPick'), rfRe = document.getElementById('rfRe'), rfSel = document.getElementById('rfSel'), rfRefresh = document.getElementById('rfRefresh');
 var rfName = document.getElementById('rfName'), rfNote = document.getElementById('rfNote');
+// rfSetNote(s): the small status text beside the recipes folder controls.
 function rfSetNote(s) { rfNote.textContent = s; }
+// rfFill(): fills the recipe drop-down: a first line that says 'Reading recipes...', 'Recipe... (n found)' or that none were found, then one option per file.
 function rfFill() {
   var o, i;
   while (rfSel.firstChild) { rfSel.removeChild(rfSel.firstChild); }
@@ -1977,17 +2273,20 @@ function rfFill() {
   rfSel.appendChild(o);
   for (i = 0; i < rfList.length; i++) { o = document.createElement('option'); o.value = String(i); o.textContent = rfList[i].label; rfSel.appendChild(o); }
 }
+// rfUpdate(): shows the folder name, and shows or hides the Reconnect button, the drop-down and the Refresh list button to match what is possible now.
 function rfUpdate() {
   rfName.textContent = rfRoot ? 'Folder: ' + rfRoot.name : 'No folder chosen';
   rfRe.hidden = !(rfRoot && !rfReady && !rfBusy);
   rfSel.hidden = !(rfRoot && (rfReady || rfBusy));
   rfRefresh.hidden = !(rfRoot && rfReady);
 }
+// rfPutRoot(h): remembers the recipes folder's handle in the database.
 function rfPutRoot(h) {
   if (!db) { return; }
   try { db.transaction('f', 'readwrite').objectStore('f').put(h, 'recipeRoot'); } catch (e) {}
 }
 /* Lists the recipe files in the chosen folder: names ending .json or .txt (TextEdit often adds .txt), in the folder and one level down in its subfolders. The contents decide whether a file is a recipe. When nothing is found, the note says what the browser can see. */
+// rfAdd(out, e, pre): looks at one file e: only names ending .json or .txt count. It reads the file and parses the JSON to find the recipe title for the list label (' - title'), marks files that cannot be read as '(not a readable recipe file)', and adds it to out. pre is the sub-folder prefix.
 async function rfAdd(out, e, pre) {
   var txt, ob, ttl = '', bad = false, base;
   if (!/\.(json|txt)$/i.test(e.name)) { return; }
@@ -1995,6 +2294,7 @@ async function rfAdd(out, e, pre) {
   base = e.name.replace(/\.(json|txt)$/i, '').replace(/\.json$/i, '');
   out.push({ name: pre + e.name, h: e, label: pre + base + (bad ? '  (not a readable recipe file)' : (ttl ? ' - ' + ttl : '')) });
 }
+// rfScan(): lists the recipe files in the folder and in each sub-folder one level down (at most 20 sub-folders, ignoring names that start with a dot), sorted naturally. If it finds none it says what the browser can see in the folder, and points out rich-text (.rtf) files, which cannot be read.
 async function rfScan() {
   var out = [], seen = [], subs = [], e, i, rtf, msg;
   rfBusy = true; rfReady = false; rfList = []; rfFill(); rfUpdate(); rfSetNote('');
@@ -2018,12 +2318,14 @@ async function rfScan() {
   } catch (x) { rfReady = false; rfSetNote('The recipes folder could not be read. Press Reconnect, or choose the folder again.'); }
   rfBusy = false; rfFill(); rfUpdate();
 }
+// rfConnect(ask): checks (or requests) permission to read the remembered folder, then rescans; otherwise asks you to press Reconnect.
 async function rfConnect(ask) {
   var p;
   try { p = ask ? await rfRoot.requestPermission({ mode: 'read' }) : await rfRoot.queryPermission({ mode: 'read' }); } catch (e) { p = 'denied'; }
   if (p === 'granted') { await rfScan(); }
   else { rfReady = false; rfSetNote('Press Reconnect so this page can read your recipes folder again.'); rfFill(); rfUpdate(); }
 }
+// rfLoad(): at start-up, reads the remembered recipes folder back from the database and tries to open it.
 function rfLoad() {
   if (!CAN_DIR || !db) { rfUpdate(); return; }
   try {
@@ -2032,6 +2334,7 @@ function rfLoad() {
     };
   } catch (e) { rfUpdate(); }
 }
+// Choose recipes folder button: opens the folder picker (starting in Documents the first time), remembers the choice and scans it. Reconnect and Refresh list rescan.
 rfPick.onclick = async function () {
   var h, po = { mode: 'read' };
   if (rfRoot) { po.startIn = rfRoot; } else { po.id = 'recipeRoot'; po.startIn = 'documents'; }
@@ -2041,6 +2344,7 @@ rfPick.onclick = async function () {
 };
 rfRe.onclick = function () { rfConnect(true); };
 rfRefresh.onclick = function () { if (rfRoot) { rfConnect(true); } };
+// Recipe drop-down: loads the chosen recipe file into the first empty timer row (applyRecipe) and says which timer got it. Problems (unreadable file, not a valid recipe, no empty row) are shown in a message box.
 rfSel.onchange = async function () {
   var i = rfSel.value, it, txt, rec, free;
   rfSel.value = '';
@@ -2058,24 +2362,31 @@ rfSel.onchange = async function () {
 };
 if (!CAN_DIR) { rfPick.hidden = true; rfSetNote('This browser cannot browse a folder. Use Import recipes... instead.'); }
 rfUpdate();
+// ----- Save a recipe file -----
+// The 'Save recipe...' window: paste the text of a recipe (JSON), the page checks it as you type (svCheck), and 'Save to a file...' writes it through the browser's Save window (showSaveFilePicker). The Save window is the permission: the page can write only the one file you pick there. 'Download' is the fallback that saves to the Downloads folder.
 /* ---------- save a recipe file ---------- */
 /* Paste the text of a recipe file, check it, and save it with the system Save window. The Save window IS the permission: the page can write only the one file you pick there, and gets no write access to the folder (the recipes folder stays read-only). Download needs no permission at all: the browser puts the file in Downloads. The text is never sent anywhere. */
 var svBox = document.getElementById('svBox'), svText = document.getElementById('svText'), svName = document.getElementById('svName'), svStatus = document.getElementById('svStatus');
 var svOk = false, svGood = '', svNameEdited = false;
+// svSay(text, cls): the status line in the Save window: class 'ok' (green) or 'bad' (red) or plain.
 function svSay(text, cls) { svStatus.textContent = text; svStatus.className = 'svs' + (cls ? ' ' + cls : ''); }
+// svSlug(title): a file name from the recipe title: accents removed, lower case, runs of other characters become hyphens, '.json' added ('recipe.json' if empty).
 function svSlug(title) {
   var s = String(title || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60).replace(/-+$/g, '');
   return (s || 'recipe') + '.json';
 }
+// svFixName(n): makes a safe file name: removes characters not allowed in file names, trims, drops a trailing .json or .txt, limits to 80 characters, and adds '.json'.
 function svFixName(n) {
   var s = String(n || '').replace(/[\\\/:*?"<>|\u0000-\u001f]/g, ' ').replace(/\s+/g, ' ').replace(/^[\s.]+|[\s.]+$/g, '');
   s = s.replace(/(\.(json|txt))+$/i, '').replace(/[\s.]+$/g, '');
   return (s ? s.slice(0, 80) : 'recipe') + '.json';
 }
+// svRepair(txt): undoes the quoting that happens when lines are copied from a spreadsheet cell (each line wrapped in quotes with inner quotes doubled).
 /* Cells copied from a sheet can arrive with each line wrapped in quotes and inner quotes doubled; undo that. */
 function svRepair(txt) {
   return String(txt).split(/\r?\n/).map(function (l) { return (l.length > 1 && l.charAt(0) === '"' && l.charAt(l.length - 1) === '"') ? l.slice(1, -1).replace(/""/g, '"') : l; }).join('\n');
 }
+// svCheck(): validates the pasted text with parseRecipeText (trying the repaired text if needed). Shows the problem in red, or 'Valid recipe: n steps, n ingredients' in green, remembers the clean text (svGood) and suggests a file name from the title unless you typed one.
 function svCheck() {
   var txt = svText.value, rec, fixed;
   svOk = false; svGood = '';
@@ -2087,6 +2398,7 @@ function svCheck() {
   svSay('Valid recipe: ' + rec.w.rows.length + ' steps' + (rec.rcp ? ', ' + rec.rcp.ingredients.length + ' ingredients' : '') + '.', 'ok');
   if (!svNameEdited || svName.value.replace(/\s+/g, '') === '') { svName.value = svSlug(rec.title); }
 }
+// svWrite(): saves svGood to a file through showSaveFilePicker (starting in the recipes folder when one is chosen), then refreshes the recipe list. Cancelling the Save window, or a failure, is reported in the status line.
 function svWrite() {
   var name, opts, p;
   svCheck();
@@ -2107,6 +2419,7 @@ function svWrite() {
     svSay('The file could not be saved (' + ((e && e.message) || 'unknown error') + '). Use Download instead.', 'bad');
   });
 }
+// svDownload(): the fallback: makes a downloadable file from svGood and clicks a hidden link to it.
 function svDownload() {
   var name, blob, url, a;
   svCheck();
@@ -2119,6 +2432,7 @@ function svDownload() {
     svSay('Downloaded ' + name + ' to your Downloads folder. Move it into your recipes folder, then press Refresh list.', 'ok');
   } catch (e) { svSay('The download did not work (' + ((e && e.message) || 'error') + ').', 'bad'); }
 }
+// svOpenBox() and svCloseBox() show and hide the Save window; the buttons, text box, name box, a click outside and the Escape key are wired below.
 function svOpenBox() { svBox.hidden = false; svCheck(); svText.focus(); }
 function svCloseBox() { svBox.hidden = true; }
 document.getElementById('svOpen').onclick = svOpenBox;
@@ -2132,7 +2446,9 @@ svName.onchange = function () { if (svName.value.replace(/\s+/g, '') !== '') { s
 svBox.onclick = function (e) { if (e.target === svBox) { svCloseBox(); } };
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !svBox.hidden) { svCloseBox(); } });
 
+// ----- Keeping the screen awake -----
 /* ---------- screen wake lock ---------- */
+// wake(): when 'Keep screen awake' is ticked and the browser supports it, asks for a screen wake lock so the display does not sleep; the lock is dropped when the browser releases it.
 function wake() {
   if (chkWake.checked && navigator.wakeLock && !wl) {
     navigator.wakeLock.request('screen').then(function (l) {
@@ -2142,12 +2458,16 @@ function wake() {
   }
 }
 
+// Everything above this point defines functions and helpers. From here the script builds the page, wires the controls and starts the clock.
 /* ---------- building the page ---------- */
+// opts(list, sel, blank): HTML text for the <option> items of a menu, one per string in list, with the one equal to sel marked selected and an optional blank first option. Used when a row is built.
 function opts(list, sel, blank) {
   return (blank ? '<option value=""' + (sel === '' ? ' selected' : '') + '></option>' : '') + list.map(function (x) { return '<option' + (x === sel ? ' selected' : '') + '>' + x + '</option>'; }).join('');
 }
+// ivTip = the small dark tooltip that explains why the Interval boxes are greyed out (shown when you click them while Ring Timing is 'At the end only'). It hides after 5 seconds, on a mouse press, or on Escape.
 var ivTip = document.getElementById('ivTip'), ivTimer = null;
 function hideIvTip() { ivTip.hidden = true; if (ivTimer) { clearTimeout(ivTimer); ivTimer = null; } }
+// showIvTip(x, y): shows the tooltip near the pointer, kept inside the window.
 function showIvTip(x, y) {
   var w, h;
   ivTip.textContent = 'Set “Ring Timing” to “equal interval” or “step table” to add intervals.';
@@ -2158,9 +2478,14 @@ function showIvTip(x, y) {
   if (ivTimer) { clearTimeout(ivTimer); }
   ivTimer = setTimeout(hideIvTip, 5000);
 }
+// inRect(r, x, y): true when the point x, y lies inside rectangle r.
 function inRect(r, x, y) { return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom; }
 document.addEventListener('mousedown', function (e) { if (!ivTip.hidden) { hideIvTip(); } }, true);
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !ivTip.hidden) { hideIvTip(); } });
+// addRow(i): builds timer row i.
+//   1. Creates a table row whose cells are written as HTML text: number, Timer Label, Interval Time (number + unit), Total Time, Ring Timing menu, Ring Repeat menu, Ring Sound (a group menu with hidden sub-boxes for tones, your own file or album and song, and online sounds), Controls (Start, Pause, Tick, Dismiss, Mute, Stop, Reset with its drop-down, Edit steps and its summary), Status, Progress, Next alarm in, Time left and Finishes at.
+//   2. Creates the timer object t = { i: row number, tr: the row, q(selector): find an element in this row, phase: 'ready', ring, buffer, n, rung, missed, count, intervalMs, start, nextDue } and adds it to the 'timers' array. Everything else a timer remembers is added to t while it runs.
+//   3. Connects every control in the row to its function (below).
 function addRow(i) {
   var tr = document.createElement('tr'), t;
   tr.innerHTML =
@@ -2183,16 +2508,22 @@ function addRow(i) {
   t = { i: i, tr: tr, q: function (s) { return tr.querySelector(s); }, phase: 'ready', ring: null, buffer: null,
         n: 0, rung: 0, missed: 0, count: 0, intervalMs: 0, start: 0, nextDue: 0 };
   timers.push(t);
+// Row buttons. Start: Shift+click starts at once; otherwise askRestart() starts it, or asks first if it is already running.
   t.q('.st').onclick = function (e) { if (e && e.shiftKey) { start(t); save(); } else { askRestart(t); } };
+// Stop: Shift+click stops at once; otherwise askStop() asks first when the timer is running or paused.
   t.q('.sp').onclick = function (e) { if (e && e.shiftKey) { stopTimer(t); tick(); } else { askStop(t); } }; t.q('.sp').title = 'Stop this timer. If it is running or paused, a warning asks first. Shift+click stops without asking.'; t.q('.pz').onclick = function () { if (t.gate) { return; } pauseResume(t); tick(); }; t.q('.tkm').onclick = function () { if (t.gate) { tickGate(t); tick(); } };
+// Dismiss silences the sound only; Mute stops a waiting Check's repeating sound. Reset clears the row; the small arrow beside it opens the Reset menu (rsMenu).
   t.q('.dm').onclick = function () { dismissSound(t); tick(); }; t.q('.mu').onclick = function () { muteGate(t); tick(); };
   t.q('.rs').onclick = function () { resetTimer(t); tick(); }; t.q('.rsm').onclick = function (e) { e.stopPropagation(); if (!rsMenu.hidden && rsTimer === t) { closeRsMenu(); } else { openRsMenu(t, t.q('.rsm')); } };
+// The Clear button beside a chosen audio file forgets that file.
   t.q('.rmf').onclick = function () { clearFile(t); };
+// Album menu: remember the chosen album, refill the Song menu for it, save.
   t.q('.alb').onchange = function () {
     var v = t.q('.alb').value;
     if (v === 'saved') { return; }
     t.albWanted = (v === '') ? '' : albums[Number(v)].label; t.trkWanted = ''; fillTrack(t); save();
   };
+// Song menu: remember the song, read the file from its folder handle, decode it for playing (setFile) and save.
   t.q('.trk').onchange = function () {
     var v = t.q('.trk').value, h;
     if (v === '' || v === 'saved') { return; }
@@ -2203,6 +2534,7 @@ function addRow(i) {
   };
   if (!CAN_DIR) { t.q('.albbox').hidden = true; }
   fillAlbum(t);
+// 'Other file...' button: opens the browser's file picker (starting in the starting folder when one is chosen); falls back to a plain hidden file input on browsers without showOpenFilePicker.
   t.q('.pick').onclick = function () {
     var opt = { id: 'alarmSounds', startIn: 'music', multiple: false,
                 types: [{ description: 'Audio files', accept: { 'audio/*': ['.mp3', '.m4a', '.aac', '.wav', '.aif', '.aiff', '.caf', '.ogg', '.flac'] } }] };
@@ -2223,59 +2555,80 @@ function addRow(i) {
     var f = t.q('.fin').files[0];
     if (f) { otherFile(t, f); }
   };
+// Ring Sound changes: the sound group menu (Tones / Spoken label / Online sound / My audio file) and the tone menu set the hidden sound menu (.snd); changing the sound shows the matching boxes, loads online sounds, plays a preview and saves.
   t.q('.snd').onchange = function () { t.sndWanted = undefined; showFile(t); if (t.q('.snd').value === 'Online sound' || isTone(t.q('.snd').value)) { loadWeb(t); } previewSound(t); save(); };  t.q('.grp').onchange = function () { var g = t.q('.grp').value; t.q('.snd').value = (g === 'Tones') ? t.q('.tone').value : g; t.q('.snd').onchange(); };  t.q('.tone').onchange = function () { t.q('.snd').value = t.q('.tone').value; t.q('.snd').onchange(); };
+// Online sound address and cut-off changes: reload the sound, preview it and save.
   t.q('.web').onchange = function () { t.webWanted = t.q('.web').value; t.q('.url').hidden = (t.q('.web').value !== ''); loadWeb(t); previewSound(t); save(); };
   t.q('.url').onchange = function () { loadWeb(t); previewSound(t); save(); };
   t.q('.wcut').onchange = save;
+// Ring Timing menu changes: show the boxes that belong to the choice (applyMode) and save.
   t.q('.mode').onchange = function () { applyMode(t); save(); };
   applyMode(t);
+// Every setting box saves when it changes.
   ['.lab', '.act', '.ev', '.evu', '.tot', '.totu', '.rep', '.cut'].forEach(function (k) { t.q(k).onchange = save; });
+// The label and action boxes are one line: Enter is ignored and pasted line breaks become spaces.
   t.q('.lab').onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); } };
   t.q('.lab').oninput = function () { var v = this.value; if (/[\r\n]/.test(v)) { this.value = v.replace(/[\r\n]+/g, ' '); } };
   t.q('.act').onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); } };
   t.q('.act').oninput = function () { var v = this.value; if (/[\r\n]/.test(v)) { this.value = v.replace(/[\r\n]+/g, ' '); } };
+// The 'Edit steps' button opens the steps window for this timer.
   t.q('.stb').onclick = function () { openSteps(t); };
+// Clicking the greyed Interval box while Ring Timing is 'At the end only' explains why it is greyed out.
   t.q('.ev').parentNode.onclick = function (e) {
     if (t.q('.mode').value === 'At the end only') { showIvTip(e.clientX, e.clientY); }
   };
 }
+// Build the ten rows, then fill them in from the saved settings.
 for (var i = 0; i < N; i++) { addRow(i); }
 restore();
+// rsMenu = the small menu under the arrow beside Reset and Reset all with two choices: 'Reset, keep sound' (clears the timer but keeps its chosen sound) and 'Reset + sound' (also clears the sound and any audio file). openRsMenu() places it under the button that was pressed; closeRsMenu() hides it. The code that handles those two buttons follows on the same line.
 var rsMenu = document.createElement('div'), rsTimer = null; rsMenu.id = 'rsMenu'; rsMenu.hidden = true; rsMenu.innerHTML = '<button type="button" id="rsKeep">Reset, keep sound</button><button type="button" id="rsAll">Reset + sound</button>'; document.body.appendChild(rsMenu); function closeRsMenu() { rsMenu.hidden = true; rsTimer = null; } function openRsMenu(t, btn) { var b = btn.getBoundingClientRect(), x; rsTimer = t; rsMenu.hidden = false; x = b.left + window.pageXOffset; x = Math.min(x, document.documentElement.clientWidth + window.pageXOffset - rsMenu.offsetWidth - 8); rsMenu.style.left = Math.max(4, x) + 'px'; rsMenu.style.top = (b.bottom + window.pageYOffset + 2) + 'px'; } document.getElementById('rsKeep').onclick = function () { var t = rsTimer; closeRsMenu(); if (t === 'all') { document.getElementById('resetAll').click(); } else if (t) { resetTimer(t); tick(); } }; document.getElementById('rsAll').onclick = function () { var t = rsTimer; closeRsMenu(); if (!t) { return; } if (t === 'all') { if (window.confirm('Reset all ten timers and clear their sounds, including any chosen audio files?')) { timers.forEach(function (x) { resetTimer(x, true); }); tick(); } return; } if (t.buffer && !window.confirm('This also removes the audio file chosen for timer ' + (t.i + 1) + '. Continue?')) { return; } resetTimer(t, true); tick(); }; document.addEventListener('click', function (e) { if (!rsMenu.hidden && !rsMenu.contains(e.target)) { closeRsMenu(); } }); document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeRsMenu(); } }); window.addEventListener('resize', closeRsMenu); window.addEventListener('scroll', closeRsMenu, true);
+// Toolbar buttons. 'Start all': starts every timer that has something to run: an interval, a step table, or a total time for 'At the end only'.
 document.getElementById('startAll').onclick = function () {
   timers.forEach(function (t) {
     if (t.q('.ev').value !== '' || (t.q('.mode').value === 'Step table' && !!t.steps) || (t.q('.mode').value === 'At the end only' && t.q('.tot').value !== '')) { start(t); }
   });
   save();
 };
+// 'Stop all': Shift+click stops every timer at once; otherwise askStopAll() asks first when any is running or paused.
 document.getElementById('stopAll').onclick = function (e) { if (e && e.shiftKey) { timers.forEach(stopTimer); tick(); } else { askStopAll(); } }; document.getElementById('stopAll').title = 'Stop every timer. If any is running or paused, a warning asks first. Shift+click stops all without asking.';
+// 'Show floating window': opens the always-on-top window (openPop).
 document.getElementById('popOut').onclick = function () { openPop(false); };
+// The help window (infoBox): the yellow 'How to Use' button opens it; its Close button, a click outside, or Escape closes it.
 var infoBox = document.getElementById('infoBox');
 document.getElementById('infoBtn').onclick = function () { infoBox.hidden = false; };
 document.getElementById('infoClose').onclick = function () { infoBox.hidden = true; };
 infoBox.onclick = function (e) { if (e.target === infoBox) { infoBox.hidden = true; } };
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { infoBox.hidden = true; } });
+// 'Dismiss all' in the big alert and 'Silence all' in the toolbar silence every timer's sound.
 document.getElementById('abAll').onclick = function () { timers.forEach(stopRing); tick(); };
 document.getElementById('silenceAll').onclick = function () { timers.forEach(stopRing); };
+// 'Reset all' (after a confirmation) resets every timer but keeps the chosen sounds; its arrow opens the Reset menu with 'all' as the target.
 document.getElementById('resetAll').onclick = function () {
   if (!window.confirm('Reset all ten timers? The chosen sounds are kept.')) { return; }
   timers.forEach(function (t) { resetTimer(t); });
   tick();
 }; document.getElementById('resetAllMenu').onclick = function (e) { e.stopPropagation(); if (!rsMenu.hidden && rsTimer === 'all') { closeRsMenu(); } else { openRsMenu('all', this); } };
+// Volume slider: sets vol and the master gain.
 document.getElementById('vol').oninput = function () {
   vol = parseFloat(this.value);
   if (master) { master.gain.value = vol; }
 };
+// 'Pop-up notification' box: asks the browser for notification permission when ticked.
 chkNote.onchange = function () {
   if (chkNote.checked && window.Notification && Notification.permission === 'default') { Notification.requestPermission(); }
 };
+// 'Keep screen awake' box: requests or drops the screen wake lock (wake()); the lock is requested again whenever the tab becomes visible.
 chkWake.onchange = wake;
 document.addEventListener('visibilitychange', function () { if (!document.hidden) { wl = null; wake(); } });
+// Leaving the page while a timer is running, paused or ringing makes the browser ask first, because closing the page stops every timer.
 window.onbeforeunload = function () {
   var busy = timers.some(function (t) { return t.phase === 'running' || t.phase === 'paused' || t.ring; });
   return busy ? 'Timers are running. Leaving this page will stop them.' : undefined;
 };
 
+// ----- The clock -----
+// A worker (a separate background script made from a tiny text blob) posts a message every 250 ms and each message calls tick(). Browsers slow down ordinary timers in hidden tabs but not workers, so alarms stay on time when you are in another tab. setInterval(tick, 1000) is a backup, and if workers are not available a 250 ms ordinary timer is used instead.
 /* A worker keeps time even when this tab is in the background. */
 var worker = null;
 try {
@@ -2284,6 +2637,7 @@ try {
 } catch (e) { worker = null; }
 setInterval(tick, 1000);
 if (!worker) { setInterval(tick, 250); }
+// Start-up, part 1: restore the saved Gap between repeats and speech settings (speak on/off, speed, voice), fill the Voice menu (and refill it when the browser finishes loading voices), and disable the speech controls when the browser cannot speak.
 try { gapEl.value = localStorage.getItem('recipeTimer.gap') || ''; } catch (e) {}
 try {
   chkSpeak.checked = (localStorage.getItem('recipeTimer.speak') === '1');
@@ -2294,6 +2648,7 @@ try {
   fillVoices();
   if (synth) { synth.onvoiceschanged = fillVoices; } else { chkSpeak.disabled = true; voiceSel.disabled = true; rateEl.disabled = true; }
 } catch (eS1) { showErr('speech: ' + eS1.message); }
+// saveSpeech(): remembers the speech settings in localStorage (recipeTimer.speak, .rate, .voice); the Gap box is saved under recipeTimer.gap.
 function saveSpeech() {
   try {
     localStorage.setItem('recipeTimer.speak', chkSpeak.checked ? '1' : '0');
@@ -2305,9 +2660,11 @@ chkSpeak.onchange = saveSpeech;
 rateEl.onchange = saveSpeech;
 voiceSel.onchange = function () { voiceSel.setAttribute('data-want', voiceSel.value); saveSpeech(); };
 gapEl.onchange = function () { try { localStorage.setItem('recipeTimer.gap', gapEl.value); } catch (e) {} };
+// Start-up, part 2: open the audio-file database, then reload the stored audio files, the starting folder and the recipes folder; load the lists of online sounds and tones; draw everything once with tick().
 openDb(function () { loadFiles(); loadRoot(); rfLoad(); });
 loadWebList(); loadToneList();
 tick();
+// Marks that start-up has finished (other code or tests can look for window.iaReady).
 window.iaReady = true;
 })();
 </script>

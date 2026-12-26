@@ -141,7 +141,7 @@ td.nx { white-space:pre-line; }
 </head>
 <body>
 <!-- PAGE TITLE. The small grey 'prototype RTnn' is the version of this page; it goes up by one with every change. -->
-<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT51</small></h1>
+<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT52</small></h1>
 
 
 
@@ -256,6 +256,9 @@ td.nx { white-space:pre-line; }
 <h3>Editing the ingredient list</h3>
 <ul><li>In the steps window press <b>Ingredients</b>, then <b>Edit list</b>. Each ingredient is a row of boxes (quantity, unit, ingredient, preparation, alternate measure, note, group). The buttons move a line up or down, delete it, or turn it into a group heading.</li>
 <li>A line such as <i>Group 1</i> that is really a heading, not an ingredient: press its <b>H</b> button. Its text becomes the heading of the ingredient lines below it (they are in the same group until the next heading), and the line itself is removed. A group heading bar then shows above each group: change its text to rename the group, or press <b>Remove heading</b> to take it off the lines.</li></ul>
+<h3>Reading Word and PDF files</h3>
+<ul><li>In the Draft recipe window press <b>Choose a file (text, Word or PDF)...</b>. A Word <b>.docx</b> file is read by this page alone (an older .doc file must first be saved as .docx). A <b>PDF</b> is read with the free PDF.js library, which the page loads from the internet the first time you choose a PDF, so it needs a connection; recipes laid out in two columns are read column by column. A scanned PDF is only a picture and has no text to read.</li>
+<li>The text goes in the top box. Look it over, then press <b>Make draft</b>. PDFs can still mix up the order, especially with unusual layouts, so check the draft.</li></ul>
 <h3>Group headings that share a line with an ingredient</h3>
 <ul><li>When you press <b>Make draft</b>, a line such as <i>Group 3: 2 medium bell peppers</i> or <i>For the sauce: 1 cup tomatoes</i> is split into a <i>GROUP:</i> line and the ingredient. A line such as <i>Topping: 2 tablespoons parmesan</i> might be a heading plus an ingredient, so the draft keeps it and adds a # Check note above it. If it already is in the timer, press <b>H</b> on it in Ingredients, Edit list: the label becomes the group heading and the ingredient stays.</li></ul>
 <h3>Marking ingredients in the steps</h3>
@@ -292,7 +295,7 @@ td.nx { white-space:pre-line; }
 <div class="sbn">1. Paste the recipe text below (or choose a text file). 2. Press Make draft. 3. Edit the draft: look at each # note and the problems listed under it. 4. Press Open in timer windows to edit the recipe in the steps, ingredients and source windows (save it from the steps window with Save recipe file...; if the draft is already open in a timer you are asked whether to open that copy, replace it or load another), or press Convert to recipe file to save the draft as it is. Nothing is sent anywhere.</div>
 <label class="svl" for="drSrc">Recipe text</label>
 <textarea id="drSrc" rows="7" spellcheck="false" placeholder="Paste the recipe text here"></textarea>
-<div class="drb"><button type="button" id="drPick" title="Pick a plain text file and read it into the box above">Choose a text file...</button><button type="button" class="go" id="drMake">Make draft</button><button type="button" id="drSrcClear">Clear</button><input type="file" id="drFile" accept=".txt,.md,.text,.json,text/plain" hidden></div>
+<div class="drb"><button type="button" id="drPick" title="Pick a plain text, Word (.docx) or PDF file and read its text into the box above">Choose a file (text, Word or PDF)...</button><button type="button" class="go" id="drMake">Make draft</button><button type="button" id="drSrcClear">Clear</button><input type="file" id="drFile" accept=".txt,.md,.text,.json,text/plain,.pdf,.docx,application/pdf" hidden></div>
 <label class="svl" for="drText">Draft (edit this)</label>
 <textarea id="drText" rows="16" spellcheck="false" placeholder="The draft appears here. You can also type or paste a draft in the recipe text format."></textarea>
 <div class="svs" id="drStatus"></div><div class="drl" id="drList"></div>
@@ -3199,21 +3202,214 @@ function drCheck() {
 }
 function drOpen() { drBox.hidden = false; drCheck(); }
 function drClose() { drBox.hidden = true; }
-// drLoadSrc(f): reads a .txt (or other plain text) file into the source box. Rich text and PDF files are recognised and explained.
+// ----- Reading Word (.docx) and PDF files into the source box -----
+// The Draft recipe window can read a recipe straight from a file: plain text (.txt), Word (.docx) or PDF. Word files are read by this page alone, with no outside code: a .docx is a zip file, and zipRead() finds word/document.xml inside it and unpacks it with the browser's DecompressionStream. docxText() then lists the paragraphs. PDF files are read with PDF.js, a free library that this page loads from the internet the first time a PDF is chosen (drPdfLib); the page itself then works out the reading order (pdfLayoutText).
+// zipRead(buf, wanted): returns the bytes of the file named 'wanted' inside the zip held in the ArrayBuffer buf. It finds the zip's central directory at the end of the file, looks the name up, and unpacks it (stored, or deflate through DecompressionStream). Throws a plain message when the file is not a zip, the name is missing, or the browser cannot unzip.
+async function zipRead(buf, wanted) {
+  var u = new Uint8Array(buf), dv = new DataView(buf), i, n, cnt, cd, p, method, csize, nlen, xlen, clen, off, name, ds, data;
+  for (i = u.length - 22; i >= Math.max(0, u.length - 65557); i--) { if (dv.getUint32(i, true) === 0x06054b50) { break; } }
+  if (i < 0 || dv.getUint32(i, true) !== 0x06054b50) { throw new Error('This is not a zip-based file.'); }
+  cnt = dv.getUint16(i + 10, true); cd = dv.getUint32(i + 16, true); p = cd;
+  for (n = 0; n < cnt; n++) {
+    if (dv.getUint32(p, true) !== 0x02014b50) { break; }
+    method = dv.getUint16(p + 10, true); csize = dv.getUint32(p + 20, true); nlen = dv.getUint16(p + 28, true); xlen = dv.getUint16(p + 30, true); clen = dv.getUint16(p + 32, true); off = dv.getUint32(p + 42, true);
+    name = new TextDecoder().decode(u.subarray(p + 46, p + 46 + nlen));
+    if (name === wanted) {
+      ds = off + 30 + dv.getUint16(off + 26, true) + dv.getUint16(off + 28, true);
+      data = u.subarray(ds, ds + csize);
+      if (method === 0) { return data; }
+      if (method !== 8) { throw new Error('This zip file uses a compression method that is not supported.'); }
+      if (typeof DecompressionStream === 'undefined') { throw new Error('This browser cannot unzip Word files. Use a recent Chrome, Edge or Safari.'); }
+      return new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+    }
+    p += 46 + nlen + xlen + clen;
+  }
+  throw new Error(wanted + ' was not found in the file, so it does not look like a Word document.');
+}
+// xmlDecode(s): turns the XML entities in s (&amp; &lt; &gt; &quot; &apos; and numeric ones) back into characters.
+function xmlDecode(s) {
+  return s.replace(/&(#x[0-9a-f]+|#[0-9]+|lt|gt|quot|apos|amp);/gi, function (all, e) {
+    var c;
+    if (e.charAt(0) === '#') { c = e.charAt(1).toLowerCase() === 'x' ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10); return c > 0 && c < 1114112 ? String.fromCodePoint(c) : ''; }
+    return { lt: '<', gt: '>', quot: '"', apos: "'", amp: '&' }[e.toLowerCase()];
+  });
+}
+// docxText(xml): the text of a Word document.xml, one line per paragraph (an empty paragraph gives an empty line). A table row becomes one line with its cells separated by spaces, so an ingredient table with quantity, unit and ingredient columns reads as ordinary ingredient lines. Tabs and line breaks inside a paragraph become spaces.
+function docxText(xml) {
+  var out = [], re = /<w:tbl>|<\/w:tbl>|<\/w:tc>|<\/w:tr>|<w:p[ >][\s\S]*?<\/w:p>/g, m, inTbl = 0, row = [], cell = [];
+  function ptext(p) {
+    var s = '', rx = /<w:t(?: [^>]*)?>([\s\S]*?)<\/w:t>|<w:tab\/>|<w:br\/>|<w:cr\/>/g, q;
+    while ((q = rx.exec(p)) !== null) { s += (q[1] !== undefined) ? q[1] : ' '; }
+    return xmlDecode(s).replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+  }
+  while ((m = re.exec(xml)) !== null) {
+    if (m[0] === '<w:tbl>') { inTbl++; }
+    else if (m[0] === '</w:tbl>') { inTbl = Math.max(0, inTbl - 1); }
+    else if (m[0] === '</w:tc>') { row.push(cell.join(' ').replace(/^\s+|\s+$/g, '')); cell = []; }
+    else if (m[0] === '</w:tr>') { out.push(row.filter(function (x) { return x !== ''; }).join(' ')); row = []; }
+    else if (inTbl) { cell.push(ptext(m[0])); }
+    else { out.push(ptext(m[0])); }
+  }
+  return out.join('\n').replace(/\n{3,}/g, '\n\n');
+}
+// docxFromBuffer(buf): the text of a .docx file held in an ArrayBuffer.
+async function docxFromBuffer(buf) { return docxText(new TextDecoder('utf-8').decode(await zipRead(buf, 'word/document.xml'))); }
+// ----- PDF reading order -----
+// PDF.js gives a page as many small pieces of text, each with a position. pdfLayoutText(pages) puts them back in reading order. pages = [{ w, h, items: [{ s: text, x: left edge, y: baseline measured down from the top, wd: width, h: text height }] }]. It returns paragraphs separated by blank lines. The steps, for each page:
+//   1. Page furniture is dropped: text much smaller than the page's usual text, in the top or bottom tenth (print dates, web addresses, page numbers).
+//   2. Pieces are gathered into lines by their y position; each line is a list of pieces sorted left to right.
+//   3. Two-column pages: the page is scanned for a vertical gutter, an empty strip in the middle 60% of the page that only a few lines cross, with real text on both sides. If there is one, a line that crosses it (a title) stays whole and keeps its place, a line of the same size straight after it counts as part of it (a title that wraps), and every other line is cut at the gutter. For each stretch between whole lines the left column is read from top to bottom, then the right column. With no gutter the page is one column.
+//   4. A new paragraph starts when the text size changes, when the gap to the line above is clearly more than the usual line gap for that text size on this page (more than 1.22 times the lower quartile of the plausible gaps; 1.9 times the text height if the page has no usual gap), or when a line starts like a numbered step (1.) or a bullet. Other lines continue the paragraph (a word ending in a hyphen is joined to the next line without a space).
+//   5. A paragraph that stops mid-sentence at the end of a page and a next page that starts in lower case are joined.
+// pdfLineText(its): the text of one line: pieces left to right, with a space added where there is a gap and none in the piece text.
+function pdfLineText(its) {
+  var s = '', prev = null;
+  its.forEach(function (it) {
+    var t = it.s;
+    if (prev && !/\s$/.test(s) && !/^\s/.test(t) && (it.x - (prev.x + prev.wd)) > 0.15 * Math.max(it.h, 1)) { s += ' '; }
+    s += t; prev = it;
+  });
+  return s.replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+}
+// pdfPagePars(pg): the paragraphs of one page (steps 1 to 4 above).
+function pdfPagePars(pg) {
+  var items = pg.items.filter(function (it) { return it.s.replace(/\s+/g, '') !== ''; }), hs = items.map(function (it) { return it.h; }).sort(function (a, b) { return a - b; }), med = hs.length ? hs[Math.floor(hs.length / 2)] : 10, W = pg.w, H = pg.h;
+  var lines = [], cur = null, N, cov, x, run, best, g = null, sizeGaps = {}, streams = [], pars = [];
+  items = items.filter(function (it) { return !(it.h < 0.75 * med && (it.y < 0.1 * H || it.y > 0.9 * H)); });
+  items.sort(function (a, b) { return (a.y - b.y) || (a.x - b.x); });
+  items.forEach(function (it) {
+    if (cur && Math.abs(it.y - cur.y) <= Math.max(2, 0.4 * it.h)) { cur.items.push(it); }
+    else { cur = { y: it.y, items: [it] }; lines.push(cur); }
+  });
+  // fin(ln): works out a line's usual text height (h), baseline (y) and the stretches it covers (iv; pieces closer than about a word space count as joined).
+  function fin(ln) {
+    var hh = ln.items.map(function (it) { return it.h; }).sort(function (a, b) { return a - b; }), ys = ln.items.map(function (it) { return it.y; }).sort(function (a, b) { return a - b; });
+    ln.items.sort(function (a, b) { return a.x - b.x; });
+    ln.h = hh[Math.floor(hh.length / 2)]; ln.y = ys[Math.floor(ys.length / 2)];
+    ln.iv = [];
+    ln.items.forEach(function (it) {
+      var last = ln.iv[ln.iv.length - 1];
+      if (last && it.x - last[1] < 0.9 * ln.h + 3) { last[1] = Math.max(last[1], it.x + it.wd); } else { ln.iv.push([it.x, it.x + it.wd]); }
+    });
+    return ln;
+  }
+  lines.forEach(fin);
+  N = lines.length;
+  // Look for the gutter: cov[x] = how many lines have text over x; the gutter is the widest run of x in the middle 60% where at most 15% of the lines have text, at least 10 points wide, with at least 20% of the lines entirely on each side.
+  if (N >= 6) {
+    cov = []; for (x = 0; x <= Math.ceil(W); x++) { cov.push(0); }
+    lines.forEach(function (ln) { var mark = {}; ln.iv.forEach(function (v) { for (x = Math.max(0, Math.floor(v[0])); x <= Math.min(cov.length - 1, Math.ceil(v[1])); x++) { mark[x] = 1; } }); Object.keys(mark).forEach(function (k) { cov[k]++; }); });
+    run = null; best = null;
+    for (x = Math.floor(0.2 * W); x <= Math.ceil(0.8 * W); x++) {
+      if (cov[x] <= Math.max(1, Math.floor(0.15 * N))) { if (!run) { run = [x, x]; } else { run[1] = x; } }
+      else { if (run && (!best || run[1] - run[0] > best[1] - best[0])) { best = run; } run = null; }
+    }
+    if (run && (!best || run[1] - run[0] > best[1] - best[0])) { best = run; }
+    if (best && best[1] - best[0] >= 10) {
+      var nl = lines.filter(function (ln) { return ln.iv.some(function (v) { return v[1] <= best[0] + 1; }); }).length, nr = lines.filter(function (ln) { return ln.iv.some(function (v) { return v[0] >= best[1] - 1; }); }).length;
+      if (nl >= 0.2 * N && nr >= 0.2 * N) { g = (best[0] + best[1]) / 2; }
+    }
+  }
+  // Sort the lines into streams, each read top to bottom: one stream for a one-column page; otherwise whole lines, then left column, then right column, for each stretch of the page.
+  if (g === null) { streams.push(lines); }
+  else {
+    var left = [], right = [], prevSpan = false, prevH = 0, merged = [];
+    function flush() { if (left.length) { streams.push(left); } if (right.length) { streams.push(right); } left = []; right = []; }
+    lines.forEach(function (ln) {
+      var spans = ln.iv.some(function (v) { return v[0] < g - 1 && v[1] > g + 1; }), l, r;
+      if (!spans && prevSpan && Math.abs(ln.h - prevH) <= 0.12 * Math.max(ln.h, prevH)) { spans = true; }
+      prevSpan = spans; if (spans) { prevH = ln.h; }
+      if (spans) { flush(); streams.push([ln]); return; }
+      l = ln.items.filter(function (it) { return it.x + it.wd / 2 < g; }); r = ln.items.filter(function (it) { return it.x + it.wd / 2 >= g; });
+      if (l.length) { left.push(fin({ items: l })); }
+      if (r.length) { right.push(fin({ items: r })); }
+    });
+    flush();
+    // consecutive whole lines (a wrapped title) are one stream
+    streams.forEach(function (st) { var lastS = merged[merged.length - 1]; if (st.length === 1 && lastS && lastS.span && st[0].items) { lastS.lines.push(st[0]); } else { merged.push({ lines: st, span: st.length === 1 && lines.indexOf(st[0]) >= 0 }); } });
+    streams = merged.map(function (m2) { return m2.lines; });
+  }
+  // The usual gap between lines of each text size on this page (the lower quartile of the plausible line-to-line gaps).
+  streams.forEach(function (st) { var k, key, gap; for (k = 1; k < st.length; k++) { if (Math.abs(st[k].h - st[k - 1].h) <= 0.12 * Math.max(st[k].h, st[k - 1].h)) { key = String(Math.round(st[k].h * 2) / 2); gap = st[k].y - st[k - 1].y; if (gap <= 1.9 * st[k].h && gap >= 0.8 * st[k].h) { (sizeGaps[key] = sizeGaps[key] || []).push(gap); } } } });
+  Object.keys(sizeGaps).forEach(function (key) { var a = sizeGaps[key].sort(function (x1, y1) { return x1 - y1; }); sizeGaps[key] = a[Math.floor(0.25 * (a.length - 1))]; });
+  // Cut each stream into paragraphs (step 4 above).
+  streams.forEach(function (st) {
+    var text = '', k, ln, prv, gap, brk, key, step, t;
+    for (k = 0; k < st.length; k++) {
+      ln = st[k]; t = pdfLineText(ln.items); prv = st[k - 1];
+      if (!t) { continue; }
+      if (!prv) { brk = true; }
+      else {
+        gap = ln.y - prv.y; key = String(Math.round(ln.h * 2) / 2); step = sizeGaps[key];
+        brk = Math.abs(ln.h - prv.h) > 0.12 * Math.max(ln.h, prv.h) || (step !== undefined ? gap > 1.22 * step : gap > 1.9 * ln.h) || /^\d{1,2}[.)]\s/.test(t) || /^[\u2022\u25cf*]\s/.test(t);
+      }
+      if (brk) { if (text) { pars.push(text); } text = t; }
+      else { text = /-$/.test(text) ? text + t : text + ' ' + t; }
+    }
+    if (text) { pars.push(text); }
+  });
+  return pars;
+}
+// pdfLayoutText(pages): the paragraphs of all pages, separated by blank lines (step 5: a paragraph cut by a page break is joined).
+function pdfLayoutText(pages) {
+  var all = [];
+  pages.forEach(function (pg) {
+    pdfPagePars(pg).forEach(function (p, k) {
+      var last = all[all.length - 1];
+      if (k === 0 && last !== undefined && !/[.!?:)"\u201d]$/.test(last) && /^[a-z]/.test(p)) { all[all.length - 1] = last + ' ' + p; } else { all.push(p); }
+    });
+  });
+  return all.join('\n\n');
+}
+// PDF.js (version 4.10.38) is loaded from the jsDelivr network the first time it is needed. pdfLib holds the loaded library.
+var PDFJS_BASE = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/', pdfLib = null;
+// drPdfLib(): loads PDF.js (once) and tells it where its background worker script is. Throws a plain message when the library cannot be loaded (no internet, or the address is blocked).
+async function drPdfLib() {
+  var m;
+  if (pdfLib) { return pdfLib; }
+  drSay('Loading the PDF reader from the internet (once)...', '');
+  try { m = await import(PDFJS_BASE + 'pdf.min.mjs'); m.GlobalWorkerOptions.workerSrc = PDFJS_BASE + 'pdf.worker.min.mjs'; }
+  catch (e) { throw new Error('The PDF reader could not be loaded from the internet (' + ((e && e.message) || 'error') + '). Check your connection, or copy the text from the PDF and paste it into the box.'); }
+  pdfLib = m; return m;
+}
+// drPdfText(buf): the text of a PDF held in an ArrayBuffer (up to 30 pages): each page's pieces of text are collected with their positions and put in reading order by pdfLayoutText().
+async function drPdfText(buf) {
+  var lib = await drPdfLib(), doc = await lib.getDocument({ data: new Uint8Array(buf) }).promise, pages = [], i, pg, vp, tc;
+  for (i = 1; i <= doc.numPages && i <= 30; i++) {
+    pg = await doc.getPage(i); vp = pg.getViewport({ scale: 1 }); tc = await pg.getTextContent();
+    pages.push({ w: vp.width, h: vp.height, items: tc.items.filter(function (it) { return typeof it.str === 'string' && it.str !== ''; }).map(function (it) { return { s: it.str, x: it.transform[4], y: vp.height - it.transform[5], wd: it.width, h: it.height || Math.abs(it.transform[3]) || 10 }; }) });
+  }
+  return pdfLayoutText(pages);
+}
+// drLoadSrc(f): reads the chosen file into the source box. The first bytes decide what it is: a PDF (read with drPdfText), a Word .docx (a zip file; read with docxFromBuffer), an old Word .doc (explained, cannot be read) or text (read with readTextFile; rich text is explained). The status line says what happened.
 function drLoadSrc(f) {
+  var nm;
   if (!f) { return; }
-  if (f.size > 2000000) { drSay(f.name + ' is too large to be a recipe.', 'bad'); return; }
-  readTextFile(f).then(function (txt) {
-    if (/^\s*\{\\rtf/i.test(txt)) { drSay(f.name + ' is rich text, which cannot be read. Open it in TextEdit, choose Format > Make Plain Text, save it, then choose it again.', 'bad'); return; }
-    if (/^%PDF/.test(txt)) { drSay(f.name + ' is a PDF, which this window cannot read. Copy the recipe text from the PDF and paste it into the box.', 'bad'); return; }
-    drSrc.value = txt; drSave(); drSay('Read ' + f.name + '. Press Make draft.', 'ok');
+  nm = String(f.name || '').toLowerCase();
+  if (f.size > 30000000) { drSay(f.name + ' is too large to be a recipe.', 'bad'); return; }
+  f.slice(0, 8).arrayBuffer().then(function (hd) {
+    var b = new Uint8Array(hd), isPdf = (b[0] === 0x25 && b[1] === 0x50 && b[2] === 0x44 && b[3] === 0x46), isZip = (b[0] === 0x50 && b[1] === 0x4b), isOle = (b[0] === 0xd0 && b[1] === 0xcf && b[2] === 0x11 && b[3] === 0xe0), done, fail;
+    done = function (txt, kind, extra) {
+      if (txt.replace(/\s+/g, '') === '') { drSay(f.name + ': no text was found' + (kind === 'PDF' ? ' (a scanned PDF is only a picture, so it has no text to read)' : '') + '.', 'bad'); return; }
+      drSrc.value = txt; drSave();
+      drSay('Read ' + f.name + ' (' + kind + ', ' + txt.split('\n').filter(function (x) { return x.replace(/\s+/g, '') !== ''; }).length + ' lines).' + (extra || '') + ' Press Make draft.', 'ok');
+    };
+    fail = function (what) { return function (e) { drSay('The ' + what + ' could not be read: ' + ((e && e.message) || 'error'), 'bad'); }; };
+    if (isPdf) { drSay('Reading ' + f.name + '...', ''); f.arrayBuffer().then(drPdfText).then(function (t) { done(t, 'PDF', ' PDFs can mix up columns, so look the text over first.'); }).catch(fail('PDF')); return; }
+    if (isZip) { f.arrayBuffer().then(docxFromBuffer).then(function (t) { done(t, 'Word', ''); }).catch(fail('Word file')); return; }
+    if (isOle) { drSay(f.name + ' is an old Word (.doc) file, which cannot be read. Open it in Word, save it as .docx (or as plain text), then choose it again.', 'bad'); return; }
+    if (f.size > 2000000) { drSay(f.name + ' is too large to be a recipe.', 'bad'); return; }
+    readTextFile(f).then(function (txt) {
+      if (/^\s*\{\\rtf/i.test(txt)) { drSay(f.name + ' is rich text, which cannot be read. Open it in TextEdit, choose Format > Make Plain Text, save it, then choose it again.', 'bad'); return; }
+      drSrc.value = txt; drSave(); drSay('Read ' + f.name + '. Press Make draft.', 'ok');
+    }, function () { drSay('The file could not be read.', 'bad'); });
   }, function () { drSay('The file could not be read.', 'bad'); });
 }
 document.getElementById('drOpen').onclick = drOpen;
 document.getElementById('drClose').onclick = drClose;
 // Choose a file...: the browser's file picker (starting in the recipes folder when one is chosen), or a plain hidden file input where that is not available.
 document.getElementById('drPick').onclick = function () {
-  var o = { multiple: false, types: [{ description: 'Text files', accept: { 'text/plain': ['.txt', '.md', '.text', '.json'] } }] };
+  var o = { multiple: false, types: [{ description: 'Recipe text, Word or PDF', accept: { 'text/plain': ['.txt', '.md', '.text', '.json'], 'application/pdf': ['.pdf'], 'application/vnd.openxmlformats-officedocument.wordprocessingml.document': ['.docx'] } }] };
   if (rfRoot) { o.startIn = rfRoot; } else { o.id = 'recipeOpen'; o.startIn = 'documents'; }
   if (window.showOpenFilePicker) { window.showOpenFilePicker(o).then(function (hs) { return hs[0].getFile(); }).then(drLoadSrc).catch(function (e) { if (!e || e.name !== 'AbortError') { drFile.click(); } }); } else { drFile.click(); }
 };

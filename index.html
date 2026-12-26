@@ -141,7 +141,7 @@ td.nx { white-space:pre-line; }
 </head>
 <body>
 <!-- PAGE TITLE. The small grey 'prototype RTnn' is the version of this page; it goes up by one with every change. -->
-<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT48</small></h1>
+<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT49</small></h1>
 
 
 
@@ -256,6 +256,8 @@ td.nx { white-space:pre-line; }
 <h3>Editing the ingredient list</h3>
 <ul><li>In the steps window press <b>Ingredients</b>, then <b>Edit list</b>. Each ingredient is a row of boxes (quantity, unit, ingredient, preparation, alternate measure, note, group). The buttons move a line up or down, delete it, or turn it into a group heading.</li>
 <li>A line such as <i>Group 1</i> that is really a heading, not an ingredient: press its <b>H</b> button. Its text becomes the heading of the ingredient lines below it (they are in the same group until the next heading), and the line itself is removed. A group heading bar then shows above each group: change its text to rename the group, or press <b>Remove heading</b> to take it off the lines.</li></ul>
+<h3>Group headings that share a line with an ingredient</h3>
+<ul><li>When you press <b>Make draft</b>, a line such as <i>Group 3: 2 medium bell peppers</i> or <i>For the sauce: 1 cup tomatoes</i> is split into a <i>GROUP:</i> line and the ingredient. A line such as <i>Topping: 2 tablespoons parmesan</i> might be a heading plus an ingredient, so the draft keeps it and adds a # Check note above it. If it already is in the timer, press <b>H</b> on it in Ingredients, Edit list: the label becomes the group heading and the ingredient stays.</li></ul>
 <h3>Marking ingredients in the steps</h3>
 <ul><li>Bracketed amounts that match the ingredient list are shown in bold dark red automatically. To mark any other text, click in the step's text box, select the words, and press <b>Mark ingredient</b> (or <b>Ctrl+Shift+M</b>; Control, not Command, on a Mac). Press it again on marked text to take the mark off. With nothing selected it marks the bracketed amount or the word at the cursor.</li>
 <li>While you edit, a mark appears as asterisks round the text (<i>*butter*</i>); when you leave the box they disappear and the text turns bold dark red. The asterisks are saved in the recipe file but are never shown or spoken in alerts. To type a real asterisk, write <i>\*</i>.</li></ul>
@@ -1844,7 +1846,7 @@ function ingEditRow(r, it, i) {
   mkb = function (text, title, fn) { var b = document.createElement('button'); b.type = 'button'; b.textContent = text; b.title = title; b.onclick = fn; bx.appendChild(b); };
   mkb('\u25B2', 'Move up', function () { if (i > 0) { move(i, i - 1); } });
   mkb('\u25BC', 'Move down', function () { if (i < r.ingredients.length - 1) { move(i, i + 1); } });
-  mkb('H', 'Make this line a group heading: its text becomes the heading of the ingredient lines below it', function () { ingMakeHeader(r, i); });
+  mkb('H', 'Make this line a group heading: its text becomes the heading of the ingredient lines below it. A line such as Group 3: 2 medium bell peppers becomes the heading Group 3 with the ingredient kept', function () { ingMakeHeader(r, i); });
   mkb('\u2715', 'Delete this ingredient', function () { r.ingredients.splice(i, 1); ingChanged = true; save(); ingEditBuild(); });
   row.appendChild(bx);
   return row;
@@ -1890,10 +1892,21 @@ function ingGroupBar(r, start, g) {
   bar.appendChild(rm);
   return bar;
 }
-// ingMakeHeader(r, i): the H button. Turns ingredient line i into a group heading: its quantity, unit and ingredient text become the group of the lines below it, and the line itself is removed. The heading applies to the lines after it that are in the same group the line was in (so a flat list with 'Group 1', items, 'Group 2', items becomes two groups when you press H on each heading line in turn). If there are no lines below it to head, nothing is changed and a message says why.
+// ingMakeHeader(r, i): the H button. Two cases. (1) The line reads 'Label: quantity ingredient' (for example 'Group 3: 2 medium bell peppers', or 'For the sauce: 1 cup tomatoes'): the label becomes the group heading of this line and the lines after it in the same group, and the ingredient part stays as this line, split into quantity, unit and ingredient. (2) Any other line: its quantity, unit and ingredient text become the heading of the lines below it (in the same group the line was in), and the line itself is removed, so a flat list with 'Group 1', items, 'Group 2', items becomes two groups when you press H on each heading line in turn. If there are no lines below it to head, nothing is changed and a message says why.
 function ingMakeHeader(r, i) {
-  var it = r.ingredients[i], text = [it.amount, it.unit, it.item].map(drTrim).filter(Boolean).join(' '), old = it.group || '', k;
+  var it = r.ingredients[i], text = [it.amount, it.unit, it.item].map(drTrim).filter(Boolean).join(' '), old = it.group || '', gs, label, rest, ing, k;
   if (!text) { return; }
+  gs = drGroupSplit(text) || drLabelGuess(text); label = gs ? gs.label : ''; rest = gs ? gs.rest : '';
+  if (label && rest) {
+    ing = drIngredient(rest);
+    it.amount = ing.amount; it.unit = ing.unit; it.item = ing.item || rest;
+    if (ing.prep) { it.prep = it.prep ? ing.prep + ', ' + it.prep : ing.prep; }
+    if (ing.alt && !it.alt) { it.alt = ing.alt; }
+    if (ing.note) { it.note = it.note ? ing.note + '; ' + it.note : ing.note; }
+    for (k = i; k < r.ingredients.length && (r.ingredients[k].group || '') === old; k++) { r.ingredients[k].group = label; }
+    ingChanged = true; save(); ingEditBuild(); return;
+  }
+  text = text.replace(/\s*:\s*$/, '');
   if (i + 1 >= r.ingredients.length || (r.ingredients[i + 1].group || '') !== old) { cfAsk('Group heading', 'There are no ingredient lines below this line in the same group, so it cannot become a heading. Move it above the lines it should head, then press H.', [{ t: 'OK', c: 'y' }]); return; }
   for (k = i + 1; k < r.ingredients.length && (r.ingredients[k].group || '') === old; k++) { r.ingredients[k].group = text; }
   r.ingredients.splice(i, 1);
@@ -2886,6 +2899,25 @@ function drIngredient(line) {
   if (m) { item = m[1]; prep = prep ? 'to taste, ' + prep : 'to taste'; }
   return { amount: q, unit: u, item: item, prep: prep, alt: alt, note: note.join('; ') };
 }
+// drGroupSplit(x): rule 1 of group headings that share a line with an ingredient. Returns { label, rest } when line x starts with a group label: 'Group 3: 2 medium bell peppers' (also Part, Section, Batch, with : - or . after the number) gives { label: 'Group 3', rest: '2 medium bell peppers' }; 'Group 3' or 'Group 3:' on its own gives rest ''; 'For the sauce: 1 cup tomatoes' gives { label: 'For the sauce', rest: '1 cup tomatoes' } (only when what follows starts with a quantity). Otherwise null.
+function drGroupSplit(x) {
+  var s = drTrim(x), m;
+  m = /^((?:group|part|section|batch)\s*\d+[a-z]?)\s*[:\-\u2013\u2014.)]\s*(\S.*)$/i.exec(s);
+  if (m) { return { label: m[1].replace(/\s+/g, ' '), rest: drTrim(m[2]) }; }
+  m = /^((?:group|part|section|batch)\s*\d+[a-z]?)\s*:?$/i.exec(s);
+  if (m) { return { label: m[1].replace(/\s+/g, ' '), rest: '' }; }
+  m = /^(for the [^:\-\u2013\u2014]{1,40}?)\s*[:\-\u2013\u2014]\s*(\S.*)$/i.exec(s);
+  if (m && DR_QTY.test(drTrim(m[2]))) { return { label: drTrim(m[1]), rest: drTrim(m[2]) }; }
+  return null;
+}
+// drLabelGuess(x): rule 2. A line of the form 'Label: quantity ingredient' that rule 1 did not recognise (a short label of up to four words, then a colon, then something that starts with a quantity). It MAY be a group heading plus an ingredient, so the draft keeps the line and flags it. Labels such as Optional, Note, Yield, Serves and Time are not guessed. Returns { label, rest } or null.
+function drLabelGuess(x) {
+  var m = /^([A-Za-z][A-Za-z' ]{0,38}?)\s*:\s*(\S.*)$/.exec(drTrim(x)), lab;
+  if (!m || !DR_QTY.test(drTrim(m[2]))) { return null; }
+  lab = drTrim(m[1]);
+  if (lab.split(/\s+/).length > 4 || /^(?:optional|note|notes|tip|tips|yield|serves|makes|time|prep time|cook time|total time|substitute|substitutes|swap)$/i.test(lab)) { return null; }
+  return { label: lab, rest: drTrim(m[2]) };
+}
 // drIngLine(it): one ingredient as a line of the draft: fields separated by bars, trailing empty fields left off.
 function drIngLine(it) {
   var f = [it.amount, it.unit, it.item, it.prep, it.alt, it.note];
@@ -2958,7 +2990,7 @@ function drMakeDraft(text) {
     else if (mode === 'ing') { ingL.push(l); }
     else if (mode === 'steps') { stepL.push(l); }
     else if (mode === 'notes') { noteL.push(l); }
-    else if (DR_QTY.test(l)) { ingL.push(l); } else { stepL.push(l); }
+    else if (DR_QTY.test(l) || (drGroupSplit(l) && (!drGroupSplit(l).rest || DR_QTY.test(drGroupSplit(l).rest)))) { ingL.push(l); } else { stepL.push(l); }
   }
   head.forEach(function (h) {
     if (/^(?:by|author)\b\s*[:\s]\s*(.+)$/i.test(h)) { author = h.replace(/^(?:by|author)\b\s*[:\s]\s*/i, ''); }
@@ -2968,9 +3000,13 @@ function drMakeDraft(text) {
   });
   noteL.forEach(function (n) { notes.push(n); });
   ingL.forEach(function (x) {
-    var it;
-    if (!DR_QTY.test(x) && (/:$/.test(x) || /^for the\b/i.test(x) || (x === x.toUpperCase() && /[A-Z]/.test(x)))) { group = x.replace(/:$/, ''); return; }
-    it = drIngredient(x); it.group = group; ings.push(it);
+    var it, gs = drGroupSplit(x), line = x, guess = null;
+    if (gs) { group = gs.label; if (!gs.rest) { return; } line = gs.rest; }
+    else if (!DR_QTY.test(x) && (/:$/.test(x) || /^for the\b/i.test(x) || (x === x.toUpperCase() && /[A-Z]/.test(x)))) { group = x.replace(/:$/, ''); return; }
+    else { guess = drLabelGuess(x); }
+    it = drIngredient(line); it.group = group;
+    if (guess) { it.flag = 'This line may be a group heading plus an ingredient ("' + guess.label + '"). If so, change it to a GROUP: ' + guess.label + ' line followed by the ingredient.'; }
+    ings.push(it);
   });
   stepL.forEach(function (x) {
     var mm = /^(?:step\s*)?\d+\s*[.):]\s*(.*)$/i.exec(x);
@@ -3008,6 +3044,7 @@ function drMakeDraft(text) {
   group = '';
   ings.forEach(function (it) {
     if (it.group && it.group !== group) { out.push('GROUP: ' + it.group); group = it.group; }
+    if (it.flag) { out.push('# ' + it.flag); }
     if (!it.amount) { out.push('# No quantity was found on the next line.'); }
     out.push(drIngLine(it));
     if (!it.used) { out.push('# This ingredient was not found in any step, so its amount is not in a step yet.'); }

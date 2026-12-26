@@ -94,6 +94,8 @@ input.ev[hidden], select.evu[hidden], textarea.act[hidden], .stb[hidden], .stsum
 /* Reading view of a step (see paintStep): plain black text on the row colour, each bracketed ingredient amount in bold dark red, and the tip in italics. Done and skipped rows go grey; the current row is marked by its light green row, not by bold text. */
 .icx { margin-top:10px; padding-top:8px; border-top:1px solid #c9d2dc; font-size:13px; color:#333; }
 /* Reading view of a step (.sview, built by paintStep): plain text; .stepamt = an ingredient amount (bold dark red); .tip = the tip (italic). In done and skipped rows the amounts turn grey too. */
+/* Drag handle and + button in the first column of the steps table, and the blue drop line while a step is dragged. */
+#sbTab td.n { width:36px; } #sbTab .sdh { display:block; cursor:grab; user-select:none; -webkit-user-select:none; color:#2f6fb3; font-size:20px; line-height:1; padding:6px 0 2px; } #sbTab .sdh:active { cursor:grabbing; } #sbTab .sin { display:block; margin:4px auto 0; padding:0 7px; font-weight:700; } #sbTab tr.sdrag { opacity:0.45; } #sbTab tr.sdropb td { box-shadow:inset 0 4px 0 #1a56c4; } #sbTab tr.sdropa td { box-shadow:inset 0 -4px 0 #1a56c4; }
 #sbTab .sview { font:inherit; border:1px solid transparent; border-radius:4px; padding:3px 4px; background:transparent; color:#000000; font-weight:400; width:100%; min-width:400px; box-sizing:border-box; display:block; line-height:1.45; white-space:pre-wrap; overflow-wrap:anywhere; cursor:text; min-height:26px; } #sbTab .sview:hover { border-color:#9aa5b1; } #sbTab .sview .stepamt { font-weight:700; color:#B02A1C; } #sbTab .sview .tip { font-style:italic; font-weight:400; margin-top:6px; }
 #sbTab tr.sdone .sview, #sbTab tr.sskip .sview { color:#8c8c8c; } #sbTab tr.sdone .sview .stepamt, #sbTab tr.sskip .sview .stepamt { color:#8c8c8c; } #sbTab tr.sskip .sview { text-decoration:line-through; }
 /* Ingredients and Source pop-ups of the Edit steps window */
@@ -141,7 +143,7 @@ td.nx { white-space:pre-line; }
 </head>
 <body>
 <!-- PAGE TITLE. The small grey 'prototype RTnn' is the version of this page; it goes up by one with every change. -->
-<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT52</small></h1>
+<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT53</small></h1>
 
 
 
@@ -256,6 +258,8 @@ td.nx { white-space:pre-line; }
 <h3>Editing the ingredient list</h3>
 <ul><li>In the steps window press <b>Ingredients</b>, then <b>Edit list</b>. Each ingredient is a row of boxes (quantity, unit, ingredient, preparation, alternate measure, note, group). The buttons move a line up or down, delete it, or turn it into a group heading.</li>
 <li>A line such as <i>Group 1</i> that is really a heading, not an ingredient: press its <b>H</b> button. Its text becomes the heading of the ingredient lines below it (they are in the same group until the next heading), and the line itself is removed. A group heading bar then shows above each group: change its text to rename the group, or press <b>Remove heading</b> to take it off the lines.</li></ul>
+<h3>Moving and inserting steps</h3>
+<ul><li>In the Edit steps window each row has a dotted <b>drag handle</b> under its number. Drag it up or down and drop it: a blue line shows where the step will land. The <b>+</b> button under the handle inserts a blank step below that row (Shift+click inserts it above) and puts the cursor in it. The up and down arrows at the right still move a step one place. Dragging needs a browser with drag and drop (Chrome, Edge, Safari or Firefox on a computer); on a phone use the arrows and +.</li></ul>
 <h3>Reading Word and PDF files</h3>
 <ul><li>In the Draft recipe window press <b>Choose a file (text, Word or PDF)...</b>. A Word <b>.docx</b> file is read by this page alone (an older .doc file must first be saved as .docx). A <b>PDF</b> is read with the free PDF.js library, which the page loads from the internet the first time you choose a PDF, so it needs a connection; recipes laid out in two columns are read column by column. A scanned PDF is only a picture and has no text to read.</li>
 <li>The text goes in the top box. Look it over, then press <b>Make draft</b>. PDFs can still mix up the order, especially with unusual layouts, so check the draft.</li></ul>
@@ -282,7 +286,7 @@ td.nx { white-space:pre-line; }
 <div class="sbnx" id="sbNext"></div>
 <div class="sbo"><label>Time unit <select id="sbUnit"><option value="seconds">seconds</option><option value="minutes">minutes</option><option value="hours">hours</option></select></label> <label>Times are <select id="sbBasis"><option value="gap">the wait after the previous step</option><option value="start">counted from the start</option></select></label><span class="sbi"><button type="button" id="sbIng" title="Show the ingredients, with a tick box for each one you have prepared, or edit the list">Ingredients</button><button type="button" id="sbSrc" title="Recipe title, yield, notes and where the recipe comes from (you can edit them)">Source and notes</button></span></div>
 <div class="sbt"><table id="sbTab"><thead><tr><th>#</th><th>Type</th><th>Skip</th><th>Step (action)</th><th id="sbHd">Wait</th><th>Rings at</th><th>Clock time</th><th class="cb">Change order or delete step</th></tr></thead><tbody id="sbBody"></tbody></table></div>
-<div class="sbn" id="sbNote"></div><div class="sbn" id="sbLive" hidden></div><div class="sbn" id="sbMarkNote">To mark text related to an ingredient, select the text and hit Ctrl+Shift+M (the Control key, also on a Mac).</div>
+<div class="sbn" id="sbNote"></div><div class="sbn" id="sbLive" hidden></div><div class="sbn" id="sbMarkNote">To mark text related to an ingredient, select the text and hit Ctrl+Shift+M (the Control key, also on a Mac). To move a step, drag the dotted handle under its number to a new place. The + under it inserts a blank step below that row (Shift+click: above it).</div>
 <div class="sbb"><span><button type="button" id="sbAdd">Add step</button> <button type="button" id="sbClear">Clear all</button> <button type="button" id="sbMark" title="Select text in a step, then press this to show it in bold dark red as an ingredient (Ctrl+Shift+M). Press again on marked text to take the mark off.">Mark ingredient (Ctrl+Shift+M)</button></span></div></div></div>
 <!-- INGREDIENTS WINDOW. Title and count, the list (#ingList, built by ingBuild), Tick all / Clear all and Close. -->
 <div id="ingBox" hidden><div class="ing"><div class="ingh"><button type="button" class="ibx" id="ingClose" title="Close" aria-label="Close">&#10005;</button><h2 id="ingTitle">Ingredients</h2><span class="ic" id="ingCount"></span></div><div class="ingl" id="ingList"></div><div class="ingb"><span><button type="button" id="ingEdit" title="Edit the ingredient list: quantity, unit, ingredient, preparation, alternate measure, note and group">Edit list</button> <button type="button" id="ingAdd" hidden>Add ingredient</button> <button type="button" id="ingAll">Tick all</button> <button type="button" id="ingNone">Clear all</button></span><button type="button" class="go" id="ingDone">Close</button></div></div></div>
@@ -1179,6 +1183,42 @@ function paintStep(view, r) {
   view.appendChild(main);
   if (r && r.d) { tp = document.createElement('div'); tp.className = 'tip'; tp.textContent = r.d; view.appendChild(tp); }
 }
+// ----- Moving and inserting steps -----
+// Each step row has, in its first column under the number, a drag handle (the six dots) and a + button. Drag the handle to another place and drop it: a blue line shows where the step will land (above or below the row you are over, depending on which half of the row the pointer is in). Pressing + inserts a blank step below that row (Shift+click: above it) and puts the cursor in it. The up and down arrows still move a step one place. Dragging uses the browser's own drag and drop, so it works with a mouse or a trackpad on a computer; where a browser has no drag and drop (for example on an iPhone), use the arrows and +.
+// stepDragFrom = the index of the row being dragged, or -1 when nothing is being dragged.
+var stepDragFrom = -1;
+// stepDropMark(i, before): shows the drop line above (before true) or below row i, and clears it from every other row.
+function stepDropMark(i, before) {
+  var k;
+  for (k = 0; k < stepRefs.length; k++) { if (stepRefs[k] && stepRefs[k].tr) { stepRefs[k].tr.classList.remove('sdropb'); stepRefs[k].tr.classList.remove('sdropa'); } }
+  if (stepRefs[i] && stepRefs[i].tr) { stepRefs[i].tr.classList.add(before ? 'sdropb' : 'sdropa'); }
+}
+// stepDragClear(): ends a drag: removes the drop line and the faded look of the dragged row.
+function stepDragClear() {
+  var k;
+  stepDragFrom = -1;
+  for (k = 0; k < stepRefs.length; k++) { if (stepRefs[k] && stepRefs[k].tr) { stepRefs[k].tr.classList.remove('sdropb'); stepRefs[k].tr.classList.remove('sdropa'); stepRefs[k].tr.classList.remove('sdrag'); } }
+}
+// stepMoveTo(from, to): moves step number from (0 is the first) so that it lands before the step that is now at position to (to equal to the number of steps means the end). Dropping a step where it already is does nothing. Redraws the table and brings the moved step into view. Returns true when a step moved.
+function stepMoveTo(from, to) {
+  var x, n = stepW.rows.length;
+  if (!(from >= 0 && from < n && to >= 0 && to <= n)) { return false; }
+  if (to === from || to === from + 1) { return false; }
+  x = stepW.rows.splice(from, 1)[0];
+  if (to > from) { to--; }
+  stepW.rows.splice(to, 0, x);
+  stepRender();
+  if (stepRefs[to] && stepRefs[to].tr && stepRefs[to].tr.scrollIntoView) { try { stepRefs[to].tr.scrollIntoView({ block: 'nearest' }); } catch (e) { /* not important */ } }
+  return true;
+}
+// stepInsert(at): puts a blank step at position at (0 is the top, the number of steps is the end), redraws the table and puts the cursor in the new step's text box.
+function stepInsert(at) {
+  var n = stepW.rows.length;
+  at = Math.max(0, Math.min(n, at));
+  stepW.rows.splice(at, 0, stepBlank());
+  stepRender();
+  if (stepRefs[at] && stepRefs[at].a) { stepRefs[at].a.focus(); }
+}
 // stepRow(i): builds table row i of the steps window from stepW.rows[i] and stores its parts in stepRefs[i].
 //   Columns: number, Type menu (Timed / Check / Reminder), Skip box, the step text, the time box, the 'Rings at' text, the clock-time cell with the Tick / Dismiss / Mute buttons, and the move up / move down / delete buttons.
 //   The step text exists twice: a plain text area (for editing) and a formatted reading view (paintStep). Normally the reading view shows; clicking or tabbing into it switches to the text area, and leaving the text area switches back. Empty rows stay in edit mode. In the text area the first line is the step text and any lines below it are the tip (Shift+Enter starts a new line; Enter moves to the time box).
@@ -1207,6 +1247,15 @@ function stepRow(i) {
   view.onclick = function () { a.focus(); }; view.onfocus = function () { a.focus(); };
   a.onblur = function () { var q = stepW && stepW.rows[i]; if (!q || String(q.a).replace(/^\s+|\s+$/g, '') === '') { return; } paintStep(view, q); a.style.display = 'none'; view.style.display = ''; };
   if (String(r.a || '').replace(/^\s+|\s+$/g, '') !== '') { paintStep(view, r); a.style.display = 'none'; } else { view.style.display = 'none'; }
+  var dh2 = document.createElement('span'), ib2 = document.createElement('button');
+  dh2.className = 'sdh'; dh2.textContent = '\u283f'; dh2.title = 'Drag this handle to move the step to another place'; dh2.draggable = true;
+  dh2.ondragstart = function (e) { stepDragFrom = i; tr.classList.add('sdrag'); try { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/x-recipe-step', String(i)); if (e.dataTransfer.setDragImage) { e.dataTransfer.setDragImage(tr, 24, 16); } } catch (e1) { /* the drag still works without a picture */ } };
+  dh2.ondragend = stepDragClear;
+  ib2.type = 'button'; ib2.className = 'sin'; ib2.textContent = '+'; ib2.title = 'Insert a blank step below this one (Shift+click: above it)';
+  ib2.onclick = function (e) { stepInsert(e && e.shiftKey ? i : i + 1); };
+  c0.appendChild(dh2); c0.appendChild(ib2);
+  tr.ondragover = function (e) { var rc; if (stepDragFrom < 0) { return; } e.preventDefault(); try { e.dataTransfer.dropEffect = 'move'; } catch (e2) { /* ignore */ } rc = tr.getBoundingClientRect(); stepDropMark(i, e.clientY < rc.top + rc.height / 2); };
+  tr.ondrop = function (e) { var rc, from = stepDragFrom; if (from < 0) { return; } e.preventDefault(); rc = tr.getBoundingClientRect(); stepDragClear(); stepMoveTo(from, e.clientY < rc.top + rc.height / 2 ? i : i + 1); };
   c1.appendChild(view); c1.appendChild(a); c2.appendChild(v); c3.appendChild(at); c4.appendChild(bu); c4.appendChild(bd); c4.appendChild(bx);
   tr.appendChild(c0); ct.appendChild(ts); tr.appendChild(ct); tr.appendChild(cs); tr.appendChild(c1); tr.appendChild(c2); tr.appendChild(c3); tr.appendChild(ckc); tr.appendChild(c4);
   sbBody.appendChild(tr);

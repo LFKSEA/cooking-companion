@@ -140,7 +140,7 @@ td.nx { white-space:pre-line; }
 </head>
 <body>
 <!-- PAGE TITLE. The small grey 'prototype RTnn' is the version of this page; it goes up by one with every change. -->
-<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT44</small></h1>
+<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT45</small></h1>
 
 
 
@@ -252,6 +252,9 @@ td.nx { white-space:pre-line; }
 <li><b>Volume</b> and <b>Gap between repeats</b> in the top bar adjust loudness and the pause between repeats. Leave the gap blank for the automatic pause.</li>
 <li><b>Keep screen awake</b> asks the browser not to dim the screen while timers run.</li>
 </ul>
+<h3>Marking ingredients in the steps</h3>
+<ul><li>Bracketed amounts that match the ingredient list are shown in bold dark red automatically. To mark any other text, click in the step's text box, select the words, and press <b>Mark ingredient</b> (or <b>Ctrl+Shift+I</b>; Control, not Command, on a Mac). Press it again on marked text to take the mark off. With nothing selected it marks the bracketed amount or the word at the cursor.</li>
+<li>While you edit, a mark appears as asterisks round the text (<i>*butter*</i>); when you leave the box they disappear and the text turns bold dark red. The asterisks are saved in the recipe file but are never shown or spoken in alerts. To type a real asterisk, write <i>\*</i>.</li></ul>
 <h3>Drafting a recipe from text</h3>
 <ul><li>Press <b>Draft recipe...</b> (beside Save recipe...). Paste the recipe text, or choose a text file, and press <b>Make draft</b>. The page makes a first draft in the recipe text format by simple rules: it finds the title, the ingredients and the steps, marks a step <b>[timed n]</b> when it contains a time (the shortest time of a range) and <b>[check]</b> otherwise, and puts each ingredient's amount in brackets in the first step that names it. Lines starting with # say what it guessed.</li>
 <li>Edit the draft in the box. Problems that stop the conversion are listed in red under it, checks in amber; click one to go to its line. <b>Show or hide the format guide</b> shows the format. When there are no problems press <b>Convert to recipe file</b>: the Save recipe window opens with the finished recipe file, ready to save.</li></ul>
@@ -271,7 +274,7 @@ td.nx { white-space:pre-line; }
 <div class="sbo"><label>Time unit <select id="sbUnit"><option value="seconds">seconds</option><option value="minutes">minutes</option><option value="hours">hours</option></select></label> <label>Times are <select id="sbBasis"><option value="gap">the wait after the previous step</option><option value="start">counted from the start</option></select></label><span class="sbi"><button type="button" id="sbIng" title="Show the ingredients, with a tick box for each one you have prepared, or edit the list">Ingredients</button><button type="button" id="sbSrc" title="Recipe title, yield, notes and where the recipe comes from (you can edit them)">Source and notes</button></span></div>
 <div class="sbt"><table id="sbTab"><thead><tr><th>#</th><th>Type</th><th>Skip</th><th>Step (action)</th><th id="sbHd">Wait</th><th>Rings at</th><th>Clock time</th><th class="cb">Change order or delete step</th></tr></thead><tbody id="sbBody"></tbody></table></div>
 <div class="sbn" id="sbNote"></div><div class="sbn" id="sbLive" hidden></div>
-<div class="sbb"><span><button type="button" id="sbAdd">Add step</button> <button type="button" id="sbClear">Clear all</button></span></div></div></div>
+<div class="sbb"><span><button type="button" id="sbAdd">Add step</button> <button type="button" id="sbClear">Clear all</button> <button type="button" id="sbMark" title="Select text in a step, then press this to show it in bold dark red as an ingredient (Ctrl+Shift+I). Press again on marked text to take the mark off.">Mark ingredient (Ctrl+Shift+I)</button></span></div></div></div>
 <!-- INGREDIENTS WINDOW. Title and count, the list (#ingList, built by ingBuild), Tick all / Clear all and Close. -->
 <div id="ingBox" hidden><div class="ing"><div class="ingh"><button type="button" class="ibx" id="ingClose" title="Close" aria-label="Close">&#10005;</button><h2 id="ingTitle">Ingredients</h2><span class="ic" id="ingCount"></span></div><div class="ingl" id="ingList"></div><div class="ingb"><span><button type="button" id="ingEdit" title="Edit the ingredient list: quantity, unit, ingredient, preparation, alternate measure, note and group">Edit list</button> <button type="button" id="ingAdd" hidden>Add ingredient</button> <button type="button" id="ingAll">Tick all</button> <button type="button" id="ingNone">Clear all</button></span><button type="button" class="go" id="ingDone">Close</button></div></div></div>
 <!-- SOURCE WINDOW. Where the recipe came from (#srcBody is built by openSrc). -->
@@ -293,7 +296,7 @@ INGREDIENTS, then one line each:   quantity | unit | ingredient | preparation | 
    (GROUP: name starts a group. Leave a field empty by writing nothing between the bars. Only the first three fields are required.)
 STEPS, then one line each:   [check] text    [timed 5] text    [reminder] text
    Indented under a [timed] step:   [reminder at 2.5] text    [reminder every 2] text
-   Put each ingredient amount in (round brackets) after its name, for example: Cut the butter (12 tablespoons, unsalted, chilled)
+   Put each ingredient amount in (round brackets) after its name, for example: Cut the butter (12 tablespoons, unsalted, chilled). Text between asterisks, *like this*, is also shown bold dark red.
    TIP: text is the tip of the step above it (indent more lines to continue it).
 Lines starting with # are comments and are ignored.</div>
 <div class="ingb"><span><button type="button" id="drFmt">Show or hide the format guide</button> <button type="button" id="drTextClear">Clear draft</button></span><span><button type="button" class="go" id="drLoad" title="Load the draft into the next empty timer, then edit it in the steps, ingredients and source and notes windows">Open in timer windows</button> <button type="button" id="drConvert">Convert to recipe file</button></span></div></div></div>
@@ -717,7 +720,7 @@ function parseSteps(t) {
     if (tk === '') { return 'Step ' + (i + 1) + (r.a ? ' (' + r.a + ')' : '') + ' needs a time. Use 0 for the starting step.'; }
     ms = stepMs(tk, w.unit);
     if (ms === null) { return 'Step ' + (i + 1) + ': "' + tk + '" is not a ' + (gaps ? 'wait' : 'time') + '. Use h:mm (for example 1:30) or a number.'; }
-    if (gaps) { run += ms; out.push({ ms: run, act: String(r.a).replace(/^\s+|\s+$/g, ''), k: i, kd: rk(r) }); } else { out.push({ ms: ms, act: String(r.a).replace(/^\s+|\s+$/g, ''), k: i, kd: rk(r) }); }
+    if (gaps) { run += ms; out.push({ ms: run, act: plainText(String(r.a)).replace(/^\s+|\s+$/g, ''), k: i, kd: rk(r) }); } else { out.push({ ms: ms, act: plainText(String(r.a)).replace(/^\s+|\s+$/g, ''), k: i, kd: rk(r) }); }
   }
   var pl = stepPlan({ unit: w.unit, basis: w.basis, rows: rows }); out = out.filter(function (e) { return !pl.drop[e.k]; }).map(function (e) { return { ms: pl.eff[e.k], act: e.act, k: e.k, kd: e.kd }; });
   if (!out.length) { return 'Every step is skipped. Untick Skip on at least one step.'; }
@@ -754,7 +757,7 @@ function syncStepTotal(t) {
 }
 // stepKey(w): a text fingerprint of a step list: unit, basis and each row's kind, text and time. When the fingerprint of the window's steps equals t.runKey, the window shows the same steps the timer was started with.
 function stepKey(w) {
-  return JSON.stringify([w.unit, w.basis, stepClean(w).map(function (r) { return [rk(r), String(r.a).replace(/^\s+|\s+$/g, ''), String(r.v).replace(/\s+/g, '')]; })]);
+  return JSON.stringify([w.unit, w.basis, stepClean(w).map(function (r) { return [rk(r), plainText(String(r.a)).replace(/^\s+|\s+$/g, ''), String(r.v).replace(/\s+/g, '')]; })]);
 }
 /* The same fingerprint without the step wording: kinds and times only. Fixing a typo in a step's text while the timer runs does not change the schedule, so the green and grey progress shading stays on. */
 function stepShape(w) {
@@ -1008,9 +1011,9 @@ function stepAmtMatch(it, inner) {
   return ra.test(inner) && inner.toLowerCase().indexOf(u) >= 0;
 }
 /* Splits step text into pieces: { t: text, ing: is it an ingredient amount, hits: [indexes of ingredients matched by name], names: text for the tooltip }. */
-// stepAmtScan(txt, ings): splits a step's text into pieces, one per bracket and one per stretch of text between brackets, and says which brackets are ingredient amounts. Each piece is { t: the text, ing: true/false, hits: the ingredients matched by name, names: those names for the tooltip }.
+// stepAmtScanRaw(txt, ings): (the work of stepAmtScan below, on text that has no ingredient marks) splits a step's text into pieces, one per bracket and one per stretch of text between brackets, and says which brackets are ingredient amounts. Each piece is { t: the text, ing: true/false, hits: the ingredients matched by name, names: those names for the tooltip }.
 //   With an ingredient list, a bracket is an amount when (a) an ingredient's name is among the last eight useful words before it AND the bracket holds a number with a measure word (or says 'no amount' / 'to taste'), or (b) it holds an ingredient's own amount and unit. When several ingredients match by name, those whose amount is in the bracket win. Without a list, a number plus a measure word is enough.
-function stepAmtScan(txt, ings) {
+function stepAmtScanRaw(txt, ings) {
   var re = /\([^()]*\)/g, segs = [], last = 0, m, pre, pw, inner, hasNum, hasMeasure, noAmt, hits, k, it, keys, nameHit, amtAny, a, u, ra, isIng, names;
   txt = String(txt || '');
   while ((m = re.exec(txt)) !== null) {
@@ -1038,6 +1041,103 @@ function stepAmtScan(txt, ings) {
   if (last < txt.length) { segs.push({ t: txt.slice(last), ing: false, hits: [], names: '' }); }
   return segs;
 }
+// ----- Marked ingredient text (bold dark red) -----
+// Text between a pair of asterisks in a step is an ingredient and is shown in bold dark red in the steps window: 'Cut the *butter (12 tablespoons)* into pieces'. People do not type the asterisks: the Mark ingredient button (or Ctrl+Shift+I) in the steps window puts them round the selected text, and the reading view hides them. A literal asterisk is written \*. The asterisks are kept in the step text, so they are saved in the recipe file and survive reloading, but everything that shows or speaks a step (alerts, notifications, the floating window, the spoken label, the 'next' lines) shows the text without them (plainText).
+// markPairs(s): the positions of each pair of unescaped asterisks in s, in order: [[open, close], ...]. A backslash before an asterisk makes it a plain asterisk; an odd last asterisk is also plain.
+function markPairs(s) {
+  var pos = [], pairs = [], i, ch, k;
+  s = String(s === undefined || s === null ? '' : s);
+  for (i = 0; i < s.length; i++) {
+    ch = s.charAt(i);
+    if (ch === '\\' && s.charAt(i + 1) === '*') { i++; continue; }
+    if (ch === '*') { pos.push(i); }
+  }
+  for (k = 0; k + 1 < pos.length; k += 2) { pairs.push([pos[k], pos[k + 1]]); }
+  return pairs;
+}
+// markParse(text): { plain: the text without the marks (and with \* turned into *), ranges: [[start, end], ...] the marked stretches as positions in plain }.
+function markParse(text) {
+  var s = String(text === undefined || text === null ? '' : text), pairs = markPairs(s), isMark = {}, plain = '', ranges = [], start = -1, i, ch;
+  pairs.forEach(function (p) { isMark[p[0]] = 1; isMark[p[1]] = 1; });
+  for (i = 0; i < s.length; i++) {
+    ch = s.charAt(i);
+    if (ch === '\\' && s.charAt(i + 1) === '*') { plain += '*'; i++; continue; }
+    if (ch === '*' && isMark[i]) {
+      if (start < 0) { start = plain.length; } else { if (plain.length > start) { ranges.push([start, plain.length]); } start = -1; }
+      continue;
+    }
+    plain += ch;
+  }
+  return { plain: plain, ranges: ranges };
+}
+// plainText(s): a step's text as people should see or hear it: without the marks.
+function plainText(s) { return markParse(s).plain; }
+// markApply(segs, ranges): applies the marked stretches to the pieces made by stepAmtScanRaw. A bracket piece that overlaps a mark counts as an ingredient amount; any other piece is cut at the edges of the marks, and the marked parts become ingredient pieces. Pieces: { t, ing, hits, names }; the marked ones have no ingredient name.
+function markApply(segs, ranges) {
+  var out = [], off = 0;
+  segs.forEach(function (sg) {
+    var a = off, b = off + sg.t.length, cuts = [], at = a, hit = false;
+    off = b;
+    ranges.forEach(function (r) { if (r[0] < b && r[1] > a) { hit = true; cuts.push([Math.max(r[0], a), Math.min(r[1], b)]); } });
+    if (!hit) { out.push(sg); return; }
+    if (sg.t.charAt(0) === '(' || sg.ing) { sg.ing = true; out.push(sg); return; }
+    cuts.sort(function (x, y) { return x[0] - y[0]; });
+    cuts.forEach(function (c) {
+      if (c[0] > at) { out.push({ t: sg.t.slice(at - a, c[0] - a), ing: false, hits: [], names: '' }); }
+      if (c[1] > c[0]) { out.push({ t: sg.t.slice(c[0] - a, c[1] - a), ing: true, hits: [], names: '' }); }
+      at = Math.max(at, c[1]);
+    });
+    if (at < b) { out.push({ t: sg.t.slice(at - a), ing: false, hits: [], names: '' }); }
+  });
+  return out;
+}
+// stepAmtScan(txt, ings): as stepAmtScanRaw, but the marks in txt are applied: the pieces make up the text WITHOUT the marks, and marked text always counts as an ingredient amount.
+function stepAmtScan(txt, ings) {
+  var mp = markParse(txt), segs = stepAmtScanRaw(mp.plain, ings);
+  return mp.ranges.length ? markApply(segs, mp.ranges) : segs;
+}
+// markToggle(): the Mark ingredient button and shortcut. Works on the step text box that has the cursor. If the selection touches text that is already marked, that mark is taken off; otherwise the selection is marked. With nothing selected, the bracketed amount around the cursor is used, or else the word at the cursor. Spaces at the edges of a selection are left outside the marks. Returns false when no step text box has the cursor.
+function markToggle() {
+  var a = document.activeElement, v, s, e, pairs, hits, k, w, lo, hi, nv;
+  if (!a || a.tagName !== 'TEXTAREA' || !a.classList || !a.classList.contains('sa') || !stepW) { return false; }
+  v = a.value; s = a.selectionStart; e = a.selectionEnd;
+  pairs = markPairs(v);
+  hits = pairs.filter(function (p) { return s === e ? (p[0] < s && p[1] >= s) : (p[0] < e && p[1] >= s); });
+  if (hits.length) {
+    nv = v;
+    for (k = hits.length - 1; k >= 0; k--) { nv = nv.slice(0, hits[k][1]) + nv.slice(hits[k][1] + 1); nv = nv.slice(0, hits[k][0]) + nv.slice(hits[k][0] + 1); }
+    a.value = nv; a.setSelectionRange(Math.max(0, hits[0][0]), Math.max(0, hits[hits.length - 1][1] - 1 - (hits.length - 1) * 2));
+    if (a.oninput) { a.oninput(); }
+    return true;
+  }
+  if (s === e) {
+    lo = v.lastIndexOf('(', s - 1); hi = v.indexOf(')', s);
+    if (lo >= 0 && hi >= 0 && v.slice(lo + 1, s).indexOf(')') < 0 && v.slice(s, hi).indexOf('(') < 0) { s = lo; e = hi + 1; }
+    else {
+      lo = s; hi = e;
+      while (lo > 0 && /[A-Za-z0-9\u00bc-\u00be\u2150-\u215e\u00e0-\u00ff'-]/.test(v.charAt(lo - 1))) { lo--; }
+      while (hi < v.length && /[A-Za-z0-9\u00bc-\u00be\u2150-\u215e\u00e0-\u00ff'-]/.test(v.charAt(hi))) { hi++; }
+      s = lo; e = hi;
+    }
+  }
+  while (s < e && /\s/.test(v.charAt(s))) { s++; }
+  while (e > s && /\s/.test(v.charAt(e - 1))) { e--; }
+  if (e <= s) { return true; }
+  nv = v.slice(0, s) + '*' + v.slice(s, e) + '*' + v.slice(e);
+  a.value = nv; a.setSelectionRange(s + 1, e + 1);
+  if (a.oninput) { a.oninput(); }
+  return true;
+}
+// The Mark ingredient button: pressing it must not take the cursor out of the text box (which would lose the selection), so the mouse press is cancelled; the click then marks. Ctrl+Shift+I does the same (the Control key, also on a Mac). If no step text box has the cursor, the button explains what to do.
+var sbMark = document.getElementById('sbMark');
+sbMark.onmousedown = function (e) { e.preventDefault(); };
+sbMark.onclick = function () {
+  if (!markToggle()) { cfAsk('Mark ingredient', 'Click inside a step\u2019s text box and select the words that are an ingredient or its amount, then press this button (or Ctrl+Shift+I). Marked text shows in bold dark red. Press it again on marked text to take the mark off.', [{ t: 'OK', c: 'y' }]); }
+};
+document.addEventListener('keydown', function (e) {
+  if (e.ctrlKey && e.shiftKey && !e.altKey && !e.metaKey && (e.code === 'KeyI' || e.key === 'I' || e.key === 'i')) { if (markToggle()) { e.preventDefault(); } }
+});
+
 // paintStep(view, r): draws the reading view of one step in the steps window: the step text with each ingredient amount in a bold dark red span (class stepamt, with a tooltip naming the ingredient), and the tip, if there is one, in italics underneath. The pieces are made with createElement/textContent, never innerHTML, so recipe text cannot inject HTML.
 function paintStep(view, r) {
   var ings = stepT && stepT.recipe && stepT.recipe.ingredients && stepT.recipe.ingredients.length ? stepT.recipe.ingredients : null, segs = stepAmtScan((r && r.a) || '', ings), main = document.createElement('span'), tp, sp;
@@ -1059,7 +1159,7 @@ function stepRow(i) {
   a.rows = 1; a.className = 'sa'; a.placeholder = 'Add ingredient, saute, ingredient, stir, turn, baste, etc.'; a.value = r.a + (r.d ? '\n\n' + r.d : '');
   v.type = 'text'; v.className = 'sv'; v.placeholder = i === 0 ? '0' : 'e.g. 5'; v.value = r.v;
   [['timed', 'Timed'], ['check', 'Check'], ['rem', 'Reminder']].forEach(function (o) { var op = document.createElement('option'); op.value = o[0]; op.textContent = o[1]; ts.appendChild(op); });
-  ts.value = rk(r); ts.title = 'Timed: rings at its time. Check: waits until you tick it. Reminder: sounds at its time and never holds anything up.'; a.title = 'The step text. A tip goes on the lines below it: press Shift+Enter to start a new line, then type the tip.';
+  ts.value = rk(r); ts.title = 'Timed: rings at its time. Check: waits until you tick it. Reminder: sounds at its time and never holds anything up.'; a.title = 'The step text. Select ingredient text and press Ctrl+Shift+I (or Mark ingredient) to show it in bold dark red; the marks appear here as asterisks. A tip goes on the lines below: press Shift+Enter to start a new line, then type the tip.';
   ts.onchange = function () { stepW.rows[i].k = ts.value; stepRefresh(); };
   var cs = document.createElement('td'), sc = document.createElement('input'); cs.className = 'skc'; sc.type = 'checkbox'; sc.className = 'skx'; sc.checked = !!r.s; sc.title = 'Skip this step: it is left out. For a Timed step every later step moves earlier by its length. You can tick this before or after the timer starts.'; sc.onchange = function () { stepToggleSkip(i, sc.checked); }; cs.appendChild(sc);
   at.className = 'sr'; var ckc = document.createElement('td'), ck = document.createElement('span'); ckc.className = 'k'; ck.className = 'sc'; ckc.appendChild(ck); var kb = document.createElement('div'); kb.className = 'kb'; ckc.appendChild(kb); var tb = document.createElement('button'); tb.type = 'button'; tb.textContent = 'Tick'; tb.className = 'tkb'; tb.hidden = true; tb.onclick = function () { if (stepT) { tickGate(stepT); tick(); stepClockRefresh(); } }; kb.appendChild(tb); var dm = document.createElement('button'); dm.type = 'button'; dm.textContent = 'Dismiss'; dm.className = 'dmb'; dm.hidden = true; dm.title = 'Silence the sound and close the big alert. The timer keeps waiting for you to tick.'; dm.onclick = function () { if (stepT) { dismissSound(stepT); tick(); stepClockRefresh(); } }; kb.appendChild(dm); var mb = document.createElement('button'); mb.type = 'button'; mb.textContent = 'Mute'; mb.className = 'mub'; mb.hidden = true; mb.title = 'Mute the sound of this Check only. The next Check will sound as usual.'; mb.onclick = function () { if (stepT && stepT.gate) { muteGate(stepT); tick(); stepClockRefresh(); } }; kb.appendChild(mb); var sk = document.createElement('button'); sk.type = 'button'; sk.textContent = 'Skip'; sk.className = 'skb'; sk.hidden = true; sk.title = 'Skip this step: it is dropped and every later step moves earlier'; sk.onclick = function () { if (stepT) { askSkip(stepT); } }; kb.appendChild(sk);

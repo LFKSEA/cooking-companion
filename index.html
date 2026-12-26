@@ -141,7 +141,7 @@ td.nx { white-space:pre-line; }
 </head>
 <body>
 <!-- PAGE TITLE. The small grey 'prototype RTnn' is the version of this page; it goes up by one with every change. -->
-<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT49</small></h1>
+<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT50</small></h1>
 
 
 
@@ -1020,18 +1020,19 @@ function stepAmtMatch(it, inner) {
 // stepAmtScanRaw(txt, ings): (the work of stepAmtScan below, on text that has no ingredient marks) splits a step's text into pieces, one per bracket and one per stretch of text between brackets, and says which brackets are ingredient amounts. Each piece is { t: the text, ing: true/false, hits: the ingredients matched by name, names: those names for the tooltip }.
 //   With an ingredient list, a bracket is an amount when (a) an ingredient's name is among the last eight useful words before it AND the bracket holds a number with a measure word (or says 'no amount' / 'to taste'), or (b) it holds an ingredient's own amount and unit. When several ingredients match by name, those whose amount is in the bracket win. Without a list, a number plus a measure word is enough.
 function stepAmtScanRaw(txt, ings) {
-  var re = /\([^()]*\)/g, segs = [], last = 0, m, pre, pw, inner, hasNum, hasMeasure, noAmt, hits, k, it, keys, nameHit, amtAny, a, u, ra, isIng, names;
+  var re = /\([^()]*\)/g, segs = [], last = 0, m, pre, pw, inner, hasNum, hasMeasure, noAmt, hits, k, it, keys, nameHit, amtAny, a, u, ra, isIng, names, bareNum, looseMeasure;
   txt = String(txt || '');
   while ((m = re.exec(txt)) !== null) {
     if (m.index > last) { segs.push({ t: txt.slice(last, m.index), ing: false, hits: [], names: '' }); }
     pre = txt.slice(last, m.index); pw = stepNameWords(pre.split(/[.;:!?]/).pop(), false).slice(-8);
     inner = m[0].slice(1, -1); hasNum = /[0-9\u00bc-\u00be\u2153-\u215e]/.test(inner); hasMeasure = STEP_MEASURE.test(inner); noAmt = /(no amount|to taste)/i.test(inner);
+    bareNum = /^\s*[0-9\u00bc-\u00be\u2150-\u215e][0-9\u00bc-\u00be\u2150-\u215e\/.]*(?:\s*(?:to|or|-|\u2013)\s*[0-9\u00bc-\u00be\u2150-\u215e][0-9\u00bc-\u00be\u2150-\u215e\/.]*)?\s*$/.test(inner); looseMeasure = /(^|[^a-z])(dash(?:es)?|pinch(?:es)?|handfuls?|splash|drizzle|sprigs?|bunch(?:es)?)([^a-z]|$)/i.test(inner);
     hits = []; amtAny = false;
     if (ings && ings.length) {
       for (k = 0; k < ings.length; k++) {
         it = ings[k]; keys = stepNameWords(it.item, false); nameHit = false;
         pw.forEach(function (w) { keys.forEach(function (kk) { if (stepWM(w, kk)) { nameHit = true; } }); });
-        if (nameHit && ((hasNum && hasMeasure) || noAmt)) { hits.push(k); }
+        if (nameHit && ((hasNum && hasMeasure) || noAmt || bareNum || looseMeasure)) { hits.push(k); }
         if (stepAmtMatch(it, inner)) { amtAny = true; }
       }
       if (hits.length > 1) {
@@ -1097,10 +1098,30 @@ function markApply(segs, ranges) {
   });
   return out;
 }
-// stepAmtScan(txt, ings): as stepAmtScanRaw, but the marks in txt are applied: the pieces make up the text WITHOUT the marks, and marked text always counts as an ingredient amount.
+// stepAmtScan(txt, ings): as stepAmtScanRaw, but the marks in txt are applied: the pieces make up the text WITHOUT the marks, and marked text always counts as an ingredient amount. A piece that is shown as an ingredient but matched no ingredient by the rules above (marked text, or a bracket the rules did not accept) is matched to the ingredient list by the names inside it and in the few words before it, so the cross-checks (the Ingredients window, Save recipe file...) know which ingredient it belongs to.
 function stepAmtScan(txt, ings) {
-  var mp = markParse(txt), segs = stepAmtScanRaw(mp.plain, ings);
-  return mp.ranges.length ? markApply(segs, mp.ranges) : segs;
+  var mp = markParse(txt), segs = stepAmtScanRaw(mp.plain, ings), out = mp.ranges.length ? markApply(segs, mp.ranges) : segs, before = '';
+  if (ings && ings.length) {
+    out.forEach(function (s) {
+      var match, k, keys, f;
+      if (s.ing && !s.hits.length) {
+        match = function (words) {
+          var res = [];
+          for (k = 0; k < ings.length; k++) {
+            keys = stepNameWords(ings[k].item, false);
+            if (words.some(function (w) { return keys.some(function (kk) { return stepWM(w, kk); }); })) { res.push(k); }
+          }
+          return res;
+        };
+        s.hits = match(stepNameWords(s.t, false));
+        if (!s.hits.length) { s.hits = match(stepNameWords(before.split(/[.;:!?]/).pop(), false).slice(-8)); }
+        if (s.hits.length > 1) { f = s.hits.filter(function (h) { return stepAmtMatch(ings[h], s.t); }); if (f.length) { s.hits = f; } }
+        if (s.hits.length) { s.names = s.hits.map(function (h) { return ings[h].item; }).join(', '); }
+      }
+      before += s.t;
+    });
+  }
+  return out;
 }
 // markToggle(): the Mark ingredient button and shortcut. Works on the step text box that has the cursor. If the selection touches text that is already marked, that mark is taken off; otherwise the selection is marked. With nothing selected, the bracketed amount around the cursor is used, or else the word at the cursor. Spaces at the edges of a selection are left outside the marks. Returns false when no step text box has the cursor.
 function markToggle() {
@@ -2772,7 +2793,7 @@ function rcpFileCheck(o) {
       if (seg.t.charAt(0) === '(' && !seg.ing && /[0-9\u00bc-\u00be\u2150-\u215e]/.test(seg.t) && STEP_MEASURE.test(seg.t)) { w.push('Step ' + (k + 1) + ' of the file (' + s.text.slice(0, 30) + '...): ' + seg.t + ' looks like an amount but matches no ingredient.'); }
     });
   });
-  o.ingredients.forEach(function (x) { var k = o.ingredients.indexOf(x); if (!seen[k]) { w.push(x.item + ' is not shown with a bracketed amount in any step.'); } });
+  o.ingredients.forEach(function (x) { var k = o.ingredients.indexOf(x); if (!seen[k]) { w.push(x.item + ' is not shown with a bracketed or marked amount in any step (its name must be in the step text, just before the amount, or inside the marked text).'); } });
   return w;
 }
 // rcpExport(t, w): builds the recipe file for timer t from what is on screen: the steps in w (the steps window's working copy), t.recipe (ingredients, source, yield, notes) and the timer's label (the title). Returns { json, errors, warnings } where errors and warnings are lists of plain sentences and json is '' when there are errors.
@@ -3142,7 +3163,7 @@ function drToJson(text, len) {
         if (seg.t.charAt(0) === '(' && !seg.ing && /[0-9\u00bc-\u00be\u2150-\u215e]/.test(seg.t) && STEP_MEASURE.test(seg.t)) { warns.push({ line: stepLine[k], text: seg.t + ' looks like an amount but matches no ingredient.' }); }
       });
     });
-    o.ingredients.forEach(function (x, k) { if (!seen[k]) { warns.push({ line: ingLine[k], text: x.item + ' is not shown with a bracketed amount in any step.' }); } });
+    o.ingredients.forEach(function (x, k) { if (!seen[k]) { warns.push({ line: ingLine[k], text: x.item + ' is not shown with a bracketed or marked amount in any step (its name must be in the step text, just before the amount, or inside the marked text).' }); } });
   }
   return { json: json, errors: errs, warnings: warns, nIng: o.ingredients ? o.ingredients.length : 0, nSteps: o.steps.length, obj: o };
 }

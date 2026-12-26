@@ -96,6 +96,8 @@ input.ev[hidden], select.evu[hidden], textarea.act[hidden], .stb[hidden], .stsum
 /* Reading view of a step (.sview, built by paintStep): plain text; .stepamt = an ingredient amount (bold dark red); .tip = the tip (italic). In done and skipped rows the amounts turn grey too. */
 /* Drag handle, + button and delete button in the last column of the steps table, and the blue drop line while a step is dragged. The up and down arrows (.smv) show only on touch screens. */
 #sbTab td.b { white-space:nowrap; } #sbTab .sdh { display:inline-block; vertical-align:middle; cursor:grab; user-select:none; -webkit-user-select:none; color:#2f6fb3; font-size:20px; line-height:1; padding:0 6px; } #sbTab .sdh:active { cursor:grabbing; } #sbTab .sin { vertical-align:middle; margin:0 4px; padding:0 9px; font-weight:700; } #sbTab tr.sdrag { opacity:0.45; } #sbTab tr.sdropb td { box-shadow:inset 0 4px 0 #1a56c4; } #sbTab tr.sdropa td { box-shadow:inset 0 -4px 0 #1a56c4; }
+/* The + (insert), cross (delete) and arrow buttons are all the same size: squares 30 points wide and high. */
+#sbTab .sin, #sbTab .sdel, #sbTab .smv { width:30px; height:30px; min-width:0; padding:0; box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center; font-size:18px; line-height:1; vertical-align:middle; }
 @media (hover: hover) and (pointer: fine) { #sbTab .smv { display:none; } }
 /* The step that Undo delete has just put back flashes orange. */
 @keyframes srestf { from { box-shadow:inset 0 0 0 4px #f5a623; } to { box-shadow:inset 0 0 0 4px rgba(245,166,35,0); } } #sbTab tr.srest td { animation:srestf 1.6s ease-out; }
@@ -148,7 +150,7 @@ td.nx { white-space:pre-line; }
 </head>
 <body>
 <!-- PAGE TITLE. The small grey 'prototype RTnn' is the version of this page; it goes up by one with every change. -->
-<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT56</small></h1>
+<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT57</small></h1>
 
 
 
@@ -1291,7 +1293,7 @@ function stepRow(i) {
   ts.onchange = function () { stepW.rows[i].k = ts.value; stepRefresh(); };
   var cs = document.createElement('td'), sc = document.createElement('input'); cs.className = 'skc'; sc.type = 'checkbox'; sc.className = 'skx'; sc.checked = !!r.s; sc.title = 'Skip this step: it is left out. For a Timed step every later step moves earlier by its length. You can tick this before or after the timer starts.'; sc.onchange = function () { stepToggleSkip(i, sc.checked); }; cs.appendChild(sc);
   at.className = 'sr'; var ckc = document.createElement('td'), ck = document.createElement('span'); ckc.className = 'k'; ck.className = 'sc'; ckc.appendChild(ck); var kb = document.createElement('div'); kb.className = 'kb'; ckc.appendChild(kb); var tb = document.createElement('button'); tb.type = 'button'; tb.textContent = 'Tick'; tb.className = 'tkb'; tb.hidden = true; tb.onclick = function () { if (stepT) { tickGate(stepT); tick(); stepClockRefresh(); } }; kb.appendChild(tb); var dm = document.createElement('button'); dm.type = 'button'; dm.textContent = 'Dismiss'; dm.className = 'dmb'; dm.hidden = true; dm.title = 'Silence the sound and close the big alert. The timer keeps waiting for you to tick.'; dm.onclick = function () { if (stepT) { dismissSound(stepT); tick(); stepClockRefresh(); } }; kb.appendChild(dm); var mb = document.createElement('button'); mb.type = 'button'; mb.textContent = 'Mute'; mb.className = 'mub'; mb.hidden = true; mb.title = 'Mute the sound of this Check only. The next Check will sound as usual.'; mb.onclick = function () { if (stepT && stepT.gate) { muteGate(stepT); tick(); stepClockRefresh(); } }; kb.appendChild(mb); var sk = document.createElement('button'); sk.type = 'button'; sk.textContent = 'Skip'; sk.className = 'skb'; sk.hidden = true; sk.title = 'Skip this step: it is dropped and every later step moves earlier'; sk.onclick = function () { if (stepT) { askSkip(stepT); } }; kb.appendChild(sk);
-  bu.type = 'button'; bu.className = 'smv'; bu.textContent = '\u25B2'; bu.title = 'Move up one place'; bd.type = 'button'; bd.className = 'smv'; bd.textContent = '\u25BC'; bd.title = 'Move down one place'; bx.type = 'button'; bx.textContent = '\u2715'; bx.title = 'Delete this step';
+  bu.type = 'button'; bu.className = 'smv'; bu.textContent = '\u25B2'; bu.title = 'Move up one place'; bd.type = 'button'; bd.className = 'smv'; bd.textContent = '\u25BC'; bd.title = 'Move down one place'; bx.type = 'button'; bx.className = 'sdel'; bx.textContent = '\u2715'; bx.title = 'Delete this step';
   a.oninput = function () { var p = a.value.split(/\r?\n/), head = p.shift(); stepW.rows[i].a = head; stepW.rows[i].d = p.join(' ').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, ''); stepGrow(a); stepRefresh(); };
   v.oninput = function () { stepW.rows[i].v = v.value; stepRefresh(); };
   a.onkeydown = function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); v.focus(); } };

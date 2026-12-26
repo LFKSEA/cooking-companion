@@ -75,8 +75,8 @@ input.ev[hidden], select.evu[hidden], textarea.act[hidden], .stb[hidden], .stsum
 .stip { font-size:12px; line-height:1.3; color:#6b6b6b; font-style:italic; margin-top:3px; } .stip:empty { display:none; } #sbTab tr.scur .stip { color:#2c5a38; } #sbTab td.skc { text-align:center; width:44px; } #sbTab td.skc input { width:20px; height:20px; cursor:pointer; } #sbTab td.skc input:disabled { cursor:not-allowed; } #sbTab tr.sskip td { background:#f0f0f0; color:#8c8c8c; } #sbTab tr.sskip textarea.sa { background:#e6e6e6; color:#8c8c8c; text-decoration:line-through; border-color:#cfcfcf; } #sbTab tr.sskip input.sv, #sbTab tr.sskip select { background:#e6e6e6; color:#8c8c8c; border-color:#cfcfcf; } #sbTab tr.sskip .sr, #sbTab tr.sskip .sc { color:#8c8c8c; font-weight:400; }
 #sbTab tr.scur td { background:#cdeed2; } #sbTab tr.scur td:first-child { box-shadow:inset 6px 0 0 #2e9d4a; } #sbTab tr.scur textarea.sa, #sbTab tr.scur input.sv, #sbTab tr.scur select { background:#eaf9ec; border-color:#7fc58e; } #sbTab tr.scur textarea.sa { font-weight:600; }
 /* Reading view of a step (see paintStep): plain black text on the row colour, each bracketed ingredient amount in bold dark red, and the tip in italics. Done and skipped rows go grey; the current row is marked by its light green row, not by bold text. */
-#sbTab .sview { font:inherit; border:1px solid transparent; border-radius:4px; padding:3px 4px; background:transparent; color:#000000; font-weight:400; width:100%; min-width:400px; box-sizing:border-box; display:block; line-height:1.45; white-space:pre-wrap; overflow-wrap:anywhere; cursor:text; min-height:26px; } #sbTab .sview:hover { border-color:#9aa5b1; } #sbTab .sview .ing { font-weight:700; color:#B02A1C; } #sbTab .sview .tip { font-style:italic; font-weight:400; margin-top:6px; }
-#sbTab tr.sdone .sview, #sbTab tr.sskip .sview { color:#8c8c8c; } #sbTab tr.sdone .sview .ing, #sbTab tr.sskip .sview .ing { color:#8c8c8c; } #sbTab tr.sskip .sview { text-decoration:line-through; }
+#sbTab .sview { font:inherit; border:1px solid transparent; border-radius:4px; padding:3px 4px; background:transparent; color:#000000; font-weight:400; width:100%; min-width:400px; box-sizing:border-box; display:block; line-height:1.45; white-space:pre-wrap; overflow-wrap:anywhere; cursor:text; min-height:26px; } #sbTab .sview:hover { border-color:#9aa5b1; } #sbTab .sview .stepamt { font-weight:700; color:#B02A1C; } #sbTab .sview .tip { font-style:italic; font-weight:400; margin-top:6px; }
+#sbTab tr.sdone .sview, #sbTab tr.sskip .sview { color:#8c8c8c; } #sbTab tr.sdone .sview .stepamt, #sbTab tr.sskip .sview .stepamt { color:#8c8c8c; } #sbTab tr.sskip .sview { text-decoration:line-through; }
 /* Ingredients and Source pop-ups of the Edit steps window */
 #ingBox, #srcBox { position:fixed; inset:0; background:rgba(0,0,0,0.45); display:flex; align-items:center; justify-content:center; z-index:48; } #ingBox[hidden], #srcBox[hidden] { display:none; }
 .ing, .srcp { background:#fff; border:3px solid #2f6fb3; border-radius:12px; padding:16px 20px; width:640px; max-width:94vw; max-height:86vh; display:flex; flex-direction:column; box-shadow:0 8px 40px rgba(0,0,0,0.4); }
@@ -108,7 +108,7 @@ td.nx { white-space:pre-line; }
 </style>
 </head>
 <body>
-<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT35</small></h1>
+<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT36</small></h1>
 
 
 
@@ -815,7 +815,7 @@ function paintStep(view, r) {
   while (view.firstChild) { view.removeChild(view.firstChild); }
   while ((m = re.exec(txt)) !== null) {
     if (m.index > last) { main.appendChild(document.createTextNode(txt.slice(last, m.index))); }
-    sp = document.createElement('span'); sp.className = 'ing'; sp.textContent = m[0]; main.appendChild(sp);
+    sp = document.createElement('span'); sp.className = 'stepamt'; sp.textContent = m[0]; main.appendChild(sp);
     last = m.index + m[0].length;
   }
   if (last < txt.length) { main.appendChild(document.createTextNode(txt.slice(last))); }

@@ -150,7 +150,7 @@ td.nx { white-space:pre-line; }
 </head>
 <body>
 <!-- PAGE TITLE. The small grey 'prototype RTnn' is the version of this page; it goes up by one with every change. -->
-<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT57</small></h1>
+<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT58</small></h1>
 
 
 
@@ -212,7 +212,7 @@ td.nx { white-space:pre-line; }
 <h3>Step table</h3>
 <ul>
 <li>Choose <b>Step table</b> in Ring Timing when a recipe has steps at uneven times, for example saute the onions, add the eggplant 5 minutes later and the zucchini 15 minutes after that. Equal intervals (every 5 minutes) stay under Equal interval.</li>
-<li>The Interval Time box is replaced by an <b>Edit steps</b> button. It opens a table with one row per step: type what to do in the Step column and its time in the next column. Press Enter in the last time box, or press <b>Add step</b>, to add a row at the end. The dotted handle drags a row to a new place, the + inserts a blank row and the cross deletes it. A recipe can carry a short tip with a step; it shows as a small grey line under the step in this window. Tick <b>Skip</b> beside any step to leave it out, before or after the timer starts: a skipped Timed step is dropped and every later step moves earlier by its length, with the reminders inside it. Untick it to put the step back. On the current step, Skip asks first, because the time already used cannot be given back. To close the window press the red <b>X</b> at the top left, press Escape, or click outside it; your steps are saved when it closes.</li>
+<li>The Interval Time box is replaced by an <b>Edit steps</b> button. It opens a table with one row per step: type what to do in the Step column and its time in the next column. Press Enter in the last time box to add a row at the end, or press the <b>+</b> on any row to insert a row below it. The dotted handle drags a row to a new place, the + inserts a blank row and the cross deletes it. A recipe can carry a short tip with a step; it shows as a small grey line under the step in this window. Tick <b>Skip</b> beside any step to leave it out, before or after the timer starts: a skipped Timed step is dropped and every later step moves earlier by its length, with the reminders inside it. Untick it to put the step back. On the current step, Skip asks first, because the time already used cannot be given back. To close the window press the red <b>X</b> at the top left, press Escape, or click outside it; your steps are saved when it closes.</li>
 <li>At the top of the table choose the <b>time unit</b> (seconds, minutes or hours) and how the times are counted. <b>The wait after the previous step</b> (the default) means each number is the wait since the step before, so 0, 5, 15 rings at 5 and 20 minutes. <b>Counted from the start</b> means each number is measured from when you press Start, so 0, 5, 15 rings at 5 and 15 minutes. The <b>Rings at</b> column shows the real time of each alarm so you can check it.</li>
 <li>A time with a colon is always hours and minutes: 1:30 is 1 hour 30 minutes. A plain number uses the unit you chose.</li>
 <li>A first time of 0 is the <b>starting step</b>. It does not ring. It shows as Now so you know what to do first. The Next alarm in column and the floating window show Now and Next while the timer runs.</li>
@@ -266,7 +266,7 @@ td.nx { white-space:pre-line; }
 <ul><li>In the steps window press <b>Ingredients</b>, then <b>Edit list</b>. Each ingredient is a row of boxes (quantity, unit, ingredient, preparation, alternate measure, note, group). The buttons move a line up or down, delete it, or turn it into a group heading.</li>
 <li>A line such as <i>Group 1</i> that is really a heading, not an ingredient: press its <b>H</b> button. Its text becomes the heading of the ingredient lines below it (they are in the same group until the next heading), and the line itself is removed. A group heading bar then shows above each group: change its text to rename the group, or press <b>Remove heading</b> to take it off the lines.</li></ul>
 <h3>Moving and inserting steps</h3>
-<ul><li>In the Edit steps window each row has a dotted <b>drag handle</b> at the right end of the row. Drag it up or down and drop it: a blue line shows where the step will land. The <b>+</b> button beside the handle inserts a blank step below that row (Shift+click inserts it above) and puts the cursor in it. Dragging needs a browser with drag and drop (Chrome, Edge, Safari or Firefox on a computer). On a touch screen, where dragging does not work, up and down arrows appear beside the handle and move a step one place. The cross deletes the step; <b>Undo delete</b> at the bottom of the window puts back the steps you deleted, most recent first, each in the place it came from (it also undoes <b>Clear all</b>). It forgets them when you close the window.</li></ul>
+<ul><li>In the Edit steps window each row has a dotted <b>drag handle</b> at the right end of the row. Drag it up or down and drop it: a blue line shows where the step will land. The <b>+</b> button beside the handle inserts a blank step below that row (Shift+click inserts it above) and puts the cursor in it. Dragging needs a browser with drag and drop (Chrome, Edge, Safari or Firefox on a computer). On a touch screen, where dragging does not work, up and down arrows appear beside the handle and move a step one place. There is no separate Add step button: press the + on the last row to add a step at the end. The cross deletes the step; <b>Undo delete</b> at the bottom of the window puts back the steps you deleted, most recent first, each in the place it came from (it also undoes <b>Clear all</b>). It forgets them when you close the window.</li></ul>
 <h3>Reading Word and PDF files</h3>
 <ul><li>In the Draft recipe window press <b>Choose a file (text, Word or PDF)...</b>. A Word <b>.docx</b> file is read by this page alone (an older .doc file must first be saved as .docx). A <b>PDF</b> is read with the free PDF.js library, which the page loads from the internet the first time you choose a PDF, so it needs a connection; recipes laid out in two columns are read column by column. A scanned PDF is only a picture and has no text to read.</li>
 <li>The text goes in the top box. Look it over, then press <b>Make draft</b>. PDFs can still mix up the order, especially with unusual layouts, so check the draft.</li></ul>
@@ -288,13 +288,13 @@ td.nx { white-space:pre-line; }
 </div><div class="abtn"><button type="button" class="go" id="infoClose">Close</button></div></div></div>
 <!-- CONFIRMATION BOX. Empty frame; the script fills in the title, message and buttons each time cfAsk() is called. -->
 <div id="cfBox" hidden><div class="cf"><h2 id="cfTitle"></h2><p id="cfMsg"></p><div class="cfb" id="cfBtns"></div></div></div>
-<!-- STEPS WINDOW. Header buttons (close, Start/Restart, Pause/Resume, Tick, Dismiss, Mute, Stop, Reset, Import recipe), then the 'next alarm' line, the Time unit and Times are menus with the Ingredients and Source buttons, the steps table (its body #sbBody is filled by the script), a notes line and the Add step / Clear all buttons. -->
+<!-- STEPS WINDOW. Header buttons (close, Start/Restart, Pause/Resume, Tick, Dismiss, Mute, Stop, Reset, Import recipe), then the 'next alarm' line, the Time unit and Times are menus with the Ingredients and Source buttons, the steps table (its body #sbBody is filled by the script), a notes line and the Clear all and Undo delete buttons. -->
 <div id="stepBox" hidden><div class="sb"><div class="sbh"><button type="button" class="sbx" id="sbClose" title="Close this window (your steps are saved)" aria-label="Close">&#10005;</button><h2 id="sbTitle">Steps</h2><button type="button" class="st" id="sbStart" title="Start this timer">Start</button><button type="button" class="pz" id="sbPause" title="Pause this timer">Pause</button><button type="button" class="st" id="sbTick" hidden>Tick</button><button type="button" id="sbDismiss" title="Silence the sound and close the big alert. The timer keeps waiting for you." hidden>Dismiss</button><button type="button" id="sbMute" title="Stop this Check from repeating its sound" hidden>Mute</button><button type="button" class="sp" id="sbStop" title="Stop this timer">Stop</button><button type="button" id="sbReset" title="Stop this timer and clear its steps and label">Reset</button><button type="button" id="sbImport" title="Fill this table from a recipe file (.json)">Import recipe...</button><button type="button" id="sbSave" title="Save this recipe (the steps, ingredients, source and notes) as a recipe file">Save recipe file...</button><input type="file" id="sbFile" accept=".json,application/json" hidden></div>
 <div class="sbnx" id="sbNext"></div>
 <div class="sbo"><label>Time unit <select id="sbUnit"><option value="seconds">seconds</option><option value="minutes">minutes</option><option value="hours">hours</option></select></label> <label>Times are <select id="sbBasis"><option value="gap">the wait after the previous step</option><option value="start">counted from the start</option></select></label><span class="sbi"><button type="button" id="sbIng" title="Show the ingredients, with a tick box for each one you have prepared, or edit the list">Ingredients</button><button type="button" id="sbSrc" title="Recipe title, yield, notes and where the recipe comes from (you can edit them)">Source and notes</button></span></div>
 <div class="sbt"><table id="sbTab"><thead><tr><th>#</th><th>Type</th><th>Skip</th><th>Step (action)</th><th id="sbHd">Wait</th><th>Rings at</th><th>Clock time</th><th class="cb">Move, insert or delete step</th></tr></thead><tbody id="sbBody"></tbody></table></div>
 <div class="sbn" id="sbNote"></div><div class="sbn" id="sbLive" hidden></div><div class="sbn" id="sbMarkNote">To mark text related to an ingredient, select the text and hit Ctrl+Shift+M (the Control key, also on a Mac). To move a step, drag the dotted handle at the right end of its row to a new place. The + beside it inserts a blank step below that row (Shift+click: above it).</div>
-<div class="sbb"><span><button type="button" id="sbAdd">Add step</button> <button type="button" id="sbClear">Clear all</button> <button type="button" id="sbUndo" disabled>Undo delete</button> <button type="button" id="sbMark" title="Select text in a step, then press this to show it in bold dark red as an ingredient (Ctrl+Shift+M). Press again on marked text to take the mark off.">Mark ingredient (Ctrl+Shift+M)</button></span></div></div></div>
+<div class="sbb"><span><button type="button" id="sbClear">Clear all</button> <button type="button" id="sbUndo" disabled>Undo delete</button> <button type="button" id="sbMark" title="Select text in a step, then press this to show it in bold dark red as an ingredient (Ctrl+Shift+M). Press again on marked text to take the mark off.">Mark ingredient (Ctrl+Shift+M)</button></span></div></div></div>
 <!-- INGREDIENTS WINDOW. Title and count, the list (#ingList, built by ingBuild), Tick all / Clear all and Close. -->
 <div id="ingBox" hidden><div class="ing"><div class="ingh"><button type="button" class="ibx" id="ingClose" title="Close" aria-label="Close">&#10005;</button><h2 id="ingTitle">Ingredients</h2><span class="ic" id="ingCount"></span></div><div class="ingl" id="ingList"></div><div class="ingb"><span><button type="button" id="ingEdit" title="Edit the ingredient list: quantity, unit, ingredient, preparation, alternate measure, note and group">Edit list</button> <button type="button" id="ingAdd" hidden>Add ingredient</button> <button type="button" id="ingAll">Tick all</button> <button type="button" id="ingNone">Clear all</button></span><button type="button" class="go" id="ingDone">Close</button></div></div></div>
 <!-- SOURCE WINDOW. Where the recipe came from (#srcBody is built by openSrc). -->
@@ -1297,7 +1297,7 @@ function stepRow(i) {
   a.oninput = function () { var p = a.value.split(/\r?\n/), head = p.shift(); stepW.rows[i].a = head; stepW.rows[i].d = p.join(' ').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, ''); stepGrow(a); stepRefresh(); };
   v.oninput = function () { stepW.rows[i].v = v.value; stepRefresh(); };
   a.onkeydown = function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); v.focus(); } };
-  v.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); if (i === stepW.rows.length - 1) { stepAdd(true); } else { stepRefs[i + 1].a.focus(); } } };
+  v.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); if (i === stepW.rows.length - 1) { stepInsert(stepW.rows.length); } else { stepRefs[i + 1].a.focus(); } } };
   bu.onclick = function () { var x; if (i > 0) { x = stepW.rows[i]; stepW.rows[i] = stepW.rows[i - 1]; stepW.rows[i - 1] = x; stepRender(); } };
   bd.onclick = function () { var x; if (i < stepW.rows.length - 1) { x = stepW.rows[i]; stepW.rows[i] = stepW.rows[i + 1]; stepW.rows[i + 1] = x; stepRender(); } };
   bx.onclick = function () { stepDelete(i); };
@@ -1330,12 +1330,6 @@ function stepRender() {
   stepRefresh();
   stepGrowAll();
   stepUndoUI();
-}
-// stepAdd(focus): adds an empty row at the end and (when focus is true) puts the cursor in its text box.
-function stepAdd(focus) {
-  stepW.rows.push(stepBlank());
-  stepRender();
-  if (focus) { stepRefs[stepW.rows.length - 1].a.focus(); }
 }
 // openSteps(t): opens the steps window for timer t. Makes a working copy of its steps (or a blank list), sets the unit and basis menus and the title, draws the table, shows the window, fits the text boxes and puts the cursor in the first empty row.
 function openSteps(t) {
@@ -1393,7 +1387,6 @@ function stepSwitchBasis(nb) {
 // Each line below connects an element of the window to what it does.
 sbUnit.onchange = function () { if (stepW) { stepW.unit = sbUnit.value; stepRefresh(); } };
 sbBasis.onchange = function () { if (stepW) { stepSwitchBasis(sbBasis.value); } };
-document.getElementById('sbAdd').onclick = function () { if (stepW) { stepAdd(true); } };
 document.getElementById('sbClear').onclick = function () { if (stepW) { stepClearAll(); } };
 sbPause.onclick = function () { if (stepT && !stepT.gate && (stepT.phase === 'running' || stepT.phase === 'paused')) { pauseResume(stepT); tick(); stepClockRefresh(); } };
 sbTick.onclick = function () { if (stepT && stepT.gate) { tickGate(stepT); tick(); stepClockRefresh(); } };

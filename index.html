@@ -103,6 +103,7 @@ input.ev[hidden], select.evu[hidden], textarea.act[hidden], .stb[hidden], .stsum
 /* The blue column headings stay at the top of the steps table's scroll box while you scroll down through the steps. */
 #sbTab thead th { position:sticky; top:0; z-index:3; box-shadow:0 1px 0 #ffffff; }
 @media (hover: hover) and (pointer: fine) { #sbTab .smv { display:none; } }
+.sbfmt { font-size:13px; margin:0 14px 0 6px; white-space:nowrap; cursor:pointer; } .sbfmt input { vertical-align:middle; margin-right:4px; }
 /* The step that Undo delete has just put back flashes orange. */
 @keyframes srestf { from { box-shadow:inset 0 0 0 4px #f5a623; } to { box-shadow:inset 0 0 0 4px rgba(245,166,35,0); } } #sbTab tr.srest td { animation:srestf 1.6s ease-out; }
 #sbTab .sview { font:inherit; border:1px solid transparent; border-radius:4px; padding:3px 4px; background:transparent; color:#000000; font-weight:400; width:100%; min-width:400px; box-sizing:border-box; display:block; line-height:1.45; white-space:pre-wrap; overflow-wrap:anywhere; cursor:text; min-height:26px; } #sbTab .sview:hover { border-color:#9aa5b1; } #sbTab .sview .stepamt { font-weight:700; color:#B02A1C; } #sbTab .sview .tip { font-style:italic; font-weight:400; margin-top:6px; }
@@ -154,7 +155,7 @@ td.nx { white-space:pre-line; }
 </head>
 <body>
 <!-- PAGE TITLE. The small grey 'prototype RTnn' is the version of this page; it goes up by one with every change. -->
-<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT61</small></h1>
+<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT62</small></h1>
 
 
 
@@ -271,6 +272,8 @@ td.nx { white-space:pre-line; }
 <li>A line such as <i>Group 1</i> that is really a heading, not an ingredient: press its <b>H</b> button. Its text becomes the heading of the ingredient lines below it (they are in the same group until the next heading), and the line itself is removed. A group heading bar then shows above each group: change its text to rename the group, or press <b>Remove heading</b> to take it off the lines.</li></ul>
 <h3>Moving and inserting steps</h3>
 <ul><li>In the Edit steps window each row has a dotted <b>drag handle</b> at the right end of the row. Drag it up or down and drop it: a blue line shows where the step will land. The <b>+</b> button beside the handle inserts a blank step below that row (Shift+click inserts it above) and puts the cursor in it. Dragging needs a browser with drag and drop (Chrome, Edge, Safari or Firefox on a computer). On a touch screen, where dragging does not work, up and down arrows appear beside the handle and move a step one place. There is no separate Add step button: press the + on the last row to add a step at the end. The cross deletes the step; <b>Undo delete</b> at the bottom of the window puts back the steps you deleted, most recent first, each in the place it came from (it also undoes <b>Clear all</b>). It forgets them when you close the window.</li></ul>
+<h3>Reformatting amounts when you leave a step</h3>
+<ul><li>Recipes often give an ingredient as <i>quantity, unit, ingredient</i>, for example <i>3/4 tsp salt</i>. When you leave a step's text box, such an amount in the step text is rewritten as <i>salt (3/4 tsp)</i>, with the bracketed amount in bold dark red. A message under the Next alarm line says what was changed, and the step flashes orange. Text already in brackets or marked is left alone. The ingredient is the words after the unit, up to a comma, a full stop, a bracket, a number or a small joining word (and, for, in, with and so on). The tick box at the bottom of the steps window turns this off; the choice is remembered.</li></ul>
 <h3>Where the Import buttons open</h3>
 <ul><li><b>Import recipes...</b> (toolbar) and <b>Import recipe...</b> (steps window) open the file chooser in your <b>Recipes folder</b> every time, not in the folder you used last. You can still pick a file from another folder; the next time the chooser opens in the Recipes folder again. This works in Chrome and Edge once a recipes folder has been chosen. Safari and Firefox have no way to be told which folder to open and always use the folder they remember.</li></ul>
 <h3>Reading Word and PDF files</h3>
@@ -300,7 +303,7 @@ td.nx { white-space:pre-line; }
 <div class="sbo"><label>Time unit <select id="sbUnit"><option value="seconds">seconds</option><option value="minutes">minutes</option><option value="hours">hours</option></select></label> <label>Times are <select id="sbBasis"><option value="gap">the wait after the previous step</option><option value="start">counted from the start</option></select></label><span class="sbi"><button type="button" id="sbIng" title="Show the ingredients, with a tick box for each one you have prepared, or edit the list">Ingredients</button><button type="button" id="sbSrc" title="Recipe title, yield, notes and where the recipe comes from (you can edit them)">Source and notes</button></span></div>
 <div class="sbt"><table id="sbTab"><thead><tr><th>#</th><th>Type</th><th>Skip</th><th>Step (action)</th><th id="sbHd">Wait</th><th>Rings at</th><th>Clock time</th><th class="cb">Move, insert or delete step</th></tr></thead><tbody id="sbBody"></tbody></table></div>
 <div class="sbn" id="sbNote"></div><div class="sbn" id="sbLive" hidden></div><div class="sbn" id="sbMarkNote">To mark text related to an ingredient, select the text and hit Ctrl+Shift+M (the Control key, also on a Mac). To move a step, drag the dotted handle at the right end of its row to a new place. The + beside it inserts a blank step below that row (Shift+click: above it).</div>
-<div class="sbb"><span><button type="button" id="sbClear">Clear all</button> <button type="button" id="sbUndo" disabled>Undo delete</button> <button type="button" id="sbMark" title="Select text in a step, then press this to show it in bold dark red as an ingredient (Ctrl+Shift+M). Press again on marked text to take the mark off.">Mark ingredient (Ctrl+Shift+M)</button></span></div></div></div>
+<div class="sbb"><span><button type="button" id="sbClear">Clear all</button> <button type="button" id="sbUndo" disabled>Undo delete</button> <label class="sbfmt" title="When you leave a step, an amount written as quantity, unit, ingredient (for example 3/4 tsp salt) is rewritten as ingredient (quantity unit), shown in bold dark red"><input type="checkbox" id="sbFmt" checked> Reformat “1 cup flour” as “flour (1 cup)” when I leave a step</label> <button type="button" id="sbMark" title="Select text in a step, then press this to show it in bold dark red as an ingredient (Ctrl+Shift+M). Press again on marked text to take the mark off.">Mark ingredient (Ctrl+Shift+M)</button></span></div></div></div>
 <!-- INGREDIENTS WINDOW. Title and count, the list (#ingList, built by ingBuild), Tick all / Clear all and Close. -->
 <div id="ingBox" hidden><div class="ing"><div class="ingh"><button type="button" class="ibx" id="ingClose" title="Close" aria-label="Close">&#10005;</button><h2 id="ingTitle">Ingredients</h2><span class="ic" id="ingCount"></span></div><div class="ingl" id="ingList"></div><div class="ingb"><span><button type="button" id="ingEdit" title="Edit the ingredient list: quantity, unit, ingredient, preparation, alternate measure, note and group">Edit list</button> <button type="button" id="ingAdd" hidden>Add ingredient</button> <button type="button" id="ingAll">Tick all</button> <button type="button" id="ingNone">Clear all</button></span><button type="button" class="go" id="ingDone">Close</button></div></div></div>
 <!-- SOURCE WINDOW. Where the recipe came from (#srcBody is built by openSrc). -->
@@ -1249,6 +1252,62 @@ function stepUndoLast() {
   }
 }
 if (sbUndo) { sbUndo.onclick = stepUndoLast; }
+// ----- Reformatting "quantity unit ingredient" as "ingredient (quantity unit)" -----
+// When you leave a step's text box (click elsewhere or press Tab), the page looks through the step text for an amount written the way ingredient lists write it, a quantity, a unit and then the ingredient, for example '3/4 tsp salt', and rewrites it the way this timer shows amounts: 'salt *(3/4 tsp)*', that is the ingredient followed by its amount in brackets, marked so that it shows in bold dark red. A message in the red line under 'Next alarm' says how many amounts were changed in which step, and the step flashes orange. The tick box at the bottom of the window ('Reformat ...') turns this off; the choice is remembered.
+// What counts as an amount: a number, fraction or mixed number (1, 1/2, 1 1/2, 1½, 2-3, 2 to 3), then a unit from the Draft window's unit list (cups, tablespoons, tbsp, tsp, ounces, grams, pounds, cloves, pinch, large, medium, small and so on), then the ingredient: up to six words, ending at the first of: a comma, a semicolon, a full stop, a bracket, a number, or a small joining word (and, or, for, in, into, to, until, with, over, on, from, at, then, plus, if, as, while, so, but, per, about, before, after, during, by, than, each). A leading 'of' is dropped ('1 cup of milk' gives 'milk (1 cup)'). A lone word ending in -ed ('1 cup soaked in water') is not taken as an ingredient. Text already inside brackets, or already marked with asterisks, is left alone, so reformatting twice changes nothing more. An opening bracket that is never closed protects nothing.
+var STEP_FMT_STOP = { and: 1, or: 1, for: 1, in: 1, into: 1, to: 1, until: 1, with: 1, over: 1, on: 1, from: 1, at: 1, then: 1, plus: 1, if: 1, as: 1, while: 1, so: 1, but: 1, per: 1, about: 1, before: 1, after: 1, during: 1, by: 1, than: 1, each: 1 }, stepFmtRe = null;
+// stepFmtPattern(): the pattern that finds an amount followed by its ingredient (built on first use from the Draft window's number and unit patterns, which are defined further down the page). Groups: 1 the character before, 2 the quantity, 3 the unit, 4 the words after it.
+function stepFmtPattern() {
+  var u;
+  if (stepFmtRe) { return stepFmtRe; }
+  u = /^\^\((.*)\)\(\?=/.exec(DR_UNIT.source)[1];
+  stepFmtRe = new RegExp('(^|[^0-9A-Za-z\\/.])((?:' + DR_NUM + ')(?:\\s*(?:-|\\u2013|to)\\s*(?:' + DR_NUM + '))?)\\s+((?:' + u + ')\\.?)\\s+([A-Za-z][A-Za-z\'\\-]*(?:\\s+[A-Za-z][A-Za-z\'\\-]*){0,5})', 'gi');
+  return stepFmtRe;
+}
+// stepFmtProtected(s): the stretches of s that must not be touched: every bracketed group (a bracket that is never closed does not count) and every stretch between a pair of asterisks.
+function stepFmtProtected(s) {
+  var rng = [], st = [], i, ch;
+  for (i = 0; i < s.length; i++) { ch = s.charAt(i); if (ch === '(') { st.push(i); } else if (ch === ')' && st.length) { rng.push([st.pop(), i]); } }
+  markPairs(s).forEach(function (p) { rng.push([p[0], p[1]]); });
+  return rng;
+}
+// stepReformat(text): returns { text: the reformatted text, n: how many amounts were rewritten }.
+function stepReformat(text) {
+  var s = String(text === undefined || text === null ? '' : text), re = stepFmtPattern(), prot = stepFmtProtected(s), out = '', last = 0, n = 0, m, start, ws, kept, k, end, ing, wr, pos;
+  re.lastIndex = 0;
+  while ((m = re.exec(s)) !== null) {
+    start = m.index + m[1].length;
+    ws = m[4].split(/\s+/);
+    if (ws.length && ws[0].toLowerCase() === 'of') { ws.shift(); }
+    kept = [];
+    for (k = 0; k < ws.length; k++) { if (STEP_FMT_STOP[ws[k].toLowerCase()]) { break; } kept.push(ws[k]); }
+    if (!kept.length || (kept.length === 1 && /ed$/i.test(kept[0]))) { re.lastIndex = start + 1; continue; }
+    ing = kept.join(' ');
+    pos = []; wr = /\S+/g; while ((k = wr.exec(m[4])) !== null) { pos.push(k.index + k[0].length); }
+    end = m.index + m[0].length - m[4].length + pos[(ws.length < m[4].split(/\s+/).length ? 1 : 0) + kept.length - 1];
+    if (prot.some(function (r) { return !(end - 1 < r[0] || start > r[1]); })) { re.lastIndex = start + 1; continue; }
+    out += s.slice(last, start) + ing + ' *(' + m[2] + ' ' + m[3] + ')*';
+    last = end; n++; re.lastIndex = end;
+  }
+  return { text: out + s.slice(last), n: n };
+}
+// The tick box at the bottom of the steps window (checked = reformat). Its state is kept in localStorage under recipeTimer.autoFormat ('0' = off).
+var sbFmt = document.getElementById('sbFmt');
+if (sbFmt) {
+  try { sbFmt.checked = (localStorage.getItem('recipeTimer.autoFormat') !== '0'); } catch (eF) { /* keep the default: on */ }
+  sbFmt.onchange = function () { try { localStorage.setItem('recipeTimer.autoFormat', sbFmt.checked ? '1' : '0'); } catch (eG) { /* not saved */ } };
+}
+// stepAutoFormat(q, a, tr, i): called when the text box of step i (row object q, text box a, table row tr) loses the cursor. When the tick box is on and amounts were found, the step text is replaced, the box is updated, and the user is told.
+function stepAutoFormat(q, a, tr, i) {
+  var res;
+  if (!sbFmt || !sbFmt.checked) { return; }
+  res = stepReformat(q.a);
+  if (!res.n) { return; }
+  q.a = res.text; a.value = q.a + (q.d ? '\n\n' + q.d : '');
+  stepRefresh();
+  tr.classList.add('srest'); setTimeout(function () { tr.classList.remove('srest'); }, 1600);
+  sdiag('Reformatted ' + res.n + (res.n === 1 ? ' amount' : ' amounts') + ' in step ' + (i + 1) + ' as ingredient (quantity unit). Untick the Reformat box at the bottom of the window to stop this.');
+}
 // ----- Moving and inserting steps -----
 // Each step row has, in its last column, a drag handle (the six dots), a + button and the delete button. Drag the handle to another place and drop it: a blue line shows where the step will land (above or below the row you are over, depending on which half of the row the pointer is in). Pressing + inserts a blank step below that row (Shift+click: above it) and puts the cursor in it. The up and down arrows (class smv) are hidden on computers with a mouse or trackpad and shown on touch screens, where dragging does not work. Dragging uses the browser's own drag and drop.
 // stepDragFrom = the index of the row being dragged, or -1 when nothing is being dragged.
@@ -1311,7 +1370,7 @@ function stepRow(i) {
   var showEdit = function () { if (a.style.display === 'none') { view.style.display = 'none'; a.style.display = ''; stepGrow(a); if (a.setSelectionRange) { a.setSelectionRange(a.value.length, a.value.length); } } };
   a.focus = function () { showEdit(); nf.call(a); };
   view.onclick = function () { a.focus(); }; view.onfocus = function () { a.focus(); };
-  a.onblur = function () { var q = stepW && stepW.rows[i]; if (!q || String(q.a).replace(/^\s+|\s+$/g, '') === '') { return; } paintStep(view, q); a.style.display = 'none'; view.style.display = ''; };
+  a.onblur = function () { var q = stepW && stepW.rows[i]; if (!q || String(q.a).replace(/^\s+|\s+$/g, '') === '') { return; } stepAutoFormat(q, a, tr, i); paintStep(view, q); a.style.display = 'none'; view.style.display = ''; };
   if (String(r.a || '').replace(/^\s+|\s+$/g, '') !== '') { paintStep(view, r); a.style.display = 'none'; } else { view.style.display = 'none'; }
   var dh2 = document.createElement('span'), ib2 = document.createElement('button');
   dh2.className = 'sdh'; dh2.textContent = '\u283f'; dh2.title = 'Drag this handle to move the step to another place'; dh2.draggable = true;

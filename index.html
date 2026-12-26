@@ -105,7 +105,7 @@ td.nx { white-space:pre-line; }
 </style>
 </head>
 <body>
-<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT30</small></h1>
+<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT33</small></h1>
 
 
 
@@ -601,6 +601,10 @@ function syncStepTotal(t) {
 function stepKey(w) {
   return JSON.stringify([w.unit, w.basis, stepClean(w).map(function (r) { return [rk(r), String(r.a).replace(/^\s+|\s+$/g, ''), String(r.v).replace(/\s+/g, '')]; })]);
 }
+/* The same fingerprint without the step wording: kinds and times only. Fixing a typo in a step's text while the timer runs does not change the schedule, so the green and grey progress shading stays on. */
+function stepShape(w) {
+  return JSON.stringify([w.unit, w.basis, stepClean(w).map(function (r) { return [rk(r), String(r.v).replace(/\s+/g, '')]; })]);
+}
 function clockText(ms) {
   var d = new Date(ms), s = d.toLocaleTimeString();
   if (d.toDateString() !== new Date().toDateString()) { s = d.toLocaleDateString(undefined, { weekday: 'short' }) + ' ' + s; }
@@ -616,10 +620,20 @@ function pauseShift(t, a, now) {
 /* Rings at and Clock time columns for a running or paused timer: both include the time spent paused. */
 /* Progress shading: a step is finished once its alarm has rung or its Check has been ticked; the current step is the next Timed or Check step still to come (reminders are never "current"). Only while the table is the one the timer is running. */
 var stepCurShown = -2;
+/* When a timer is running but the progress shading cannot be drawn, say why in the red line (once per reason) instead of silently showing none. */
+var stepShadeWhy = '';
+function stepShadeNote(t, ok) {
+  var why = '';
+  if (!ok && (t.phase === 'running' || t.phase === 'paused')) {
+    why = (!t.sched || !t.runKey) ? 'Progress shading is off: this timer has no step schedule (it was not started from the steps table).' : 'Progress shading is off: the times or kinds of the steps in this window differ from the steps that were started (a step was added, removed, moved or its time or type changed since Start). Press Restart to apply the changes.';
+  }
+  if (why !== stepShadeWhy) { stepShadeWhy = why; if (why) { sdiag(why); } }
+}
 function stepProgress() {
   var t = stepT, i, rf, ok, cidx = [], cc = 0, cur = -1, pos = {}, p, c, st, curKd = '';
   if (!t || !stepW) { return; }
-  ok = !!t.sched && !!t.runKey && (t.phase === 'running' || t.phase === 'paused' || t.phase === 'finished') && stepKey(stepW) === t.runKey;
+  ok = !!t.sched && !!t.runKey && (t.phase === 'running' || t.phase === 'paused' || t.phase === 'finished') && (stepKey(stepW) === t.runKey || (!!t.runShape && stepShape(stepW) === t.runShape));
+  stepShadeNote(t, ok);
   for (i = 0; i < stepW.rows.length; i++) { cidx.push(stepBlankRow(stepW.rows[i]) ? -1 : cc++); }
   if (ok) {
     for (p = 0; p < t.sched.length; p++) { pos[t.sched[p].k] = p; }
@@ -796,22 +810,22 @@ function stepRow(i) {
   var r = stepW.rows[i], tr = document.createElement('tr'), c0 = document.createElement('td'), c1 = document.createElement('td'), c2 = document.createElement('td'), c3 = document.createElement('td'), c4 = document.createElement('td'), ct = document.createElement('td'), ts = document.createElement('select');
   var a = document.createElement('textarea'), v = document.createElement('input'), at = document.createElement('span'), bu = document.createElement('button'), bd = document.createElement('button'), bx = document.createElement('button');
   c0.className = 'n'; c0.textContent = String(i + 1); c3.className = 'r'; c4.className = 'b';
-  a.rows = 1; a.className = 'sa'; a.placeholder = 'Add ingredient, saute, ingredient, stir, turn, baste, etc.'; a.value = r.a;
+  a.rows = 1; a.className = 'sa'; a.placeholder = 'Add ingredient, saute, ingredient, stir, turn, baste, etc.'; a.value = r.a + (r.d ? '\n\n' + r.d : '');
   v.type = 'text'; v.className = 'sv'; v.placeholder = i === 0 ? '0' : 'e.g. 5'; v.value = r.v;
   [['timed', 'Timed'], ['check', 'Check'], ['rem', 'Reminder']].forEach(function (o) { var op = document.createElement('option'); op.value = o[0]; op.textContent = o[1]; ts.appendChild(op); });
-  ts.value = rk(r); ts.title = 'Timed: rings at its time. Check: waits until you tick it. Reminder: sounds at its time and never holds anything up.'; a.title = r.d || '';
+  ts.value = rk(r); ts.title = 'Timed: rings at its time. Check: waits until you tick it. Reminder: sounds at its time and never holds anything up.'; a.title = 'The step text. A tip goes on the lines below it: press Shift+Enter to start a new line, then type the tip.';
   ts.onchange = function () { stepW.rows[i].k = ts.value; stepRefresh(); };
   var cs = document.createElement('td'), sc = document.createElement('input'); cs.className = 'skc'; sc.type = 'checkbox'; sc.className = 'skx'; sc.checked = !!r.s; sc.title = 'Skip this step: it is left out. For a Timed step every later step moves earlier by its length. You can tick this before or after the timer starts.'; sc.onchange = function () { stepToggleSkip(i, sc.checked); }; cs.appendChild(sc);
   at.className = 'sr'; var ckc = document.createElement('td'), ck = document.createElement('span'); ckc.className = 'k'; ck.className = 'sc'; ckc.appendChild(ck); var kb = document.createElement('div'); kb.className = 'kb'; ckc.appendChild(kb); var tb = document.createElement('button'); tb.type = 'button'; tb.textContent = 'Tick'; tb.className = 'tkb'; tb.hidden = true; tb.onclick = function () { if (stepT) { tickGate(stepT); tick(); stepClockRefresh(); } }; kb.appendChild(tb); var dm = document.createElement('button'); dm.type = 'button'; dm.textContent = 'Dismiss'; dm.className = 'dmb'; dm.hidden = true; dm.title = 'Silence the sound and close the big alert. The timer keeps waiting for you to tick.'; dm.onclick = function () { if (stepT) { dismissSound(stepT); tick(); stepClockRefresh(); } }; kb.appendChild(dm); var mb = document.createElement('button'); mb.type = 'button'; mb.textContent = 'Mute'; mb.className = 'mub'; mb.hidden = true; mb.title = 'Mute the sound of this Check only. The next Check will sound as usual.'; mb.onclick = function () { if (stepT && stepT.gate) { muteGate(stepT); tick(); stepClockRefresh(); } }; kb.appendChild(mb); var sk = document.createElement('button'); sk.type = 'button'; sk.textContent = 'Skip'; sk.className = 'skb'; sk.hidden = true; sk.title = 'Skip this step: it is dropped and every later step moves earlier'; sk.onclick = function () { if (stepT) { askSkip(stepT); } }; kb.appendChild(sk);
   bu.type = 'button'; bu.textContent = '\u25B2'; bu.title = 'Move up'; bd.type = 'button'; bd.textContent = '\u25BC'; bd.title = 'Move down'; bx.type = 'button'; bx.textContent = '\u2715'; bx.title = 'Delete this step';
-  a.oninput = function () { if (a.value.indexOf('\n') >= 0) { a.value = a.value.replace(/\s*[\r\n]+\s*/g, ' '); } stepW.rows[i].a = a.value; stepGrow(a); stepRefresh(); };
+  a.oninput = function () { var p = a.value.split(/\r?\n/), head = p.shift(); stepW.rows[i].a = head; stepW.rows[i].d = p.join(' ').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, ''); stepGrow(a); stepRefresh(); };
   v.oninput = function () { stepW.rows[i].v = v.value; stepRefresh(); };
-  a.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); v.focus(); } };
+  a.onkeydown = function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); v.focus(); } };
   v.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); if (i === stepW.rows.length - 1) { stepAdd(true); } else { stepRefs[i + 1].a.focus(); } } };
   bu.onclick = function () { var x; if (i > 0) { x = stepW.rows[i]; stepW.rows[i] = stepW.rows[i - 1]; stepW.rows[i - 1] = x; stepRender(); } };
   bd.onclick = function () { var x; if (i < stepW.rows.length - 1) { x = stepW.rows[i]; stepW.rows[i] = stepW.rows[i + 1]; stepW.rows[i + 1] = x; stepRender(); } };
   bx.onclick = function () { stepW.rows.splice(i, 1); if (!stepW.rows.length) { stepW.rows.push(stepBlank()); } stepRender(); };
-  c1.appendChild(a); var tp = document.createElement('div'); tp.className = 'stip'; tp.textContent = r.d || ''; c1.appendChild(tp); c2.appendChild(v); c3.appendChild(at); c4.appendChild(bu); c4.appendChild(bd); c4.appendChild(bx);
+  c1.appendChild(a); c2.appendChild(v); c3.appendChild(at); c4.appendChild(bu); c4.appendChild(bd); c4.appendChild(bx);
   tr.appendChild(c0); ct.appendChild(ts); tr.appendChild(ct); tr.appendChild(cs); tr.appendChild(c1); tr.appendChild(c2); tr.appendChild(c3); tr.appendChild(ckc); tr.appendChild(c4);
   sbBody.appendChild(tr);
   stepRefs[i] = { a: a, v: v, at: at, ck: ck, tb: tb, ts: ts, tr: tr, sk: sk, dm: dm, mb: mb, sc: sc };
@@ -1040,7 +1054,7 @@ function start(t) {
   stopRing(t);
   t.intervalMs = ims;
   t.count = cnt;
-  t.sched = sch ? sch.list : null; t.cur = sch ? sch.startAct : ''; t.runKey = (sch && t.steps) ? stepKey(t.steps) : '';
+  t.sched = sch ? sch.list : null; t.cur = sch ? sch.startAct : ''; t.runKey = (sch && t.steps) ? stepKey(t.steps) : ''; t.runShape = (sch && t.steps) ? stepShape(t.steps) : '';
   t.endMs = sch ? sch.list[sch.list.length - 1].ms : (cnt > 0 ? cnt * ims : 0);
   t.start = Date.now();
   t.n = 0; t.rung = 0; t.missed = 0; t.pauses = []; t.gate = null; t.gateMute = false; t.skipped = {};
@@ -1591,7 +1605,7 @@ function tick() {
     } catch (e) { showErr('timer ' + (t.i + 1) + ': ' + e.message); }
     if (t.ring && !ringing) { ringing = t; }
   });
-  try { if (!sbBox.hidden && stepT) { stepClockRefresh(); } } catch (e4) { showErr('steps window: ' + e4.message); }
+  try { if (!sbBox.hidden) { stepEnsure(); } if (!sbBox.hidden && stepT) { stepClockRefresh(); } } catch (e4) { showErr('steps window: ' + e4.message); }
   try { showAlerts(); } catch (e2) { showErr('alert: ' + e2.message); }
   try { updatePop(now); } catch (e3) { showErr('floating window: ' + e3.message); }
   var nRun = timers.filter(function (t) { return t.phase === 'running'; }).length;

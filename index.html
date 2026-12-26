@@ -134,14 +134,14 @@ td.nx { white-space:pre-line; }
 .itxt ul { margin:4px 0 4px 20px; padding:0; }
 .itxt li { margin:3px 0; }
 .ib button { font-size:15px; padding:6px 16px; }
-/* Album menu in a timer row; and the recipes-folder bar (#rfBar) and starting-folder bar (#mfBar), whose [hidden] items must stay hidden. */
+/* Album menu in a timer row; and the recipes-folder bar (#rfBar) and music-folder bar (#mfBar), whose [hidden] items must stay hidden. */
 .albbox { margin-bottom:4px; } .albbox select { max-width:230px; margin-top:2px; }
 #rfBar { margin-top:6px; } #rfBar [hidden] { display:none !important; } #rfBar select { max-width:420px; } #mfBar { margin-top:6px; } #mfBar [hidden], .albbox[hidden] { display:none !important; } #mfBar input[type=text] { font-size:12px; }
 </style>
 </head>
 <body>
 <!-- PAGE TITLE. The small grey 'prototype RTnn' is the version of this page; it goes up by one with every change. -->
-<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT50</small></h1>
+<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT51</small></h1>
 
 
 
@@ -169,10 +169,10 @@ td.nx { white-space:pre-line; }
   <label><input type="checkbox" id="chkNote" checked> Pop-up notification</label>
   <label><input type="checkbox" id="chkWake"> Keep screen awake</label>
 </div>
-<!-- STARTING FOLDER BAR: choose the folder that holds your music (used by the Album and Song menus in each row). Reconnect appears when a remembered folder needs permission again. The name and notes are filled in by the script. -->
+<!-- MUSIC FOLDER BAR: choose the folder that holds your music (used by the Album and Song menus in each row). Reconnect appears when a remembered folder needs permission again. The name and notes are filled in by the script. -->
 <div class="bar" id="mfBar">
-  <b>Starting folder</b>
-  <button type="button" id="mfPick">Choose starting folder...</button>
+  <b>Music folder</b>
+  <button type="button" id="mfPick">Choose music folder...</button>
   <button type="button" id="mfRe" hidden>Reconnect</button>
   <span id="mfName" class="file">No folder chosen</span>
   <span id="mfNote" class="file"></span>
@@ -236,10 +236,10 @@ td.nx { white-space:pre-line; }
 <h3>Picking a song from your music</h3>
 <p>Choose <b>My audio file</b> in a timer's Ring Sound. What appears next depends on your device and browser.</p>
 <ul>
-<li><b>Computer with Chrome or Edge (Mac or Windows):</b> a <b>Starting folder</b> bar appears under the top controls. Press <b>Choose starting folder</b> and pick the folder that holds your music, such as your Music folder. The folder window opens in your Music folder. Click through to the folder that holds your albums if it is somewhere else (on a Mac you can also press Shift+Cmd+G and type a path), then press Select (Chrome and Edge) or Open. The page lists your albums; both Artist-then-Album folders and plain Album folders work.</li>
-<li>Then, in each timer, choose an <b>Album</b> and then a <b>Song</b>. The song plays as a preview and is kept for that timer. After you reopen the page, press <b>Reconnect</b> once so the page can read the folder again. Songs already chosen keep playing without it. <b>Other file...</b> picks any single file from anywhere, and its window opens in your starting folder.</li>
-<li><b>Computer with Brave:</b> Brave turns the folder feature off by default. Paste brave://flags/#file-system-access-api into the address bar (Brave will not open it from a link), set File System Access API to Enabled, press Relaunch, then reload this page. The Starting folder bar then works as above.</li>
-<li><b>iPhone and iPad (Safari, Chrome or Brave), and Safari or Firefox on a computer:</b> these browsers have no folder picker, so there are no Album and Song lists and the Starting folder bar says so. Press <b>Other file...</b> in a timer and the Files window opens. Tap <b>Browse</b> at the bottom, choose iCloud Drive, OneDrive or On My iPhone, then open your music folder, the artist, the album and the song. Tip: in the Files app, touch and hold your music folder and choose <b>Favorite</b>. It then appears under Favorites when you tap Browse, so you can reach it in one tap.</li>
+<li><b>Computer with Chrome or Edge (Mac or Windows):</b> a <b>Music folder</b> bar appears under the top controls. Press <b>Choose music folder</b> and pick the folder that holds your music, such as your Music folder. The folder window opens in your Music folder. Click through to the folder that holds your albums if it is somewhere else (on a Mac you can also press Shift+Cmd+G and type a path), then press Select (Chrome and Edge) or Open. The page lists your albums; both Artist-then-Album folders and plain Album folders work.</li>
+<li>Then, in each timer, choose an <b>Album</b> and then a <b>Song</b>. The song plays as a preview and is kept for that timer. After you reopen the page, press <b>Reconnect</b> once so the page can read the folder again. Songs already chosen keep playing without it. <b>Other file...</b> picks any single file from anywhere, and its window opens in your music folder.</li>
+<li><b>Computer with Brave:</b> Brave turns the folder feature off by default. Paste brave://flags/#file-system-access-api into the address bar (Brave will not open it from a link), set File System Access API to Enabled, press Relaunch, then reload this page. The Music folder bar then works as above.</li>
+<li><b>iPhone and iPad (Safari, Chrome or Brave), and Safari or Firefox on a computer:</b> these browsers have no folder picker, so there are no Album and Song lists and the Music folder bar says so. Press <b>Other file...</b> in a timer and the Files window opens. Tap <b>Browse</b> at the bottom, choose iCloud Drive, OneDrive or On My iPhone, then open your music folder, the artist, the album and the song. Tip: in the Files app, touch and hold your music folder and choose <b>Favorite</b>. It then appears under Favorites when you tap Browse, so you can reach it in one tap.</li>
 <li><b>Music kept in the cloud:</b> a song stored only in OneDrive or iCloud downloads when you pick it, so you need an internet connection for that moment. Songs you have made available offline pick faster. The OneDrive app must be switched on in Files (Browse, then the ... button, then Edit).</li>
 <li><b>Android phones and tablets:</b> they should work like the iPhone, with <b>Other file...</b>, but this has not been tested.</li>
 <li>Each timer keeps its own song. Songs are saved in this browser on this device only, so songs chosen on your computer do not appear on your phone. Pick them again there. If you clear the browser's website data, pick the songs again.</li>
@@ -321,7 +321,7 @@ Lines starting with # are comments and are ignored.</div>
 //
 // The whole script sits inside one function that runs at once ((function () { ... })();), so none of its names leak into the page's global scope. 'use strict' makes JavaScript report careless mistakes such as using a variable that was never declared.
 //
-// 1. THE PAGE. The HTML above is only a frame: a toolbar, the two folder bars (starting folder for music, recipes folder), an empty table body (<tbody id="rows">) and several hidden pop-up windows (steps window #stepBox, ingredients #ingBox, source #srcBox, save-recipe #svBox, confirmation box #cfBox, big alert #alertBox, help #infoBox). Pop-ups are shown and hidden by setting their 'hidden' property.
+// 1. THE PAGE. The HTML above is only a frame: a toolbar, the two folder bars (music folder for music, recipes folder), an empty table body (<tbody id="rows">) and several hidden pop-up windows (steps window #stepBox, ingredients #ingBox, source #srcBox, save-recipe #svBox, confirmation box #cfBox, big alert #alertBox, help #infoBox). Pop-ups are shown and hidden by setting their 'hidden' property.
 // 2. THE TIMERS. addRow(i) (near the end) builds one table row for each of the N timers and returns a 'timer object' t. t.q('.selector') finds an element inside that row. The timer objects live in the array 'timers'. Everything a timer remembers while running is stored as properties on t:
 //      t.phase  'ready' | 'running' | 'paused' | 'finished' | 'stopped'
 //      t.start  the time (ms) the clock started; t.nextDue is when the next scheduled item is due; t.n is the position of the next item in t.sched
@@ -2431,19 +2431,19 @@ function setFile(t, blob, name, store) {
   fr.readAsArrayBuffer(blob);
 }
 
-// ----- Music: starting folder > album > song -----
-// The page can use your own music as a ring sound. You choose a 'starting folder' once (for example Music); the page remembers it (a folder handle kept in the IndexedDB database, see putRoot/loadRoot), finds every album folder inside it (scanAlbums) and offers Album and Song menus in each row. Only browsers that support the File System Access API (window.showDirectoryPicker) can do this; others just hide the button.
-/* ---------- starting folder > album > song ---------- */
+// ----- Music: music folder > album > song -----
+// The page can use your own music as a ring sound. You choose a 'music folder' once (for example Music); the page remembers it (a folder handle kept in the IndexedDB database, see putRoot/loadRoot), finds every album folder inside it (scanAlbums) and offers Album and Song menus in each row. Only browsers that support the File System Access API (window.showDirectoryPicker) can do this; others just hide the button.
+/* ---------- music folder > album > song ---------- */
 // CAN_DIR = this browser can pick folders. ALB_AUDIO = the file endings counted as audio.
 var CAN_DIR = !!window.showDirectoryPicker;
 var ALB_AUDIO = /\.(mp3|m4a|aac|wav|ogg|aif|aiff|caf|flac)$/i;
-// rootHandle = the chosen starting folder. albums = the albums found ({ label, h: folder handle }). albumsReady / scanning = scan state. scanId lets an older scan stop when a newer one starts.
+// rootHandle = the chosen music folder. albums = the albums found ({ label, h: folder handle }). albumsReady / scanning = scan state. scanId lets an older scan stop when a newer one starts.
 var rootHandle = null, albums = [], albumsReady = false, scanning = false, scanId = 0;
 var mfName = document.getElementById('mfName'), mfPick = document.getElementById('mfPick'), mfRe = document.getElementById('mfRe');
 var mfNote = document.getElementById('mfNote');
 // natCmp(a, b): natural sort of names (so 'Track 2' comes before 'Track 10', ignoring case).
 function natCmp(a, b) { return String(a).localeCompare(String(b), undefined, { numeric: true, sensitivity: 'base' }); }
-// setNote(s): the small status text beside the starting-folder button.
+// setNote(s): the small status text beside the music-folder button.
 function setNote(s) { mfNote.textContent = s; }
 // updateMf(): shows the folder name (or 'No folder chosen') and shows the Reconnect button only when a folder is remembered but not readable yet.
 function updateMf() {
@@ -2452,7 +2452,7 @@ function updateMf() {
 }
 // refreshAll(): refills the Album and Song menus of every row.
 function refreshAll() { timers.forEach(fillAlbum); }
-// putRoot(h): remembers the chosen starting folder's handle in the database.
+// putRoot(h): remembers the chosen music folder's handle in the database.
 function putRoot(h) {
   if (!db) { return; }
   try { db.transaction('f', 'readwrite').objectStore('f').put(h, 'musicRoot'); } catch (e) {}
@@ -2466,7 +2466,7 @@ async function dirInfo(h) {
   }
   return { audio: audio, subs: subs };
 }
-// scanAlbums(): finds the albums: the starting folder itself if it holds songs, and every sub-folder and sub-sub-folder that does. Reports progress as it goes, stops if a newer scan has started, sorts the albums by name and refills the menus. A folder it cannot read gives a message that suggests Reconnect.
+// scanAlbums(): finds the albums: the music folder itself if it holds songs, and every sub-folder and sub-sub-folder that does. Reports progress as it goes, stops if a newer scan has started, sorts the albums by name and refills the menus. A folder it cannot read gives a message that suggests Reconnect.
 async function scanAlbums() {
   var id = ++scanId, list = [], top, a, b, i, j;
   scanning = true; albumsReady = false; albums = [];
@@ -2485,7 +2485,7 @@ async function scanAlbums() {
       if (i % 25 === 0) { setNote('Reading albums... ' + list.length + ' found'); }
     }
   } catch (e) {
-    if (id === scanId) { scanning = false; setNote('That folder could not be read. Press Reconnect or choose the starting folder again.'); updateMf(); refreshAll(); }
+    if (id === scanId) { scanning = false; setNote('That folder could not be read. Press Reconnect or choose the music folder again.'); updateMf(); refreshAll(); }
     return;
   }
   if (id !== scanId) { return; }
@@ -2499,7 +2499,7 @@ function fillAlbum(t) {
   var sel = t.q('.alb'), want = t.albWanted || '', i, o, found = false;
   sel.innerHTML = '';
   o = document.createElement('option'); o.value = '';
-  o.textContent = !rootHandle ? 'Album (choose the starting folder first)' : (scanning ? 'Reading albums...' : (albumsReady ? 'Album...' : 'Album (press Reconnect)'));
+  o.textContent = !rootHandle ? 'Album (choose the music folder first)' : (scanning ? 'Reading albums...' : (albumsReady ? 'Album...' : 'Album (press Reconnect)'));
   sel.appendChild(o);
   for (i = 0; i < albums.length; i++) {
     o = document.createElement('option'); o.value = String(i); o.textContent = albums[i].label;
@@ -2522,7 +2522,7 @@ async function fillTrack(t) {
     for await (e of albums[Number(ai)].h.values()) {
       if (e.kind === 'file' && e.name.charAt(0) !== '.' && ALB_AUDIO.test(e.name)) { list.push(e); }
     }
-  } catch (x) { msg(t, 'That album could not be read. Press Reconnect or choose the starting folder again.'); return; }
+  } catch (x) { msg(t, 'That album could not be read. Press Reconnect or choose the music folder again.'); return; }
   if (tok !== t.trkTok) { return; }
   list.sort(function (a, b) { return natCmp(a.name, b.name); });
   t.tracks = list;
@@ -2544,10 +2544,10 @@ async function connectRoot(ask) {
   try {
     p = ask ? await rootHandle.requestPermission({ mode: 'read' }) : await rootHandle.queryPermission({ mode: 'read' });
   } catch (e) { p = 'denied'; }
-  if (p === 'granted') { await scanAlbums(); } else { setNote('Press Reconnect so this page can read your starting folder again.'); }
+  if (p === 'granted') { await scanAlbums(); } else { setNote('Press Reconnect so this page can read your music folder again.'); }
   updateMf(); refreshAll();
 }
-// loadRoot(): at start-up, gets the remembered starting folder from the database and tries to read it again.
+// loadRoot(): at start-up, gets the remembered music folder from the database and tries to read it again.
 function loadRoot() {
   if (!CAN_DIR || !db) { updateMf(); return; }
   try {
@@ -2556,7 +2556,7 @@ function loadRoot() {
     };
   } catch (e) { updateMf(); }
 }
-// Choose starting folder button: opens the browser's folder picker (read only, starting in your Music folder the first time), remembers the choice and scans it.
+// Choose music folder button: opens the browser's folder picker (read only, starting in your Music folder the first time), remembers the choice and scans it.
 mfPick.onclick = async function () {
   var h;
   var po = { mode: 'read' }; if (rootHandle) { po.startIn = rootHandle; } else { po.id = 'musicRoot'; po.startIn = 'music'; }
@@ -3381,16 +3381,16 @@ function addRow(i) {
     if (v === '' || v === 'saved') { return; }
     h = t.tracks[Number(v)]; if (!h) { return; }
     t.trkWanted = h.name; audio();
-    h.getFile().then(function (f) { setFile(t, f, f.name, true); }).catch(function () { msg(t, 'That song could not be opened. Press Reconnect or choose the starting folder again.'); });
+    h.getFile().then(function (f) { setFile(t, f, f.name, true); }).catch(function () { msg(t, 'That song could not be opened. Press Reconnect or choose the music folder again.'); });
     save();
   };
   if (!CAN_DIR) { t.q('.albbox').hidden = true; }
   fillAlbum(t);
-// 'Other file...' button: opens the browser's file picker (starting in the starting folder when one is chosen); falls back to a plain hidden file input on browsers without showOpenFilePicker.
+// 'Other file...' button: opens the browser's file picker (starting in the music folder when one is chosen); falls back to a plain hidden file input on browsers without showOpenFilePicker.
   t.q('.pick').onclick = function () {
     var opt = { id: 'alarmSounds', startIn: 'music', multiple: false,
                 types: [{ description: 'Audio files', accept: { 'audio/*': ['.mp3', '.m4a', '.aac', '.wav', '.aif', '.aiff', '.caf', '.ogg', '.flac'] } }] };
-    if (rootHandle) { delete opt.id; opt.startIn = rootHandle; }   /* always open in the starting folder */
+    if (rootHandle) { delete opt.id; opt.startIn = rootHandle; }   /* always open in the music folder */
     if (window.showOpenFilePicker) {
       window.showOpenFilePicker(opt).then(function (hs) {
         return hs[0].getFile();
@@ -3512,7 +3512,7 @@ chkSpeak.onchange = saveSpeech;
 rateEl.onchange = saveSpeech;
 voiceSel.onchange = function () { voiceSel.setAttribute('data-want', voiceSel.value); saveSpeech(); };
 gapEl.onchange = function () { try { localStorage.setItem('recipeTimer.gap', gapEl.value); } catch (e) {} };
-// Start-up, part 2: open the audio-file database, then reload the stored audio files, the starting folder and the recipes folder; load the lists of online sounds and tones; draw everything once with tick().
+// Start-up, part 2: open the audio-file database, then reload the stored audio files, the music folder and the recipes folder; load the lists of online sounds and tones; draw everything once with tick().
 openDb(function () { loadFiles(); loadRoot(); rfLoad(); });
 loadWebList(); loadToneList();
 tick();

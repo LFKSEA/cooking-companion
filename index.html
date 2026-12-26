@@ -74,6 +74,9 @@ input.ev[hidden], select.evu[hidden], textarea.act[hidden], .stb[hidden], .stsum
 #sbTab tr.sdone td { background:#f0f0f0; color:#8c8c8c; } #sbTab tr.sdone textarea.sa, #sbTab tr.sdone input.sv, #sbTab tr.sdone select { background:#e6e6e6; color:#8c8c8c; border-color:#cfcfcf; } #sbTab tr.sdone .sr, #sbTab tr.sdone .sc { color:#8c8c8c; font-weight:400; }
 .stip { font-size:12px; line-height:1.3; color:#6b6b6b; font-style:italic; margin-top:3px; } .stip:empty { display:none; } #sbTab tr.scur .stip { color:#2c5a38; } #sbTab td.skc { text-align:center; width:44px; } #sbTab td.skc input { width:20px; height:20px; cursor:pointer; } #sbTab td.skc input:disabled { cursor:not-allowed; } #sbTab tr.sskip td { background:#f0f0f0; color:#8c8c8c; } #sbTab tr.sskip textarea.sa { background:#e6e6e6; color:#8c8c8c; text-decoration:line-through; border-color:#cfcfcf; } #sbTab tr.sskip input.sv, #sbTab tr.sskip select { background:#e6e6e6; color:#8c8c8c; border-color:#cfcfcf; } #sbTab tr.sskip .sr, #sbTab tr.sskip .sc { color:#8c8c8c; font-weight:400; }
 #sbTab tr.scur td { background:#cdeed2; } #sbTab tr.scur td:first-child { box-shadow:inset 6px 0 0 #2e9d4a; } #sbTab tr.scur textarea.sa, #sbTab tr.scur input.sv, #sbTab tr.scur select { background:#eaf9ec; border-color:#7fc58e; } #sbTab tr.scur textarea.sa { font-weight:600; }
+/* Reading view of a step (see paintStep). It looks like the text box it replaces; ingredient amounts are bold dark red and the tip is italic. */
+#sbTab .sview { font:inherit; border:1px solid #bbb; border-radius:4px; padding:3px 4px; background:var(--fill); color:#0000cc; width:100%; min-width:400px; box-sizing:border-box; display:block; line-height:1.3; white-space:pre-wrap; overflow-wrap:anywhere; cursor:text; min-height:26px; } #sbTab .sview .ing { font-weight:700; color:#8b0000; } #sbTab .sview .tip { font-style:italic; font-weight:400; margin-top:6px; }
+#sbTab tr.sdone .sview, #sbTab tr.sskip .sview { background:#e6e6e6; color:#8c8c8c; border-color:#cfcfcf; } #sbTab tr.sdone .sview .ing, #sbTab tr.sskip .sview .ing { color:#8c8c8c; } #sbTab tr.sskip .sview { text-decoration:line-through; } #sbTab tr.scur .sview { background:#eaf9ec; border-color:#7fc58e; font-weight:600; } #sbTab tr.scur .sview .tip { font-weight:400; }
 /* Ingredients and Source pop-ups of the Edit steps window */
 #ingBox, #srcBox { position:fixed; inset:0; background:rgba(0,0,0,0.45); display:flex; align-items:center; justify-content:center; z-index:48; } #ingBox[hidden], #srcBox[hidden] { display:none; }
 .ing, .srcp { background:#fff; border:3px solid #2f6fb3; border-radius:12px; padding:16px 20px; width:640px; max-width:94vw; max-height:86vh; display:flex; flex-direction:column; box-shadow:0 8px 40px rgba(0,0,0,0.4); }
@@ -105,7 +108,7 @@ td.nx { white-space:pre-line; }
 </style>
 </head>
 <body>
-<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT33</small></h1>
+<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT34</small></h1>
 
 
 
@@ -745,7 +748,7 @@ function stepRefresh() {
   stepClockRefresh();
 }
 /* The step text box is a text area that grows to show the whole step. It is measured only while the window is open. */
-function stepGrow(a) { a.style.height = 'auto'; a.style.height = (a.scrollHeight + 2) + 'px'; }
+function stepGrow(a) { if (a.style.display === 'none') { return; } a.style.height = 'auto'; a.style.height = (a.scrollHeight + 2) + 'px'; }
 function stepGrowAll() { var i; if (sbBox.hidden) { return; } for (i = 0; i < stepRefs.length; i++) { if (stepRefs[i]) { stepGrow(stepRefs[i].a); } } }
 /* The text boxes were sized when the table was drawn. When the layout changes (the current row turns bold, a waiting Check shows Tick, Dismiss and Mute beside it, or the window is resized) the text can wrap onto more lines, so re-fit all boxes when that signature changes, and grow any box whose text no longer fits. */
 var stepGrowSig = '';
@@ -806,6 +809,19 @@ function stepToggleSkip(i, val) {
   if (msgText) { sr.s = old; r.s = old; rf.sc.checked = old; cfAsk('Skip', msgText, [{ t: 'OK', c: 'y' }]); return; }
   updateStepSummary(t); syncStepTotal(t); save(); tick(); stepRefresh();
 }
+/* How a step reads when you are not typing in it: the step text with each bracketed amount (for example (12 tablespoons, unsalted, chilled)) in bold dark red, and its tip, if any, in italics underneath. Clicking it, or tabbing into it, switches to the plain text box to edit. */
+function paintStep(view, r) {
+  var txt = String((r && r.a) || ''), re = /\([^()]*\)/g, last = 0, m, sp, main = document.createElement('span'), tp;
+  while (view.firstChild) { view.removeChild(view.firstChild); }
+  while ((m = re.exec(txt)) !== null) {
+    if (m.index > last) { main.appendChild(document.createTextNode(txt.slice(last, m.index))); }
+    sp = document.createElement('span'); sp.className = 'ing'; sp.textContent = m[0]; main.appendChild(sp);
+    last = m.index + m[0].length;
+  }
+  if (last < txt.length) { main.appendChild(document.createTextNode(txt.slice(last))); }
+  view.appendChild(main);
+  if (r && r.d) { tp = document.createElement('div'); tp.className = 'tip'; tp.textContent = r.d; view.appendChild(tp); }
+}
 function stepRow(i) {
   var r = stepW.rows[i], tr = document.createElement('tr'), c0 = document.createElement('td'), c1 = document.createElement('td'), c2 = document.createElement('td'), c3 = document.createElement('td'), c4 = document.createElement('td'), ct = document.createElement('td'), ts = document.createElement('select');
   var a = document.createElement('textarea'), v = document.createElement('input'), at = document.createElement('span'), bu = document.createElement('button'), bd = document.createElement('button'), bx = document.createElement('button');
@@ -825,7 +841,13 @@ function stepRow(i) {
   bu.onclick = function () { var x; if (i > 0) { x = stepW.rows[i]; stepW.rows[i] = stepW.rows[i - 1]; stepW.rows[i - 1] = x; stepRender(); } };
   bd.onclick = function () { var x; if (i < stepW.rows.length - 1) { x = stepW.rows[i]; stepW.rows[i] = stepW.rows[i + 1]; stepW.rows[i + 1] = x; stepRender(); } };
   bx.onclick = function () { stepW.rows.splice(i, 1); if (!stepW.rows.length) { stepW.rows.push(stepBlank()); } stepRender(); };
-  c1.appendChild(a); c2.appendChild(v); c3.appendChild(at); c4.appendChild(bu); c4.appendChild(bd); c4.appendChild(bx);
+  var view = document.createElement('div'), nf = a.focus; view.className = 'sview'; view.tabIndex = 0; view.title = 'Click to edit. Ingredient amounts in brackets show in bold dark red; the tip shows in italics.';
+  var showEdit = function () { if (a.style.display === 'none') { view.style.display = 'none'; a.style.display = ''; stepGrow(a); if (a.setSelectionRange) { a.setSelectionRange(a.value.length, a.value.length); } } };
+  a.focus = function () { showEdit(); nf.call(a); };
+  view.onclick = function () { a.focus(); }; view.onfocus = function () { a.focus(); };
+  a.onblur = function () { var q = stepW && stepW.rows[i]; if (!q || String(q.a).replace(/^\s+|\s+$/g, '') === '') { return; } paintStep(view, q); a.style.display = 'none'; view.style.display = ''; };
+  if (String(r.a || '').replace(/^\s+|\s+$/g, '') !== '') { paintStep(view, r); a.style.display = 'none'; } else { view.style.display = 'none'; }
+  c1.appendChild(view); c1.appendChild(a); c2.appendChild(v); c3.appendChild(at); c4.appendChild(bu); c4.appendChild(bd); c4.appendChild(bx);
   tr.appendChild(c0); ct.appendChild(ts); tr.appendChild(ct); tr.appendChild(cs); tr.appendChild(c1); tr.appendChild(c2); tr.appendChild(c3); tr.appendChild(ckc); tr.appendChild(c4);
   sbBody.appendChild(tr);
   stepRefs[i] = { a: a, v: v, at: at, ck: ck, tb: tb, ts: ts, tr: tr, sk: sk, dm: dm, mb: mb, sc: sc };

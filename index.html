@@ -155,7 +155,7 @@ td.nx { white-space:pre-line; }
 </head>
 <body>
 <!-- PAGE TITLE. The small grey 'prototype RTnn' is the version of this page; it goes up by one with every change. -->
-<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT62</small></h1>
+<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT64</small></h1>
 
 
 
@@ -273,7 +273,7 @@ td.nx { white-space:pre-line; }
 <h3>Moving and inserting steps</h3>
 <ul><li>In the Edit steps window each row has a dotted <b>drag handle</b> at the right end of the row. Drag it up or down and drop it: a blue line shows where the step will land. The <b>+</b> button beside the handle inserts a blank step below that row (Shift+click inserts it above) and puts the cursor in it. Dragging needs a browser with drag and drop (Chrome, Edge, Safari or Firefox on a computer). On a touch screen, where dragging does not work, up and down arrows appear beside the handle and move a step one place. There is no separate Add step button: press the + on the last row to add a step at the end. The cross deletes the step; <b>Undo delete</b> at the bottom of the window puts back the steps you deleted, most recent first, each in the place it came from (it also undoes <b>Clear all</b>). It forgets them when you close the window.</li></ul>
 <h3>Reformatting amounts when you leave a step</h3>
-<ul><li>Recipes often give an ingredient as <i>quantity, unit, ingredient</i>, for example <i>3/4 tsp salt</i>. When you leave a step's text box, such an amount in the step text is rewritten as <i>salt (3/4 tsp)</i>, with the bracketed amount in bold dark red. A message under the Next alarm line says what was changed, and the step flashes orange. Text already in brackets or marked is left alone. The ingredient is the words after the unit, up to a comma, a full stop, a bracket, a number or a small joining word (and, for, in, with and so on). The tick box at the bottom of the steps window turns this off; the choice is remembered.</li></ul>
+<ul><li>Recipes often give an ingredient as <i>quantity, unit, ingredient</i>, for example <i>3/4 tsp salt</i>. When you leave a step's text box, such an amount in the step text is rewritten as <i>salt (3/4 tsp)</i>, with the bracketed amount in bold dark red. The step flashes orange for a moment when something was changed. Text already in brackets or marked is left alone. The ingredient is the words after the unit, up to a comma, a full stop, a bracket, a number or a small joining word (and, for, in, with and so on). The tick box at the bottom of the steps window turns this off; the choice is remembered.</li></ul>
 <h3>Where the Import buttons open</h3>
 <ul><li><b>Import recipes...</b> (toolbar) and <b>Import recipe...</b> (steps window) open the file chooser in your <b>Recipes folder</b> every time, not in the folder you used last. You can still pick a file from another folder; the next time the chooser opens in the Recipes folder again. This works in Chrome and Edge once a recipes folder has been chosen. Safari and Firefox have no way to be told which folder to open and always use the folder they remember.</li></ul>
 <h3>Reading Word and PDF files</h3>
@@ -303,7 +303,7 @@ td.nx { white-space:pre-line; }
 <div class="sbo"><label>Time unit <select id="sbUnit"><option value="seconds">seconds</option><option value="minutes">minutes</option><option value="hours">hours</option></select></label> <label>Times are <select id="sbBasis"><option value="gap">the wait after the previous step</option><option value="start">counted from the start</option></select></label><span class="sbi"><button type="button" id="sbIng" title="Show the ingredients, with a tick box for each one you have prepared, or edit the list">Ingredients</button><button type="button" id="sbSrc" title="Recipe title, yield, notes and where the recipe comes from (you can edit them)">Source and notes</button></span></div>
 <div class="sbt"><table id="sbTab"><thead><tr><th>#</th><th>Type</th><th>Skip</th><th>Step (action)</th><th id="sbHd">Wait</th><th>Rings at</th><th>Clock time</th><th class="cb">Move, insert or delete step</th></tr></thead><tbody id="sbBody"></tbody></table></div>
 <div class="sbn" id="sbNote"></div><div class="sbn" id="sbLive" hidden></div><div class="sbn" id="sbMarkNote">To mark text related to an ingredient, select the text and hit Ctrl+Shift+M (the Control key, also on a Mac). To move a step, drag the dotted handle at the right end of its row to a new place. The + beside it inserts a blank step below that row (Shift+click: above it).</div>
-<div class="sbb"><span><button type="button" id="sbClear">Clear all</button> <button type="button" id="sbUndo" disabled>Undo delete</button> <label class="sbfmt" title="When you leave a step, an amount written as quantity, unit, ingredient (for example 3/4 tsp salt) is rewritten as ingredient (quantity unit), shown in bold dark red"><input type="checkbox" id="sbFmt" checked> Reformat “1 cup flour” as “flour (1 cup)” when I leave a step</label> <button type="button" id="sbMark" title="Select text in a step, then press this to show it in bold dark red as an ingredient (Ctrl+Shift+M). Press again on marked text to take the mark off.">Mark ingredient (Ctrl+Shift+M)</button></span></div></div></div>
+<div class="sbb"><span><button type="button" id="sbClear">Clear all</button> <button type="button" id="sbUndo" disabled>Undo delete</button> <label class="sbfmt" title="When you leave a step, an amount written as quantity, unit, ingredient (for example 3/4 tsp salt) is rewritten as ingredient (quantity unit), shown in bold dark red"><input type="checkbox" id="sbFmt" checked> Format quantity unit ingredient as ingredient (quantity unit)</label> <button type="button" id="sbMark" title="Select text in a step, then press this to show it in bold dark red as an ingredient (Ctrl+Shift+M). Press again on marked text to take the mark off.">Mark ingredient (Ctrl+Shift+M)</button></span></div></div></div>
 <!-- INGREDIENTS WINDOW. Title and count, the list (#ingList, built by ingBuild), Tick all / Clear all and Close. -->
 <div id="ingBox" hidden><div class="ing"><div class="ingh"><button type="button" class="ibx" id="ingClose" title="Close" aria-label="Close">&#10005;</button><h2 id="ingTitle">Ingredients</h2><span class="ic" id="ingCount"></span></div><div class="ingl" id="ingList"></div><div class="ingb"><span><button type="button" id="ingEdit" title="Edit the ingredient list: quantity, unit, ingredient, preparation, alternate measure, note and group">Edit list</button> <button type="button" id="ingAdd" hidden>Add ingredient</button> <button type="button" id="ingAll">Tick all</button> <button type="button" id="ingNone">Clear all</button></span><button type="button" class="go" id="ingDone">Close</button></div></div></div>
 <!-- SOURCE WINDOW. Where the recipe came from (#srcBody is built by openSrc). -->
@@ -1253,7 +1253,7 @@ function stepUndoLast() {
 }
 if (sbUndo) { sbUndo.onclick = stepUndoLast; }
 // ----- Reformatting "quantity unit ingredient" as "ingredient (quantity unit)" -----
-// When you leave a step's text box (click elsewhere or press Tab), the page looks through the step text for an amount written the way ingredient lists write it, a quantity, a unit and then the ingredient, for example '3/4 tsp salt', and rewrites it the way this timer shows amounts: 'salt *(3/4 tsp)*', that is the ingredient followed by its amount in brackets, marked so that it shows in bold dark red. A message in the red line under 'Next alarm' says how many amounts were changed in which step, and the step flashes orange. The tick box at the bottom of the window ('Reformat ...') turns this off; the choice is remembered.
+// When you leave a step's text box (click elsewhere or press Tab), the page looks through the step text for an amount written the way ingredient lists write it, a quantity, a unit and then the ingredient, for example '3/4 tsp salt', and rewrites it the way this timer shows amounts: 'salt *(3/4 tsp)*', that is the ingredient followed by its amount in brackets, marked so that it shows in bold dark red. The step flashes orange for a moment when something was changed. The tick box at the bottom of the window ('Format quantity unit ingredient as ingredient (quantity unit)') turns this off; the choice is remembered.
 // What counts as an amount: a number, fraction or mixed number (1, 1/2, 1 1/2, 1½, 2-3, 2 to 3), then a unit from the Draft window's unit list (cups, tablespoons, tbsp, tsp, ounces, grams, pounds, cloves, pinch, large, medium, small and so on), then the ingredient: up to six words, ending at the first of: a comma, a semicolon, a full stop, a bracket, a number, or a small joining word (and, or, for, in, into, to, until, with, over, on, from, at, then, plus, if, as, while, so, but, per, about, before, after, during, by, than, each). A leading 'of' is dropped ('1 cup of milk' gives 'milk (1 cup)'). A lone word ending in -ed ('1 cup soaked in water') is not taken as an ingredient. Text already inside brackets, or already marked with asterisks, is left alone, so reformatting twice changes nothing more. An opening bracket that is never closed protects nothing.
 var STEP_FMT_STOP = { and: 1, or: 1, for: 1, in: 1, into: 1, to: 1, until: 1, with: 1, over: 1, on: 1, from: 1, at: 1, then: 1, plus: 1, if: 1, as: 1, while: 1, so: 1, but: 1, per: 1, about: 1, before: 1, after: 1, during: 1, by: 1, than: 1, each: 1 }, stepFmtRe = null;
 // stepFmtPattern(): the pattern that finds an amount followed by its ingredient (built on first use from the Draft window's number and unit patterns, which are defined further down the page). Groups: 1 the character before, 2 the quantity, 3 the unit, 4 the words after it.
@@ -1297,7 +1297,7 @@ if (sbFmt) {
   try { sbFmt.checked = (localStorage.getItem('recipeTimer.autoFormat') !== '0'); } catch (eF) { /* keep the default: on */ }
   sbFmt.onchange = function () { try { localStorage.setItem('recipeTimer.autoFormat', sbFmt.checked ? '1' : '0'); } catch (eG) { /* not saved */ } };
 }
-// stepAutoFormat(q, a, tr, i): called when the text box of step i (row object q, text box a, table row tr) loses the cursor. When the tick box is on and amounts were found, the step text is replaced, the box is updated, and the user is told.
+// stepAutoFormat(q, a, tr, i): called when the text box of step i (row object q, text box a, table row tr) loses the cursor. When the tick box is on and amounts were found, the step text is replaced, the box is updated and the step flashes.
 function stepAutoFormat(q, a, tr, i) {
   var res;
   if (!sbFmt || !sbFmt.checked) { return; }
@@ -1306,7 +1306,6 @@ function stepAutoFormat(q, a, tr, i) {
   q.a = res.text; a.value = q.a + (q.d ? '\n\n' + q.d : '');
   stepRefresh();
   tr.classList.add('srest'); setTimeout(function () { tr.classList.remove('srest'); }, 1600);
-  sdiag('Reformatted ' + res.n + (res.n === 1 ? ' amount' : ' amounts') + ' in step ' + (i + 1) + ' as ingredient (quantity unit). Untick the Reformat box at the bottom of the window to stop this.');
 }
 // ----- Moving and inserting steps -----
 // Each step row has, in its last column, a drag handle (the six dots), a + button and the delete button. Drag the handle to another place and drop it: a blue line shows where the step will land (above or below the row you are over, depending on which half of the row the pointer is in). Pressing + inserts a blank step below that row (Shift+click: above it) and puts the cursor in it. The up and down arrows (class smv) are hidden on computers with a mouse or trackpad and shown on touch screens, where dragging does not work. Dragging uses the browser's own drag and drop.
@@ -2904,7 +2903,7 @@ function svCheck() {
   svSay('Valid recipe: ' + rec.w.rows.length + ' steps' + (rec.rcp ? ', ' + rec.rcp.ingredients.length + ' ingredients' : '') + '.', 'ok');
   if (!svNameEdited || svName.value.replace(/\s+/g, '') === '') { svName.value = svSlug(rec.title); }
 }
-// svWrite(): saves svGood to a file through showSaveFilePicker (starting in the recipes folder when one is chosen), then refreshes the recipe list. Cancelling the Save window, or a failure, is reported in the status line.
+// svWrite(): saves svGood to a file through showSaveFilePicker (starting in the recipes folder when one is chosen), then refreshes the recipe list, closes the Save window and shows the message 'File successfully saved.' (with the file name). Cancelling the Save window, or a failure, is reported in the status line and the window stays open. (The Download fallback does not close the window: the browser, not the page, knows whether the file was kept.)
 function svWrite() {
   var name, opts, p;
   svCheck();
@@ -2920,6 +2919,7 @@ function svWrite() {
   }).then(function (h) {
     svSay('Saved ' + h.name + '. If it is in your recipes folder it now shows in the list.', 'ok');
     if (rfRoot) { rfConnect(false); }
+    try { svCloseBox(); cfAsk('File successfully saved.', 'Saved as ' + h.name + '.', [{ t: 'OK', c: 'y' }]); } catch (e3) { /* the status line already says it was saved */ }
   }).catch(function (e) {
     if (e && e.name === 'AbortError') { svSay('Not saved: the Save window was closed.', ''); return; }
     svSay('The file could not be saved (' + ((e && e.message) || 'unknown error') + '). Use Download instead.', 'bad');

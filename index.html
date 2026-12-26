@@ -31,6 +31,8 @@ button:active, button.go:active, button.stop:active, button.st:active, button.sp
 table { border-collapse:collapse; background:#fff; width:100%; }
 th, td { border:1px solid var(--bd); padding:5px 6px; vertical-align:middle; text-align:left; }
 th { background:#000DCC; color:#fff; font-weight:700; white-space:nowrap; text-align:center; }
+/* The blue column headings of the main timer table stay at the top of the browser window while you scroll down the page (the table is a direct child of the page body; the table inside the Edit steps window has its own rule). z-index 5 keeps them above the rows and below every pop-up window. */
+body > table thead th { position:sticky; top:0; z-index:5; box-shadow:0 1px 0 #ffffff; }
 /* Boxes you type in (text, number, drop-down) have the pale yellow --fill background and blue text, so inputs stand out. Greyed (disabled) boxes turn grey. textarea.lab is the Timer Label box and textarea.act the Action box. */
 input[type=text], input[type=number], select { font:inherit; border:1px solid #bbb; border-radius:4px; padding:3px 4px; background:var(--fill); color:#0000cc; }
 input.num { width:64px; }
@@ -98,6 +100,8 @@ input.ev[hidden], select.evu[hidden], textarea.act[hidden], .stb[hidden], .stsum
 #sbTab td.b { white-space:nowrap; } #sbTab .sdh { display:inline-block; vertical-align:middle; cursor:grab; user-select:none; -webkit-user-select:none; color:#2f6fb3; font-size:20px; line-height:1; padding:0 6px; } #sbTab .sdh:active { cursor:grabbing; } #sbTab .sin { vertical-align:middle; margin:0 4px; padding:0 9px; font-weight:700; } #sbTab tr.sdrag { opacity:0.45; } #sbTab tr.sdropb td { box-shadow:inset 0 4px 0 #1a56c4; } #sbTab tr.sdropa td { box-shadow:inset 0 -4px 0 #1a56c4; }
 /* The + (insert), cross (delete) and arrow buttons are all the same size: squares 30 points wide and high. */
 #sbTab .sin, #sbTab .sdel, #sbTab .smv { width:30px; height:30px; min-width:0; padding:0; box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center; font-size:18px; line-height:1; vertical-align:middle; }
+/* The blue column headings stay at the top of the steps table's scroll box while you scroll down through the steps. */
+#sbTab thead th { position:sticky; top:0; z-index:3; box-shadow:0 1px 0 #ffffff; }
 @media (hover: hover) and (pointer: fine) { #sbTab .smv { display:none; } }
 /* The step that Undo delete has just put back flashes orange. */
 @keyframes srestf { from { box-shadow:inset 0 0 0 4px #f5a623; } to { box-shadow:inset 0 0 0 4px rgba(245,166,35,0); } } #sbTab tr.srest td { animation:srestf 1.6s ease-out; }
@@ -150,7 +154,7 @@ td.nx { white-space:pre-line; }
 </head>
 <body>
 <!-- PAGE TITLE. The small grey 'prototype RTnn' is the version of this page; it goes up by one with every change. -->
-<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT58</small></h1>
+<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT60</small></h1>
 
 
 
@@ -1190,13 +1194,13 @@ function paintStep(view, r) {
   view.appendChild(main);
   if (r && r.d) { tp = document.createElement('div'); tp.className = 'tip'; tp.textContent = r.d; view.appendChild(tp); }
 }
-// stepScrollTo(tr, center): scrolls the steps table's own scroll box (the .sbt box around the table) up or down so that row tr is in view: centred when center is true, otherwise only as far as needed. It never scrolls sideways. (scrollIntoView() can also scroll sideways when the table is a little wider than the window, which pushed the first column, with the number, drag handle and + button, out of sight.)
+// stepScrollTo(tr, center): scrolls the steps table's own scroll box (the .sbt box around the table) up or down so that row tr is in view: centred when center is true, otherwise only as far as needed. It never scrolls sideways. (scrollIntoView() can also scroll sideways when the table is a little wider than the window, which pushed the first column, with the number, drag handle and + button, out of sight.) The blue heading row is sticky (it stays at the top of the box), so the visible part of the box starts below it: rows are kept clear of it.
 function stepScrollTo(tr, center) {
-  var box = sbBody.parentNode && sbBody.parentNode.parentNode, top, bot;
+  var box = sbBody.parentNode && sbBody.parentNode.parentNode, hh = (sbBody.parentNode && sbBody.parentNode.tHead) ? sbBody.parentNode.tHead.offsetHeight : 0, top, bot;
   if (!box || !tr) { return; }
   top = tr.offsetTop; bot = top + tr.offsetHeight;
-  if (center) { box.scrollTop = Math.max(0, top - (box.clientHeight - tr.offsetHeight) / 2); }
-  else if (top < box.scrollTop) { box.scrollTop = top; }
+  if (center) { box.scrollTop = Math.max(0, top - hh - (box.clientHeight - hh - tr.offsetHeight) / 2); }
+  else if (top < box.scrollTop + hh) { box.scrollTop = Math.max(0, top - hh); }
   else if (bot > box.scrollTop + box.clientHeight) { box.scrollTop = bot - box.clientHeight; }
 }
 // ----- Deleting steps and undoing it -----

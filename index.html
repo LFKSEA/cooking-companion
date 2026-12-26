@@ -141,7 +141,7 @@ td.nx { white-space:pre-line; }
 </head>
 <body>
 <!-- PAGE TITLE. The small grey 'prototype RTnn' is the version of this page; it goes up by one with every change. -->
-<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT46</small></h1>
+<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT48</small></h1>
 
 
 
@@ -287,7 +287,7 @@ td.nx { white-space:pre-line; }
 <div id="svBox" hidden><div class="svp"><div class="ingh"><button type="button" class="ibx" id="svClose" title="Close (the text stays until you press Clear)" aria-label="Close">&#10005;</button><h2>Save a recipe file</h2></div><div class="sbn">Paste the whole recipe text (it starts with { and ends with }), or press Choose a file... to read a recipe file (.json or .txt) into this box. The page checks it, then saves it as a .json file. It can only save text that is already in the recipe file format; nothing is sent anywhere.</div><textarea id="svText" rows="14" spellcheck="false" placeholder="Paste the recipe text here, or press Choose a file..."></textarea><label class="svl" for="svName">File name</label><input type="text" id="svName" placeholder="double-crust-chicken-pot-pie.json"><div class="svs" id="svStatus"></div><div class="ingb"><span><button type="button" id="svPick" title="Pick a recipe file (.json or .txt) and read its text into the box above">Choose a file...</button> <button type="button" id="svClear">Clear</button><input type="file" id="svFile" accept=".json,.txt,text/plain,application/json" hidden></span><span><button type="button" class="go" id="svSave" title="Opens the Save window. The page can write only the one file you choose there.">Save to a file...</button> <button type="button" id="svDl" title="Downloads the file to your Downloads folder. No permission needed.">Download</button></span></div></div></div>
 <!-- DRAFT A RECIPE WINDOW. Top box: pasted recipe text. Make draft fills the second box with a draft in the recipe text format; the person edits it; problems are listed under it (drCheck). Convert to recipe file puts the JSON in the Save recipe window. -->
 <div id="drBox" hidden><div class="drp"><div class="ingh"><button type="button" class="ibx" id="drClose" title="Close (your text stays until you clear it)" aria-label="Close">&#10005;</button><h2>Draft a recipe from text</h2></div>
-<div class="sbn">1. Paste the recipe text below (or choose a text file). 2. Press Make draft. 3. Edit the draft: look at each # note and the problems listed under it. 4. Press Open in timer windows to edit the recipe in the steps, ingredients and source windows (save it from the steps window with Save recipe file...), or press Convert to recipe file to save the draft as it is. Nothing is sent anywhere.</div>
+<div class="sbn">1. Paste the recipe text below (or choose a text file). 2. Press Make draft. 3. Edit the draft: look at each # note and the problems listed under it. 4. Press Open in timer windows to edit the recipe in the steps, ingredients and source windows (save it from the steps window with Save recipe file...; if the draft is already open in a timer you are asked whether to open that copy, replace it or load another), or press Convert to recipe file to save the draft as it is. Nothing is sent anywhere.</div>
 <label class="svl" for="drSrc">Recipe text</label>
 <textarea id="drSrc" rows="7" spellcheck="false" placeholder="Paste the recipe text here"></textarea>
 <div class="drb"><button type="button" id="drPick" title="Pick a plain text file and read it into the box above">Choose a text file...</button><button type="button" class="go" id="drMake">Make draft</button><button type="button" id="drSrcClear">Clear</button><input type="file" id="drFile" accept=".txt,.md,.text,.json,text/plain" hidden></div>
@@ -303,7 +303,7 @@ STEPS, then one line each:   [check] text    [timed 5] text    [reminder] text
    Put each ingredient amount in (round brackets) after its name, for example: Cut the butter (12 tablespoons, unsalted, chilled). Text between asterisks, *like this*, is also shown bold dark red.
    TIP: text is the tip of the step above it (indent more lines to continue it).
 Lines starting with # are comments and are ignored.</div>
-<div class="ingb"><span><button type="button" id="drFmt">Show or hide the format guide</button> <button type="button" id="drTextClear">Clear draft</button></span><span><button type="button" class="go" id="drLoad" title="Load the draft into the next empty timer, then edit it in the steps, ingredients and source and notes windows">Open in timer windows</button> <button type="button" id="drConvert">Convert to recipe file</button></span></div></div></div>
+<div class="ingb"><span><button type="button" id="drFmt">Show or hide the format guide</button> <button type="button" id="drTextClear">Clear draft</button></span><span><button type="button" class="go" id="drLoad" title="Load the draft into an empty timer (or replace the copy loaded earlier), then edit it in the steps, ingredients and source and notes windows">Open in timer windows</button> <button type="button" id="drConvert">Convert to recipe file</button></span></div></div></div>
 <!-- TOOLTIP used to explain greyed-out Interval boxes (shown and moved by showIvTip). -->
 <div id="ivTip" hidden></div>
 <!-- BIG ALERT. The list #abList is rebuilt by showAlerts() whenever a timer needs attention; 'Dismiss all' silences every timer. -->
@@ -3021,12 +3021,12 @@ function drMakeDraft(text) {
   });
   return { draft: out.join('\n'), summary: 'Draft made: ' + ings.length + ' ingredients and ' + steps.length + ' steps (' + nTimed + ' timed). Check the # lines, edit, then press Convert.' };
 }
-// drToJson(text): the strict converter (stage 3). Reads the structured format and returns { json, errors, warnings, nIng, nSteps }. Each error or warning is { line, text } (line 0 = about the whole text). json is '' when there are errors.
+// drToJson(text, len): the converter (stage 3). Strict by default. With len (lenient, used by 'Open in timer windows') it never refuses: a line it cannot read is kept as best it can be (an ingredient it cannot split becomes an ingredient with only a name; a step line without a [type] becomes a Check step; a timed step whose time cannot be read becomes a Check step; a stray reminder or TIP becomes a stand-alone step or is dropped) and is reported as a warning, with 'CHECK THIS' in the step's tip, so it can be fixed in the timer's own windows. The result also holds obj, the recipe file object that was built. Strict version: Reads the structured format and returns { json, errors, warnings, nIng, nSteps }. Each error or warning is { line, text } (line 0 = about the whole text). json is '' when there are errors.
 //   Header lines (TITLE, YIELD, SOURCE AUTHOR / PUBLICATION / TITLE / PUBLISHED / URL / NOTE / FILE, NOTE) may appear anywhere. INGREDIENTS and STEPS start the two blocks. GROUP: name starts an ingredient group.
 //   Ingredient line: quantity | unit | ingredient | preparation | alternate measure | note (first three required, the ingredient name must not be empty).
 //   Step line: [check] text, [timed n] text (n minutes; '2 hours' also allowed), [reminder] text. Inside a timed step an indented [reminder at n] or [reminder every n] line is a reminder during that step. TIP: text (and indented lines after it) is the tip of the step above.
 //   After the lines are read, the JSON is built, checked with recipeToSteps() (the same check the timer applies when it loads a file) and cross-checked: a bracket that looks like an amount but matches no ingredient is a warning, and so is an ingredient no step uses.
-function drToJson(text) {
+function drToJson(text, len) {
   var lines = String(text || '').replace(/\r\n?/g, '\n').split('\n'), errs = [], warns = [], o = { format: 'cooking-timer-recipe', version: 1, title: '', source: {}, yield: '', ingredients: [], steps: [], notes: [] };
   var mode = 'head', group = '', lastStep = null, lastTimed = null, inTip = false, ingLine = [], stepLine = [], i, l, t, m, f, st, ing, type, arg, txt, mm, key, val, SRC = { 'SOURCE AUTHOR': 'author', 'SOURCE PUBLICATION': 'publication', 'SOURCE TITLE': 'title', 'SOURCE PUBLISHED': 'published', 'SOURCE URL': 'url', 'SOURCE NOTE': 'note', 'SOURCE FILE': 'file' };
   function bad(n, s) { errs.push({ line: n, text: s }); }
@@ -3046,9 +3046,9 @@ function drToJson(text) {
       m = /^group\s*:\s*(.*)$/i.exec(t);
       if (m) { group = drTrim(m[1]); continue; }
       f = t.split('|').map(drTrim);
-      if (f.length < 3) { bad(i + 1, 'An ingredient line needs at least: quantity | unit | ingredient (leave a field empty by writing nothing between the bars).'); continue; }
-      if (f.length > 6) { bad(i + 1, 'An ingredient line has at most six fields: quantity | unit | ingredient | preparation | alternate measure | note.'); continue; }
-      if (f[2] === '') { bad(i + 1, 'This ingredient line has no ingredient name (the third field).'); continue; }
+      if (f.length < 3) { if (len) { f = ['', '', f.join(' | ')]; warns.push({ line: i + 1, text: 'This ingredient line was not in the quantity | unit | ingredient format, so it was loaded with only a name: ' + t.slice(0, 50) }); } else { bad(i + 1, 'An ingredient line needs at least: quantity | unit | ingredient (leave a field empty by writing nothing between the bars).'); continue; } }
+      if (f.length > 6) { if (len) { f = f.slice(0, 5).concat([f.slice(5).join(' | ')]); warns.push({ line: i + 1, text: 'This ingredient line has more than six fields; the extra fields were added to the note.' }); } else { bad(i + 1, 'An ingredient line has at most six fields: quantity | unit | ingredient | preparation | alternate measure | note.'); continue; } }
+      if (f[2] === '') { if (len) { warns.push({ line: i + 1, text: 'This ingredient line has no ingredient name, so it was left out: ' + t.slice(0, 50) }); } else { bad(i + 1, 'This ingredient line has no ingredient name (the third field).'); } continue; }
       ing = { amount: f[0], unit: f[1], item: f[2] };
       if (f[3]) { ing.prep = f[3]; } if (f[4]) { ing.alt = f[4]; } if (f[5]) { ing.note = f[5]; } if (group) { ing.group = group; }
       o.ingredients.push(ing); ingLine.push(i + 1); continue;
@@ -3056,34 +3056,37 @@ function drToJson(text) {
     m = /^\[\s*(check|timed|reminder)\b\s*([^\]]*)\]\s*(.*)$/i.exec(t);
     if (m) {
       type = m[1].toLowerCase(); arg = drTrim(m[2]); txt = drTrim(m[3]); inTip = false;
-      if (!txt) { bad(i + 1, 'This step has no text after its [type].'); continue; }
+      if (!txt) { if (len) { warns.push({ line: i + 1, text: 'This step has no text after its [type], so it was left out.' }); } else { bad(i + 1, 'This step has no text after its [type].'); } continue; }
       if (type === 'reminder' && arg !== '') {
         mm = /^(at|every)\s+(\d+(?:\.\d+)?)$/i.exec(arg);
-        if (!mm) { bad(i + 1, 'A reminder inside a timed step is written [reminder at 2.5] or [reminder every 2].'); continue; }
-        if (!lastTimed) { bad(i + 1, 'A [reminder at ...] or [reminder every ...] line must come right after a [timed] step (or its tip or other reminders).'); continue; }
+        if (mm && !lastTimed) { if (len) { warns.push({ line: i + 1, text: 'A [reminder at ...] line has no timed step above it, so it became a stand-alone reminder.' }); mm = null; arg = ''; } else { bad(i + 1, 'A [reminder at ...] or [reminder every ...] line must come right after a [timed] step (or its tip or other reminders).'); continue; } }
+        else if (!mm) { if (len) { warns.push({ line: i + 1, text: 'This reminder timing was not understood, so it became a stand-alone reminder.' }); arg = ''; } else { bad(i + 1, 'A reminder inside a timed step is written [reminder at 2.5] or [reminder every 2].'); continue; } }
+        if (mm) {
         if (!lastTimed.during) { lastTimed.during = []; }
         lastTimed.during.push(mm[1].toLowerCase() === 'at' ? { at_minutes: parseFloat(mm[2]), text: txt } : { every_minutes: parseFloat(mm[2]), text: txt });
         continue;
+        }
       }
       st = { id: 's' + (o.steps.length + 1), type: type === 'timed' ? 'timer' : type, text: txt };
       if (type === 'timed') {
         mm = /^(\d+(?:\.\d+)?)\s*(hours?|hrs?|h|minutes?|mins?|m)?$/i.exec(arg);
-        if (!mm) { bad(i + 1, 'A timed step needs its minutes, for example [timed 5] or [timed 1.5].'); continue; }
-        st.minutes = Math.round(parseFloat(mm[1]) * (mm[2] && /^h/i.test(mm[2]) ? 60 : 1) * 1000) / 1000;
-      } else if (arg !== '') { bad(i + 1, 'A [' + type + '] step takes no number.'); continue; }
+        if (!mm) { if (len) { type = 'check'; st.type = 'check'; st.detail = 'CHECK THIS: the time "' + arg + '" was not understood, so this became a Check step.'; warns.push({ line: i + 1, text: 'The time of this timed step was not understood, so it became a Check step.' }); } else { bad(i + 1, 'A timed step needs its minutes, for example [timed 5] or [timed 1.5].'); continue; } }
+        if (mm) { st.minutes = Math.round(parseFloat(mm[1]) * (mm[2] && /^h/i.test(mm[2]) ? 60 : 1) * 1000) / 1000; if (len && !(st.minutes * 60 >= MIN_SEC)) { delete st.minutes; type = 'check'; st.type = 'check'; st.detail = 'CHECK THIS: the time was shorter than ' + MIN_SEC + ' seconds, so this became a Check step.'; warns.push({ line: i + 1, text: 'The time of this timed step was too short, so it became a Check step.' }); } }
+      } else if (arg !== '') { if (len) { warns.push({ line: i + 1, text: 'A [' + type + '] step takes no number; the number was ignored.' }); } else { bad(i + 1, 'A [' + type + '] step takes no number.'); continue; } }
       o.steps.push(st); stepLine.push(i + 1); lastStep = st; lastTimed = (type === 'timed') ? st : null;
       continue;
     }
     mm = /^TIP\s*:\s*(.*)$/i.exec(t);
     if (mm) {
-      if (!lastStep) { bad(i + 1, 'A TIP: line needs a step above it.'); continue; }
+      if (!lastStep) { if (len) { warns.push({ line: i + 1, text: 'A TIP: line has no step above it, so it was left out.' }); } else { bad(i + 1, 'A TIP: line needs a step above it.'); } continue; }
       lastStep.detail = (lastStep.detail ? lastStep.detail + ' ' : '') + drTrim(mm[1]); inTip = true; continue;
     }
     if (inTip && lastStep && /^\s/.test(l)) { lastStep.detail += ' ' + t; continue; }
+    if (len) { st = { id: 's' + (o.steps.length + 1), type: 'check', text: t, detail: 'CHECK THIS: this line did not start with [check], [timed n] or [reminder], so it became a Check step.' }; o.steps.push(st); stepLine.push(i + 1); lastStep = st; lastTimed = null; inTip = false; warns.push({ line: i + 1, text: 'This line did not start with [check], [timed n], [reminder] or TIP:, so it became a Check step: ' + t.slice(0, 40) }); continue; }
     bad(i + 1, 'This line is in the STEPS block but does not start with [check], [timed n], [reminder] or TIP: : ' + t.slice(0, 50));
   }
-  if (!o.title) { bad(0, 'There is no TITLE: line.'); }
-  if (!o.steps.length) { bad(0, 'There are no steps. Put the steps after a STEPS line.'); }
+  if (!o.title) { if (len) { warns.push({ line: 0, text: 'There is no TITLE: line; give the timer a label.' }); } else { bad(0, 'There is no TITLE: line.'); } }
+  if (!o.steps.length) { if (len) { warns.push({ line: 0, text: 'There are no steps. Put the steps after a STEPS line.' }); } else { bad(0, 'There are no steps. Put the steps after a STEPS line.'); } }
   Object.keys(o.source).forEach(function (k) { if (!o.source[k]) { delete o.source[k]; } });
   if (!Object.keys(o.source).length) { delete o.source; }
   if (!o.yield) { delete o.yield; }
@@ -3093,7 +3096,7 @@ function drToJson(text) {
   if (!errs.length) {
     json = JSON.stringify(o, null, 2);
     mm = parseRecipeText(json);
-    if (typeof mm === 'string') { bad(0, mm); json = ''; }
+    if (typeof mm === 'string') { if (len) { warns.push({ line: 0, text: mm }); } else { bad(0, mm); } json = ''; }
   }
   if (!errs.length && o.ingredients) {
     o.steps.forEach(function (s, k) {
@@ -3104,7 +3107,7 @@ function drToJson(text) {
     });
     o.ingredients.forEach(function (x, k) { if (!seen[k]) { warns.push({ line: ingLine[k], text: x.item + ' is not shown with a bracketed amount in any step.' }); } });
   }
-  return { json: json, errors: errs, warnings: warns, nIng: o.ingredients ? o.ingredients.length : 0, nSteps: o.steps.length };
+  return { json: json, errors: errs, warnings: warns, nIng: o.ingredients ? o.ingredients.length : 0, nSteps: o.steps.length, obj: o };
 }
 // ----- The window itself -----
 var drBox = document.getElementById('drBox'), drSrc = document.getElementById('drSrc'), drText = document.getElementById('drText'), drStatus = document.getElementById('drStatus'), drList = document.getElementById('drList'), drGuide = document.getElementById('drGuide'), drFile = document.getElementById('drFile');
@@ -3171,21 +3174,56 @@ document.getElementById('drFmt').onclick = function () { drGuide.hidden = !drGui
 // Editing the draft: save it and check it again at once.
 drText.oninput = function () { drSave(); drCheck(); };
 drSrc.oninput = drSave;
-// Open in timer windows: loads the draft into the next empty timer row, so it can be edited in the steps, ingredients and source and notes windows (and saved from the steps window with Save recipe file...). If the draft box is empty the draft is made from the source text first. The draft must have no problems (they are listed under it); the cross-check checks do not stop it.
+// drCopy, drCopyGet(), drCopyTimer(): which timer holds the copy of the draft loaded by 'Open in timer windows' ({ i: the timer's index, title }), kept in memory and in localStorage so it survives a reload. drCopyTimer() returns that timer only while it still holds the copy (not empty, and either flagged fromDraft or still labelled with the recipe title).
+// Open in timer windows: loads the draft into the next empty timer row so it can be edited in the steps, ingredients and source and notes windows (and saved from the steps window with Save recipe file...). It is lenient: lines the converter cannot read are kept as well as they can be and listed afterwards (steps marked CHECK THIS in their tip), so a draft with problems still opens. If the draft box is empty the draft is made from the source text first. Every failure is shown in a message box. If an earlier copy of the draft is still in a timer, a message box asks first: Cancel, Open the earlier copy (keeps your edits), Load as a new copy (needs an empty row), or Replace the earlier copy (not offered while it is running or paused; it resets that timer, then loads the draft again).
+var drCopy = null;
+function drCopyGet() {
+  var s;
+  if (drCopy) { return drCopy; }
+  try { s = localStorage.getItem('recipeTimer.draftCopy'); drCopy = s ? JSON.parse(s) : null; } catch (e) { drCopy = null; }
+  return drCopy;
+}
+function drCopyTimer() {
+  var c = drCopyGet(), t;
+  if (!c || typeof c.i !== 'number') { return null; }
+  t = timers[c.i];
+  if (!t || isEmptyTimer(t)) { return null; }
+  return (t.fromDraft || t.q('.lab').value === c.title) ? t : null;
+}
 function drLoad() {
-  var r, rec, free;
-  if (drText.value.replace(/\s+/g, '') === '') {
-    if (drSrc.value.replace(/\s+/g, '') === '') { drSay('Paste the recipe text in the top box first.', 'bad'); return; }
-    drText.value = drMakeDraft(drSrc.value).draft; drSave();
-  }
-  r = drCheck();
-  if (!r || r.errors.length) { return; }
-  rec = parseRecipeText(r.json);
-  if (typeof rec === 'string') { drSay(rec, 'bad'); return; }
-  free = timers.filter(isEmptyTimer);
-  if (!free.length) { drSay('There is no empty timer row left. Reset a timer, then try again.', 'bad'); return; }
-  applyRecipe(free[0], rec);
-  drBox.hidden = true; openSteps(free[0]);
+  var r, rec, o, rc, free, old, place, ch, running;
+  try {
+    if (drText.value.replace(/\s+/g, '') === '') {
+      if (drSrc.value.replace(/\s+/g, '') === '') { cfAsk('Open in timer windows', 'Paste the recipe text in the top box first (or type a draft in the second box).', [{ t: 'OK', c: 'y' }]); return; }
+      drText.value = drMakeDraft(drSrc.value).draft;
+    }
+    drSave();
+    r = drToJson(drText.value, true); o = r.obj;
+    if (!o.steps.length && !o.ingredients && !o.title) { cfAsk('Open in timer windows', 'The draft has no title, ingredients or steps to load.', [{ t: 'OK', c: 'y' }]); return; }
+    if (o.steps.length) { rec = recipeToSteps(o); if (typeof rec === 'string') { cfAsk('Open in timer windows', 'The draft could not be loaded: ' + rec, [{ t: 'OK', c: 'y' }]); return; } }
+    else { rc = rcpFromObj(o, o.title); if (typeof rc === 'string') { cfAsk('Open in timer windows', 'The draft could not be loaded: ' + rc, [{ t: 'OK', c: 'y' }]); return; } rec = { title: o.title, w: null, rcp: rc }; }
+    free = timers.filter(isEmptyTimer); old = drCopyTimer();
+    place = function (t, replace) {
+      try {
+        if (replace) { resetTimer(t); t.q('.mode').value = 'Step table'; applyMode(t); }
+        applyRecipe(t, rec);
+        t.fromDraft = true; drCopy = { i: t.i, title: rec.title || t.q('.lab').value };
+        try { localStorage.setItem('recipeTimer.draftCopy', JSON.stringify(drCopy)); } catch (e1) { /* not saved: only the replace question is lost */ }
+        drBox.hidden = true; openSteps(t);
+        if (r.warnings.length) { cfAsk('Draft loaded in timer ' + (t.i + 1) + ': ' + r.warnings.length + (r.warnings.length === 1 ? ' thing' : ' things') + ' to check', listText(r.warnings.map(function (w) { return (w.line ? 'Line ' + w.line + ': ' : '') + w.text; })) + '\nSteps marked CHECK THIS (in their tip) need editing. Use Ingredients and Source and notes to edit the rest, then Save recipe file....', [{ t: 'OK', c: 'y' }]); }
+      } catch (e2) { cfAsk('Open in timer windows did not work', (e2 && e2.message) ? e2.message : String(e2), [{ t: 'OK', c: 'y' }]); }
+    };
+    if (old) {
+      running = (old.phase === 'running' || old.phase === 'paused');
+      ch = [{ t: 'Cancel' }, { t: 'Open the earlier copy', c: 'y', f: function () { drBox.hidden = true; openSteps(old); } }];
+      if (free.length) { ch.push({ t: 'Load as a new copy', f: function () { place(free[0], false); } }); }
+      if (!running) { ch.push({ t: 'Replace the earlier copy', c: 'n', f: function () { place(old, true); } }); }
+      cfAsk('This draft is already open in timer ' + (old.i + 1), 'Timer ' + (old.i + 1) + ' (' + (old.q('.lab').value || 'no label') + ') holds an earlier copy of this recipe' + (running ? ', and it is running, so it cannot be replaced' : '') + '. Replacing it discards any edits you made to that copy in the timer windows and loads the draft as it is now. You can also open the earlier copy to keep working on it' + (free.length ? ', or load the draft into another timer.' : '.'), ch);
+      return;
+    }
+    if (!free.length) { cfAsk('Open in timer windows', 'There is no empty timer row left. Press Reset on one of the timers (or Reset all), then try again.', [{ t: 'OK', c: 'y' }]); return; }
+    place(free[0], false);
+  } catch (e) { cfAsk('Open in timer windows did not work', (e && e.message) ? e.message : String(e), [{ t: 'OK', c: 'y' }]); }
 }
 document.getElementById('drLoad').onclick = drLoad;
 // Convert to recipe file: only when the draft has no problems. The JSON goes into the Save recipe window's text box (which checks it again, suggests a file name from the title, and saves or downloads the .json file).

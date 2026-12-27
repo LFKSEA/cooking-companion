@@ -130,7 +130,7 @@ input.ev[hidden], select.evu[hidden], textarea.act[hidden], .stb[hidden], .stsum
 .svs { margin:8px 0; font-size:14px; min-height:20px; color:#333333; } .svs.ok { color:#0E3F22; font-weight:600; } .svs.bad { color:#c0392b; font-weight:600; }
 .cf p { white-space:pre-line; }
 /* DRAFT A RECIPE window (#drBox, panel .drp): same look as the other windows. #drSrc and #drText are the pasted text and the editable draft (small fixed-width font); .drl lists problems (.bad red) and checks (.warn amber), and clicking one jumps to its line in the draft; #drGuide is the format guide. */
-#drBox { position:fixed; inset:0; background:rgba(0,0,0,0.45); display:flex; align-items:center; justify-content:center; z-index:48; } #drBox[hidden] { display:none; } .drp { background:#fff; border:3px solid #2f6fb3; border-radius:12px; padding:16px 20px; width:940px; max-width:96vw; max-height:94vh; overflow:auto; box-shadow:0 8px 40px rgba(0,0,0,0.4); } .drp h2 { margin:0; color:#2f6fb3; font-size:21px; flex:1; }
+#drBox { position:fixed; inset:0; background:rgba(0,0,0,0.45); display:flex; align-items:center; justify-content:center; z-index:48; } #drBox[hidden] { display:none; } #bcBox { position:fixed; inset:0; background:rgba(0,0,0,0.45); display:flex; align-items:center; justify-content:center; z-index:48; } #bcBox[hidden] { display:none; } .bcl { margin:6px 0; max-height:300px; overflow:auto; font-size:13px; border:1px solid #c9d2dc; border-radius:4px; padding:4px 8px; } .bcl div { padding:2px 0; } .bcl .ok { color:#0E3F22; } .bcl .skip { color:#7A4B00; } .bcl .bad { color:#c0392b; } .drp { background:#fff; border:3px solid #2f6fb3; border-radius:12px; padding:16px 20px; width:940px; max-width:96vw; max-height:94vh; overflow:auto; box-shadow:0 8px 40px rgba(0,0,0,0.4); } .drp h2 { margin:0; color:#2f6fb3; font-size:21px; flex:1; }
 #drSrc, #drText { font:12px Menlo, 'Courier New', monospace; width:100%; box-sizing:border-box; border:1px solid #bbb; border-radius:4px; padding:6px; resize:vertical; display:block; } .drb { margin:6px 0 10px; display:flex; gap:10px; flex-wrap:wrap; } .drl { margin:6px 0; max-height:150px; overflow:auto; font-size:13px; } .drl div { padding:2px 4px; cursor:pointer; border-radius:3px; } .drl div:hover { background:#eef3f8; } .drl .bad { color:#c0392b; } .drl .warn { color:#7A4B00; } #drGuide { background:#f3f6fa; border:1px solid #c9d2dc; border-radius:6px; padding:8px 12px; font-size:13px; margin:6px 0; white-space:pre-wrap; } #drGuide[hidden] { display:none; }
 /* CONFIRMATION BOX (#cfBox, panel .cf): the question box used for 'Stop the timer?' and similar. Its z-index (70) is the highest of all the windows, so it always appears on top, even over the steps window or the big alert. .cfb holds its buttons. */
 #cfBox { position:fixed; inset:0; background:rgba(0,0,0,0.45); display:flex; align-items:center; justify-content:center; z-index:70; } #cfBox[hidden] { display:none; }
@@ -155,7 +155,7 @@ td.nx { white-space:pre-line; }
 </head>
 <body>
 <!-- PAGE TITLE. The small grey 'prototype RTnn' is the version of this page; it goes up by one with every change. -->
-<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT64</small></h1>
+<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT65</small></h1>
 
 
 
@@ -198,7 +198,7 @@ td.nx { white-space:pre-line; }
   <button type="button" id="rfRe" hidden>Reconnect</button>
   <span id="rfName" class="file">No folder chosen</span>
   <select id="rfSel" hidden title="Pick a recipe to load it into the next empty timer row"></select>
-  <button type="button" id="rfRefresh" hidden title="Read the folder again to see new or changed recipe files">Refresh list</button><button type="button" id="drOpen" title="Paste recipe text, make an editable draft, then convert it to a recipe file">Draft recipe...</button><button type="button" id="svOpen" title="Paste the text of a recipe file, or pick a .json or .txt recipe file, and save it as a .json file">Save recipe...</button>
+  <button type="button" id="rfRefresh" hidden title="Read the folder again to see new or changed recipe files">Refresh list</button><button type="button" id="bcOpen" title="Convert every PDF, Word and text recipe in a folder into recipe files (saved in a _converted recipes folder inside the Recipes folder)">Convert a folder...</button><button type="button" id="drOpen" title="Paste recipe text, make an editable draft, then convert it to a recipe file">Draft recipe...</button><button type="button" id="svOpen" title="Paste the text of a recipe file, or pick a .json or .txt recipe file, and save it as a .json file">Save recipe...</button>
   <span id="rfNote" class="file"></span>
 </div>
 <!-- HOW TO USE WINDOW (hidden until the yellow button is pressed). It is plain HTML text in sections: Setting up a timer, Step table, Starting, stopping and resetting, The columns on the right, Choosing a sound, Picking a song from your music, When an alarm rings, Good to know. Edit the wording here when a feature changes. -->
@@ -274,6 +274,8 @@ td.nx { white-space:pre-line; }
 <ul><li>In the Edit steps window each row has a dotted <b>drag handle</b> at the right end of the row. Drag it up or down and drop it: a blue line shows where the step will land. The <b>+</b> button beside the handle inserts a blank step below that row (Shift+click inserts it above) and puts the cursor in it. Dragging needs a browser with drag and drop (Chrome, Edge, Safari or Firefox on a computer). On a touch screen, where dragging does not work, up and down arrows appear beside the handle and move a step one place. There is no separate Add step button: press the + on the last row to add a step at the end. The cross deletes the step; <b>Undo delete</b> at the bottom of the window puts back the steps you deleted, most recent first, each in the place it came from (it also undoes <b>Clear all</b>). It forgets them when you close the window.</li></ul>
 <h3>Reformatting amounts when you leave a step</h3>
 <ul><li>Recipes often give an ingredient as <i>quantity, unit, ingredient</i>, for example <i>3/4 tsp salt</i>. When you leave a step's text box, such an amount in the step text is rewritten as <i>salt (3/4 tsp)</i>, with the bracketed amount in bold dark red. The step flashes orange for a moment when something was changed. Text already in brackets or marked is left alone. The ingredient is the words after the unit, up to a comma, a full stop, a bracket, a number or a small joining word (and, for, in, with and so on). The tick box at the bottom of the steps window turns this off; the choice is remembered.</li></ul>
+<h3>Converting a whole folder of recipes</h3>
+<ul><li>Press <b>Convert a folder...</b> (next to Draft recipe...), choose the folder that holds your PDF, Word (.docx) and text recipes, and press <b>Start converting</b>. Each file is turned into a recipe file the way Draft recipe does it and saved in a folder called <b>_converted recipes</b> inside your Recipes folder (choose the Recipes folder first; the page asks permission to write to it). Your originals are never changed and nothing is replaced. With <b>Save only clean conversions</b> ticked, only files that convert without problems are saved; the report lists the others and why. The results are first drafts by simple rules, so open each one in a timer to check it. Needs Chrome or Edge; PDFs need an internet connection for the PDF reader.</li></ul>
 <h3>Where the Import buttons open</h3>
 <ul><li><b>Import recipes...</b> (toolbar) and <b>Import recipe...</b> (steps window) open the file chooser in your <b>Recipes folder</b> every time, not in the folder you used last. You can still pick a file from another folder; the next time the chooser opens in the Recipes folder again. This works in Chrome and Edge once a recipes folder has been chosen. Safari and Firefox have no way to be told which folder to open and always use the folder they remember.</li></ul>
 <h3>Reading Word and PDF files</h3>
@@ -330,6 +332,13 @@ STEPS, then one line each:   [check] text    [timed 5] text    [reminder] text
 Lines starting with # are comments and are ignored.</div>
 <div class="ingb"><span><button type="button" id="drFmt">Show or hide the format guide</button> <button type="button" id="drTextClear">Clear draft</button></span><span><button type="button" class="go" id="drLoad" title="Load the draft into an empty timer (or replace the copy loaded earlier), then edit it in the steps, ingredients and source and notes windows">Open in timer windows</button> <button type="button" id="drConvert">Convert to recipe file</button></span></div></div></div>
 <!-- TOOLTIP used to explain greyed-out Interval boxes (shown and moved by showIvTip). -->
+<!-- CONVERT A FOLDER window (bcBox): choose a folder of recipe documents, then convert them all; the report lists what happened to each file. Code: the section 'Converting a whole folder of recipes'. -->
+<div id="bcBox" hidden><div class="svp"><div class="ingh"><button type="button" class="ibx" id="bcClose" title="Close" aria-label="Close">&#10005;</button><h2>Convert a folder of recipes</h2></div>
+<div class="sbn">Choose the folder that holds your recipe documents (PDF, Word .docx or text files; the folders directly inside it are included). Each file is read, turned into a recipe file the way Draft recipe does it, and the result is saved in a folder named <b>_converted recipes</b> inside your Recipes folder. Your original files are never changed, and a file that already exists is never replaced. The conversions are first drafts made by simple rules: open them in a timer afterwards to check and tidy them.</div>
+<div class="drb"><button type="button" id="bcPick">Choose the folder to convert...</button><span class="file" id="bcFolder">No folder chosen</span></div>
+<label class="sbfmt" style="margin:4px 0"><input type="checkbox" id="bcClean" checked> Save only clean conversions (leave out files that need checking; the report says why)</label>
+<div class="drb"><button type="button" class="go" id="bcStart" disabled>Start converting</button><button type="button" id="bcStop" disabled>Stop</button></div>
+<div class="svs" id="bcStatus"></div><div class="bcl" id="bcList"></div></div></div>
 <div id="ivTip" hidden></div>
 <!-- BIG ALERT. The list #abList is rebuilt by showAlerts() whenever a timer needs attention; 'Dismiss all' silences every timer. -->
 <div id="alertBox" hidden><div class="ab"><h2>Time is up</h2><div id="abList"></div><div class="abtn"><button type="button" class="go" id="abAll">Dismiss all</button></div></div></div>
@@ -1040,22 +1049,23 @@ function stepAmtMatch(it, inner) {
   return ra.test(inner) && inner.toLowerCase().indexOf(u) >= 0;
 }
 /* Splits step text into pieces: { t: text, ing: is it an ingredient amount, hits: [indexes of ingredients matched by name], names: text for the tooltip }. */
-// stepAmtScanRaw(txt, ings): (the work of stepAmtScan below, on text that has no ingredient marks) splits a step's text into pieces, one per bracket and one per stretch of text between brackets, and says which brackets are ingredient amounts. Each piece is { t: the text, ing: true/false, hits: the ingredients matched by name, names: those names for the tooltip }.
+// stepAmtScanRaw(txt, ings): (the work of stepAmtScan below, on text that has no ingredient marks). A bracket also counts when it starts with a count followed by a comma, such as (1, diced) or (3, peeled), and an ingredient name is just before it. splits a step's text into pieces, one per bracket and one per stretch of text between brackets, and says which brackets are ingredient amounts. Each piece is { t: the text, ing: true/false, hits: the ingredients matched by name, names: those names for the tooltip }.
 //   With an ingredient list, a bracket is an amount when (a) an ingredient's name is among the last eight useful words before it AND the bracket holds a number with a measure word (or says 'no amount' / 'to taste'), or (b) it holds an ingredient's own amount and unit. When several ingredients match by name, those whose amount is in the bracket win. Without a list, a number plus a measure word is enough.
 function stepAmtScanRaw(txt, ings) {
-  var re = /\([^()]*\)/g, segs = [], last = 0, m, pre, pw, inner, hasNum, hasMeasure, noAmt, hits, k, it, keys, nameHit, amtAny, a, u, ra, isIng, names, bareNum, looseMeasure;
+  var re = /\([^()]*\)/g, segs = [], last = 0, m, pre, pw, inner, hasNum, hasMeasure, noAmt, hits, k, it, keys, nameHit, amtAny, a, u, ra, isIng, names, bareNum, looseMeasure, leadCount;
   txt = String(txt || '');
   while ((m = re.exec(txt)) !== null) {
     if (m.index > last) { segs.push({ t: txt.slice(last, m.index), ing: false, hits: [], names: '' }); }
     pre = txt.slice(last, m.index); pw = stepNameWords(pre.split(/[.;:!?]/).pop(), false).slice(-8);
     inner = m[0].slice(1, -1); hasNum = /[0-9\u00bc-\u00be\u2153-\u215e]/.test(inner); hasMeasure = STEP_MEASURE.test(inner); noAmt = /(no amount|to taste)/i.test(inner);
     bareNum = /^\s*[0-9\u00bc-\u00be\u2150-\u215e][0-9\u00bc-\u00be\u2150-\u215e\/.]*(?:\s*(?:to|or|-|\u2013)\s*[0-9\u00bc-\u00be\u2150-\u215e][0-9\u00bc-\u00be\u2150-\u215e\/.]*)?\s*$/.test(inner); looseMeasure = /(^|[^a-z])(dash(?:es)?|pinch(?:es)?|handfuls?|splash|drizzle|sprigs?|bunch(?:es)?)([^a-z]|$)/i.test(inner);
+    leadCount = /^\s*[0-9\u00bc-\u00be\u2150-\u215e][0-9\u00bc-\u00be\u2150-\u215e\/. -]*(?:,|$)/.test(inner);
     hits = []; amtAny = false;
     if (ings && ings.length) {
       for (k = 0; k < ings.length; k++) {
         it = ings[k]; keys = stepNameWords(it.item, false); nameHit = false;
         pw.forEach(function (w) { keys.forEach(function (kk) { if (stepWM(w, kk)) { nameHit = true; } }); });
-        if (nameHit && ((hasNum && hasMeasure) || noAmt || bareNum || looseMeasure)) { hits.push(k); }
+        if (nameHit && ((hasNum && hasMeasure) || noAmt || bareNum || looseMeasure || leadCount)) { hits.push(k); }
         if (stepAmtMatch(it, inner)) { amtAny = true; }
       }
       if (hits.length > 1) {
@@ -3683,6 +3693,105 @@ document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !d
 // Bring back the source text and the draft from the last visit.
 try { drSrc.value = localStorage.getItem('recipeTimer.draftSrc') || ''; drText.value = localStorage.getItem('recipeTimer.draft') || ''; } catch (eD) {}
 
+
+// ----- Converting a whole folder of recipes -----
+// The Convert a folder... button (next to Draft recipe...) opens a window in which you choose a folder of recipe documents. Every PDF, Word (.docx) and text file in it, and in the folders directly inside it, is read, turned into a draft with drMakeDraft(), checked with drToJson(), and, if it passes, written as a recipe .json file into a folder called '_converted recipes' inside the Recipes folder (created if needed). Originals are never changed and an existing file is never replaced (a number is added to the name). A conversion is CLEAN when the strict converter reports no problem and no warning, the draft has a title, at least one ingredient and one step, and the draft has no flag for an ingredient without a quantity, a line that may be a group heading plus an ingredient, or a time too short to time. With 'Save only clean conversions' ticked (the default) the others are only listed in the report, with the reasons; with it unticked everything that could be read is saved (problems are repaired as well as they can be, as in Open in timer windows). Needs a browser with folder access (Chrome or Edge) and permission to write to the Recipes folder.
+var bcBox = document.getElementById('bcBox'), bcList = document.getElementById('bcList'), bcStatus = document.getElementById('bcStatus'), bcFolder = document.getElementById('bcFolder'), bcClean = document.getElementById('bcClean'), bcStartBtn = document.getElementById('bcStart'), bcStopBtn = document.getElementById('bcStop'), bcPickBtn = document.getElementById('bcPick'), bcDir = null, bcBusy = false, bcStop = false;
+// bcSay(text, cls): the status line of the window. bcAdd(cls, text): adds one line to the report (cls: ok, skip or bad).
+function bcSay(t, cls) { bcStatus.textContent = t; bcStatus.className = 'svs' + (cls ? ' ' + cls : ''); }
+function bcAdd(cls, t) { var d = document.createElement('div'); d.className = cls; d.textContent = t; bcList.appendChild(d); bcList.scrollTop = bcList.scrollHeight; }
+// bcScan(dir, skipName): the recipe documents in folder dir and in the folders directly inside it (at most 40), as [{ name: the path shown in the report, h: file handle }], sorted by name. Names starting with a dot or ~$ and the folder called skipName are ignored. Only .pdf, .docx, .txt, .text and .md files count.
+async function bcScan(dir, skipName) {
+  var out = [], subs = 0;
+  async function look(d, prefix) {
+    var e;
+    for await (e of d.values()) {
+      if (e.name.charAt(0) === '.' || e.name.indexOf('~$') === 0) { continue; }
+      if (e.kind === 'file') { if (/\.(pdf|docx|txt|text|md)$/i.test(e.name)) { out.push({ name: prefix + e.name, h: e }); } }
+      else if (e.kind === 'directory' && !prefix && e.name !== skipName && subs < 40) { subs++; await look(e, e.name + '/'); }
+    }
+  }
+  await look(dir, '');
+  out.sort(function (a, b) { return a.name < b.name ? -1 : (a.name > b.name ? 1 : 0); });
+  return out;
+}
+// bcText(h): the text of one document: a PDF through drPdfText, a .docx through docxFromBuffer, anything else as text (rich text is refused). Throws a plain message when the file cannot be read.
+async function bcText(h) {
+  var f = await h.getFile(), txt;
+  if (f.size > 30000000) { throw new Error('the file is too large to be a recipe'); }
+  if (/\.pdf$/i.test(f.name)) { return await drPdfText(await f.arrayBuffer()); }
+  if (/\.docx$/i.test(f.name)) { return await docxFromBuffer(await f.arrayBuffer()); }
+  txt = await readTextFile(f);
+  if (/^\s*\{\\rtf/i.test(txt)) { throw new Error('this is a rich text file, which cannot be read'); }
+  return txt;
+}
+// bcConvert(text, fallbackName): converts one document's text. Returns { clean, reasons: why it is not clean, json: the recipe file text ('' when none could be made), title }.
+function bcConvert(text, fallbackName) {
+  var d = drMakeDraft(text).draft, r = drToJson(d, false), reasons = [], flags, json = '', lr, title = '';
+  r.errors.slice(0, 3).forEach(function (e) { reasons.push(e.text); });
+  r.warnings.slice(0, 3).forEach(function (w) { reasons.push(w.text); });
+  flags = d.split('\n').filter(function (l) { return /^# (No quantity was found|This line may be|A time of)/.test(l); });
+  if (flags.length) { reasons.push(flags.length + (flags.length === 1 ? ' line flagged' : ' lines flagged') + ' in the draft (no quantity, possible group heading, or a time too short)'); }
+  if (!r.nIng) { reasons.push('no ingredients were found'); }
+  if (!r.nSteps) { reasons.push('no steps were found'); }
+  if (r.json) { json = r.json; title = r.obj.title; }
+  else { lr = drToJson(d, true); json = JSON.stringify(lr.obj, null, 2); title = lr.obj.title; if (typeof parseRecipeText(json) === 'string') { json = ''; } }
+  return { clean: !r.errors.length && !r.warnings.length && !flags.length && !!r.nIng && !!r.nSteps && !!title, reasons: reasons, json: json, title: title || fallbackName };
+}
+// bcUnique(dir, name): a file name that does not exist in dir yet: name, or name-2.json, name-3.json ...
+async function bcUnique(dir, name) {
+  var b = name.replace(/\.json$/i, ''), k = 1, nm = name;
+  for (;;) {
+    try { await dir.getFileHandle(nm); } catch (e) { if (e && e.name === 'NotFoundError') { return nm; } throw e; }
+    k++; nm = b + '-' + k + '.json';
+    if (k > 200) { throw new Error('too many files with this name'); }
+  }
+}
+// bcRun(): does the whole conversion for the chosen folder, one file at a time, with a progress line and a report; the Stop button ends it after the current file.
+async function bcRun() {
+  var perm, outDir, files, i, f, txt, c, nm, fh, w, saved = 0, notClean = 0, failed = 0, onlyClean = bcClean.checked, base;
+  if (!bcDir) { return; }
+  if (!rfRoot) { bcSay('Choose your Recipes folder first (Choose recipes folder...): the converted recipes are saved in a folder inside it.', 'bad'); return; }
+  perm = await rfRoot.requestPermission({ mode: 'readwrite' });
+  if (perm !== 'granted') { bcSay('Permission to write to the Recipes folder was not given, so nothing was converted.', 'bad'); return; }
+  outDir = await rfRoot.getDirectoryHandle('_converted recipes', { create: true });
+  bcSay('Looking for recipe documents...', '');
+  files = await bcScan(bcDir, '_converted recipes');
+  if (!files.length) { bcSay('No PDF, Word or text files were found in that folder.', 'bad'); return; }
+  for (i = 0; i < files.length; i++) {
+    if (bcStop) { break; }
+    f = files[i]; bcSay('Converting ' + (i + 1) + ' of ' + files.length + ': ' + f.name, '');
+    await new Promise(function (res) { setTimeout(res, 0); });
+    try {
+      txt = await bcText(f.h);
+      if (txt.replace(/\s+/g, '') === '') { failed++; bcAdd('bad', f.name + ': no text was found (a scanned PDF is only a picture).'); continue; }
+      if (/^\s*\{/.test(txt) && !/\.pdf$/i.test(f.name)) { notClean++; bcAdd('skip', f.name + ': already looks like a recipe file (JSON), so it was left alone.'); continue; }
+      base = f.name.replace(/^.*\//, '').replace(/\.[^.]+$/, '');
+      c = bcConvert(txt, base);
+      if (!c.json) { failed++; bcAdd('bad', f.name + ': could not be made into a recipe file (' + (c.reasons[0] || 'unknown reason') + ').'); continue; }
+      if (!c.clean && onlyClean) { notClean++; bcAdd('skip', f.name + ': needs checking, not saved - ' + c.reasons.join('; ') + '.'); continue; }
+      nm = await bcUnique(outDir, svSlug(c.title));
+      fh = await outDir.getFileHandle(nm, { create: true }); w = await fh.createWritable(); await w.write(c.json); await w.close();
+      saved++; bcAdd(c.clean ? 'ok' : 'skip', f.name + ' -> _converted recipes/' + nm + (c.clean ? '' : ' (needs checking: ' + c.reasons.join('; ') + ')'));
+    } catch (e) { failed++; bcAdd('bad', f.name + ': ' + ((e && e.message) || 'could not be converted') + '.'); }
+  }
+  bcSay((bcStop ? 'Stopped. ' : 'Finished. ') + files.length + ' files looked at: ' + saved + ' saved in _converted recipes, ' + notClean + ' not saved (need checking or already JSON), ' + failed + ' could not be read.', saved ? 'ok' : '');
+  if (saved) { try { rfConnect(false); } catch (e2) { /* the list refreshes next time */ } }
+}
+document.getElementById('bcOpen').onclick = function () { bcBox.hidden = false; };
+document.getElementById('bcClose').onclick = function () { if (!bcBusy) { bcBox.hidden = true; } };
+bcBox.onclick = function (e) { if (e.target === bcBox && !bcBusy) { bcBox.hidden = true; } };
+bcPickBtn.onclick = function () {
+  if (!window.showDirectoryPicker) { bcSay('This browser cannot open folders. Use Chrome or Edge.', 'bad'); return; }
+  window.showDirectoryPicker({ id: 'cookingFolder', mode: 'read' }).then(function (h) { bcDir = h; bcFolder.textContent = h.name; bcStartBtn.disabled = false; bcSay('Press Start converting.', ''); }).catch(function (e) { if (!e || e.name !== 'AbortError') { bcSay('The folder could not be opened (' + ((e && e.message) || 'error') + ').', 'bad'); } });
+};
+bcStartBtn.onclick = function () {
+  if (bcBusy) { return; }
+  bcBusy = true; bcStop = false; bcStartBtn.disabled = true; bcPickBtn.disabled = true; bcStopBtn.disabled = false; bcList.textContent = '';
+  bcRun().catch(function (e) { bcSay('The conversion stopped: ' + ((e && e.message) || 'error'), 'bad'); }).then(function () { bcBusy = false; bcStartBtn.disabled = !bcDir; bcPickBtn.disabled = false; bcStopBtn.disabled = true; });
+};
+bcStopBtn.onclick = function () { bcStop = true; };
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !bcBox.hidden && !bcBusy && cfBox.hidden) { bcBox.hidden = true; } });
 
 // ----- Keeping the screen awake -----
 /* ---------- screen wake lock ---------- */

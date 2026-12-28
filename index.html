@@ -136,6 +136,8 @@ body.vw > .bar, body.vw > table, body.vw > .note { display:none !important; } bo
 @media (hover: hover) and (pointer: fine) { .ieb .smv { display:none; } } @media not all and (hover: hover) and (pointer: fine) { .ie { grid-template-columns:70px 100px 1.6fr 1.2fr 1fr 1.3fr 100px 206px; } }
 .ieh { display:flex; gap:8px; align-items:center; background:#e8f1fb; border-radius:4px; padding:3px 8px; margin:10px 0 3px; } .ieh label { font-weight:700; color:#2f6fb3; white-space:nowrap; } .ieh input { flex:1; font:inherit; border:1px solid #bbb; border-radius:4px; padding:3px 4px; background:var(--fill); color:#0000cc; min-width:0; box-sizing:border-box; } .ieh.none { background:#f1f1f1; } .ieh.none label { color:#666; font-weight:400; }
 .sf { display:flex; gap:10px; align-items:flex-start; margin:5px 0; } .sf label { width:150px; font-weight:600; padding-top:4px; flex:none; } .sf input, .sf textarea { flex:1; font:inherit; border:1px solid #bbb; border-radius:4px; padding:3px 4px; background:var(--fill); color:#0000cc; box-sizing:border-box; min-width:0; } #srcBox .srcp { width:800px; }
+/* RECIPE PHOTO: .phf = the photo under the title, .php = the buttons for adding or changing it. */
+.phf { margin:10px 0 12px; } .phf[hidden], .php[hidden] { display:none; } .phf img { display:block; max-width:100%; max-height:440px; border-radius:10px; } .php { background:#fff; border:1px solid #d0d5dd; border-radius:8px; padding:12px 16px 14px; margin:12px 0 0; font-size:15px; }
 /* SAVE A RECIPE window (#svBox, class .svp): the pasted-text box (#svText, small fixed-width font), the file-name box and the status line (.svs, green when .ok, red when .bad). */
 #svBox { position:fixed; inset:0; background:rgba(0,0,0,0.45); display:flex; align-items:center; justify-content:center; z-index:48; } #svBox[hidden] { display:none; }
 .svp { background:#fff; border:3px solid #2f6fb3; border-radius:12px; padding:16px 20px; width:760px; max-width:94vw; max-height:92vh; overflow:auto; display:flex; flex-direction:column; box-shadow:0 8px 40px rgba(0,0,0,0.4); } .svp h2 { margin:0; color:#2f6fb3; font-size:21px; flex:1; }
@@ -170,7 +172,7 @@ td.nx { white-space:pre-line; }
 <body><script>if (location.hash !== '#timers') { document.body.classList.add('vw'); } /* the recipe page opens first: keeps the timer page from flashing by */</script>
 <!-- PAGE TITLE. The small grey 'prototype RTnn' is the version of this page; it goes up by one with every change. -->
 <!-- TOP LINE: the menu button (upper left) switches between the timer page and the recipe page; #navSt says what the timers are doing while you read a recipe. -->
-<div id="nav"><button type="button" id="navBtn" title="Menu" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">&#9776;</button><div id="navMenu" hidden><a href="#recipe" id="navView">View a recipe</a><a href="#timers" id="navTimers">Recipe timers</a></div><h1><span id="navT">Recipe Timer</span> <small style="font-size:12px;color:#888;font-weight:400">prototype RT68</small></h1><span id="navH"><button type="button" id="overBtn" title="What this app does">Overview</button> <button type="button" id="infoBtn" title="How to use this page">How to Use</button></span><span id="navW"><a href="#timers" id="navSt"></a> <button type="button" id="navHush" hidden>Silence</button></span></div>
+<div id="nav"><button type="button" id="navBtn" title="Menu" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">&#9776;</button><div id="navMenu" hidden><a href="#recipe" id="navView">View a recipe</a><a href="#timers" id="navTimers">Recipe timers</a></div><h1><span id="navT">Recipe Timer</span> <small style="font-size:12px;color:#888;font-weight:400">prototype RT70</small></h1><span id="navH"><button type="button" id="overBtn" title="What this app does">Overview</button> <button type="button" id="infoBtn" title="How to use this page">How to Use</button></span><span id="navW"><a href="#timers" id="navSt"></a> <button type="button" id="navHush" hidden>Silence</button></span></div>
 <!-- RECIPE PAGE (filled in by vwDraw): the recipe box with its drop-down list, then the recipe in sections that open and close. -->
 <div id="vwPage" hidden><div id="vwPick"><label for="vwFind">Recipe</label><div id="vwDd"><input type="text" id="vwFind" autocomplete="off" placeholder="Click to see all your recipes, or type to search"><div id="vwHits" hidden></div></div><div id="vwAddW"><button type="button" id="vwAdd" aria-expanded="false" aria-controls="vwAddMenu">Add recipes &#9662;</button><div id="vwAddMenu" hidden><button type="button" id="drOpen"><b>Draft recipe...</b><span>From text you paste, or one text, Word or PDF file</span></button><button type="button" id="bcOpen"><b>Convert a folder...</b><span>Every PDF, Word and text recipe in a folder</span></button><button type="button" id="svOpen"><b>Paste a recipe file...</b><span>Text that is already in the recipe file format</span></button></div></div></div><div id="vwFold" hidden><span id="vwFoldN"></span> <button type="button" id="vwPickF">Choose recipes folder...</button> <button type="button" id="vwRef">Refresh list</button> <span id="vwFoldT"></span></div><div id="vwMsg" role="status"></div><div id="vwBody"></div></div>
 
@@ -241,6 +243,7 @@ td.nx { white-space:pre-line; }
 <h3>Connecting your recipes folder</h3>
 <ul>
 <li>The first time, press <b>Choose recipes folder...</b> and pick the folder that holds your recipe files. The page remembers it.</li>
+<li>You can sort your recipes into subfolders, such as Seafood or Meat/Pork. The page looks up to three folders deep. Links, notes and photos keep working when you move a recipe file to another subfolder, as long as you keep its name. Press <b>Refresh list</b> afterwards.</li>
 <li>When you open the page again, the browser may want your permission first. Press <b>Reconnect</b>.</li>
 <li>The line under the Recipe box shows which folder is in use and how many recipes it has. Press <b>Choose recipes folder...</b> there to use another one, or <b>Refresh list</b> after you add or change files in the folder.</li>
 <li>This works in Chrome, Edge and Brave on a computer. In Brave, first paste brave://flags/#file-system-access-api into the address bar, set File System Access API to Enabled and press Relaunch.</li>
@@ -256,6 +259,14 @@ td.nx { white-space:pre-line; }
 <li>Amounts are shown in bold dark red. A time in square brackets after a step, such as [5 min], is how long its timer runs.</li>
 <li><b>Load into a timer</b> puts the recipe in the next empty timer. Then choose <b>Recipe timers</b> in the menu to start it.</li>
 <li>While a timer runs, the top line of this page says so. When one rings, a <b>Silence</b> button appears there. Click the message to go to the timers.</li>
+</ul>
+<h3>Photos</h3>
+<ul>
+<li>To copy a photo from a web page on a Mac, press <b>Control+Shift+Command+4</b> and drag a box around it. On Windows, press <b>Windows+Shift+S</b>. Some sites also let you right-click the photo and choose <b>Copy Image</b>.</li>
+<li>Then open the recipe here, press <b>Add a photo</b> and <b>Paste photo</b>. Ctrl+V (Command+V on a Mac) works too, without pressing any button first.</li>
+<li>You can also press <b>Choose a picture file...</b>, or drag a picture file onto the page.</li>
+<li><b>Change photo</b> replaces or removes the photo. The browser may ask for permission the first time.</li>
+<li>Photos are kept in a folder called <b>images</b> in your recipes folder. Each has the same name as its recipe file, so if you rename a recipe file, rename its photo too.</li>
 </ul>
 <h3>Links and My notes</h3>
 <ul>
@@ -3006,7 +3017,7 @@ function rfPutRoot(h) {
   if (!db) { return; }
   try { db.transaction('f', 'readwrite').objectStore('f').put(h, 'recipeRoot'); } catch (e) {}
 }
-/* Lists the recipe files in the chosen folder: names ending .json or .txt (TextEdit often adds .txt), in the folder and one level down in its subfolders. The contents decide whether a file is a recipe. When nothing is found, the note says what the browser can see. */
+/* Lists the recipe files in the chosen folder: names ending .json or .txt (TextEdit often adds .txt), in the folder and in its subfolders, up to three deep (Meat/Pork, for example). The contents decide whether a file is a recipe. When nothing is found, the note says what the browser can see. */
 // rfAdd(out, e, pre): looks at one file e: only names ending .json or .txt count. It reads the file and parses the JSON to find the recipe title for the list label (' - title'), marks files that cannot be read as '(not a readable recipe file)', and adds it to out, with its title (ttl), web address (url) and related links (rel) for the Related window. pre is the sub-folder prefix.
 async function rfAdd(out, e, pre) {
   var txt, ob, ttl = '', bad = false, base, src = '';
@@ -3015,23 +3026,26 @@ async function rfAdd(out, e, pre) {
   base = e.name.replace(/\.(json|txt)$/i, '').replace(/\.json$/i, '');
   out.push({ name: pre + e.name, h: e, label: pre + base + (bad ? '  (not a readable recipe file)' : (ttl ? ' - ' + ttl : '')), bad: bad, ttl: rs(ttl, 200), url: src, rel: rlClean(ob && ob.related) });
 }
-// rfScan(): lists the recipe files in the folder and in each sub-folder one level down (at most 20 sub-folders, ignoring names that start with a dot), sorted naturally. If it finds none it says what the browser can see in the folder, and points out rich-text (.rtf) files, which cannot be read.
+// rfScan(): lists the recipe files in the folder and in its sub-folders, up to three deep (at most 200 sub-folders, ignoring names that start with a dot and the photo folder), sorted naturally. If it finds none it says what the browser can see in the folder, and points out rich-text (.rtf) files, which cannot be read.
 async function rfScan() {
   var out = [], seen = [], subs = [], e, i, rtf, msg;
   rfBusy = true; rfReady = false; rfList = []; rfFill(); rfUpdate(); rfSetNote('');
   try {
     for await (e of rfRoot.values()) {
-      if (e.kind === 'directory') { seen.push(e.name + '/'); if (e.name.charAt(0) !== '.') { subs.push(e); } continue; }
+      if (e.kind === 'directory') { seen.push(e.name + '/'); if (e.name.charAt(0) !== '.' && e.name !== PH_DIR) { subs.push({ h: e, pre: e.name + '/', deep: 1 }); } continue; }
       seen.push(e.name);
       await rfAdd(out, e, '');
     }
-    for (i = 0; i < subs.length && i < 20; i++) {
-      for await (e of subs[i].values()) { if (e.kind === 'file') { await rfAdd(out, e, subs[i].name + '/'); } }
+    for (i = 0; i < subs.length && i < 200; i++) {
+      for await (e of subs[i].h.values()) {
+        if (e.kind === 'file') { await rfAdd(out, e, subs[i].pre); }
+        else if (subs[i].deep < 3 && e.name.charAt(0) !== '.') { subs.push({ h: e, pre: subs[i].pre + e.name + '/', deep: subs[i].deep + 1 }); }
+      }
     }
     out.sort(function (a, b) { return natCmp(a.name, b.name); });
     rfList = out; rfReady = true;
     if (!out.length) {
-      msg = seen.length ? ('The browser sees ' + seen.length + (seen.length === 1 ? ' item' : ' items') + ' in this folder: ' + seen.slice(0, 8).join(', ') + (seen.length > 8 ? ', ...' : '') + '. Only .json and .txt files are listed (subfolders are searched one level down).') : 'The browser sees nothing in this folder. Check that the recipe file is saved inside it and has finished syncing, then press Refresh list.';
+      msg = seen.length ? ('The browser sees ' + seen.length + (seen.length === 1 ? ' item' : ' items') + ' in this folder: ' + seen.slice(0, 8).join(', ') + (seen.length > 8 ? ', ...' : '') + '. Only .json and .txt files are listed (subfolders are searched up to three deep).') : 'The browser sees nothing in this folder. Check that the recipe file is saved inside it and has finished syncing, then press Refresh list.';
       rtf = seen.filter(function (n) { return /\.rtf$/i.test(n); });
       if (rtf.length) { msg += ' ' + rtf[0] + ' is rich text, which cannot be read: open it in TextEdit, choose Format > Make Plain Text and save it with a .json ending.'; }
       rfSetNote(msg);
@@ -3345,9 +3359,9 @@ function mnGuard(go) {
   cfAsk('Discard this note?', 'You have typing that is not saved yet.', [{ t: 'Keep writing', c: 'y' }, { t: 'Discard it', c: 'n', f: go }]);
 }
 function mnEdit(n) { mnGuard(function () { mnShowForm(n); }); }
-// mnItem(t, ask): finds the recipe file timer t's recipe came from, by its place (t.recipe.path) in the recipes folder: { name, h: file handle }, or null when it cannot be reached. With ask, the browser may ask to read the folder again, as Reconnect does.
+// mnItem(t, ask): finds the recipe file timer t's recipe came from, by its place (t.recipe.path) in the recipes folder: { name, h: file handle }, or null when it cannot be reached. With ask, the browser may ask to read the folder again, as Reconnect does. When the file was moved to another subfolder, it is found by its name and title.
 async function mnItem(t, ask) {
-  var p = t.recipe && t.recipe.path, parts, d = rfRoot, i, ok = 'granted';
+  var p = t.recipe && t.recipe.path, parts, d = rfRoot, i, ok = 'granted', it;
   if (!p || !d) { return null; }
   try {
     if (d.queryPermission) { ok = await d.queryPermission({ mode: 'read' }); if (ok !== 'granted' && ask) { ok = await d.requestPermission({ mode: 'read' }); } }
@@ -3355,7 +3369,11 @@ async function mnItem(t, ask) {
     if (!rfReady && !rfBusy) { rfScan(); }
     parts = p.split('/'); for (i = 0; i < parts.length - 1; i++) { d = await d.getDirectoryHandle(parts[i]); }
     return { name: p, h: await d.getFileHandle(parts[parts.length - 1]) };
-  } catch (e) { return null; }
+  } catch (e) {
+    it = e && e.name === 'NotFoundError' && rfReady ? rlItem(rlBase(p)) : null;
+    if (!it || it.name === p || it.ttl !== t.recipe.title) { return null; }
+    t.recipe.path = it.name; save(); return { name: it.name, h: it.h };
+  }
 }
 // mnAdopt(t): a timer filled by a version of this page without My notes does not know its file (path is null). Finds the one file in the recipes folder with the same title and uses it; when there is none, the recipe simply has no file.
 function mnAdopt(t) {
@@ -3760,7 +3778,7 @@ function vwWanted() {
 }
 function vwEditing() { return /^#edit=/.test(location.hash); }
 // vwClear(): empties the page (and stops editing).
-function vwClear() { edEnd(); vwBody.innerHTML = ''; }
+function vwClear() { edEnd(); phEnd(); vwBody.innerHTML = ''; }
 // vwRoute(): shows the page the web address asks for.
 function vwRoute() {
   var w = vwWanted(), on = w !== null, was = !vwPage.hidden, m;
@@ -3811,13 +3829,14 @@ async function vwShow(top) {
 }
 // vwDraw(it, o, w): builds the page for the recipe file it with contents o.
 function vwDraw(it, o, w) {
-  var title = rs(o.title, 200) || rlBase(it.name), r = rcpFromObj(o, rs(o.title, 200)), d, h, prev = vwPath[vwPath.length - 2], pi, ed = false, no = '', say, me = encodeURIComponent(w);
+  var title = rs(o.title, 200) || rlBase(it.name), r = rcpFromObj(o, rs(o.title, 200)), d, h, prev = vwPath[vwPath.length - 2], pi, ed = false, no = '', say, fig, pan, pb, me = encodeURIComponent(w);
   if (!r || typeof r === 'string') { r = { title: rs(o.title, 200), ingredients: [], sources: [], yield: '', notes: [], mine: mnClean(o.my_notes), related: rlClean(o.related) }; }
   r.path = it.name; vwT = { recipe: r, i: -1, q: function () { return { value: title }; } }; vwObj = o; vwAt = w; vwFind.value = title;
   vwClear(); vwSec = {};
   if (vwEditing()) { no = edOpen(it, o, w); ed = !no; if (ed) { vwT = vwE; } } vwPage.classList.toggle('vwed', ed);
   if (prev && prev !== w) { pi = rlItem(prev); d = rlMk('div', 'vwb'); d.appendChild(vwLink(prev, '\u2190 Back to ' + (pi ? rlName(pi) : prev))); vwBody.appendChild(d); }
-  vwBody.appendChild(rlMk('h2', '', title)); if (r.yield && !ed) { vwBody.appendChild(rlMk('div', 'rvl', 'Yield: ' + r.yield)); }
+  vwBody.appendChild(rlMk('h2', '', title)); fig = rlMk('div', 'phf'); fig.hidden = true; if (!ed) { vwBody.appendChild(fig); }
+  if (r.yield && !ed) { vwBody.appendChild(rlMk('div', 'rvl', 'Yield: ' + r.yield)); }
   h = rlMk('div', 'vwa'); vwBody.appendChild(h); d = rlMk('div', 'svs'); say = d; d.setAttribute('role', 'status');
   pi = rlMk('span', 'vwm'); pi.setAttribute('role', 'group'); pi.setAttribute('aria-label', 'View or edit'); h.appendChild(pi);
   [['View', '#recipe=' + me, !ed], ['Edit', '#edit=' + me, ed]].forEach(function (x) { var b = rlBtn(x[0], function () { if (location.hash !== x[1]) { location.hash = x[1]; } }); b.className = x[2] ? 'on' : ''; b.setAttribute('aria-pressed', x[2] ? 'true' : 'false'); pi.appendChild(b); });
@@ -3827,7 +3846,8 @@ function vwDraw(it, o, w) {
   h.appendChild(rlBtn('Load into a timer', function () { rlLoad(it, function (m) { say.className = 'svs ok'; say.textContent = m + ' '; var a = rlMk('a', '', 'Go to the timers'); a.href = '#timers'; say.appendChild(a); }); })); h.lastChild.className = 'go';
   }
   h.appendChild(rlBtn('Expand all', function () { vwAll(true); })); h.appendChild(rlBtn('Collapse all', function () { vwAll(false); }));
-  if (ed) { h.appendChild(d); h = rlMk('div', 'vwh'); vwBody.appendChild(h); } else { vwBody.appendChild(d); if (no) { d.textContent = 'This recipe cannot be edited here: ' + no; d.className = 'svs bad'; } else if (edSaid) { d.textContent = edSaid; d.className = 'svs ok'; } edSaid = ''; }
+  if (!ed) { pb = rlBtn('Add a photo'); h.appendChild(pb); pan = rlMk('div', 'php'); pan.hidden = true; vwBody.appendChild(pan); }
+  if (ed) { h.appendChild(d); h = rlMk('div', 'vwh'); vwBody.appendChild(h); } else { vwBody.appendChild(d); if (no) { d.textContent = 'This recipe cannot be edited here: ' + no; d.className = 'svs bad'; } else if (edSaid) { d.textContent = edSaid; d.className = 'svs ok'; } edSaid = ''; phStart(w, title, fig, pb, pan, say); }
   VW_SECS.forEach(function (s) {
     var sec = rlMk('section', 'vws'), hd = rlMk('h3'), b = rlBtn('', function () { vwToggle(s[0], !!vwShut[s[0]]); }), c = rlMk('div', 'vwc');
     c.id = 'vwc_' + s[0]; b.className = 'vwt'; b.setAttribute('aria-controls', c.id); hd.appendChild(b); sec.appendChild(hd); sec.appendChild(c); vwBody.appendChild(sec);
@@ -3898,7 +3918,7 @@ document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !v
 async function vwSaved(h) {
   var p = null, c = [{ t: 'OK', c: 'y' }];
   try { p = rfRoot && rfRoot.resolve ? await rfRoot.resolve(h) : null; } catch (e) { p = null; }
-  if (p && p.length < 3 && !vwPage.hidden && !vwE) { c.push({ t: 'View this recipe', c: 'go', f: function () { location.hash = 'recipe=' + encodeURIComponent(rlBase(h.name)); } }); }
+  if (p && p.length < 5 && !vwPage.hidden && !vwE) { c.push({ t: 'View this recipe', c: 'go', f: function () { location.hash = 'recipe=' + encodeURIComponent(rlBase(h.name)); } }); }
   cfAsk('File successfully saved.', 'Saved as ' + h.name + '.' + (rfRoot && !p ? ' It is not in your recipes folder, so it will not be in your recipe list.' : ''), c);
 }
 // The menu.
@@ -3912,6 +3932,134 @@ navHush.onclick = function () { document.getElementById('silenceAll').click(); }
 window.addEventListener('hashchange', vwRoute);
 // The buttons of the edit form stay just under the top line, however tall that is.
 if (window.ResizeObserver) { new ResizeObserver(function () { document.body.style.setProperty('--navh', document.getElementById('nav').offsetHeight + 'px'); }).observe(document.getElementById('nav')); }
+// ----- Recipe page: photos -----
+// A recipe's photo is a picture file in the folder 'images' inside the recipes folder, with the same name as the recipe file: images/split-pea-soup.jpg goes with split-pea-soup.json. Nothing about it is written in the recipe file. Photos added here are made smaller (PH_MAX pixels on the long side) and saved as .jpg; a .jpeg, .png or .webp file put in the folder by hand is shown too.
+//   A photo comes in through phTake(): from Paste photo or Ctrl/Cmd+V (after Copy Image on a web page), a picture file, or a file dragged onto the page. phAt = the recipe shown: base = its file name, title, h = the picture file or null, url = the address of the picture on the page, fig / pan / btn = the places for the picture, the photo buttons and the button that opens them, say = the status line.
+var PH_DIR = 'images', PH_EXT = ['.jpg', '.jpeg', '.png', '.webp'], PH_MAX = 1200, phAt = null, phBusy = false;
+// PH_HOW = how to copy a photo from a web page. Some sites do not offer Copy Image, so a screenshot of the photo is the other way.
+var PH_HOW = /Mac/.test(navigator.platform) ? 'press Control+Shift+Command+4 and drag a box around it. On some sites you can right-click it and choose Copy Image instead.' : 'right-click it and choose Copy Image, or press Windows+Shift+S and drag a box around it.';
+function phSay(p, text, cls) { if (phAt === p) { p.say.textContent = text; p.say.className = 'svs' + (cls ? ' ' + cls : ''); } }
+// phFind(base): the picture file for a recipe, or null.
+async function phFind(base) {
+  var d, i;
+  try { d = await rfRoot.getDirectoryHandle(PH_DIR); } catch (e) { return null; }
+  for (i = 0; i < PH_EXT.length; i++) { try { return await d.getFileHandle(base + PH_EXT[i]); } catch (e2) { /* try the next ending */ } }
+  return null;
+}
+// phEnd(): lets go of the picture when the page shows something else.
+function phEnd() { if (phAt && phAt.url) { URL.revokeObjectURL(phAt.url); } phAt = null; }
+// phStart(base, title, fig, btn, pan, say): called by vwDraw() for each recipe shown.
+function phStart(base, title, fig, btn, pan, say) {
+  phEnd(); phAt = { base: base, title: title, h: null, url: '', fig: fig, btn: btn, pan: pan, say: say };
+  btn.onclick = function () { phPanel(pan.hidden); };
+  phShow(phAt);
+}
+// phShow(p): reads the picture file and shows it under the title.
+async function phShow(p) {
+  var h = await phFind(p.base), f = null, img;
+  if (h) { try { f = await h.getFile(); } catch (e) { f = null; } }
+  if (phAt !== p) { return; }
+  if (p.url) { URL.revokeObjectURL(p.url); p.url = ''; }
+  p.h = h; p.fig.innerHTML = ''; p.fig.hidden = !f; p.btn.textContent = h ? 'Change photo' : 'Add a photo';
+  if (!f) { return; }
+  p.url = URL.createObjectURL(f); img = rlMk('img'); img.alt = 'Photo of ' + p.title;
+  img.onerror = function () { if (phAt === p && p.fig.contains(img)) { p.fig.innerHTML = ''; p.fig.appendChild(rlMk('div', 'sbn', 'The photo file ' + h.name + ' could not be shown.')); } };
+  img.src = p.url; p.fig.appendChild(img);
+}
+// phPanel(open): the buttons for adding, changing or removing the photo.
+function phPanel(open) {
+  var p = phAt, d, f, b;
+  if (!p) { return; }
+  p.pan.innerHTML = ''; p.pan.hidden = !open; p.btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  if (!open) { return; }
+  p.pan.appendChild(rlMk('div', '', 'On the web page, copy the photo: ' + PH_HOW + ' Then come back here and press Paste photo. You can also drag a picture file onto this page.'));
+  d = rlMk('div', 'vwa'); p.pan.appendChild(d);
+  b = rlBtn('Paste photo', phPaste); b.className = 'go'; d.appendChild(b);
+  f = rlMk('input'); f.type = 'file'; f.accept = 'image/*'; f.hidden = true; f.onchange = function () { if (f.files[0]) { phTake(f.files[0]); } f.value = ''; }; d.appendChild(f);
+  d.appendChild(rlBtn('Choose a picture file...', function () { f.click(); }));
+  if (p.h) { d.appendChild(rlBtn('Remove photo', phRemove)); }
+  d.appendChild(rlBtn('Close', function () { phPanel(false); p.btn.focus(); }));
+  b.focus();
+}
+// phPaste(): the Paste photo button: takes the picture from the clipboard. The browser may ask for permission.
+async function phPaste() {
+  var p = phAt, l, i, t, none = 'There is no picture to paste. Copy the photo on the web page first: ' + PH_HOW;
+  try {
+    l = await navigator.clipboard.read();
+    for (i = 0; i < l.length; i++) { t = l[i].types.filter(function (x) { return /^image\//.test(x); })[0]; if (t) { t = await l[i].getType(t); if (phAt === p) { phTake(t); } return; } }
+    phSay(p, none, 'bad');
+  } catch (e) { phSay(p, e && e.name === 'NotAllowedError' ? 'The browser did not let this page read the clipboard. Press ' + (/Mac/.test(navigator.platform) ? 'Command+V' : 'Ctrl+V') + ' instead.' : none, 'bad'); }
+}
+// phSmall(blob): the picture as a .jpg no larger than PH_MAX. Throws a plain message when it is not a picture the browser can read.
+async function phSmall(blob) {
+  var b, k, c, x, out;
+  try { b = await createImageBitmap(blob); } catch (e) { throw new Error('That file is not a picture this browser can read. Use a JPG, PNG or WebP picture.'); }
+  k = Math.min(1, PH_MAX / Math.max(b.width, b.height));
+  c = document.createElement('canvas'); c.width = Math.max(1, Math.round(b.width * k)); c.height = Math.max(1, Math.round(b.height * k));
+  x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.imageSmoothingQuality = 'high'; x.drawImage(b, 0, 0, c.width, c.height); b.close();
+  out = await new Promise(function (ok) { c.toBlob(ok, 'image/jpeg', 0.85); });
+  if (!out) { throw new Error('The picture could not be made smaller, so it was not saved.'); }
+  return out;
+}
+// phTake(blob): a new picture for the recipe shown. Asks first when there already is one.
+async function phTake(blob) {
+  var p = phAt, small;
+  if (!p || phBusy) { return; }
+  phBusy = true; phSay(p, 'Reading the picture...');
+  try { small = await phSmall(blob); } catch (e) { phBusy = false; phSay(p, e.message, 'bad'); return; }
+  phBusy = false; if (phAt !== p) { return; }
+  phSay(p, '');
+  if (p.h) { cfAsk('Replace the photo?', p.title + ' already has a photo. The new one takes its place.', [{ t: 'Keep the old photo', c: 'y' }, { t: 'Replace it', c: 'n', f: function () { phDo(p, function () { return phWrite(p, small); }); } }]); }
+  else { phDo(p, function () { return phWrite(p, small); }); }
+}
+function phRemove() {
+  var p = phAt;
+  if (p && p.h) { cfAsk('Remove the photo?', 'The file ' + PH_DIR + '/' + p.h.name + ' will be deleted. The recipe itself is not changed.', [{ t: 'Keep it', c: 'y' }, { t: 'Remove photo', c: 'n', f: function () { phDo(p, function () { return phDrop(p, ''); }); } }]); }
+}
+// phDo(p, job): gets permission to write in the recipes folder, does job() and shows the result. The browser only asks for permission just after a click, so when it refuses to ask, a button is offered for that.
+async function phDo(p, job) {
+  var ok, m;
+  if (phBusy) { return; }
+  try { ok = await rfRoot.queryPermission({ mode: 'readwrite' }); if (ok !== 'granted') { ok = await rfRoot.requestPermission({ mode: 'readwrite' }); } }
+  catch (e) { if (e && e.name === 'SecurityError') { cfAsk('One more step', 'The browser needs your permission to save photos in your recipes folder.', [{ t: 'Cancel', c: 'n' }, { t: 'Continue', c: 'y', f: function () { phDo(p, job); } }]); return; } ok = 'denied'; }
+  if (ok !== 'granted') { phSay(p, 'Not saved: the browser was not allowed to change your recipes folder. Try again and choose Save changes or Allow.', 'bad'); return; }
+  phBusy = true; phSay(p, 'Saving...');
+  try { m = await job(); phBusy = false; await phShow(p); if (phAt === p) { phPanel(false); phSay(p, m, 'ok'); } }
+  catch (e2) { phBusy = false; await phShow(p); phSay(p, 'Not saved: ' + ((e2 && e2.message) || 'unknown error'), 'bad'); }
+}
+// phWrite(p, blob): writes images/<recipe>.jpg, checks it, and deletes a photo of the same recipe with another ending.
+async function phWrite(p, blob) {
+  var d = await rfRoot.getDirectoryHandle(PH_DIR, { create: true }), nm = p.base + '.jpg', had = !!p.h, h, w;
+  try { h = await d.getFileHandle(nm, { create: true }); w = await h.createWritable(); await w.write(blob); await w.close(); if ((await h.getFile()).size !== blob.size) { throw new Error(nm + ' did not read back as expected.'); } }
+  catch (e) { try { if (h && !(await h.getFile()).size) { await d.removeEntry(nm); } } catch (e2) { /* nothing to tidy */ } throw e; }
+  await phDrop(p, '.jpg');
+  return (had ? 'Photo replaced' : 'Photo saved') + ' in ' + PH_DIR + '/' + nm + '.';
+}
+// phDrop(p, keep): deletes the recipe's photo files, except the one with the ending keep.
+async function phDrop(p, keep) {
+  var d = await rfRoot.getDirectoryHandle(PH_DIR), i;
+  for (i = 0; i < PH_EXT.length; i++) { if (PH_EXT[i] !== keep) { try { await d.removeEntry(p.base + PH_EXT[i]); } catch (e) { if (!e || e.name !== 'NotFoundError') { throw e; } } } }
+  return 'Photo removed.';
+}
+// phFree(): true when the recipe page is showing a recipe and no window is open over it.
+function phFree() { return !!phAt && !vwPage.hidden && !vwE && ![].some.call(document.querySelectorAll('#cfBox, #infoBox, #stepBox, #ingBox, #srcBox, #svBox, #mnBox, #rlBox, #rvBox, #drBox, #bcBox, #alertBox'), function (b) { return !b.hidden; }); }
+// Ctrl/Cmd+V on the recipe page. Left alone in a text box, and when the clipboard also has text (copied cells, for example) unless the photo buttons are open.
+document.addEventListener('paste', function (e) {
+  var c = e.clipboardData, f, open;
+  if (!c || !phFree() || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName || '') || e.target.isContentEditable) { return; }
+  open = !phAt.pan.hidden; f = [].filter.call(c.files, function (x) { return /^image\//.test(x.type); })[0];
+  if (f && (open || [].indexOf.call(c.types, 'text/plain') < 0)) { e.preventDefault(); phTake(f); }
+  else if (open) { phSay(phAt, 'There is no picture to paste. Copy the photo on the web page first: ' + PH_HOW, 'bad'); }
+});
+// A picture dragged onto the recipe page.
+function phDragged(e) { return phFree() && e.dataTransfer && [].some.call(e.dataTransfer.types, function (t) { return t === 'Files' || t === 'text/uri-list'; }); }
+document.addEventListener('dragover', function (e) { if (phDragged(e)) { e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; } });
+document.addEventListener('drop', function (e) {
+  var f;
+  if (!phDragged(e)) { return; }
+  e.preventDefault(); f = e.dataTransfer.files[0];
+  if (f) { phTake(f); } else { phSay(phAt, 'The picture did not come along. Copy it on the web page instead: ' + PH_HOW, 'bad'); }
+});
 // ----- Recipe page: editing -----
 // '#edit=file-name' shows the recipe page in edit form. It is not a second editor: the step table, the ingredient rows and the source form of the timer page's own windows are used. edOpen() makes a stand-in timer (vwE, like vwT) and points stepT / stepW at it, and moves the step table (ED_MOVE) into the page; edEnd() puts everything back. So every editing tool works the same in both places.
 //   Nothing is written until Save changes is pressed (edSave). Then only the parts that differ from the file as it was opened are changed (edPut), so anything else in the file stays as it was. My notes and Links are saved straight away, by their own windows.

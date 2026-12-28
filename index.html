@@ -112,15 +112,28 @@ input.ev[hidden], select.evu[hidden], textarea.act[hidden], .stb[hidden], .stsum
 #sbTab textarea.sa, #sbTab .sview { min-width:230px; }
 /* Ingredients and Source pop-ups of the Edit steps window */
 /* INGREDIENTS (#ingBox) and SOURCE (#srcBox) pop-ups: full-screen dark layers (z-index 48, above the steps window) with a white panel each. NOTE: the panel's class name is 'ing' (and 'srcp'), so no other element may be given the class 'ing'; it would be drawn as a boxed window. */
-#ingBox, #srcBox { position:fixed; inset:0; background:rgba(0,0,0,0.45); display:flex; align-items:center; justify-content:center; z-index:48; } #ingBox[hidden], #srcBox[hidden] { display:none; }
+#ingBox, #srcBox, #mnBox, #rlBox, #rvBox { position:fixed; inset:0; background:rgba(0,0,0,0.45); display:flex; align-items:center; justify-content:center; z-index:48; } #ingBox[hidden], #srcBox[hidden], #mnBox[hidden], #rlBox[hidden], #rvBox[hidden] { display:none; }
 .ing, .srcp { background:#fff; border:3px solid #2f6fb3; border-radius:12px; padding:16px 20px; width:640px; max-width:94vw; max-height:86vh; display:flex; flex-direction:column; box-shadow:0 8px 40px rgba(0,0,0,0.4); }
 .ingh { display:flex; align-items:center; gap:14px; margin:0 0 10px; } .ing h2, .srcp h2 { margin:0; color:#2f6fb3; font-size:21px; flex:1; } .ic { font-weight:700; color:#0E3F22; white-space:nowrap; } button.ibx { width:34px; height:34px; padding:0; font-size:20px; line-height:1; font-weight:700; background-color:#d62828; border-color:#9b1c1c; border-radius:4px; color:#fff; flex:none; }
 .ingl, .srcl { overflow:auto; } .ig { font-weight:700; color:#2f6fb3; margin:12px 0 4px; } .ii { display:flex; align-items:baseline; gap:10px; padding:6px 4px; border-bottom:1px solid #e4e4e4; font-size:17px; cursor:pointer; } .ii input { width:20px; height:20px; flex:none; } .ii .it { flex:none; max-width:70%; } .ii .in { font-size:13px; color:#666666; } .ii.done { background:#f0f0f0; } .ii.done .it { color:#8c8c8c; text-decoration:line-through; }
 .ingb { display:flex; justify-content:space-between; gap:10px; margin-top:12px; } .sg { margin:0 0 14px; } .sg h3 { margin:0 0 6px; font-size:18px; } .sl { margin:4px 0; font-size:16px; line-height:1.4; } .sl a { color:#0000cc; word-break:break-all; } .srcc { margin-left:10px; font-size:13px; padding:2px 10px; }
 .sbi { margin-left:auto; display:flex; gap:10px; } .sbi button:disabled { opacity:0.45; cursor:not-allowed; }
 /* Save a recipe file pop-up */
+/* MY NOTES (#mnBox): the form (#mnForm) and one .mn block per note: .mnh is its line with the date, rating and buttons, .mnt its text. */
+#mnBox .srcp { width:800px; } #mnBox [hidden] { display:none !important; } #mnTitle { overflow-wrap:anywhere; } .mn { border-bottom:1px solid #e4e4e4; padding:10px 2px; } .mnh { display:flex; align-items:center; gap:8px; } .mnh span { flex:1; font-weight:700; color:#0E3F22; white-space:pre-wrap; } .mnh button { font-size:13px; padding:2px 10px; } .mnt { margin-top:5px; font-size:16px; line-height:1.45; white-space:pre-wrap; overflow-wrap:anywhere; } #mnForm { border:1px solid #bbb; border-radius:8px; padding:8px 12px; margin:0 0 8px; background:#f7faff; flex:none; } #mnForm input { flex:none; width:170px; }
+/* RELATED (#rlBox: the form #rlForm, matches #rlHits, and links that use the My notes styles) and the reading window (#rvBox). */
+#rlBox .srcp, #rvBox .srcp { width:800px; } #rlBox [hidden] { display:none !important; } #rlTitle, #rvTitle { overflow-wrap:anywhere; } .rlh { margin:14px 0 2px; font-size:16px; color:#555; } #rlBox .mnh { flex-wrap:wrap; } #rlBox .mnh span { flex:1 1 240px; overflow-wrap:anywhere; } #rlBox .mnh a { font-size:14px; } #rlForm { border:1px solid #bbb; border-radius:8px; padding:8px 12px; margin:0 0 8px; background:#f7faff; flex:none; } #rlHits button, .rldd button { display:block; width:100%; text-align:left; margin:3px 0; } .rldd { max-height:250px; overflow-y:auto; border:1px solid #9aa5b1; border-radius:6px; background:#fff; margin:2px 0 8px; } #rlHits .rldd button, #vwHits .rldd button { font-size:15px; margin:0; border:0; border-bottom:1px solid #eee; border-radius:0; background:#fff; box-shadow:none; transform:none; padding:7px 10px; } #rlHits .rldd button:hover, #rlHits .rldd button.on, #vwHits .rldd button:hover, #vwHits .rldd button.on { background:#dcebfb; } #rvBody { font-size:16px; line-height:1.45; } .rvl { padding:2px 0; overflow-wrap:anywhere; } .rvg { font-weight:700; margin-top:8px; } .rvs { margin:4px 0; padding-left:28px; } .rvs li { padding:4px 0; } .rvt { color:#555; font-size:15px; }
+/* MENU (#nav) AND RECIPE PAGE (#vwPage). body.vw = the recipe page is shown: the timer page is hidden but keeps running. */
+#nav { display:flex; align-items:center; gap:12px; position:relative; } #nav h1 { margin:0; } #navBtn { font-size:22px; line-height:1; padding:6px 11px; } #navMenu { position:absolute; left:0; top:44px; z-index:32; min-width:200px; background:#fff; border:1px solid #9aa5b1; border-radius:8px; box-shadow:0 4px 14px rgba(0,0,0,0.25); overflow:hidden; } #navMenu[hidden] { display:none; } #navMenu a { display:block; padding:12px 16px; font-size:16px; color:#222; text-decoration:none; } #navMenu a:hover, #navMenu a:focus { background:#eef3f8; } #navMenu a.on { font-weight:700; color:#2f6fb3; } #navW { display:none; margin-left:auto; font-weight:600; } #navSt.bad { color:#c0392b; }
+body.vw > .bar, body.vw > table, body.vw > .note { display:none !important; } body.vw #navW { display:block; } body.vw #navMenu { left:20px; top:62px; } body.vw #nav { position:sticky; top:0; z-index:31; background:#fafafa; margin:-20px -20px 0; padding:14px 20px 10px; border-bottom:1px solid #d0d5dd; }
+#vwPage { max-width:820px; margin:16px auto 60px; font-size:17px; line-height:1.5; } #vwPick { display:flex; align-items:center; gap:10px; font-weight:600; } #vwDd { position:relative; flex:1; } #vwFind { width:100%; box-sizing:border-box; font:inherit; font-weight:400; padding:8px 10px; } #vwHits { position:absolute; left:0; right:0; top:100%; z-index:20; background:#fff; border:1px solid #9aa5b1; border-radius:6px; box-shadow:0 4px 14px rgba(0,0,0,0.25); padding:0 8px; font-weight:400; } #vwHits[hidden] { display:none; } #vwHits .rldd { max-height:50vh; } #vwAddW { position:relative; } #vwAdd { white-space:nowrap; padding:8px 12px; } #vwAddMenu { position:absolute; right:0; top:46px; z-index:21; width:330px; max-width:88vw; background:#fff; border:1px solid #9aa5b1; border-radius:8px; box-shadow:0 4px 14px rgba(0,0,0,0.25); overflow:hidden; } #vwAddMenu[hidden], .vwed #vwAddW, .vwed #vwFold, #vwFold[hidden], #vwRef[hidden] { display:none; } #vwAddMenu button, #vwAddMenu button:hover { display:block; width:100%; text-align:left; border:0; border-bottom:1px solid #eee; border-radius:0; background:#fff; box-shadow:none; padding:10px 14px; } #vwAddMenu button:hover, #vwAddMenu button:focus { background:#eef3f8; } #vwAddMenu span { display:block; font-weight:400; font-size:14px; color:#555; } #vwFold { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:8px; font-size:14px; color:#444; } #vwFold button { font-size:13px; padding:3px 9px; } @media (max-width:600px) { #vwPick { flex-wrap:wrap; } #vwDd { flex:1 1 220px; } #vwAddMenu { right:auto; left:0; } } #vwMsg { margin:12px 0; } #vwMsg:empty { display:none; }
+#vwBody .stepamt, #rvBody .stepamt { font-weight:700; color:#B02A1C; } #vwBody .svs:empty { display:none; } #vwBody h2 { margin:14px 0 2px; font-size:26px; color:#2f6fb3; overflow-wrap:anywhere; } .vwa { display:flex; flex-wrap:wrap; gap:10px; margin:12px 0 0; } .vwb { margin-top:12px; } .vws { background:#fff; border:1px solid #d0d5dd; border-radius:8px; margin:12px 0; } .vws[hidden], .vwc[hidden] { display:none; } .vws h3 { margin:0; } button.vwt, button.vwt:hover { display:block; width:100%; text-align:left; font-size:18px; font-weight:700; color:#0E3F22; padding:11px 14px; border:0; border-radius:8px; box-shadow:none; background:#eef3f8; } .vwc { padding:6px 16px 14px; } .vwe { margin:10px 0 4px; } .vwn { color:#666; font-size:15px; } #vwBody .rvt { font-size:16px; } #vwBody .rvs li { padding:6px 0; }
+.vwm { display:inline-flex; } button.vwt { margin:0; } #vwBody .vwm button { border-radius:0; margin:0; min-width:70px; } #vwBody .vwm button:first-child { border-radius:6px 0 0 6px; } #vwBody .vwm button:last-child { border-radius:0 6px 6px 0; border-left:0; } #vwBody .vwm button.on { background:#2f6fb3; color:#fff; font-weight:700; }
+/* The recipe page while editing (.vwed). The Skip and Clock time columns belong to a running timer, so they are not shown here. */
+#vwPage.vwed { max-width:1240px; } .vwed .vwa { position:sticky; top:var(--navh, 72px); z-index:6; background:#fafafa; padding:8px 0; margin:6px 0; align-items:center; } .vwed .vwa .svs { flex:1 1 200px; margin:0; } .vwa button.go:disabled { background:#d2d2d2; border-color:#a8a8a8; color:#777; box-shadow:none; cursor:not-allowed; } .vwh { margin:4px 0; } .vwed .sbi { display:none; } .vwed #vwc_steps, .vwed #ingList { font-size:14px; } .vwed .sbt, .vwed #ingList { overflow-x:auto; } .vwed .ie { min-width:900px; } .vwed .sbb span { display:flex; flex-wrap:wrap; gap:8px; align-items:center; } .vwed .srcl textarea, .vwed .sf textarea { min-height:140px; } .vwed #sbTab th:nth-child(3), .vwed #sbTab td:nth-child(3), .vwed #sbTab th:nth-child(7), .vwed #sbTab td:nth-child(7) { display:none; } @media (max-width:600px) { .vwed .vwa { position:static; } #nav h1 { flex:1 1 0; min-width:0; } .vwed .sbo label { max-width:100%; } .vwed .sbo select { max-width:100%; } .vwed .sbfmt { white-space:normal; } .vwed .sf { flex-direction:column; gap:2px; } .vwed .sf input, .vwed .sf textarea { width:100%; flex:none; } }
 /* Editing the ingredient list (.ie rows: seven boxes and the buttons, laid out on a grid; .ih is the heading row) and the Source and notes form (.sf rows: a label and a box). */
-.ie { display:grid; grid-template-columns:70px 100px 1.6fr 1.2fr 1fr 1.3fr 100px 136px; gap:4px; align-items:center; margin:3px 0; } .ie input { font:inherit; border:1px solid #bbb; border-radius:4px; padding:3px 4px; background:var(--fill); color:#0000cc; min-width:0; box-sizing:border-box; width:100%; } .ie.ih { font-weight:700; color:#2f6fb3; font-size:13px; } .ieb { display:flex; gap:3px; } .ieb button { padding:3px 7px; }
+.ie { display:grid; grid-template-columns:70px 100px 1.6fr 1.2fr 1fr 1.3fr 100px 140px; gap:4px; align-items:center; margin:3px 0; } .ie input { font:inherit; border:1px solid #bbb; border-radius:4px; padding:3px 4px; background:var(--fill); color:#0000cc; min-width:0; box-sizing:border-box; width:100%; } .ie.ih { font-weight:700; color:#2f6fb3; font-size:13px; } .ieb { display:flex; gap:3px; align-items:center; } .ieb button { width:30px; height:30px; min-width:0; padding:0; box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center; font-size:18px; line-height:1; } .ieb .ihd { font-size:14px; } .ieb .sin { font-weight:700; } .ieb .sdh { cursor:grab; user-select:none; -webkit-user-select:none; color:#2f6fb3; font-size:20px; line-height:1; padding:0 6px; } .ieb .sdh:active { cursor:grabbing; } .ie.sdrag { opacity:0.45; } .ie.sdropb { box-shadow:0 -3px 0 #1a56c4; } .ie.sdropa, .ieh.sdropa { box-shadow:0 3px 0 #1a56c4; }
+@media (hover: hover) and (pointer: fine) { .ieb .smv { display:none; } } @media not all and (hover: hover) and (pointer: fine) { .ie { grid-template-columns:70px 100px 1.6fr 1.2fr 1fr 1.3fr 100px 206px; } }
 .ieh { display:flex; gap:8px; align-items:center; background:#e8f1fb; border-radius:4px; padding:3px 8px; margin:10px 0 3px; } .ieh label { font-weight:700; color:#2f6fb3; white-space:nowrap; } .ieh input { flex:1; font:inherit; border:1px solid #bbb; border-radius:4px; padding:3px 4px; background:var(--fill); color:#0000cc; min-width:0; box-sizing:border-box; } .ieh.none { background:#f1f1f1; } .ieh.none label { color:#666; font-weight:400; }
 .sf { display:flex; gap:10px; align-items:flex-start; margin:5px 0; } .sf label { width:150px; font-weight:600; padding-top:4px; flex:none; } .sf input, .sf textarea { flex:1; font:inherit; border:1px solid #bbb; border-radius:4px; padding:3px 4px; background:var(--fill); color:#0000cc; box-sizing:border-box; min-width:0; } #srcBox .srcp { width:800px; }
 /* SAVE A RECIPE window (#svBox, class .svp): the pasted-text box (#svText, small fixed-width font), the file-name box and the status line (.svs, green when .ok, red when .bad). */
@@ -138,6 +151,7 @@ input.ev[hidden], select.evu[hidden], textarea.act[hidden], .stb[hidden], .stsum
 .cfb { display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end; } .cfb button { font-size:15px; padding:6px 14px; } .cfb button:focus { outline:3px solid #2f6fb3; outline-offset:2px; } .cfb button.y { background:#FFE08A; border-color:#c9a227; font-weight:600; } .cfb button.n { background:#F7B09A; border-color:#c97a5f; font-weight:600; }
 .sr { font-weight:600; } .sr.bad { color:#c0392b; } .sbn { margin:8px 0; font-size:13px; color:#333; } .sbb { display:flex; gap:10px; justify-content:space-between; } #sbTick[hidden], .tkm[hidden], #sbMute[hidden], .mu[hidden], .mub[hidden] { display:none; } #sbDiag { color:#b00020; font-weight:bold; font-size:14px; padding:2px 6px; } #sbDiag[hidden] { display:none; } .tkm { background:#A8E6B0; border-color:#5aa866; color:#000; font-weight:600; background-image:var(--bev); box-shadow:inset 0 1px 0 rgba(255,255,255,0.85), inset 0 -2px 0 rgba(0,0,0,0.22), 0 2px 3px rgba(0,0,0,0.30); } #sbDismiss[hidden], .dm[hidden], .dmb[hidden] { display:none; } #sbDismiss:disabled, .dm:disabled, .dmb:disabled { opacity:0.5; cursor:not-allowed; } #sbStop:disabled { background:#d2d2d2; background-image:none; border-color:#a8a8a8; color:#777777; box-shadow:none; cursor:not-allowed; } button.pz.tick { background:#A8E6B0; border-color:#5aa866; } .tkb { background:#A8E6B0; border-color:#5aa866; font-weight:600; } .tkb[hidden] { display:none; } .skb { background:#FFE08A; border-color:#c9a227; font-weight:600; } .skb[hidden] { display:none; } #sbTab td.k .sc { display:block; } #sbTab td.k .kb { display:flex; flex-wrap:wrap; gap:6px; } #sbTab td.k .kb > button:not([hidden]) { margin-top:4px; } .sbnx { font-size:18px; font-weight:700; color:#0E3F22; margin:0 0 10px; padding:8px 12px; border:2px solid #2e9d4a; border-radius:8px; background:#f1faf2; } .sbnx.w { color:#9b3d1f; border-color:#c0392b; background:#fdecea; } .sbnx:empty { display:none; } #sbImport { margin-left:auto; } #sbBody select { font:inherit; } .sb button { font-size:15px; padding:6px 14px; }
 td.nx { white-space:pre-line; }
+#navH { display:flex; gap:8px; } .itxt[hidden] { display:none; } body.vw #nav { flex-wrap:wrap; }
 /* HELP WINDOW (#infoBox, panel .ib): the 'How to Use' text. .itxt is the scrolling text area with its h3 headings and bullet lists. */
 #infoBox { position:fixed; inset:0; background:rgba(0,0,0,0.45); display:flex; align-items:center; justify-content:center; z-index:40; }
 #infoBox[hidden] { display:none; }
@@ -153,9 +167,12 @@ td.nx { white-space:pre-line; }
 #rfBar { margin-top:6px; } #rfBar [hidden] { display:none !important; } #rfBar select { max-width:420px; } #mfBar { margin-top:6px; } #mfBar [hidden], .albbox[hidden] { display:none !important; } #mfBar input[type=text] { font-size:12px; }
 </style>
 </head>
-<body>
+<body><script>if (location.hash !== '#timers') { document.body.classList.add('vw'); } /* the recipe page opens first: keeps the timer page from flashing by */</script>
 <!-- PAGE TITLE. The small grey 'prototype RTnn' is the version of this page; it goes up by one with every change. -->
-<h1>Recipe Timer <small style="font-size:12px;color:#888;font-weight:400">prototype RT65</small></h1>
+<!-- TOP LINE: the menu button (upper left) switches between the timer page and the recipe page; #navSt says what the timers are doing while you read a recipe. -->
+<div id="nav"><button type="button" id="navBtn" title="Menu" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">&#9776;</button><div id="navMenu" hidden><a href="#recipe" id="navView">View a recipe</a><a href="#timers" id="navTimers">Recipe timers</a></div><h1><span id="navT">Recipe Timer</span> <small style="font-size:12px;color:#888;font-weight:400">prototype RT68</small></h1><span id="navH"><button type="button" id="overBtn" title="What this app does">Overview</button> <button type="button" id="infoBtn" title="How to use this page">How to Use</button></span><span id="navW"><a href="#timers" id="navSt"></a> <button type="button" id="navHush" hidden>Silence</button></span></div>
+<!-- RECIPE PAGE (filled in by vwDraw): the recipe box with its drop-down list, then the recipe in sections that open and close. -->
+<div id="vwPage" hidden><div id="vwPick"><label for="vwFind">Recipe</label><div id="vwDd"><input type="text" id="vwFind" autocomplete="off" placeholder="Click to see all your recipes, or type to search"><div id="vwHits" hidden></div></div><div id="vwAddW"><button type="button" id="vwAdd" aria-expanded="false" aria-controls="vwAddMenu">Add recipes &#9662;</button><div id="vwAddMenu" hidden><button type="button" id="drOpen"><b>Draft recipe...</b><span>From text you paste, or one text, Word or PDF file</span></button><button type="button" id="bcOpen"><b>Convert a folder...</b><span>Every PDF, Word and text recipe in a folder</span></button><button type="button" id="svOpen"><b>Paste a recipe file...</b><span>Text that is already in the recipe file format</span></button></div></div></div><div id="vwFold" hidden><span id="vwFoldN"></span> <button type="button" id="vwPickF">Choose recipes folder...</button> <button type="button" id="vwRef">Refresh list</button> <span id="vwFoldT"></span></div><div id="vwMsg" role="status"></div><div id="vwBody"></div></div>
 
 
 
@@ -165,7 +182,6 @@ td.nx { white-space:pre-line; }
 
 <!-- TOOLBAR (first row). Every button and box has an id the script finds with document.getElementById. How to Use opens the help window; Start all / Stop all / Silence all / Import recipes / Reset all act on all ten timers; Show floating window opens the always-on-top window; the rest are sound, speech and notification settings (volume, speak the label, voice, speech speed, gap between repeats, preview sound, open floating window on Start, big alert, pop-up notification, keep screen awake). -->
 <div class="bar">
-  <button type="button" id="infoBtn">How to Use</button>
   <button type="button" class="go" id="startAll">Start all</button>
   <button type="button" class="stop" id="stopAll">Stop all</button>
   <button type="button" id="silenceAll">Silence all</button>
@@ -191,19 +207,111 @@ td.nx { white-space:pre-line; }
   <span id="mfName" class="file">No folder chosen</span>
   <span id="mfNote" class="file"></span>
 </div>
-<!-- RECIPES FOLDER BAR: choose the folder that holds your recipe files; the drop-down lists the recipes found, Refresh list reads the folder again, and Save recipe... opens the save window. The bar is filled in by the script. -->
+<!-- RECIPES FOLDER BAR: choose the folder that holds your recipe files; the drop-down lists the recipes found, Refresh list reads the folder again. (The recipe page has its own folder line, and the Add recipes button.) The bar is filled in by the script. -->
 <div class="bar" id="rfBar">
   <b>Recipes folder</b>
   <button type="button" id="rfPick">Choose recipes folder...</button>
   <button type="button" id="rfRe" hidden>Reconnect</button>
   <span id="rfName" class="file">No folder chosen</span>
   <select id="rfSel" hidden title="Pick a recipe to load it into the next empty timer row"></select>
-  <button type="button" id="rfRefresh" hidden title="Read the folder again to see new or changed recipe files">Refresh list</button><button type="button" id="bcOpen" title="Convert every PDF, Word and text recipe in a folder into recipe files (saved in a _converted recipes folder inside the Recipes folder)">Convert a folder...</button><button type="button" id="drOpen" title="Paste recipe text, make an editable draft, then convert it to a recipe file">Draft recipe...</button><button type="button" id="svOpen" title="Paste the text of a recipe file, or pick a .json or .txt recipe file, and save it as a .json file">Save recipe...</button>
+  <button type="button" id="rfRefresh" hidden title="Read the folder again to see new or changed recipe files">Refresh list</button>
   <span id="rfNote" class="file"></span>
 </div>
 <!-- HOW TO USE WINDOW (hidden until the yellow button is pressed). It is plain HTML text in sections: Setting up a timer, Step table, Starting, stopping and resetting, The columns on the right, Choosing a sound, Picking a song from your music, When an alarm rings, Good to know. Edit the wording here when a feature changes. -->
-<div id="infoBox" hidden><div class="ib"><h2>How to use Recipe Timer</h2><div class="itxt">
+<div id="infoBox" hidden><div class="ib"><h2 id="infoTitle"></h2>
+<div class="itxt" id="helpOver" hidden>
+<p>Recipe Timer keeps your recipes in one place and times them while you cook. It has two pages. Switch between them with the <b>menu button</b> (three lines, upper left).</p>
+<h3>View a recipe</h3>
+<p>This is the page that opens first. Find any of your recipes by typing part of its name, then read it in sections: source, ingredients, steps, recipe notes, links and your own notes. Press <b>Edit</b> to change it.</p>
+<h3>Recipe timers</h3>
+<p>Run up to 10 timers at once. A timer can be a simple countdown, or it can follow a recipe step by step: it rings when a timed step ends, waits for you to tick off a job, and reminds you when something is due.</p>
+<h3>How they work together</h3>
+<ul>
+<li>One button on the recipe page loads the recipe into a timer.</li>
+<li>Timers keep running and ringing while you read or edit a recipe.</li>
+<li>You can keep dated notes and ratings for each recipe, and link it to other recipes and web pages.</li>
+<li><b>Add recipes</b> on the recipe page turns text, Word and PDF files into recipe files.</li>
+</ul>
+<h3>Where things are kept</h3>
+<p>Each recipe is a file in a folder on your computer that you choose. The page changes a recipe file only when you save something. Your timers and settings are kept in this browser.</p>
+<p>For details, press <b>How to Use</b>. It explains the page you are on.</p>
+</div>
+<div class="itxt" id="helpRecipe" hidden>
+<p>Use this page to find, read and change your recipes.</p>
+<h3>Connecting your recipes folder</h3>
+<ul>
+<li>The first time, press <b>Choose recipes folder...</b> and pick the folder that holds your recipe files. The page remembers it.</li>
+<li>When you open the page again, the browser may want your permission first. Press <b>Reconnect</b>.</li>
+<li>The line under the Recipe box shows which folder is in use and how many recipes it has. Press <b>Choose recipes folder...</b> there to use another one, or <b>Refresh list</b> after you add or change files in the folder.</li>
+<li>This works in Chrome, Edge and Brave on a computer. In Brave, first paste brave://flags/#file-system-access-api into the address bar, set File System Access API to Enabled and press Relaunch.</li>
+</ul>
+<h3>Finding a recipe</h3>
+<ul>
+<li>Click the <b>Recipe</b> box to see all your recipes, or type part of a name to narrow the list. Click a recipe, or use the arrow keys and press Enter.</li>
+<li>After you follow a link to another recipe, <b>Back to...</b> at the top returns to the one before. The browser's Back button works too.</li>
+</ul>
+<h3>Reading a recipe</h3>
+<ul>
+<li>Press a section's heading to close or open it. <b>Expand all</b> and <b>Collapse all</b> do every section at once. The page remembers which sections you closed.</li>
+<li>Amounts are shown in bold dark red. A time in square brackets after a step, such as [5 min], is how long its timer runs.</li>
+<li><b>Load into a timer</b> puts the recipe in the next empty timer. Then choose <b>Recipe timers</b> in the menu to start it.</li>
+<li>While a timer runs, the top line of this page says so. When one rings, a <b>Silence</b> button appears there. Click the message to go to the timers.</li>
+</ul>
+<h3>Links and My notes</h3>
+<ul>
+<li><b>Links</b> are the recipes and web pages that go with this one, under five labels: Part of this dish, Serve with, Uses leftovers from, Another version and How-to. Your own recipes open on this page; web pages open in a new tab. Recipes that link to this one are listed under <b>From your other recipes</b>.</li>
+<li><b>My notes</b> are your own dated notes and ratings, newest first. <b>Recipe notes</b> are cooking tips that belong to the recipe itself.</li>
+<li>Press <b>Add or change links</b> or <b>Add or change notes</b>. These are saved in the recipe's file straight away. The browser may ask for permission first.</li>
+</ul>
+<h3>Editing a recipe</h3>
+<ul>
+<li>Press <b>Edit</b> above the recipe. Every section turns into boxes you can type in. Press <b>Save changes</b> to write them to the recipe's file. It is gray when there is nothing to save.</li>
+<li>Press <b>View</b> to go back to reading. If something is not saved, the page asks whether to keep editing, discard or save.</li>
+<li><b>Save as another file...</b> saves a separate version and leaves this recipe's file as it is.</li>
+<li>A timer that already has the recipe keeps the old version until you load it again.</li>
+</ul>
+<h3>Editing the ingredients</h3>
+<ul>
+<li>Drag the <b>dotted handle</b> to move an ingredient. A blue line shows where it will land. Dropped under another heading, it joins that group.</li>
+<li><b>+</b> adds a blank ingredient below (Shift+click: above). The <b>cross</b> deletes the ingredient; there is no undo for this.</li>
+<li><b>H</b> turns a line such as <i>For the sauce</i> into the heading of the lines below it. Change the text in a heading bar to rename the group, or press <b>Remove heading</b>.</li>
+<li>The line under the list says which ingredients are not mentioned in any step.</li>
+</ul>
+<h3>Editing the steps</h3>
+<ul>
+<li>Click a step to change its text. Put a tip on the lines below it (Shift+Enter starts a new line).</li>
+<li><b>Type</b>: a <b>Timed</b> step rings when its time is up. A <b>Check</b> waits until you tick it. A <b>Reminder</b> sounds and holds nothing up.</li>
+<li>The time beside a step is the wait after the step before it. To count from the start instead, change <b>Times are</b> above the table. 1:30 means 1 hour 30 minutes.</li>
+<li>The handle, <b>+</b> and cross work as they do for ingredients. <b>Undo delete</b> under the table puts back steps you deleted.</li>
+<li>An amount typed as <i>3/4 tsp salt</i> becomes <i>salt (3/4 tsp)</i> when you leave the step. The tick box under the table turns this off.</li>
+<li>To show other words in dark red, select them and press <b>Mark ingredient</b> (or Ctrl+Shift+M). Press it again to take the mark off.</li>
+</ul>
+<h3>Adding recipes</h3>
+<p>Press <b>Add recipes</b> beside the Recipe box. (It is hidden while you edit a recipe.)</p>
+<ul>
+<li><b>Draft recipe...</b> makes a recipe from text you paste, or from one text, Word or PDF file.</li>
+<li><b>Convert a folder...</b> does the same for every recipe document in a folder.</li>
+<li><b>Paste a recipe file...</b> saves text that is already in the recipe file format.</li>
+</ul>
+<h3>Converting a whole folder of recipes</h3>
+<ul><li>Press <b>Add recipes</b>, then <b>Convert a folder...</b>, choose the folder that holds your PDF, Word (.docx) and text recipes, and press <b>Start converting</b>. Each file is turned into a recipe file the way Draft recipe does it and saved in a folder called <b>_converted recipes</b> inside your Recipes folder (choose the Recipes folder first; the page asks permission to write to it). Your originals are never changed and nothing is replaced. With <b>Save only clean conversions</b> ticked, only files that convert without problems are saved; the report lists the others and why. The results are first drafts by simple rules, so open each one in a timer to check it. Needs Chrome or Edge; PDFs need an internet connection for the PDF reader.</li></ul>
+<h3>Drafting a recipe from text</h3>
+<ul><li>Press <b>Add recipes</b>, then <b>Draft recipe...</b>. Paste the recipe text, or choose a text file, and press <b>Make draft</b>. The page makes a first draft in the recipe text format by simple rules: it finds the title, the ingredients and the steps, marks a step <b>[timed n]</b> when it contains a time (the shortest time of a range) and <b>[check]</b> otherwise, and puts each ingredient's amount in brackets in the first step that names it. Lines starting with # say what it guessed.</li>
+<li>Edit the draft in the box. Problems that stop the conversion are listed in red under it, checks in amber; click one to go to its line. <b>Show or hide the format guide</b> shows the format. When there are no problems press <b>Convert to recipe file</b>: the Save recipe window opens with the finished recipe file, ready to save.</li></ul>
+<h3>Reading Word and PDF files</h3>
+<ul><li>In the Draft recipe window press <b>Choose a file (text, Word or PDF)...</b>. A Word <b>.docx</b> file is read by this page alone (an older .doc file must first be saved as .docx). A <b>PDF</b> is read with the free PDF.js library, which the page loads from the internet the first time you choose a PDF, so it needs a connection; recipes laid out in two columns are read column by column. A scanned PDF is only a picture and has no text to read.</li>
+<li>The text goes in the top box. Look it over, then press <b>Make draft</b>. PDFs can still mix up the order, especially with unusual layouts, so check the draft.</li></ul>
+<h3>Group headings that share a line with an ingredient</h3>
+<ul><li>When you press <b>Make draft</b>, a line such as <i>Group 3: 2 medium bell peppers</i> or <i>For the sauce: 1 cup tomatoes</i> is split into a <i>GROUP:</i> line and the ingredient. A line such as <i>Topping: 2 tablespoons parmesan</i> might be a heading plus an ingredient, so the draft keeps it and adds a # Check note above it. If it already is in the timer, press <b>H</b> on it in Ingredients, Edit list: the label becomes the group heading and the ingredient stays.</li></ul>
+</div>
+<div class="itxt" id="helpTimers" hidden>
 <p>Up to 10 timers can run at the same time. Each one sounds an alarm for you, either at regular intervals to inform you as to when to take actions for a dish (e.g. stirring) or once when its total time is up.</p>
+<h3>Putting a recipe in a timer</h3>
+<ul>
+<li>On the recipe page, press <b>Load into a timer</b>. Or choose the recipe in the <b>Recipes folder</b> list on this page. It goes into the next empty timer, with its steps and ingredients.</li>
+<li>Choose a <b>Ring Sound</b> if the timer has none, then press <b>Start</b>.</li>
+<li>To read or change the recipe itself, choose <b>View a recipe</b> in the menu (three lines, upper left). Your timers keep running. Changes you make in this page's steps window belong to the timer only, until you press <b>Save recipe file...</b> there.</li>
+</ul>
 <h3>Setting up a timer</h3>
 <ul>
 <li><b>Timer Label</b>: an optional name, such as Eggs. It appears on the alerts.</li>
@@ -268,27 +376,21 @@ td.nx { white-space:pre-line; }
 <li><b>Keep screen awake</b> asks the browser not to dim the screen while timers run.</li>
 </ul>
 <h3>Editing the ingredient list</h3>
-<ul><li>In the steps window press <b>Ingredients</b>, then <b>Edit list</b>. Each ingredient is a row of boxes (quantity, unit, ingredient, preparation, alternate measure, note, group). The buttons move a line up or down, delete it, or turn it into a group heading.</li>
+<ul><li>In the steps window press <b>Ingredients</b>, then <b>Edit list</b>. Each ingredient is a row of boxes (quantity, unit, ingredient, preparation, alternate measure, note, group). Drag the dotted <b>handle</b> to move a line (dropped under another heading, it joins that group). The <b>+</b> adds a blank line below it (Shift+click: above it), the cross deletes it, and <b>H</b> turns it into a group heading. On a touch screen, up and down arrows move a line.</li>
 <li>A line such as <i>Group 1</i> that is really a heading, not an ingredient: press its <b>H</b> button. Its text becomes the heading of the ingredient lines below it (they are in the same group until the next heading), and the line itself is removed. A group heading bar then shows above each group: change its text to rename the group, or press <b>Remove heading</b> to take it off the lines.</li></ul>
 <h3>Moving and inserting steps</h3>
 <ul><li>In the Edit steps window each row has a dotted <b>drag handle</b> at the right end of the row. Drag it up or down and drop it: a blue line shows where the step will land. The <b>+</b> button beside the handle inserts a blank step below that row (Shift+click inserts it above) and puts the cursor in it. Dragging needs a browser with drag and drop (Chrome, Edge, Safari or Firefox on a computer). On a touch screen, where dragging does not work, up and down arrows appear beside the handle and move a step one place. There is no separate Add step button: press the + on the last row to add a step at the end. The cross deletes the step; <b>Undo delete</b> at the bottom of the window puts back the steps you deleted, most recent first, each in the place it came from (it also undoes <b>Clear all</b>). It forgets them when you close the window.</li></ul>
 <h3>Reformatting amounts when you leave a step</h3>
 <ul><li>Recipes often give an ingredient as <i>quantity, unit, ingredient</i>, for example <i>3/4 tsp salt</i>. When you leave a step's text box, such an amount in the step text is rewritten as <i>salt (3/4 tsp)</i>, with the bracketed amount in bold dark red. The step flashes orange for a moment when something was changed. Text already in brackets or marked is left alone. The ingredient is the words after the unit, up to a comma, a full stop, a bracket, a number or a small joining word (and, for, in, with and so on). The tick box at the bottom of the steps window turns this off; the choice is remembered.</li></ul>
-<h3>Converting a whole folder of recipes</h3>
-<ul><li>Press <b>Convert a folder...</b> (next to Draft recipe...), choose the folder that holds your PDF, Word (.docx) and text recipes, and press <b>Start converting</b>. Each file is turned into a recipe file the way Draft recipe does it and saved in a folder called <b>_converted recipes</b> inside your Recipes folder (choose the Recipes folder first; the page asks permission to write to it). Your originals are never changed and nothing is replaced. With <b>Save only clean conversions</b> ticked, only files that convert without problems are saved; the report lists the others and why. The results are first drafts by simple rules, so open each one in a timer to check it. Needs Chrome or Edge; PDFs need an internet connection for the PDF reader.</li></ul>
+<h3>My notes</h3>
+<p>Press <b>My notes</b> in the steps window to see your own notes about a recipe, newest first, with the date and your rating. <b>Add a note</b> fills in today's date. For a recipe picked from the recipes folder list, each note is saved straight into that recipe's file; the browser asks for permission the first time. If the recipe came from somewhere else, its notes stay with the timer until you press <b>Save recipe file...</b> in the steps window.</p>
+<h3>Related</h3>
+<p>Press <b>Related</b> in the steps window to see the recipes and web pages that go with this one, under five labels: Part of this dish, Serve with, Uses leftovers from, Another version and How-to. <b>Add a link</b> lists all your recipes: type part of a name to narrow the list, then pick one. Or paste a web address. <b>Read</b> shows a recipe without loading it; <b>Load into a timer</b> puts it in the next empty timer. Recipes that link to this one are listed by themselves under <b>From your other recipes</b>. Links are saved in the recipe's file, like My notes.</p>
 <h3>Where the Import buttons open</h3>
 <ul><li><b>Import recipes...</b> (toolbar) and <b>Import recipe...</b> (steps window) open the file chooser in your <b>Recipes folder</b> every time, not in the folder you used last. You can still pick a file from another folder; the next time the chooser opens in the Recipes folder again. This works in Chrome and Edge once a recipes folder has been chosen. Safari and Firefox have no way to be told which folder to open and always use the folder they remember.</li></ul>
-<h3>Reading Word and PDF files</h3>
-<ul><li>In the Draft recipe window press <b>Choose a file (text, Word or PDF)...</b>. A Word <b>.docx</b> file is read by this page alone (an older .doc file must first be saved as .docx). A <b>PDF</b> is read with the free PDF.js library, which the page loads from the internet the first time you choose a PDF, so it needs a connection; recipes laid out in two columns are read column by column. A scanned PDF is only a picture and has no text to read.</li>
-<li>The text goes in the top box. Look it over, then press <b>Make draft</b>. PDFs can still mix up the order, especially with unusual layouts, so check the draft.</li></ul>
-<h3>Group headings that share a line with an ingredient</h3>
-<ul><li>When you press <b>Make draft</b>, a line such as <i>Group 3: 2 medium bell peppers</i> or <i>For the sauce: 1 cup tomatoes</i> is split into a <i>GROUP:</i> line and the ingredient. A line such as <i>Topping: 2 tablespoons parmesan</i> might be a heading plus an ingredient, so the draft keeps it and adds a # Check note above it. If it already is in the timer, press <b>H</b> on it in Ingredients, Edit list: the label becomes the group heading and the ingredient stays.</li></ul>
 <h3>Marking ingredients in the steps</h3>
 <ul><li>Bracketed amounts that match the ingredient list are shown in bold dark red automatically. To mark any other text, click in the step's text box, select the words, and press <b>Mark ingredient</b> (or <b>Ctrl+Shift+M</b>; Control, not Command, on a Mac). Press it again on marked text to take the mark off. With nothing selected it marks the bracketed amount or the word at the cursor.</li>
 <li>While you edit, a mark appears as asterisks round the text (<i>*butter*</i>); when you leave the box they disappear and the text turns bold dark red. The asterisks are saved in the recipe file but are never shown or spoken in alerts. To type a real asterisk, write <i>\*</i>.</li></ul>
-<h3>Drafting a recipe from text</h3>
-<ul><li>Press <b>Draft recipe...</b> (beside Save recipe...). Paste the recipe text, or choose a text file, and press <b>Make draft</b>. The page makes a first draft in the recipe text format by simple rules: it finds the title, the ingredients and the steps, marks a step <b>[timed n]</b> when it contains a time (the shortest time of a range) and <b>[check]</b> otherwise, and puts each ingredient's amount in brackets in the first step that names it. Lines starting with # say what it guessed.</li>
-<li>Edit the draft in the box. Problems that stop the conversion are listed in red under it, checks in amber; click one to go to its line. <b>Show or hide the format guide</b> shows the format. When there are no problems press <b>Convert to recipe file</b>: the Save recipe window opens with the finished recipe file, ready to save.</li></ul>
 <h3>Good to know</h3>
 <ul>
 <li>Keep this page open. Another tab or app in front is fine, but closing the tab, or putting the computer to sleep, stops the timers.</li>
@@ -302,7 +404,7 @@ td.nx { white-space:pre-line; }
 <!-- STEPS WINDOW. Header buttons (close, Start/Restart, Pause/Resume, Tick, Dismiss, Mute, Stop, Reset, Import recipe), then the 'next alarm' line, the Time unit and Times are menus with the Ingredients and Source buttons, the steps table (its body #sbBody is filled by the script), a notes line and the Clear all and Undo delete buttons. -->
 <div id="stepBox" hidden><div class="sb"><div class="sbh"><button type="button" class="sbx" id="sbClose" title="Close this window (your steps are saved)" aria-label="Close">&#10005;</button><h2 id="sbTitle">Steps</h2><button type="button" class="st" id="sbStart" title="Start this timer">Start</button><button type="button" class="pz" id="sbPause" title="Pause this timer">Pause</button><button type="button" class="st" id="sbTick" hidden>Tick</button><button type="button" id="sbDismiss" title="Silence the sound and close the big alert. The timer keeps waiting for you." hidden>Dismiss</button><button type="button" id="sbMute" title="Stop this Check from repeating its sound" hidden>Mute</button><button type="button" class="sp" id="sbStop" title="Stop this timer">Stop</button><button type="button" id="sbReset" title="Stop this timer and clear its steps and label">Reset</button><button type="button" id="sbImport" title="Fill this table from a recipe file (.json)">Import recipe...</button><button type="button" id="sbSave" title="Save this recipe (the steps, ingredients, source and notes) as a recipe file">Save recipe file...</button><input type="file" id="sbFile" accept=".json,application/json" hidden></div>
 <div class="sbnx" id="sbNext"></div>
-<div class="sbo"><label>Time unit <select id="sbUnit"><option value="seconds">seconds</option><option value="minutes">minutes</option><option value="hours">hours</option></select></label> <label>Times are <select id="sbBasis"><option value="gap">the wait after the previous step</option><option value="start">counted from the start</option></select></label><span class="sbi"><button type="button" id="sbIng" title="Show the ingredients, with a tick box for each one you have prepared, or edit the list">Ingredients</button><button type="button" id="sbSrc" title="Recipe title, yield, notes and where the recipe comes from (you can edit them)">Source and notes</button></span></div>
+<div class="sbo"><label>Time unit <select id="sbUnit"><option value="seconds">seconds</option><option value="minutes">minutes</option><option value="hours">hours</option></select></label> <label>Times are <select id="sbBasis"><option value="gap">the wait after the previous step</option><option value="start">counted from the start</option></select></label><span class="sbi"><button type="button" id="sbIng" title="Show the ingredients, with a tick box for each one you have prepared, or edit the list">Ingredients</button><button type="button" id="sbSrc" title="Recipe title, yield, notes and where the recipe comes from (you can edit them)">Source and notes</button><button type="button" id="sbMine" title="Your own dated notes and ratings from the times you made this recipe">My notes</button><button type="button" id="sbRel" title="Your other recipes and web pages that go with this recipe">Related</button></span></div>
 <div class="sbt"><table id="sbTab"><thead><tr><th>#</th><th>Type</th><th>Skip</th><th>Step (action)</th><th id="sbHd">Wait</th><th>Rings at</th><th>Clock time</th><th class="cb">Move, insert or delete step</th></tr></thead><tbody id="sbBody"></tbody></table></div>
 <div class="sbn" id="sbNote"></div><div class="sbn" id="sbLive" hidden></div><div class="sbn" id="sbMarkNote">To mark text related to an ingredient, select the text and hit Ctrl+Shift+M (the Control key, also on a Mac). To move a step, drag the dotted handle at the right end of its row to a new place. The + beside it inserts a blank step below that row (Shift+click: above it).</div>
 <div class="sbb"><span><button type="button" id="sbClear">Clear all</button> <button type="button" id="sbUndo" disabled>Undo delete</button> <label class="sbfmt" title="When you leave a step, an amount written as quantity, unit, ingredient (for example 3/4 tsp salt) is rewritten as ingredient (quantity unit), shown in bold dark red"><input type="checkbox" id="sbFmt" checked> Format quantity unit ingredient as ingredient (quantity unit)</label> <button type="button" id="sbMark" title="Select text in a step, then press this to show it in bold dark red as an ingredient (Ctrl+Shift+M). Press again on marked text to take the mark off.">Mark ingredient (Ctrl+Shift+M)</button></span></div></div></div>
@@ -310,6 +412,11 @@ td.nx { white-space:pre-line; }
 <div id="ingBox" hidden><div class="ing"><div class="ingh"><button type="button" class="ibx" id="ingClose" title="Close" aria-label="Close">&#10005;</button><h2 id="ingTitle">Ingredients</h2><span class="ic" id="ingCount"></span></div><div class="ingl" id="ingList"></div><div class="ingb"><span><button type="button" id="ingEdit" title="Edit the ingredient list: quantity, unit, ingredient, preparation, alternate measure, note and group">Edit list</button> <button type="button" id="ingAdd" hidden>Add ingredient</button> <button type="button" id="ingAll">Tick all</button> <button type="button" id="ingNone">Clear all</button></span><button type="button" class="go" id="ingDone">Close</button></div></div></div>
 <!-- SOURCE WINDOW. Where the recipe came from (#srcBody is built by openSrc). -->
 <div id="srcBox" hidden><div class="srcp"><div class="ingh"><button type="button" class="ibx" id="srcClose" title="Close" aria-label="Close">&#10005;</button><h2 id="srcTitle">Source</h2></div><div class="srcl" id="srcBody"></div><div class="ingb"><span></span><button type="button" class="go" id="srcDone">Close</button></div></div></div>
+<!-- MY NOTES WINDOW. Your dated notes about making the recipe (#mnList is built by mnDraw) and the form to add or edit one. -->
+<div id="mnBox" hidden><div class="srcp"><div class="ingh"><button type="button" class="ibx" id="mnClose" title="Close" aria-label="Close">&#10005;</button><h2 id="mnTitle">My notes</h2><button type="button" class="go" id="mnAdd">Add a note</button></div><div id="mnForm" hidden><div class="sf"><label for="mnDate">Date</label><input type="date" id="mnDate"></div><div class="sf"><label for="mnRate">Rating (optional)</label><input type="text" id="mnRate" maxlength="40" placeholder="for example 9"></div><div class="sf"><label for="mnText">Note</label><textarea id="mnText" rows="6" maxlength="8000" placeholder="What did you change? What would you do next time?"></textarea></div><div class="ingb"><span></span><span><button type="button" id="mnCancel">Cancel</button> <button type="button" class="go" id="mnSave">Save note</button></span></div></div><div class="svs" id="mnStatus" role="status"></div><div class="srcl" id="mnList"></div><div class="ingb"><span></span><button type="button" class="go" id="mnDone">Close</button></div></div></div>
+<!-- RELATED WINDOW. Links to your other recipes and to web pages (#rlList is built by rlDraw) and the form to add or edit one. The reading window (#rvBox) shows a linked recipe without loading it. -->
+<div id="rlBox" hidden><div class="srcp"><div class="ingh"><button type="button" class="ibx" id="rlClose" title="Close" aria-label="Close">&#10005;</button><h2 id="rlTitle">Related</h2><button type="button" class="go" id="rlAdd">Add a link</button></div><div id="rlForm" hidden><div class="sf"><label for="rlFind">Your recipe or a web address</label><input type="text" id="rlFind" autocomplete="off" placeholder="Pick from the list, type to search, or paste a web address"></div><div id="rlHits"></div><div class="sf" id="rlNameRow" hidden><label for="rlName">Name for the web page</label><input type="text" id="rlName" maxlength="200"></div><div class="sf"><label for="rlLabel">Label</label><select id="rlLabel"></select></div><div class="sf"><label for="rlNote">Note (optional)</label><input type="text" id="rlNote" maxlength="600" placeholder="What do you use it for?"></div><div class="ingb"><span></span><span><button type="button" id="rlCancel">Cancel</button> <button type="button" class="go" id="rlSave">Save link</button></span></div></div><div class="svs" id="rlStatus" role="status"></div><div class="srcl" id="rlList"></div><div class="ingb"><span></span><button type="button" class="go" id="rlDone">Close</button></div></div></div>
+<div id="rvBox" hidden><div class="srcp"><div class="ingh"><button type="button" class="ibx" id="rvClose" title="Close" aria-label="Close">&#10005;</button><h2 id="rvTitle">Recipe</h2></div><div class="srcl" id="rvBody"></div><div class="svs" id="rvStatus" role="status"></div><div class="ingb"><button type="button" id="rvLoad">Load into a timer</button><button type="button" class="go" id="rvDone">Close</button></div></div></div>
 <!-- SAVE A RECIPE WINDOW. Paste the recipe text, check the file name, then Save to a file... or Download. The status line says whether the text is a valid recipe. -->
 <div id="svBox" hidden><div class="svp"><div class="ingh"><button type="button" class="ibx" id="svClose" title="Close (the text stays until you press Clear)" aria-label="Close">&#10005;</button><h2>Save a recipe file</h2></div><div class="sbn">Paste the whole recipe text (it starts with { and ends with }), or press Choose a file... to read a recipe file (.json or .txt) into this box. The page checks it, then saves it as a .json file. It can only save text that is already in the recipe file format; nothing is sent anywhere.</div><textarea id="svText" rows="14" spellcheck="false" placeholder="Paste the recipe text here, or press Choose a file..."></textarea><label class="svl" for="svName">File name</label><input type="text" id="svName" placeholder="double-crust-chicken-pot-pie.json"><div class="svs" id="svStatus"></div><div class="ingb"><span><button type="button" id="svPick" title="Pick a recipe file (.json or .txt) and read its text into the box above">Choose a file...</button> <button type="button" id="svClear">Clear</button><input type="file" id="svFile" accept=".json,.txt,text/plain,application/json" hidden></span><span><button type="button" class="go" id="svSave" title="Opens the Save window. The page can write only the one file you choose there.">Save to a file...</button> <button type="button" id="svDl" title="Downloads the file to your Downloads folder. No permission needed.">Download</button></span></div></div></div>
 <!-- DRAFT A RECIPE WINDOW. Top box: pasted recipe text. Make draft fills the second box with a draft in the recipe text format; the person edits it; problems are listed under it (drCheck). Convert to recipe file puts the JSON in the Save recipe window. -->
@@ -959,15 +1066,15 @@ function stepRefresh() {
 // stepGrow(a): makes a text area exactly as tall as its text (reset to auto, then set to the scroll height). Skipped while the box is hidden.
 function stepGrow(a) { if (a.style.display === 'none') { return; } a.style.height = 'auto'; a.style.height = (a.scrollHeight + 2) + 'px'; }
 // stepGrowAll(): re-fits every step text box (only while the window is open).
-function stepGrowAll() { var i; if (sbBox.hidden) { return; } for (i = 0; i < stepRefs.length; i++) { if (stepRefs[i]) { stepGrow(stepRefs[i].a); } } }
+function stepGrowAll() { var i; if (sbBox.hidden && !vwE) { return; } for (i = 0; i < stepRefs.length; i++) { if (stepRefs[i]) { stepGrow(stepRefs[i].a); } } }
 /* The text boxes were sized when the table was drawn. When the layout changes (the current row turns bold, a waiting Check shows Tick, Dismiss and Mute beside it, or the window is resized) the text can wrap onto more lines, so re-fit all boxes when that signature changes, and grow any box whose text no longer fits. */
 // stepGrowSig = a signature of the layout (current step, waiting Check, phase, window width). When it changes the boxes are re-fitted.
 var stepGrowSig = '';
 // stepGrowCheck(): called from stepClockRefresh(). Re-fits all boxes when the layout signature changes, and otherwise grows any single box whose text no longer fits.
 function stepGrowCheck() {
   var sig, i, a;
-  if (sbBox.hidden || !stepT) { return; }
-  sig = [stepCurShown, stepT.gate ? stepT.gate.k : -1, stepT.phase, sbBox.clientWidth].join('|');
+  if ((sbBox.hidden && !vwE) || !stepT) { return; }
+  sig = [stepCurShown, stepT.gate ? stepT.gate.k : -1, stepT.phase, sbBox.clientWidth || sbBody.clientWidth].join('|');
   if (sig !== stepGrowSig) { stepGrowSig = sig; stepGrowAll(); return; }
   for (i = 0; i < stepRefs.length; i++) { a = stepRefs[i] && stepRefs[i].a; if (a && a.scrollHeight > a.clientHeight + 1) { stepGrow(a); } }
 }
@@ -1198,14 +1305,19 @@ document.addEventListener('keydown', function (e) {
   if (e.ctrlKey && e.shiftKey && !e.altKey && !e.metaKey && (e.code === 'KeyM' || e.key === 'M' || e.key === 'm')) { if (markToggle()) { e.preventDefault(); } }
 });
 
+// paintAmounts(el, text, ings): adds text to el with each ingredient amount in a bold dark red span (class stepamt). Used by the steps window, the reading window and the recipe page.
+function paintAmounts(el, text, ings) {
+  stepAmtScan(text, ings && ings.length ? ings : null).forEach(function (s) {
+    var sp;
+    if (!s.ing) { el.appendChild(document.createTextNode(s.t)); return; }
+    sp = document.createElement('span'); sp.className = 'stepamt'; sp.textContent = s.t; sp.title = s.names ? ('Ingredient: ' + s.names) : 'Ingredient amount'; el.appendChild(sp);
+  });
+}
 // paintStep(view, r): draws the reading view of one step in the steps window: the step text with each ingredient amount in a bold dark red span (class stepamt, with a tooltip naming the ingredient), and the tip, if there is one, in italics underneath. The pieces are made with createElement/textContent, never innerHTML, so recipe text cannot inject HTML.
 function paintStep(view, r) {
-  var ings = stepT && stepT.recipe && stepT.recipe.ingredients && stepT.recipe.ingredients.length ? stepT.recipe.ingredients : null, segs = stepAmtScan((r && r.a) || '', ings), main = document.createElement('span'), tp, sp;
+  var ings = stepT && stepT.recipe && stepT.recipe.ingredients && stepT.recipe.ingredients.length ? stepT.recipe.ingredients : null, main = document.createElement('span'), tp;
   while (view.firstChild) { view.removeChild(view.firstChild); }
-  segs.forEach(function (s) {
-    if (s.ing) { sp = document.createElement('span'); sp.className = 'stepamt'; sp.textContent = s.t; sp.title = s.names ? ('Ingredient: ' + s.names) : 'Ingredient amount'; main.appendChild(sp); }
-    else { main.appendChild(document.createTextNode(s.t)); }
-  });
+  paintAmounts(main, (r && r.a) || '', ings);
   view.appendChild(main);
   if (r && r.d) { tp = document.createElement('div'); tp.className = 'tip'; tp.textContent = r.d; view.appendChild(tp); }
 }
@@ -1213,6 +1325,7 @@ function paintStep(view, r) {
 function stepScrollTo(tr, center) {
   var box = sbBody.parentNode && sbBody.parentNode.parentNode, hh = (sbBody.parentNode && sbBody.parentNode.tHead) ? sbBody.parentNode.tHead.offsetHeight : 0, top, bot;
   if (!box || !tr) { return; }
+  if (vwE) { box = tr.getBoundingClientRect(); top = 150; if (box.top < top) { window.scrollBy(0, box.top - top); } else if (box.bottom > window.innerHeight - 20) { window.scrollBy(0, box.bottom - window.innerHeight + 20); } return; }
   top = tr.offsetTop; bot = top + tr.offsetHeight;
   if (center) { box.scrollTop = Math.max(0, top - hh - (box.clientHeight - hh - tr.offsetHeight) / 2); }
   else if (top < box.scrollTop + hh) { box.scrollTop = Math.max(0, top - hh); }
@@ -1466,7 +1579,7 @@ sbPause.onclick = function () { if (stepT && !stepT.gate && (stepT.phase === 'ru
 sbTick.onclick = function () { if (stepT && stepT.gate) { tickGate(stepT); tick(); stepClockRefresh(); } };
 // ----- Start from the steps window -----
 // stepApply(): first step of Start: takes the table as it now is (drops blank rows, puts rows in time order when counted from Start), saves it as the timer's steps, updates the summary and Total Time, and redraws the table.
-/* Start from the steps window: the steps shown here are applied first (blank rows dropped, times put in order), then the timer starts exactly as the Start button on the main page does. */
+/* Start from the steps window: the steps shown here are applied first (blank rows dropped, times put in order), then the timer starts exactly as the Start button does. */
 function stepApply() {
   var w = stepW, ts, i, ok = true, idx = [];
   w.rows = stepClean(w);
@@ -1611,7 +1724,7 @@ sbFile.onchange = function () {
 // Closing the steps window: a click on the dark area outside the window, the red X, or the Escape key (when no ingredients or source window is open on top of it).
 sbBox.onclick = function (e) { if (e.target === sbBox) { closeSteps('a click outside the window'); } };
 document.getElementById('sbClose').onclick = function () { closeSteps('the red X'); };
-document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !sbBox.hidden && ingBox.hidden && srcBox.hidden) { closeSteps('the Escape key'); } });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !sbBox.hidden && ingBox.hidden && srcBox.hidden && mnBox.hidden && rlBox.hidden && rvBox.hidden) { closeSteps('the Escape key'); } });
 // start(t): starts timer t after checking its settings. Each failed check writes a reason into the row's message (msg) and returns false: Ring Timing chosen; a sound chosen (an online sound or tone also needs its address, and loadWeb() begins loading it); Ring Repeat chosen; then, by Ring Timing:
 //   'Step table': parseSteps() turns the steps into the schedule. 'At the end only': one alarm after the Total Time. Otherwise ('Equal interval'): an alarm every Interval Time until the Total Time (or forever with 'No limit'), with limits on the interval and on the number of alarms.
 // On success it sets up the run: wakes the audio, stops any old ring, stores the schedule (t.sched), the run key and shape (fingerprints of the steps, used by the steps window), the final time, t.start = now, resets the counters (n, rung, missed, pauses, gate, skipped), sets nextDue to the first item's time, sets phase 'running', keeps the screen awake and opens the floating window if that option is ticked.
@@ -1843,7 +1956,9 @@ function askSkip(t) {
 //     "source": { "author", "publication", "title", "published", "url", "note", "file" },
 //     "ingredients": [ { "amount": "1/2", "unit": "cup", "alt": "120 g", "item": "sour cream", "prep": "chilled", "note": "...", "group": "Dough" }, ... ],
 //     "steps": [ { "type": "check" | "timer" | "reminder", "text": "what to do", "minutes": 5 (timers only), "detail": "tip shown with the step", "during": [ { "text": "stir", "every_minutes": 2 } or { "text": "flip", "at_minutes": 3 } ] } ],
-//     "notes": [ ... ] }
+//     "notes": [ ... ],
+//     "my_notes": [ { "date": "2026-12-27", "rating": "9", "text": "..." }, ... ] }   (your own notes; see the My notes section)
+//     A recipe may also have "related": [ { "label": "Part of this dish", "title": "...", "recipe": "file-name-without-ending" or "url": "https://...", "note": "..." }, ... ]   (see the Related section)
 //   A 'check' step holds the clock until you tick it. A 'timer' step runs for 'minutes'. 'during' reminders sound inside a timer step and never hold the clock.
 /* ---------- ingredients and source of a recipe ---------- */
 /* t.recipe = { title, ingredients: [{ amount, unit, alt, item, prep, note, group, done }], sources: [{ title, author, publication, published, url, note, file }] }. It is saved with the timer, so the ticks survive a reload and a Restart. Reset or importing a new recipe replaces it. */
@@ -1865,27 +1980,71 @@ function rcpSource(s) {
   o = { title: rs(s.title, 200), author: rs(s.author, 120), publication: rs(s.publication || s.site, 200), published: rs(s.published || s.date, 120), url: rs(s.url, 500), note: rs(s.note, 600), file: rs(s.file, 300) };
   return (o.title || o.author || o.publication || o.published || o.url || o.note || o.file) ? o : null;
 }
+// mnClean(list): cleans a list of your own notes into { date, rating, text } records (and from: the recipe a merged note came from). Line breaks in the text are kept. Notes with neither text nor rating are dropped.
+function mnClean(list) {
+  var out = [];
+  if (!Array.isArray(list)) { return out; }
+  list.slice(0, 500).forEach(function (n) {
+    var o;
+    if (typeof n === 'string') { n = { text: n }; }
+    if (!n || typeof n !== 'object') { return; }
+    o = { date: /^\d{4}-\d{2}-\d{2}$/.test(n.date || '') ? n.date : '', rating: rs(n.rating, 40), text: String(n.text === undefined || n.text === null ? '' : n.text).replace(/\r\n?/g, '\n').replace(/^\s+|\s+$/g, '').slice(0, 8000) };
+    if (n.from) { o.from = rs(n.from, 200); }
+    if (o.text || o.rating) { out.push(o); }
+  });
+  return out;
+}
+// RL_LABELS: the labels of the Related window: [label, what it means, how the link reads from the other recipe's side].
+var RL_LABELS = [['Part of this dish', 'a sauce, crust or other component', 'Used as part of'], ['Serve with', 'a separate dish for the same meal', 'Served with'], ['Uses leftovers from', 'this dish uses up what is left', 'Leftovers used in'], ['Another version', 'a different recipe for the same thing', 'Another version of'], ['How-to', 'a technique, temperature or substitution', 'How-to for']];
+// rlUrl(u): a web address if it is a proper http(s) one, otherwise ''. rlHost(u): its site name. rlBase(name): a recipe's file name without folder and ending. rlKey(u): a web address in a form that can be compared (NYT Cooking and America's Test Kitchen pages by their recipe number). rlTarget(l): what link l points to, for finding duplicates.
+function rlUrl(u) { try { var x = new URL(rs(u, 1000)); return /^https?:$/.test(x.protocol) ? x.href : ''; } catch (e) { return ''; } }
+function rlHost(u) { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return u; } }
+function rlBase(name) { return String(name || '').replace(/^.*\//, '').replace(/\.(json|txt)$/i, '').replace(/\.json$/i, ''); }
+function rlKey(u) {
+  var s = String(u || '').toLowerCase().replace(/[?#].*$/, ''), m = /cooking\.nytimes\.com\/recipes\/(\d+)/.exec(s);
+  if (m) { return 'nyt' + m[1]; }
+  m = /(?:americastestkitchen|cookscountry|cooksillustrated)\.com\/(?:[a-z]+\/)?recipes\/(\d+)/.exec(s); if (m) { return 'atk' + m[1]; }
+  return s.replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/+$/, '');
+}
+function rlTarget(l) { return l.recipe ? 'r:' + l.recipe.toLowerCase() : 'u:' + rlKey(l.url); }
+// rlClean(list): cleans a list of related links into { label, title, recipe, url, note } records (and from: the recipe a merged link came from). A link needs a recipe or a web address.
+function rlClean(list) {
+  var out = [];
+  if (!Array.isArray(list)) { return out; }
+  list.slice(0, 200).forEach(function (l) {
+    var o;
+    if (!l || typeof l !== 'object') { return; }
+    o = { label: rs(l.label, 40) || 'How-to', title: rs(l.title, 200), recipe: rlBase(rs(l.recipe, 300)), url: '', note: rs(l.note, 600) };
+    if (!o.recipe) { o.url = rlUrl(l.url); }
+    if (!o.recipe && !o.url) { return; }
+    if (!o.title) { o.title = o.recipe || rlHost(o.url); }
+    if (l.from) { o.from = rs(l.from, 200); }
+    out.push(o);
+  });
+  return out;
+}
 // rcpFromObj(obj, title): builds t.recipe = { title, ingredients, sources, yield, notes } from a recipe file. Returns an error STRING if the ingredient list is malformed, or null if the file has no ingredients, source, yield or notes.
 function rcpFromObj(obj, title) {
-  var ing = [], srcs = [], i, r, s, yld = rs(obj.yield, 120), nts = [];
+  var ing = [], srcs = [], i, r, s, yld = rs(obj.yield, 120), nts = [], mine = mnClean(obj.my_notes), rel = rlClean(obj.related);
   if (obj.ingredients !== undefined && obj.ingredients !== null) {
     if (!Array.isArray(obj.ingredients)) { return 'The "ingredients" must be a list.'; }
     for (i = 0; i < obj.ingredients.length && i < 300; i++) { r = rcpIngredient(obj.ingredients[i], i); if (typeof r === 'string') { return r; } ing.push(r); }
   }
   if (Array.isArray(obj.notes)) { for (i = 0; i < obj.notes.length && i < 50; i++) { r = rs(obj.notes[i], 600); if (r) { nts.push(r); } } }
   s = rcpSource(obj.source); if (s) { srcs.push(s); }
-  if (!ing.length && !srcs.length && !yld && !nts.length) { return null; }
-  return { title: title || '', ingredients: ing, sources: srcs, yield: yld, notes: nts };
+  if (!ing.length && !srcs.length && !yld && !nts.length && !mine.length && !rel.length) { return null; }
+  return { title: title || '', ingredients: ing, sources: srcs, yield: yld, notes: nts, mine: mine, related: rel, path: '' };
 }
 // rcpSanitize(x): the same cleaning for a recipe read back from saved settings (invalid entries are dropped rather than reported). Yield and notes are kept too.
 function rcpSanitize(x) {
-  var ing = [], srcs = [], nts = [], i, r, s, yld;
+  var ing = [], srcs = [], nts = [], mine, rel, i, r, s, yld;
   if (!x || typeof x !== 'object') { return null; }
   if (Array.isArray(x.ingredients)) { for (i = 0; i < x.ingredients.length && i < 300; i++) { r = rcpIngredient(x.ingredients[i], i); if (typeof r !== 'string') { ing.push(r); } } }
   if (Array.isArray(x.sources)) { for (i = 0; i < x.sources.length && i < 20; i++) { s = rcpSource(x.sources[i]); if (s) { srcs.push(s); } } }
   if (Array.isArray(x.notes)) { for (i = 0; i < x.notes.length && i < 50; i++) { r = rs(x.notes[i], 600); if (r) { nts.push(r); } } }
   yld = rs(x.yield, 120);
-  return (ing.length || srcs.length || yld || nts.length) ? { title: rs(x.title, 200), ingredients: ing, sources: srcs, yield: yld, notes: nts } : null;
+  mine = mnClean(x.mine); rel = rlClean(x.related);
+  return (ing.length || srcs.length || yld || nts.length || mine.length || rel.length) ? { title: rs(x.title, 200), ingredients: ing, sources: srcs, yield: yld, notes: nts, mine: mine, related: rel, path: (x.path === null || (x.path === undefined && x.title)) ? null : String(x.path || '') } : null;
 }
 // rcpMerge(t, add): adds a second recipe's ingredients, sources and notes to the one already on timer t (used by 'Add to the end'). Ingredients without a group are filed under their recipe's title so the two lists stay apart. The yield of the first recipe is kept (the second's is used only if the first has none).
 function rcpMerge(t, add) {
@@ -1896,12 +2055,19 @@ function rcpMerge(t, add) {
   add.ingredients.forEach(function (it) { if (!it.group && add.title) { it.group = add.title; } });
   old.ingredients = old.ingredients.concat(add.ingredients); old.sources = old.sources.concat(add.sources);
   old.notes = (old.notes || []).concat(add.notes || []);
+  old.mine = (old.mine || []).concat((add.mine || []).map(function (n) { return { date: n.date, rating: n.rating, text: n.text, from: add.title || 'the added recipe' }; }));
+  old.related = (old.related || []).concat(rlClean(add.related).map(function (l) { l.from = add.title || 'the added recipe'; return l; }));
   if (!old.yield) { old.yield = add.yield || ''; }
 }
 // ingText(it): one ingredient as a line of text: amount, unit, (alternative amount), item, then ', preparation'.
-function ingText(it) {
+// ingAmount(it): just the first part of it: amount, unit and alternative amount.
+function ingAmount(it) {
   var h = [it.amount, it.unit].filter(Boolean).join(' ');
   if (it.alt) { h += (h ? ' ' : '') + '(' + it.alt + ')'; }
+  return h;
+}
+function ingText(it) {
+  var h = ingAmount(it);
   return (h ? h + ' ' : '') + it.item + (it.prep ? ', ' + it.prep : '');
 }
 // stepInfoButtons(t): updates the Ingredients button (shows 'Ingredients (prepared/total)'). Both this and the Source and notes button are always available, because they are also where you add or edit the ingredient list, the source and the notes.
@@ -1910,6 +2076,8 @@ function stepInfoButtons(t) {
   for (i = 0; i < n; i++) { if (r.ingredients[i].done) { d++; } }
   sbIng.disabled = false; sbIng.textContent = n ? 'Ingredients (' + d + '/' + n + ')' : 'Ingredients';
   sbSrc.disabled = false;
+  n = r && r.mine ? r.mine.length : 0; document.getElementById('sbMine').textContent = n ? 'My notes (' + n + ')' : 'My notes';
+  rlPull(t); n = (r && r.related ? r.related.length : 0) + rlBack(t).length; document.getElementById('sbRel').textContent = n ? 'Related (' + n + ')' : 'Related';
 }
 // Handles on the Ingredients window (ingBox) and the Source window (srcBox) and their parts.
 var sbIng = document.getElementById('sbIng'), sbSrc = document.getElementById('sbSrc');
@@ -1985,8 +2153,8 @@ function copyText(text, btn) {
   };
   if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(ok, fb); } else { fb(); }
 }
-// openSrc(): shows the Source and notes window as a form. Recipe title (the timer's label), Yield, Notes (one per line), then the source: title, author, where it appears, published, web address (with a Copy button), note and the file it was saved from. Typing changes the recipe at once and saves. The source fields edit the FIRST source; a second source from a merged recipe is kept but only the first is written to a recipe file.
-function openSrc() {
+// srcBuild(): makes the Source and notes form in #srcBody. Recipe title (the timer's label), Yield, Notes (one per line), then the source: title, author, where it appears, published, web address (with a Copy button), note and the file it was saved from. Typing changes the recipe at once and saves. The source fields edit the FIRST source; a second source from a merged recipe is kept but only the first is written to a recipe file.
+function srcBuild() {
   var t = stepT, r, mk, f;
   if (!t) { return; }
   r = rcpEnsure(t);
@@ -2009,7 +2177,11 @@ function openSrc() {
     mk(sf[1], function () { return r.sources.length ? (r.sources[0][sf[0]] || '') : ''; }, function (v) { srcFirst(r)[sf[0]] = v; }, false, sf[0] === 'url');
   });
   if (r.sources.length > 1) { f = document.createElement('div'); f.className = 'sbn'; f.textContent = 'This recipe has ' + (r.sources.length - 1) + ' more source(s) from merged recipes. They are kept, but only the first source is saved in a recipe file.'; srcBody.appendChild(f); }
-  srcTitle.textContent = 'Recipe title, source and notes';
+}
+// openSrc(): builds the form (srcBuild) and shows it in its window. The recipe page's edit form uses srcBuild too.
+function openSrc() {
+  if (!stepT) { return; }
+  srcBuild(); srcTitle.textContent = 'Recipe title, source and notes';
   srcBox.hidden = false;
 }
 function closeSrc() {
@@ -2019,16 +2191,18 @@ function closeSrc() {
   if (stepT) { stepInfoButtons(stepT); }
 }
 // ----- Editing the ingredient list, the source and the notes -----
-// The Ingredients window has two modes. Reading mode (the default) shows the list with a 'prepared' tick box for each ingredient. Edit mode ('Edit list') turns each ingredient into a row of boxes: quantity, unit, ingredient, preparation, alternate measure, note and group, with move up, move down, H (make this line a group heading) and delete buttons, group heading bars between the groups, and 'Add ingredient'. Typing changes t.recipe.ingredients at once and saves. When the window is closed the step texts are redrawn, so ingredient amounts in the steps are cross-checked against the new list.
+// The Ingredients window has two modes. Reading mode (the default) shows the list with a 'prepared' tick box for each ingredient. Edit mode ('Edit list') turns each ingredient into a row of boxes: quantity, unit, ingredient, preparation, alternate measure, note and group, with an H button (make this line a group heading), a drag handle, a + and a delete button, group heading bars between the groups, and 'Add ingredient'. Typing changes t.recipe.ingredients at once and saves. When the window is closed the step texts are redrawn, so ingredient amounts in the steps are cross-checked against the new list.
 var ingEditing = false, ingChanged = false, ingEditBtn = document.getElementById('ingEdit'), ingAddBtn = document.getElementById('ingAdd');
 // SRC_FIELDS: the source fields in the order shown: [field name in the source record, label].
 var SRC_FIELDS = [['title', 'Source title'], ['author', 'Author'], ['publication', 'Where it appears'], ['published', 'Published'], ['url', 'Web address'], ['note', 'Source note'], ['file', 'Saved from file']];
 // rcpEnsure(t): the timer's recipe record, made (empty) if it does not exist yet, so ingredients, source and notes can be typed into a timer that has none.
 function rcpEnsure(t) {
-  if (!t.recipe) { t.recipe = { title: '', ingredients: [], sources: [], yield: '', notes: [] }; }
+  if (!t.recipe) { t.recipe = { title: '', ingredients: [], sources: [], yield: '', notes: [], mine: [], related: [], path: '' }; }
   if (!t.recipe.ingredients) { t.recipe.ingredients = []; }
   if (!t.recipe.sources) { t.recipe.sources = []; }
   if (!t.recipe.notes) { t.recipe.notes = []; }
+  if (!t.recipe.mine) { t.recipe.mine = []; }
+  if (!t.recipe.related) { t.recipe.related = []; }
   if (t.recipe.yield === undefined) { t.recipe.yield = ''; }
   return t.recipe;
 }
@@ -2054,9 +2228,32 @@ function ingCheckRefresh(r) {
   if (old) { ingList.removeChild(old); }
   ingCrossCheck(r);
 }
-// ingEditRow(r, it, i): the editable row for ingredient i: seven text boxes and four buttons (move up, move down, H = make this line a group heading, delete). Each box writes straight into the ingredient (it); the buttons change the list and rebuild the table.
+// Moving and inserting ingredients works as in the steps table: drag the dotted handle, or press + for a blank line below (Shift+click: above). The up and down arrows show only on touch screens. ingDragFrom = the line being dragged, or -1.
+var ingDragFrom = -1;
+// ingDragClear(): ends a drag: removes the drop line and the faded look.
+function ingDragClear() { ingDragFrom = -1; [].forEach.call(ingList.children, function (x) { x.classList.remove('sdropb'); x.classList.remove('sdropa'); x.classList.remove('sdrag'); }); }
+// ingDropOn(el, r, at, by): lets an ingredient be dropped on el (a line, or a group heading bar). at(low) = the position it lands in, low = the pointer is in the lower half of el. by.group = the group it then belongs to.
+function ingDropOn(el, r, at, by) {
+  var low = function (e) { var b = el.getBoundingClientRect(); return e.clientY >= b.top + b.height / 2; };
+  el.ondragover = function (e) { var l; if (ingDragFrom < 0) { return; } e.preventDefault(); try { e.dataTransfer.dropEffect = 'move'; } catch (e2) { /* ignore */ } l = !by.bar && low(e); [].forEach.call(ingList.children, function (x) { x.classList.remove('sdropb'); x.classList.remove('sdropa'); }); el.classList.add(l || by.bar ? 'sdropa' : 'sdropb'); };
+  el.ondrop = function (e) { var from = ingDragFrom; if (from < 0) { return; } e.preventDefault(); ingDragClear(); ingMoveTo(r, from, at(low(e)), by.group || ''); };
+}
+// ingMoveTo(r, from, to, group): moves ingredient from so that it lands before the one now at position to, in that group.
+function ingMoveTo(r, from, to, group) {
+  var x = r.ingredients[from];
+  if (!x || ((to === from || to === from + 1) && (x.group || '') === group)) { return; }
+  r.ingredients.splice(from, 1); if (to > from) { to--; }
+  x.group = group; r.ingredients.splice(to, 0, x); ingChanged = true; save(); ingEditBuild();
+}
+// ingInsert(r, at, group): puts a blank ingredient at position at and the cursor in its quantity box.
+function ingInsert(r, at, group) {
+  var b;
+  r.ingredients.splice(at, 0, { amount: '', unit: '', alt: '', item: '', prep: '', note: '', group: group || '', done: false });
+  ingChanged = true; save(); ingEditBuild(); b = ingList.querySelectorAll('.ie-amount')[at]; if (b) { b.focus(); }
+}
+// ingEditRow(r, it, i): the editable row for ingredient i: seven text boxes, then H (make this line a group heading), the drag handle, + and delete. Each box writes straight into the ingredient (it); the buttons change the list and rebuild the table.
 function ingEditRow(r, it, i) {
-  var row = document.createElement('div'), bx = document.createElement('span'), mkb, move;
+  var row = document.createElement('div'), bx = document.createElement('span'), dh = document.createElement('span'), mkb, move;
   row.className = 'ie';
   ['amount', 'unit', 'item', 'prep', 'alt', 'note', 'group'].forEach(function (k) {
     var inp = document.createElement('input');
@@ -2066,17 +2263,22 @@ function ingEditRow(r, it, i) {
   });
   bx.className = 'ieb';
   move = function (from, to) { var x = r.ingredients[from]; r.ingredients[from] = r.ingredients[to]; r.ingredients[to] = x; ingChanged = true; save(); ingEditBuild(); };
-  mkb = function (text, title, fn) { var b = document.createElement('button'); b.type = 'button'; b.textContent = text; b.title = title; b.onclick = fn; bx.appendChild(b); };
-  mkb('\u25B2', 'Move up', function () { if (i > 0) { move(i, i - 1); } });
-  mkb('\u25BC', 'Move down', function () { if (i < r.ingredients.length - 1) { move(i, i + 1); } });
-  mkb('H', 'Make this line a group heading: its text becomes the heading of the ingredient lines below it. A line such as Group 3: 2 medium bell peppers becomes the heading Group 3 with the ingredient kept', function () { ingMakeHeader(r, i); });
-  mkb('\u2715', 'Delete this ingredient', function () { r.ingredients.splice(i, 1); ingChanged = true; save(); ingEditBuild(); });
+  mkb = function (text, title, fn, cls) { var b = document.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = text; b.title = title; b.onclick = fn; bx.appendChild(b); };
+  mkb('H', 'Make this line a group heading: its text becomes the heading of the ingredient lines below it. A line such as Group 3: 2 medium bell peppers becomes the heading Group 3 with the ingredient kept', function () { ingMakeHeader(r, i); }, 'ihd');
+  mkb('\u25B2', 'Move up one place', function () { if (i > 0) { move(i, i - 1); } }, 'smv');
+  mkb('\u25BC', 'Move down one place', function () { if (i < r.ingredients.length - 1) { move(i, i + 1); } }, 'smv');
+  dh.className = 'sdh'; dh.textContent = '\u283f'; dh.title = 'Drag this handle to move the ingredient to another place'; dh.draggable = true;
+  dh.ondragstart = function (e) { ingDragFrom = i; row.classList.add('sdrag'); try { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/x-recipe-ingredient', String(i)); if (e.dataTransfer.setDragImage) { e.dataTransfer.setDragImage(row, 24, 16); } } catch (e1) { /* the drag still works without a picture */ } };
+  dh.ondragend = ingDragClear; bx.appendChild(dh);
+  mkb('+', 'Insert a blank ingredient below this one (Shift+click: above it)', function (e) { ingInsert(r, e && e.shiftKey ? i : i + 1, it.group); }, 'sin');
+  mkb('\u2715', 'Delete this ingredient', function () { r.ingredients.splice(i, 1); ingChanged = true; save(); ingEditBuild(); }, 'sdel');
+  ingDropOn(row, r, function (low) { return low ? i + 1 : i; }, it);
   row.appendChild(bx);
   return row;
 }
 // ingEditBuild(): draws the edit table: a heading row, then the ingredients in order with a group heading bar (ingGroupBar) wherever the group changes, a hint when there are no ingredients, and the cross-check line.
 function ingEditBuild() {
-  var r = stepT && stepT.recipe, hd, hint, prev = '';
+  var r = stepT && stepT.recipe, hd, hint, prev = '', top = ingList.scrollTop, left = ingList.scrollLeft, y = window.pageYOffset;
   if (!r) { return; }
   while (ingList.firstChild) { ingList.removeChild(ingList.firstChild); }
   hd = document.createElement('div'); hd.className = 'ie ih';
@@ -2091,12 +2293,13 @@ function ingEditBuild() {
   if (!r.ingredients.length) { hint = document.createElement('div'); hint.className = 'sbn'; hint.textContent = 'No ingredients yet. Press Add ingredient.'; ingList.appendChild(hint); }
   ingCountRefresh();
   ingCrossCheck(r);
+  ingList.scrollTop = top; ingList.scrollLeft = left; if (window.pageYOffset !== y) { window.scrollTo(0, y); }
 }
 // ingGroupBar(r, start, g): the bar shown above the first ingredient of a group. For a named group it holds a box with the heading (changing it renames the group for every line of the run that starts here) and a 'Remove heading' button (the lines stay, with no group). For lines after a group that have no group, it only says so.
 function ingGroupBar(r, start, g) {
   var bar = document.createElement('div'), lb = document.createElement('label'), inp, rm, cur = g;
   bar.className = g ? 'ieh' : 'ieh none';
-  if (!g) { lb.textContent = 'Lines below are not in a group'; bar.appendChild(lb); return bar; }
+  if (!g) { lb.textContent = 'Lines below are not in a group'; bar.appendChild(lb); ingDropOn(bar, r, function () { return start; }, { bar: true, group: '' }); return bar; }
   lb.textContent = 'Group heading'; bar.appendChild(lb);
   inp = document.createElement('input'); inp.type = 'text'; inp.className = 'ie-grp'; inp.value = g;
   inp.oninput = function () {
@@ -2112,7 +2315,7 @@ function ingGroupBar(r, start, g) {
     while (k < r.ingredients.length && (r.ingredients[k].group || '') === cur) { r.ingredients[k].group = ''; k++; }
     ingChanged = true; save(); ingEditBuild();
   };
-  bar.appendChild(rm);
+  bar.appendChild(rm); ingDropOn(bar, r, function () { return start; }, { bar: true, get group() { return cur; } });
   return bar;
 }
 // ingMakeHeader(r, i): the H button. Two cases. (1) The line reads 'Label: quantity ingredient' (for example 'Group 3: 2 medium bell peppers', or 'For the sauce: 1 cup tomatoes'): the label becomes the group heading of this line and the lines after it in the same group, and the ingredient part stays as this line, split into quantity, unit and ingredient. (2) Any other line: its quantity, unit and ingredient text become the heading of the lines below it (in the same group the line was in), and the line itself is removed, so a flat list with 'Group 1', items, 'Group 2', items becomes two groups when you press H on each heading line in turn. If there are no lines below it to head, nothing is changed and a message says why.
@@ -2454,6 +2657,7 @@ function tick() {
   try { updatePop(now); } catch (e3) { showErr('floating window: ' + e3.message); }
   var nRun = timers.filter(function (t) { return t.phase === 'running'; }).length;
   document.title = ringing ? ('Ringing: ' + label(ringing)) : (abSig ? 'Time is up' : (nRun > 0 ? ('\u23F1 ' + nRun + (nRun === 1 ? ' timer' : ' timers') + ' running - Recipe Timer') : 'Recipe Timer'));
+  vwNav();
 }
 // loadToneList(): gets the list of online tones (cached for the session in sessionStorage so the site is asked only once).
 function loadToneList() { var cached = null; try { cached = JSON.parse(window.sessionStorage.getItem('rt.tones') || 'null'); } catch (e) { cached = null; } if (cached && cached.length) { toneList = cached; toneLoaded = true; timers.forEach(function (t) { fillTones(t); }); return; } if (!window.fetch) { toneLoaded = true; timers.forEach(function (t) { fillTones(t); }); return; } window.fetch(TONE_API).then(function (r) { return r.ok ? r.json() : []; }).then(function (a) { toneList = (Array.isArray(a) ? a : []).filter(function (x) { return x.type === 'file' && /\.(mp3|m4a|aac|wav|ogg|aif|aiff)$/i.test(x.name); }).map(function (x) { return { name: x.name.replace(/\.[^.]+$/, ''), url: TONE_SITE + encodeURIComponent(x.name) }; }); if (toneList.length) { try { window.sessionStorage.setItem('rt.tones', JSON.stringify(toneList)); } catch (e2) {} } toneLoaded = true; timers.forEach(function (t) { fillTones(t); }); }).catch(function () { toneLoaded = true; timers.forEach(function (t) { fillTones(t); }); }); }
@@ -2778,7 +2982,8 @@ var rfRoot = null, rfList = [], rfReady = false, rfBusy = false;
 var rfPick = document.getElementById('rfPick'), rfRe = document.getElementById('rfRe'), rfSel = document.getElementById('rfSel'), rfRefresh = document.getElementById('rfRefresh');
 var rfName = document.getElementById('rfName'), rfNote = document.getElementById('rfNote');
 // rfSetNote(s): the small status text beside the recipes folder controls.
-function rfSetNote(s) { rfNote.textContent = s; }
+// here = the text is only for the timer page; otherwise the recipe page shows it too.
+function rfSetNote(s, here) { rfNote.textContent = s; document.getElementById('vwFoldT').textContent = here ? '' : s; }
 // rfFill(): fills the recipe drop-down: a first line that says 'Reading recipes...', 'Recipe... (n found)' or that none were found, then one option per file.
 function rfFill() {
   var o, i;
@@ -2794,6 +2999,7 @@ function rfUpdate() {
   rfRe.hidden = !(rfRoot && !rfReady && !rfBusy);
   rfSel.hidden = !(rfRoot && (rfReady || rfBusy));
   rfRefresh.hidden = !(rfRoot && rfReady);
+  if (vwPage && !vwPage.hidden) { vwShow(false); }
 }
 // rfPutRoot(h): remembers the recipes folder's handle in the database.
 function rfPutRoot(h) {
@@ -2801,13 +3007,13 @@ function rfPutRoot(h) {
   try { db.transaction('f', 'readwrite').objectStore('f').put(h, 'recipeRoot'); } catch (e) {}
 }
 /* Lists the recipe files in the chosen folder: names ending .json or .txt (TextEdit often adds .txt), in the folder and one level down in its subfolders. The contents decide whether a file is a recipe. When nothing is found, the note says what the browser can see. */
-// rfAdd(out, e, pre): looks at one file e: only names ending .json or .txt count. It reads the file and parses the JSON to find the recipe title for the list label (' - title'), marks files that cannot be read as '(not a readable recipe file)', and adds it to out. pre is the sub-folder prefix.
+// rfAdd(out, e, pre): looks at one file e: only names ending .json or .txt count. It reads the file and parses the JSON to find the recipe title for the list label (' - title'), marks files that cannot be read as '(not a readable recipe file)', and adds it to out, with its title (ttl), web address (url) and related links (rel) for the Related window. pre is the sub-folder prefix.
 async function rfAdd(out, e, pre) {
-  var txt, ob, ttl = '', bad = false, base;
+  var txt, ob, ttl = '', bad = false, base, src = '';
   if (!/\.(json|txt)$/i.test(e.name)) { return; }
-  try { txt = await readTextFile(await e.getFile()); ob = JSON.parse(txt); ttl = String((ob && ob.title) || ''); bad = !(ob && Array.isArray(ob.steps)); } catch (x) { bad = true; }
+  try { txt = await readTextFile(await e.getFile()); ob = JSON.parse(txt); ttl = String((ob && ob.title) || ''); bad = !(ob && Array.isArray(ob.steps)); src = ob && ob.source ? rs((Array.isArray(ob.source) ? ob.source[0] || {} : ob.source).url, 1000) : ''; } catch (x) { bad = true; }
   base = e.name.replace(/\.(json|txt)$/i, '').replace(/\.json$/i, '');
-  out.push({ name: pre + e.name, h: e, label: pre + base + (bad ? '  (not a readable recipe file)' : (ttl ? ' - ' + ttl : '')) });
+  out.push({ name: pre + e.name, h: e, label: pre + base + (bad ? '  (not a readable recipe file)' : (ttl ? ' - ' + ttl : '')), bad: bad, ttl: rs(ttl, 200), url: src, rel: rlClean(ob && ob.related) });
 }
 // rfScan(): lists the recipe files in the folder and in each sub-folder one level down (at most 20 sub-folders, ignoring names that start with a dot), sorted naturally. If it finds none it says what the browser can see in the folder, and points out rich-text (.rtf) files, which cannot be read.
 async function rfScan() {
@@ -2838,7 +3044,7 @@ async function rfConnect(ask) {
   var p;
   try { p = ask ? await rfRoot.requestPermission({ mode: 'read' }) : await rfRoot.queryPermission({ mode: 'read' }); } catch (e) { p = 'denied'; }
   if (p === 'granted') { await rfScan(); }
-  else { rfReady = false; rfSetNote('Press Reconnect so this page can read your recipes folder again.'); rfFill(); rfUpdate(); }
+  else { rfReady = false; rfSetNote('Press Reconnect so this page can read your recipes folder again.', true); rfFill(); rfUpdate(); }
 }
 // rfLoad(): at start-up, reads the remembered recipes folder back from the database and tries to open it.
 function rfLoad() {
@@ -2861,24 +3067,30 @@ rfRe.onclick = function () { rfConnect(true); };
 rfRefresh.onclick = function () { if (rfRoot) { rfConnect(true); } };
 // Recipe drop-down: loads the chosen recipe file into the first empty timer row (applyRecipe) and says which timer got it. Problems (unreadable file, not a valid recipe, no empty row) are shown in a message box.
 rfSel.onchange = async function () {
-  var i = rfSel.value, it, txt, rec, free;
+  var i = rfSel.value, it;
   rfSel.value = '';
   if (i === '') { return; }
   it = rfList[parseInt(i, 10)];
-  if (!it) { return; }
-  try { txt = await readTextFile(await it.h.getFile()); }
-  catch (e) { importInfo('Recipes folder', it.name + ': the file could not be read. Press Refresh list, or Reconnect.'); return; }
-  rec = parseRecipeText(txt);
-  if (typeof rec === 'string') { importInfo('Recipes folder', it.name + ': ' + rec); return; }
-  free = timers.filter(isEmptyTimer);
-  if (!free.length) { importInfo('Recipes folder', 'No empty timer row is left, so ' + it.name + ' was not loaded. Reset a timer row first.'); return; }
-  applyRecipe(free[0], rec);
-  rfSetNote(it.name + ' loaded into timer ' + (free[0].i + 1) + ' (' + rec.w.rows.length + ' steps).');
+  if (it) { await rfLoadItem(it); }
 };
+// rfLoadItem(it): does the loading for the drop-down and for the Related window. Returns the message saying which timer got the recipe, or '' when it was not loaded.
+async function rfLoadItem(it) {
+  var txt, rec, free, m;
+  try { txt = await readTextFile(await it.h.getFile()); }
+  catch (e) { importInfo('Recipes folder', it.name + ': the file could not be read. Press Refresh list, or Reconnect.'); return ''; }
+  rec = parseRecipeText(txt);
+  if (typeof rec === 'string') { importInfo('Recipes folder', it.name + ': ' + rec); return ''; }
+  free = timers.filter(isEmptyTimer);
+  if (!free.length) { importInfo('Recipes folder', 'No empty timer row is left, so ' + it.name + ' was not loaded. Reset a timer row first.'); return ''; }
+  if (rec.rcp) { rec.rcp.path = it.name; }
+  applyRecipe(free[0], rec);
+  m = it.name + ' loaded into timer ' + (free[0].i + 1) + ' (' + rec.w.rows.length + ' steps).';
+  rfSetNote(m, true); return m;
+}
 if (!CAN_DIR) { rfPick.hidden = true; rfSetNote('This browser cannot browse a folder. Use Import recipes... instead.'); }
 rfUpdate();
 // ----- Save a recipe file -----
-// The 'Save recipe...' window: paste the text of a recipe (JSON), or pick a .json or .txt file whose text is read in (svLoadFile). The page checks it as you type (svCheck), and 'Save to a file...' writes it through the browser's Save window (showSaveFilePicker). The Save window is the permission: the page can write only the one file you pick there. 'Download' is the fallback that saves to the Downloads folder.
+// The Save a recipe file window ('Paste a recipe file...' under Add recipes, and 'Save recipe file...' in the steps window): paste the text of a recipe (JSON), or pick a .json or .txt file whose text is read in (svLoadFile). The page checks it as you type (svCheck), and 'Save to a file...' writes it through the browser's Save window (showSaveFilePicker). The Save window is the permission: the page can write only the one file you pick there. 'Download' is the fallback that saves to the Downloads folder.
 /* ---------- save a recipe file ---------- */
 /* Paste the text of a recipe file, check it, and save it with the system Save window. The Save window IS the permission: the page can write only the one file you pick there, and gets no write access to the folder (the recipes folder stays read-only). Download needs no permission at all: the browser puts the file in Downloads. The text is never sent anywhere. */
 var svBox = document.getElementById('svBox'), svText = document.getElementById('svText'), svName = document.getElementById('svName'), svStatus = document.getElementById('svStatus');
@@ -2929,7 +3141,7 @@ function svWrite() {
   }).then(function (h) {
     svSay('Saved ' + h.name + '. If it is in your recipes folder it now shows in the list.', 'ok');
     if (rfRoot) { rfConnect(false); }
-    try { svCloseBox(); cfAsk('File successfully saved.', 'Saved as ' + h.name + '.', [{ t: 'OK', c: 'y' }]); } catch (e3) { /* the status line already says it was saved */ }
+    try { svCloseBox(); vwSaved(h); } catch (e3) { /* the status line already says it was saved */ }
   }).catch(function (e) {
     if (e && e.name === 'AbortError') { svSay('Not saved: the Save window was closed.', ''); return; }
     svSay('The file could not be saved (' + ((e && e.message) || 'unknown error') + '). Use Download instead.', 'bad');
@@ -3006,17 +3218,19 @@ function rcpFileCheck(o) {
 //     a Reminder due at T becomes a stand-alone { type: 'reminder' } step; one that falls inside the next Timed step becomes a 'during' reminder { at_minutes }; one due when that Timed step ends comes right after it. A reminder due later than T with no Timed step after it is an ERROR.
 //   Only the first source is written. The finished JSON is checked with parseRecipeText (the check the timer itself applies when it loads a file), then cross-checked with rcpFileCheck.
 function rcpExport(t, w) {
-  var errs = [], warns = [], o = { format: 'cooking-timer-recipe', version: 1, title: '', source: {}, yield: '', ingredients: [], steps: [], notes: [] }, r = t.recipe, plan = stepPlan(w), abs = plan.eff, order = [], pend = [], T = 0, skipped = 0, i, json = '', mm;
+  var errs = [], warns = [], o = { format: 'cooking-timer-recipe', version: 1, title: '', source: {}, yield: '', ingredients: [], steps: [], notes: [], my_notes: [], related: [] }, r = t.recipe, plan = stepPlan(w), abs = plan.eff, order = [], pend = [], T = 0, skipped = 0, i, json = '', mm;
   function bad(s) { errs.push(s); }
   function add(type, text, tip) { var s = { id: 's' + (o.steps.length + 1), type: type, text: text }; if (tip) { s.detail = tip; } o.steps.push(s); return s; }
   o.title = drTrim(t.q('.lab').value);
-  if (!o.title) { bad('Give the recipe a title (in the Source and notes window).'); }
+  if (!o.title) { bad('Give the recipe a title.'); }
   if (r) {
     o.yield = drTrim(r.yield); o.notes = (r.notes || []).map(drTrim).filter(function (n) { return n !== ''; });
+    o.my_notes = (r.mine || []).filter(function (n) { return !n.from; }).map(function (n) { var x = { date: n.date }; if (n.rating) { x.rating = n.rating; } x.text = n.text; return x; });
+    o.related = (r.related || []).filter(function (l) { return !l.from; }).map(function (l) { var x = { label: l.label, title: l.title }; if (l.recipe) { x.recipe = l.recipe; } else { x.url = l.url; } if (l.note) { x.note = l.note; } return x; });
     if (r.sources && r.sources.length) { SRC_FIELDS.forEach(function (f) { var v = drTrim(r.sources[0][f[0]]); if (v) { o.source[f[0]] = v; } }); if (r.sources.length > 1) { warns.push('Only the first of the ' + r.sources.length + ' sources is saved.'); } }
     (r.ingredients || []).forEach(function (it, k) {
       var x;
-      if (!drTrim(it.item)) { if (['amount', 'unit', 'prep', 'alt', 'note'].some(function (f) { return drTrim(it[f]) !== ''; })) { bad('Ingredient ' + (k + 1) + ' has no name (Ingredients window).'); } return; }
+      if (!drTrim(it.item)) { if (['amount', 'unit', 'prep', 'alt', 'note'].some(function (f) { return drTrim(it[f]) !== ''; })) { bad('Ingredient ' + (k + 1) + ' has no name.'); } return; }
       x = { amount: drTrim(it.amount), unit: drTrim(it.unit), item: drTrim(it.item) };
       if (drTrim(it.prep)) { x.prep = drTrim(it.prep); } if (drTrim(it.alt)) { x.alt = drTrim(it.alt); } if (drTrim(it.note)) { x.note = drTrim(it.note); } if (drTrim(it.group)) { x.group = drTrim(it.group); }
       o.ingredients.push(x);
@@ -3058,7 +3272,7 @@ function rcpExport(t, w) {
   if (!o.steps.length && !errs.length) { bad('There are no steps to save.'); }
   if (skipped) { warns.push(skipped + (skipped === 1 ? ' skipped step was' : ' skipped steps were') + ' left out of the file.'); }
   if (!Object.keys(o.source).length) { delete o.source; }
-  if (!o.yield) { delete o.yield; } if (!o.notes.length) { delete o.notes; } if (!o.ingredients.length) { delete o.ingredients; }
+  if (!o.yield) { delete o.yield; } if (!o.notes.length) { delete o.notes; } if (!o.my_notes.length) { delete o.my_notes; } if (!o.related.length) { delete o.related; } if (!o.ingredients.length) { delete o.ingredients; }
   if (!errs.length) {
     json = JSON.stringify(o, null, 2); mm = parseRecipeText(json);
     if (typeof mm === 'string') { bad(mm); json = ''; }
@@ -3072,15 +3286,761 @@ function listText(items) {
   return s + (items.length > 8 ? '\n...and ' + (items.length - 8) + ' more.' : '');
 }
 // Save recipe file... (in the steps window): exports what is on screen with rcpExport(). Errors stop it and are listed; warnings are listed with a choice to go back or save anyway; otherwise the JSON goes straight into the Save recipe window, which checks it again, suggests a file name from the title and saves or downloads the .json file.
-document.getElementById('sbSave').onclick = function () {
-  var t = stepT, r, go;
+document.getElementById('sbSave').onclick = async function () {
+  var t = stepT, r, go, nw;
   if (!t || !stepW) { return; }
-  r = rcpExport(t, stepW);
+  nw = await mnSync(t); if (stepT !== t || !stepW) { return; }
+  r = rcpExport(t, stepW); if (nw) { r.warnings.unshift(nw); }
   if (r.errors.length) { cfAsk('The recipe cannot be saved yet', listText(r.errors), [{ t: 'OK', c: 'y' }]); return; }
   go = function () { svText.value = r.json; svName.value = ''; svNameEdited = false; svOpenBox(); };
   if (r.warnings.length) { cfAsk('Save the recipe file?', 'Things to check first:\n' + listText(r.warnings), [{ t: 'Go back and fix', c: 'y' }, { t: 'Save anyway', c: 'n', f: go }]); } else { go(); }
 };
 
+// ----- My notes: dated notes about the times you made the recipe -----
+// The My notes window (button in the steps window) lists t.recipe.mine, newest first: { date: 'YYYY-MM-DD', rating: text, text }. In a recipe file they are the list "my_notes", kept apart from "notes" (the cooking tips).
+//   Add a note, Edit and Delete change the recipe FILE straight away when the recipe was loaded from the recipes folder (t.recipe.path = its place in that folder): mnApply() reads the file afresh, changes only "my_notes" and writes it back, so steps changed on screen but not saved are never written, and nothing else in the file is touched. The browser asks once per file for permission to save.
+//   A recipe that was not loaded from the folder has no file to write to: its notes are kept with the timer, and Save recipe file... puts them in the file.
+var mnBox = document.getElementById('mnBox'), mnList = document.getElementById('mnList'), mnTitle = document.getElementById('mnTitle'), mnForm = document.getElementById('mnForm'), mnDateEl = document.getElementById('mnDate'), mnRateEl = document.getElementById('mnRate'), mnTextEl = document.getElementById('mnText'), mnStatus = document.getElementById('mnStatus'), mnAddBtn = document.getElementById('mnAdd'), mnSaveBtn = document.getElementById('mnSave');
+// mnT = the timer whose notes are shown. mnOld = the note being edited (null for a new one). mnStart = what the form held when it opened (to notice unsaved typing). mnBusy = a save is under way.
+var mnT = null, mnOld = null, mnStart = '', mnBusy = false;
+function mnSay(text, cls) { mnStatus.textContent = text; mnStatus.className = 'svs' + (cls ? ' ' + cls : ''); }
+// mnToday(): today's date on this computer as YYYY-MM-DD.
+function mnToday() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+// mnShowDate(s): '2026-12-27' as 'Dec 27, 2026'.
+function mnShowDate(s) {
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || '');
+  return m ? ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][Number(m[2]) - 1] + ' ' + Number(m[3]) + ', ' + m[1] : 'No date';
+}
+function mnFormNow() { return mnDateEl.value + '|' + mnRateEl.value + '|' + mnTextEl.value; }
+function mnDirty() { return !mnForm.hidden && mnFormNow() !== mnStart; }
+// mnDraw(): redraws the list, newest first (notes with the same date keep their order).
+function mnDraw() {
+  var r = mnT && mnT.recipe, l;
+  while (mnList.firstChild) { mnList.removeChild(mnList.firstChild); }
+  l = ((r && r.mine) || []).map(function (n, i) { return { n: n, i: i }; }).sort(function (a, b) { return a.n.date < b.n.date ? 1 : (a.n.date > b.n.date ? -1 : a.i - b.i); });
+  mnTitle.textContent = 'My notes for ' + (mnT ? label(mnT) : '') + (l.length ? ' (' + l.length + ')' : '');
+  if (!l.length) { var e = document.createElement('div'); e.className = 'sbn'; e.textContent = 'No notes yet. Press Add a note to write down how it went.'; mnList.appendChild(e); }
+  l.forEach(function (x) {
+    var n = x.n, d = document.createElement('div'), h = document.createElement('div'), s = document.createElement('span'), p = document.createElement('div'), b;
+    d.className = 'mn'; h.className = 'mnh';
+    s.textContent = mnShowDate(n.date) + (n.rating ? '  \u00b7  Rating: ' + n.rating : '') + (n.from ? '  \u00b7  from ' + n.from : ''); h.appendChild(s);
+    if (!n.from) {
+      b = document.createElement('button'); b.type = 'button'; b.textContent = 'Edit'; b.onclick = function () { mnEdit(n); }; h.appendChild(b);
+      b = document.createElement('button'); b.type = 'button'; b.textContent = 'Delete'; b.onclick = function () { mnDelete(n); }; h.appendChild(b);
+    }
+    p.className = 'mnt'; p.textContent = n.text; d.appendChild(h); if (n.text) { d.appendChild(p); } mnList.appendChild(d);
+  });
+}
+// mnShowForm(n): opens the form for note n, or for a new note dated today when n is null.
+function mnShowForm(n) {
+  mnOld = n; mnDateEl.value = n ? n.date : mnToday(); mnRateEl.value = n ? n.rating : ''; mnTextEl.value = n ? n.text : '';
+  mnSaveBtn.textContent = n ? 'Save changes' : 'Save note';
+  mnForm.hidden = false; mnAddBtn.hidden = true; mnStart = mnFormNow(); mnSay('', ''); mnTextEl.focus(); mnForm.scrollIntoView({ block: 'nearest' });
+}
+function mnHideForm() { mnForm.hidden = true; mnAddBtn.hidden = false; mnOld = null; mnStart = ''; }
+// mnGuard(go): runs go at once, or asks first when the form holds typing that has not been saved.
+function mnGuard(go) {
+  if (mnBusy) { return; }
+  if (!mnDirty()) { go(); return; }
+  cfAsk('Discard this note?', 'You have typing that is not saved yet.', [{ t: 'Keep writing', c: 'y' }, { t: 'Discard it', c: 'n', f: go }]);
+}
+function mnEdit(n) { mnGuard(function () { mnShowForm(n); }); }
+// mnItem(t, ask): finds the recipe file timer t's recipe came from, by its place (t.recipe.path) in the recipes folder: { name, h: file handle }, or null when it cannot be reached. With ask, the browser may ask to read the folder again, as Reconnect does.
+async function mnItem(t, ask) {
+  var p = t.recipe && t.recipe.path, parts, d = rfRoot, i, ok = 'granted';
+  if (!p || !d) { return null; }
+  try {
+    if (d.queryPermission) { ok = await d.queryPermission({ mode: 'read' }); if (ok !== 'granted' && ask) { ok = await d.requestPermission({ mode: 'read' }); } }
+    if (ok !== 'granted') { return null; }
+    if (!rfReady && !rfBusy) { rfScan(); }
+    parts = p.split('/'); for (i = 0; i < parts.length - 1; i++) { d = await d.getDirectoryHandle(parts[i]); }
+    return { name: p, h: await d.getFileHandle(parts[parts.length - 1]) };
+  } catch (e) { return null; }
+}
+// mnAdopt(t): a timer filled by a version of this page without My notes does not know its file (path is null). Finds the one file in the recipes folder with the same title and uses it; when there is none, the recipe simply has no file.
+function mnAdopt(t) {
+  var r = t.recipe, l;
+  if (!r || r.path !== null || !rfReady) { return; }
+  l = rfList.filter(function (it) { return rs(it.label, 900).slice(-(r.title.length + 3)) === ' - ' + r.title; });
+  if (l.length === 1) { r.path = l[0].name; } else if (!l.length) { r.path = ''; }
+}
+// mnSync(t): before a recipe is saved as a file, takes over the notes and related links that are in its file now, so replacing that file cannot lose any. Returns '' or a warning to show.
+async function mnSync(t) {
+  var r = t.recipe, it;
+  if (!r) { return ''; }
+  mnAdopt(t);
+  if (r.path === '') { return ''; }
+  if (r.path) { it = await mnItem(t, true); if (it) { try { it = (await mnRead(t, it)).o; mnSet(t, it.my_notes); rlSet(t, it.related); return ''; } catch (e) { return e.message; } } }
+  return 'The page could not check the recipe file for My notes and Related links. If you replace that file, notes and links in it that are not shown here would be lost. Reconnect the recipes folder, or load the recipe again from the list.';
+}
+// mnRead(t, it): reads the recipe file afresh and returns { o: its contents, txt }. Throws a plain message when it is not the same recipe any more.
+async function mnRead(t, it) {
+  var o, txt;
+  try { txt = await readTextFile(await it.h.getFile()); } catch (e) { throw new Error('The recipe file ' + it.name + ' could not be read. Press Refresh list, then try again.'); }
+  try { o = JSON.parse(txt); } catch (e1) { throw new Error('The recipe file ' + it.name + ' is not a valid recipe file any more, so it was left alone.'); }
+  if (!o || typeof o !== 'object' || rs(o.title, 200) !== rs(t.recipe.title, 200)) { throw new Error('The file ' + it.name + ' now holds a different recipe, so it was left alone. Load the recipe again from the list.'); }
+  return { o: o, txt: txt };
+}
+// mnSet(t, raw): puts the notes of a file on the timer, keeping those that came from a second, merged recipe.
+function mnSet(t, raw) {
+  t.recipe.mine = mnClean(raw).concat((t.recipe.mine || []).filter(function (n) { return n.from; }));
+  save(); if (stepT === t) { stepInfoButtons(t); } if (mnT === t) { mnDraw(); } if (vwT === t) { vwLists(); }
+}
+// mnChange(list, old, now): the list with note old replaced by now. old null = add now at the top; now null = delete old. Returns null when old is not in the list.
+function mnChange(list, old, now) {
+  var out = list.slice(), i, c;
+  if (!old) { out.unshift(now); return out; }
+  for (i = 0; i < out.length; i++) { c = mnClean([out[i]])[0]; if (c && !c.from && c.date === old.date && c.rating === old.rating && c.text === old.text) { if (now) { out[i] = now; } else { out.splice(i, 1); } return out; } }
+  return null;
+}
+// rcpFileEdit(t, edit): changes the recipe file timer t came from. It reads the file afresh, lets edit(o) change its contents (edit throws a plain message to stop), checks the result, writes it and reads it back. Used by My notes and Related, so nothing else in the file is touched. Throws a plain message when nothing was saved.
+async function rcpFileEdit(t, edit) {
+  var r = t.recipe, it = await mnItem(t, true), p, f, json, w, back;
+  if (!it) { throw new Error('Not saved: the page cannot reach ' + r.path + '. Press the button again and allow the page to read your recipes folder. If that does not help, copy your typing, then choose the recipes folder again.'); }
+  try { p = it.h.requestPermission ? await it.h.requestPermission({ mode: 'readwrite' }) : 'granted'; } catch (e) { p = 'denied'; }
+  if (p !== 'granted') { throw new Error('Not saved: the browser was not allowed to change ' + it.name + '. Press the button again and choose Save changes or Allow.'); }
+  f = await mnRead(t, it);
+  edit(f.o);
+  json = JSON.stringify(f.o, null, 2) + '\n';
+  if (typeof parseRecipeText(json) === 'string') { throw new Error('Not saved: the recipe file has a problem, so it was left alone.'); }
+  try { w = await it.h.createWritable(); await w.write(json); await w.close(); back = await readTextFile(await it.h.getFile()); }
+  catch (e2) { throw new Error('Not saved: ' + it.name + ' could not be written (' + ((e2 && e2.message) || 'unknown error') + ').'); }
+  if (back !== json) { throw new Error('The file ' + it.name + ' did not read back as expected. Check it before you make more changes.'); }
+}
+// mnApply(t, old, now): makes the change in the recipe file and on the timer. Returns the message to show. Throws a plain message when nothing was saved.
+async function mnApply(t, old, now) {
+  var r = rcpEnsure(t), l;
+  mnAdopt(t); r = t.recipe;
+  if (r.path === null) { throw new Error('Not saved: this recipe was loaded before My notes was added, and the page does not know which file it came from. Copy your typing, then load the recipe again from the recipes folder list.'); }
+  if (!r.path) {
+    l = mnChange(r.mine, old, now); if (!l) { throw new Error('That note is not there any more.'); }
+    r.mine = l; save(); if (stepT === t) { stepInfoButtons(t); } mnDraw();
+    return 'Kept with this timer only, because this recipe was not loaded from your recipes folder. To put it in a file, close this window and press Save recipe file...';
+  }
+  await rcpFileEdit(t, function (o) {
+    l = mnChange(Array.isArray(o.my_notes) ? o.my_notes : [], old, now);
+    if (!l) { mnSet(t, o.my_notes); throw new Error('Not saved: that note was changed in the file since you opened it. The list now shows what is in the file.'); }
+    if (l.length) { o.my_notes = l; } else { delete o.my_notes; }
+  });
+  mnSet(t, l);
+  return (now ? (old ? 'Changes saved' : 'Note saved') : 'Note deleted') + ' in ' + r.path + '.';
+}
+function mnRun(old, now, done) {
+  var t = mnT;
+  if (!t || mnBusy) { return; }
+  mnBusy = true; mnSaveBtn.disabled = true; mnSay('Saving...', '');
+  mnApply(t, old, now).then(function (msg) { done(); mnSay(msg, 'ok'); }, function (e) { mnSay(e.message, 'bad'); }).then(function () { mnBusy = false; mnSaveBtn.disabled = false; });
+}
+mnSaveBtn.onclick = function () {
+  var n = mnClean([{ date: mnDateEl.value, rating: mnRateEl.value, text: mnTextEl.value }])[0], o = {};
+  if (!n) { mnSay('Write a note or a rating first.', 'bad'); mnTextEl.focus(); return; }
+  o.date = n.date; if (n.rating) { o.rating = n.rating; } o.text = n.text;
+  mnRun(mnOld, o, mnHideForm);
+};
+function mnDelete(n) {
+  mnGuard(function () {
+    mnHideForm();
+    cfAsk('Delete this note?', mnShowDate(n.date) + ': ' + (n.text.length > 120 ? n.text.slice(0, 120) + '...' : n.text || 'rating ' + n.rating) + '\n\nThis cannot be undone.', [{ t: 'Keep it', c: 'y' }, { t: 'Delete note', c: 'n', f: function () { mnRun(n, null, function () {}); } }]);
+  });
+}
+// openMine(t): opens the window and, when the file can be read, shows the notes as they are in the file now.
+function openMine(t) {
+  if (!t) { return; }
+  rcpEnsure(t); mnAdopt(t); mnT = t; mnHideForm(); mnSay('', ''); mnDraw(); mnBox.hidden = false; mnList.scrollTop = 0;
+  mnItem(t, false).then(function (it) { return it ? mnRead(t, it) : null; }).then(function (f) { if (f && mnT === t && !mnBusy && mnForm.hidden) { mnSet(t, f.o.my_notes); } }, function (e) { if (mnT === t) { mnSay(e.message, 'bad'); } });
+}
+function closeMine() { mnGuard(function () { mnHideForm(); mnBox.hidden = true; mnT = null; }); }
+document.getElementById('sbMine').onclick = function () { openMine(stepT); };
+document.getElementById('mnClose').onclick = closeMine; document.getElementById('mnDone').onclick = closeMine;
+mnAddBtn.onclick = function () { mnShowForm(null); };
+document.getElementById('mnCancel').onclick = function () { mnGuard(function () { mnHideForm(); mnSay('', ''); }); };
+mnBox.onclick = function (e) { if (e.target === mnBox) { closeMine(); } };
+// Escape closes only this window (caught first, so the steps window under it stays open). When a question box is on top, Escape is left to that box.
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !mnBox.hidden && cfBox.hidden) { e.stopImmediatePropagation(); e.preventDefault(); closeMine(); } }, true);
+
+// ----- Related: links from a recipe to other recipes and web pages -----
+// The Related window (button in the steps window) lists t.recipe.related, grouped by label. One link = { label, title, recipe or url, note }: recipe is the file name of one of your own recipes, without its folder and ending (so moving the file to another subfolder does not break the link); url is a web page. In a recipe file they are the list "related".
+//   Add, Edit and Remove change the recipe FILE straight away, in the same careful way as My notes (rcpFileEdit). A recipe that was not loaded from the recipes folder keeps its links with the timer.
+//   Links the other way round ('From your other recipes') are never stored: rlBack() works them out from the recipes folder list.
+var rlBox = document.getElementById('rlBox'), rlList = document.getElementById('rlList'), rlTitle = document.getElementById('rlTitle'), rlForm = document.getElementById('rlForm'), rlLabelEl = document.getElementById('rlLabel'), rlFindEl = document.getElementById('rlFind'), rlHits = document.getElementById('rlHits'), rlNameRow = document.getElementById('rlNameRow'), rlNameEl = document.getElementById('rlName'), rlNoteEl = document.getElementById('rlNote'), rlStatus = document.getElementById('rlStatus'), rlAddBtn = document.getElementById('rlAdd'), rlSaveBtn = document.getElementById('rlSave');
+var rvBox = document.getElementById('rvBox'), rvBody = document.getElementById('rvBody'), rvTitle = document.getElementById('rvTitle'), rvLoad = document.getElementById('rvLoad'), rvStatus = document.getElementById('rvStatus');
+// rlT = the timer whose links are shown. rlOld = the link being edited (null for a new one). rlSel = your own recipe picked in the form ({ recipe, title }) or null. rlStart = what the form held when it opened. rlBusy = a save is under way. rvItem = the recipe file shown in the reading window.
+var rlT = null, rlOld = null, rlSel = null, rlStart = '', rlBusy = false, rvItem = null;
+rlLabelEl.innerHTML = ''; RL_LABELS.forEach(function (x) { var o = document.createElement('option'); o.value = x[0]; o.textContent = x[0] + ' (' + x[1] + ')'; rlLabelEl.appendChild(o); });
+function rlSay(text, cls) { rlStatus.textContent = text; rlStatus.className = 'svs' + (cls ? ' ' + cls : ''); }
+function rlMk(tag, cls, text) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (text !== undefined) { e.textContent = text; } return e; }
+function rlBtn(text, f) { var b = rlMk('button', '', text); b.type = 'button'; b.onclick = f; return b; }
+// rlWebLink(url, text): a link that opens the web page in a new tab.
+function rlWebLink(url, text) { var a = rlMk('a', '', text); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a; }
+// rlItem(base): the entry of the recipes folder list whose file has this name, or null. rlByUrl(url): the entry whose recipe comes from this web address, or null.
+function rlItem(base) { var b = String(base || '').toLowerCase(); return (b && rfList.filter(function (it) { return !it.bad && rlBase(it.name).toLowerCase() === b; })[0]) || null; }
+function rlByUrl(url) { var k = rlKey(url); return (k && rfList.filter(function (it) { return !it.bad && it.url && rlKey(it.url) === k; })[0]) || null; }
+// rlBack(t): the links other recipes in the folder have to this one: [{ label, it }]. Left out when this recipe already links to that one.
+function rlBack(t) {
+  var r = t && t.recipe, out = [], me, src;
+  if (!r || !r.path || !rfReady) { return out; }
+  me = rlBase(r.path).toLowerCase(); src = rlKey(r.sources && r.sources[0] ? r.sources[0].url : '');
+  rfList.forEach(function (it) {
+    var b = rlBase(it.name).toLowerCase();
+    if (b === me || (r.related || []).some(function (l) { return !l.from && l.recipe.toLowerCase() === b; })) { return; }
+    (it.rel || []).forEach(function (l) { if (l.recipe ? l.recipe.toLowerCase() === me : (src && rlKey(l.url) === src)) { out.push({ label: l.label, it: it, note: l.note }); } });
+  });
+  return out;
+}
+// rlPull(t): takes over the links the recipes folder list has for this recipe, so a recipe loaded earlier shows links that were added to its file since.
+function rlPull(t) {
+  var r = t && t.recipe, it;
+  if (!r || !r.path || !rfReady) { return; }
+  it = rfList.filter(function (x) { return x.name === r.path && !x.bad && x.ttl === r.title; })[0];
+  if (it) { r.related = it.rel.concat((r.related || []).filter(function (l) { return l.from; })); }
+}
+// rlReady(ask): makes sure the recipes folder list has been read. Returns '' or a plain sentence saying what to do.
+async function rlReady(ask) {
+  if (!rfRoot) { return 'Choose your recipes folder first.'; }
+  if (!rfReady && !rfBusy) { await rfConnect(ask); }
+  while (rfBusy) { await new Promise(function (go) { setTimeout(go, 100); }); }
+  return rfReady ? '' : 'The page cannot read your recipes folder. Press the button again and allow it, or press Reconnect.';
+}
+// rlOwn(l): finds the recipe file for a link to one of your own recipes. Throws a plain message when it is not there.
+async function rlOwn(l) {
+  var bad, it;
+  if (!rfReady) { rlSay('Reading your recipes folder...', ''); }
+  bad = await rlReady(true); if (bad) { throw new Error(bad); }
+  it = rlItem(l.recipe); if (!it) { throw new Error(l.title + ' was not found in your recipes folder (' + l.recipe + '.json). It may have been renamed or removed.'); }
+  return it;
+}
+function rlDo(l, f) { rlOwn(l).then(function (it) { rlSay('', ''); return f(it); }).then(null, function (e) { rlSay(e.message, 'bad'); }); }
+async function rlLoad(it, say) { var m = await rfLoadItem(it); if (m) { say(m, 'ok'); } }
+// rlDraw(): redraws the links under their labels, then the links from other recipes.
+function rlDraw() {
+  var r = rlT && rlT.recipe, l = (r && r.related) || [], back = rlBack(rlT), names = RL_LABELS.map(function (x) { return x[0]; });
+  while (rlList.firstChild) { rlList.removeChild(rlList.firstChild); }
+  rlTitle.textContent = 'Related to ' + (rlT ? label(rlT) : '');
+  l.forEach(function (x) { if (names.indexOf(x.label) < 0) { names.push(x.label); } });
+  if (!l.length && !back.length) { rlList.appendChild(rlMk('div', 'sbn', 'No related recipes yet. Press Add a link to connect one of your recipes or a web page.')); }
+  names.forEach(function (nm) {
+    var g = l.filter(function (x) { return x.label === nm; });
+    if (!g.length) { return; }
+    rlList.appendChild(rlMk('h3', 'rlh', nm));
+    g.forEach(function (x) {
+      var d = rlMk('div', 'mn'), h = rlMk('div', 'mnh'), it = x.url ? rlByUrl(x.url) : null;
+      h.appendChild(rlMk('span', '', x.title + (x.from ? '  \u00b7  from ' + x.from : '')));
+      if (x.recipe) {
+        h.appendChild(rlBtn('Read', function () { rlDo(x, rvOpen); }));
+        if (nm === RL_LABELS[0][0] || nm === RL_LABELS[1][0]) { h.appendChild(rlBtn('Load into a timer', function () { rlDo(x, function (f) { return rlLoad(f, rlSay); }); })); }
+      } else {
+        if (it) { h.appendChild(rlBtn('Read your copy', function () { rvOpen(it).then(null, function (e) { rlSay(e.message, 'bad'); }); })); }
+        h.appendChild(rlWebLink(x.url, 'Open web page'));
+      }
+      if (!x.from) { h.appendChild(rlBtn('Edit', function () { rlGuard(function () { rlShowForm(x); }); })); h.appendChild(rlBtn('Remove', function () { rlRemove(x); })); }
+      d.appendChild(h); if (x.note) { d.appendChild(rlMk('div', 'mnt', x.note)); } rlList.appendChild(d);
+    });
+  });
+  if (back.length) {
+    rlList.appendChild(rlMk('h3', 'rlh', 'From your other recipes'));
+    back.forEach(function (b) {
+      var d = rlMk('div', 'mn'), h = rlMk('div', 'mnh'), w = RL_LABELS.filter(function (x) { return x[0] === b.label; })[0];
+      h.appendChild(rlMk('span', '', (w ? w[2] : 'Linked from') + ' ' + (b.it.ttl || rlBase(b.it.name))));
+      h.appendChild(rlBtn('Read', function () { rvOpen(b.it).then(null, function (e) { rlSay(e.message, 'bad'); }); }));
+      d.appendChild(h); rlList.appendChild(d);
+    });
+  }
+}
+// ----- The form to add or edit a link -----
+// One box takes either one of your recipes or a pasted web address. All the recipes in the recipes folder are listed under it, and typing narrows the list (every word must be in the name).
+function rlWeb() { var v = rs(rlFindEl.value, 1000); if (/^www\./i.test(v)) { v = 'https://' + v; } return rlUrl(v); }
+function rlFormNow() { return [rlLabelEl.value, rlFindEl.value, rlNameEl.value, rlNoteEl.value].join('|'); }
+function rlDirty() { return !rlForm.hidden && rlFormNow() !== rlStart; }
+function rlPick(it) { rlSel = { recipe: rlBase(it.name), title: it.ttl || rlBase(it.name) }; rlFindEl.value = rlSel.title; rlMatches(); rlNoteEl.focus(); }
+function rlMatches() {
+  var u = rlWeb(), me = rlT && rlT.recipe && rlT.recipe.path, it;
+  while (rlHits.firstChild) { rlHits.removeChild(rlHits.firstChild); }
+  rlNameRow.hidden = !u;
+  if (rlSel) { rlHits.appendChild(rlMk('div', 'sbn', 'Linked to your recipe: ' + rlSel.title)); return; }
+  if (u) {
+    it = rlByUrl(u);
+    if (it && it.name !== me) { rlHits.appendChild(rlMk('div', 'sbn', 'You already have this one as a recipe. Press it to link to your copy:')); rlHits.appendChild(rlBtn(it.ttl || it.name, function () { rlPick(it); })); }
+    return;
+  }
+  if (!rfReady) { rlHits.appendChild(rlMk('div', 'sbn', rfBusy ? 'Reading your recipes folder...' : 'Your recipes cannot be listed until the recipes folder is connected. You can still paste a web address.')); return; }
+  recDrop(rlHits, rlFindEl.value, me, rlPick);
+}
+// rlName(it): the recipe's title for the list.
+function rlName(it) { return it.ttl || rlBase(it.name); }
+// recDrop(host, text, skip, pick): fills host with the list of recipes whose name has every word of text (all of them when text is empty), leaving out the file named skip. pick(it) is called with the one chosen. recMark(host, i): highlights line i of the list and scrolls it into view (host.at = the highlighted line, -1 = none). recKeys(host, e): the arrow keys move through the list and Enter picks the highlighted recipe.
+function recDrop(host, text, skip, pick) {
+  var v = rs(text).toLowerCase().replace(/[\u2018\u2019]/g, "'"), w = v ? v.split(' ') : [], hits, box;
+  while (host.firstChild) { host.removeChild(host.firstChild); }
+  host.at = -1;
+  hits = rfList.filter(function (x) { var s = (rlName(x) + ' ' + rlBase(x.name)).toLowerCase(); return !x.bad && x.name !== skip && w.every(function (q) { return s.indexOf(q) >= 0; }); });
+  hits.sort(function (a, b) { var p = rlName(a), q = rlName(b); return (v ? (p.toLowerCase().indexOf(v) === 0 ? 0 : 1) - (q.toLowerCase().indexOf(v) === 0 ? 0 : 1) : 0) || natCmp(p, q); });
+  if (!hits.length) { host.appendChild(rlMk('div', 'sbn', 'None of your recipes match. Try fewer words' + (host === rlHits ? ', or paste a web address.' : '.'))); return; }
+  host.appendChild(rlMk('div', 'sbn', v ? hits.length + (hits.length === 1 ? ' recipe matches' : ' recipes match') : 'All ' + hits.length + (skip ? ' other' : '') + ' recipes. Type to narrow the list.'));
+  box = rlMk('div', 'rldd'); box.setAttribute('role', 'listbox'); box.setAttribute('aria-label', 'Your recipes');
+  hits.forEach(function (x, i) {
+    var p = rlName(x), same = (hits[i - 1] && rlName(hits[i - 1]) === p) || (hits[i + 1] && rlName(hits[i + 1]) === p), b = rlBtn(p + (same ? '  (' + rlBase(x.name) + ')' : ''), function () { pick(x); });
+    b.tabIndex = -1; b.setAttribute('role', 'option'); box.appendChild(b);
+  });
+  host.appendChild(box); if (v) { recMark(host, 0); }
+}
+function recMark(host, i) {
+  var b = host.querySelectorAll('.rldd button'), k;
+  if (!b.length) { host.at = -1; return; }
+  host.at = Math.max(0, Math.min(i, b.length - 1));
+  for (k = 0; k < b.length; k++) { b[k].className = k === host.at ? 'on' : ''; b[k].setAttribute('aria-selected', k === host.at ? 'true' : 'false'); }
+  b[host.at].scrollIntoView({ block: 'nearest' });
+}
+function recKeys(host, e) {
+  var b = host.querySelectorAll('.rldd button');
+  if (!b.length) { return; }
+  if (e.key === 'ArrowDown') { e.preventDefault(); recMark(host, host.at + 1); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); recMark(host, host.at - 1); }
+  else if (e.key === 'Enter' && b[host.at]) { e.preventDefault(); b[host.at].click(); }
+}
+rlFindEl.onkeydown = function (e) { recKeys(rlHits, e); };
+function rlShowForm(l) {
+  rlOld = l; rlSel = l && l.recipe ? { recipe: l.recipe, title: l.title } : null;
+  if (l && !RL_LABELS.some(function (x) { return x[0] === l.label; })) { var o = rlMk('option', '', l.label); o.value = l.label; rlLabelEl.appendChild(o); }
+  rlLabelEl.value = l ? l.label : RL_LABELS[0][0]; rlFindEl.value = l ? (l.recipe ? l.title : l.url) : ''; rlNameEl.value = l && l.url ? l.title : ''; rlNoteEl.value = l ? l.note : '';
+  rlSaveBtn.textContent = l ? 'Save changes' : 'Save link'; rlForm.hidden = false; rlAddBtn.hidden = true; rlStart = rlFormNow(); rlSay('', ''); rlMatches(); rlFindEl.focus(); rlForm.scrollIntoView({ block: 'nearest' });
+  if (rfRoot && !rfReady) { rlReady(true).then(function () { if (!rlForm.hidden) { rlMatches(); } }); }
+}
+function rlHideForm() { rlForm.hidden = true; rlAddBtn.hidden = false; rlOld = null; rlSel = null; rlStart = ''; }
+function rlGuard(go) {
+  if (rlBusy) { return; }
+  if (!rlDirty()) { go(); return; }
+  cfAsk('Discard this link?', 'You have typing that is not saved yet.', [{ t: 'Keep working on it', c: 'y' }, { t: 'Discard it', c: 'n', f: go }]);
+}
+rlFindEl.oninput = function () { rlSel = null; rlMatches(); };
+rlSaveBtn.onclick = function () {
+  var u = rlWeb(), n = { label: rlLabelEl.value }, note = rs(rlNoteEl.value, 600), key, dup;
+  if (rlSel) { n.title = rlSel.title; n.recipe = rlSel.recipe; }
+  else if (u) { n.title = rs(rlNameEl.value, 200) || rlHost(u); n.url = u; }
+  else { rlSay(rs(rlFindEl.value) ? 'Pick one of your recipes from the matches, or paste a web address that starts with https://' : 'Type part of a recipe name, or paste a web address.', 'bad'); rlFindEl.focus(); return; }
+  if (note) { n.note = note; }
+  key = rlTarget(n); dup = (rlT.recipe.related || []).filter(function (x) { return !x.from && x !== rlOld && rlTarget(x) === key; })[0];
+  if (dup) { rlSay('This recipe already has that link, under ' + dup.label + '. Edit that one instead.', 'bad'); return; }
+  rlRun(rlOld, n, rlHideForm);
+};
+function rlRemove(l) {
+  rlGuard(function () {
+    rlHideForm();
+    cfAsk('Remove this link?', l.label + ': ' + l.title + '\n\nOnly the link is removed. The recipe or web page it points to is not touched.', [{ t: 'Keep it', c: 'y' }, { t: 'Remove link', c: 'n', f: function () { rlRun(l, null, function () {}); } }]);
+  });
+}
+// ----- Saving -----
+// rlSet(t, raw): puts the links of a file on the timer, keeping those that came from a second, merged recipe, and keeps the folder list in step.
+function rlSet(t, raw) {
+  var l = rlClean(raw);
+  rfList.forEach(function (it) { if (it.name === t.recipe.path) { it.rel = l; } });
+  t.recipe.related = l.concat((t.recipe.related || []).filter(function (x) { return x.from; }));
+  save(); if (stepT === t) { stepInfoButtons(t); } if (rlT === t) { rlDraw(); } if (vwT === t) { vwLists(); }
+}
+// rlChange(list, old, now): the list with link old replaced by now. old null = add now at the end; now null = remove old. Returns null when old is not in the list.
+function rlChange(list, old, now) {
+  var out = list.slice(), i, c;
+  if (!old) { out.push(now); return out; }
+  for (i = 0; i < out.length; i++) { c = rlClean([out[i]])[0]; if (c && !c.from && c.label === old.label && c.title === old.title && c.note === old.note && c.recipe === old.recipe && c.url === old.url) { if (now) { out[i] = now; } else { out.splice(i, 1); } return out; } }
+  return null;
+}
+async function rlApply(t, old, now) {
+  var r = rcpEnsure(t), l, what = now ? (old ? 'Changes saved' : 'Link saved') : 'Link removed';
+  mnAdopt(t);
+  if (r.path === null) { throw new Error('Not saved: the page does not know which file this recipe came from. Load the recipe again from the recipes folder list.'); }
+  if (!r.path) {
+    l = rlChange(r.related, old, now ? rlClean([now])[0] : null); if (!l) { throw new Error('That link is not there any more.'); }
+    r.related = l; save(); if (stepT === t) { stepInfoButtons(t); } rlDraw();
+    return what + ', with this timer only, because this recipe was not loaded from your recipes folder. To put it in a file, close this window and press Save recipe file...';
+  }
+  await rcpFileEdit(t, function (o) {
+    l = rlChange(Array.isArray(o.related) ? o.related : [], old, now);
+    if (!l) { rlSet(t, o.related); throw new Error('Not saved: that link was changed in the file since you opened it. The list now shows what is in the file.'); }
+    if (l.length) { o.related = l; } else { delete o.related; }
+  });
+  rlSet(t, l);
+  return what + ' in ' + r.path + '.';
+}
+function rlRun(old, now, done) {
+  var t = rlT;
+  if (!t || rlBusy) { return; }
+  rlBusy = true; rlSaveBtn.disabled = true; rlSay('Saving...', '');
+  rlApply(t, old, now).then(function (msg) { done(); rlSay(msg, 'ok'); }, function (e) { rlSay(e.message, 'bad'); }).then(function () { rlBusy = false; rlSaveBtn.disabled = false; });
+}
+// ----- Reading window: shows one of your recipes without loading it into a timer -----
+// rcRead(it): reads a recipe file afresh. Throws a plain message when it is not a readable recipe. rcHead, rcIngredients, rcSteps, rcTips and rcMine build the parts of a recipe for reading; the recipe page uses them too.
+async function rcRead(it) {
+  var o;
+  try { o = JSON.parse(await readTextFile(await it.h.getFile())); } catch (e) { throw new Error(it.name + ' could not be read. Press Refresh list, then try again.'); }
+  if (!o || !Array.isArray(o.steps)) { throw new Error(it.name + ' is not a readable recipe file.'); }
+  return o;
+}
+function rcHead(o) {
+  var out = [], src = rcpSource(o.source), u = src ? rlUrl(src.url) : '', d;
+  if (rs(o.yield)) { out.push(rlMk('div', 'rvl', 'Yield: ' + rs(o.yield, 120))); }
+  if (src) { d = rlMk('div', 'rvl', [src.author, src.publication].filter(Boolean).join(', ') + ' '); if (u) { d.appendChild(rlWebLink(u, 'Open web page')); } out.push(d); }
+  return out;
+}
+// rcSource(o): the source details that are filled in, one line each, with the web address as a link.
+function rcSource(o) {
+  var s = rcpSource(o.source), out = [];
+  SRC_FIELDS.forEach(function (f) {
+    var v = s ? s[f[0]] : '', u, d;
+    if (!v) { return; }
+    d = rlMk('div', 'rvl'); d.appendChild(rlMk('b', '', f[1] + ': ')); u = f[0] === 'url' ? rlUrl(v) : '';
+    d.appendChild(u ? rlWebLink(u, v) : document.createTextNode(v)); out.push(d);
+  });
+  return out;
+}
+function rcIngredients(o) {
+  var out = [], g = '', d, a;
+  (Array.isArray(o.ingredients) ? o.ingredients : []).forEach(function (x, i) { var n = rcpIngredient(x, i); if (typeof n === 'string') { return; } if (n.group !== g) { g = n.group; if (g) { out.push(rlMk('div', 'rvg', g)); } } d = rlMk('div', 'rvl'); a = ingAmount(n); if (a) { d.appendChild(rlMk('span', 'stepamt', a)); } d.appendChild(document.createTextNode(ingText(n).slice(a.length) + (n.note ? ' (' + n.note + ')' : ''))); out.push(d); });
+  return out;
+}
+function rcSteps(o) {
+  var ol = rlMk('ol', 'rvs'), ings = (Array.isArray(o.ingredients) ? o.ingredients : []).map(rcpIngredient).filter(function (x) { return typeof x !== 'string'; });
+  o.steps.forEach(function (s) {
+    var li = rlMk('li');
+    paintAmounts(li, rs(s.text, 2000), ings); if (s.type === 'timer') { li.appendChild(document.createTextNode(' [' + s.minutes + ' min]')); }
+    (Array.isArray(s.during) ? s.during : []).forEach(function (m) { var d = rlMk('div', 'rvt', 'At ' + m.at_minutes + ' min: '); paintAmounts(d, rs(m.text, 1000), ings); li.appendChild(d); });
+    if (s.detail) { li.appendChild(rlMk('div', 'rvt', plainText(rs(s.detail, 2000)))); }
+    ol.appendChild(li);
+  });
+  return ol;
+}
+function rcTips(o) { return (Array.isArray(o.notes) ? o.notes : []).filter(function (n) { return rs(n); }).map(function (n) { return rlMk('div', 'rvl', rs(n, 600)); }); }
+function rcMine(list) {
+  var out = [];
+  list.slice().sort(function (a, b) { return a.date < b.date ? 1 : (a.date > b.date ? -1 : 0); }).forEach(function (n) { out.push(rlMk('div', 'rvg', mnShowDate(n.date) + (n.rating ? '  \u00b7  Rating: ' + n.rating : ''))); if (n.text) { out.push(rlMk('div', 'mnt', n.text)); } });
+  return out;
+}
+async function rvOpen(it) {
+  var o = await rcRead(it), m;
+  function part(name, list) { if (list.length) { rvBody.appendChild(rlMk('h3', 'rlh', name)); list.forEach(function (x) { rvBody.appendChild(x); }); } }
+  while (rvBody.firstChild) { rvBody.removeChild(rvBody.firstChild); }
+  rvItem = it; rvTitle.textContent = rs(o.title, 200) || rlBase(it.name); rvStatus.textContent = ''; rvStatus.className = 'svs';
+  rcHead(o).forEach(function (x) { rvBody.appendChild(x); });
+  part('Ingredients', rcIngredients(o)); part('Steps', [rcSteps(o)]); part('Notes', rcTips(o));
+  m = mnClean(o.my_notes); part('My notes (' + m.length + ')', rcMine(m));
+  rvBox.hidden = false; rvBody.scrollTop = 0;
+}
+function rvClose() { rvBox.hidden = true; rvItem = null; }
+rvLoad.onclick = function () { if (rvItem) { rlLoad(rvItem, function (m) { rvStatus.textContent = m; rvStatus.className = 'svs ok'; }); } };
+document.getElementById('rvClose').onclick = rvClose; document.getElementById('rvDone').onclick = rvClose;
+rvBox.onclick = function (e) { if (e.target === rvBox) { rvClose(); } };
+// ----- Opening and closing the Related window -----
+function openRelated(t) {
+  if (!t) { return; }
+  rcpEnsure(t); mnAdopt(t); rlT = t; rlHideForm(); rlSay('', ''); rlDraw(); rlBox.hidden = false; rlList.scrollTop = 0;
+  mnItem(t, false).then(function (it) { return it ? mnRead(t, it) : null; }).then(function (f) { if (f && rlT === t && !rlBusy && rlForm.hidden) { rlSet(t, f.o.related); } }, function (e) { if (rlT === t) { rlSay(e.message, 'bad'); } });
+}
+function closeRelated() { rlGuard(function () { rlHideForm(); rlBox.hidden = true; rlT = null; }); }
+document.getElementById('sbRel').onclick = function () { openRelated(stepT); };
+document.getElementById('rlClose').onclick = closeRelated; document.getElementById('rlDone').onclick = closeRelated;
+rlAddBtn.onclick = function () { rlShowForm(null); };
+document.getElementById('rlCancel').onclick = function () { rlGuard(function () { rlHideForm(); rlSay('', ''); }); };
+rlBox.onclick = function (e) { if (e.target === rlBox) { closeRelated(); } };
+// Escape closes only the top window. When a question box is on top, Escape is left to that box.
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && cfBox.hidden && (!rvBox.hidden || !rlBox.hidden)) { e.stopImmediatePropagation(); e.preventDefault(); if (!rvBox.hidden) { rvClose(); } else { closeRelated(); } } }, true);
+// ----- Recipe page: reading one recipe, and the menu that switches pages -----
+// The menu button (#navBtn, upper left) switches between the timer page and the recipe page. Both are parts of this one page (body class 'vw' hides the timer part), so timers keep running and ringing while you read. The part after # in the web address says what is shown: '#recipe=file-name' = that recipe, '#edit=file-name' = the same recipe being edited, '#recipe' or nothing = the recipe page (so it is the page that opens first), anything else = the timers. So the browser's Back button works too.
+//   The recipe page has sections you can open and close (VW_SECS); which ones are closed is remembered. Links and My notes use the same windows as the steps window: vwT is a stand-in for a timer (it has recipe and q, like a timer row), so the same code changes the recipe file.
+var navBtn = document.getElementById('navBtn'), navMenu = document.getElementById('navMenu'), navT = document.getElementById('navT'), navSt = document.getElementById('navSt'), navHush = document.getElementById('navHush');
+var vwPage = document.getElementById('vwPage'), vwFind = document.getElementById('vwFind'), vwHits = document.getElementById('vwHits'), vwMsg = document.getElementById('vwMsg'), vwBody = document.getElementById('vwBody');
+// vwT = the recipe shown. vwObj = the contents of its file. vwAt = its file name. vwPath = the recipes looked at, for the Back link. vwNo = counts the requests, so a slow one never replaces a newer one. vwY = how far down the timer page was scrolled. vwShut = the closed sections.
+var vwT = null, vwObj = null, vwAt = '', vwPath = [], vwNo = 0, vwY = 0, vwShut = {}, vwSec = {};
+var VW_SECS = [['src', 'Source'], ['ing', 'Ingredients'], ['steps', 'Steps'], ['tips', 'Recipe notes'], ['links', 'Links'], ['mine', 'My notes']];
+try { vwShut = JSON.parse(localStorage.getItem('recipeTimer.viewShut') || '{}') || {}; } catch (eV) { vwShut = {}; }
+function vwLink(base, text) { var a = rlMk('a', '', text); a.href = '#recipe=' + encodeURIComponent(base); return a; }
+// vwWanted(): the file name asked for in the web address: null = the timer page, '' = no recipe chosen yet.
+function vwWanted() {
+  if (location.hash.length < 2) { return ''; }
+  var m = /^#(?:recipe|edit)(?:=(.*))?$/.exec(location.hash);
+  if (!m) { return null; }
+  try { return decodeURIComponent(m[1] || ''); } catch (e) { return ''; }
+}
+function vwEditing() { return /^#edit=/.test(location.hash); }
+// vwClear(): empties the page (and stops editing).
+function vwClear() { edEnd(); vwBody.innerHTML = ''; }
+// vwRoute(): shows the page the web address asks for.
+function vwRoute() {
+  var w = vwWanted(), on = w !== null, was = !vwPage.hidden, m;
+  navMenuShow(false);
+  if (vwE && !(vwEditing() && w === vwE.base)) {
+    if (edBusy || edDirty()) { m = location.hash; history.pushState(null, '', '#edit=' + encodeURIComponent(vwE.base)); edLeave(m); return; }
+    vwClear(); vwAt = '';
+  }
+  if (on && !was) { vwY = window.pageYOffset; }
+  document.body.classList.toggle('vw', on); vwPage.hidden = !on; navT.textContent = on ? 'Recipe' : 'Recipe Timer';
+  document.getElementById('navTimers').className = on ? '' : 'on'; document.getElementById('navView').className = on ? 'on' : '';
+  if (!on) { if (was) { window.scrollTo(0, vwY); } return; }
+  vwNav(); vwShow(true);
+}
+// vwNav(): on the recipe page, says beside the title what the timers are doing (tick() keeps it up to date), with a button to silence a ringing one.
+function vwNav() {
+  var s, ring = timers.some(function (t) { return t.ring; }), gate = timers.filter(function (t) { return t.gate; })[0];
+  if (!vwPage || vwPage.hidden) { return; }
+  s = document.title === 'Recipe Timer' ? '' : document.title.replace(' - Recipe Timer', '');
+  if (gate && !ring) { s = 'Waiting for your tick: ' + label(gate); }
+  if (navSt.textContent !== s) { navSt.textContent = s; }
+  navSt.className = ring ? 'bad' : ''; navHush.hidden = !ring;
+}
+// vwFolder(): the line under the recipe box: which folder is in use, how many recipes it has, and the buttons to change or read it again.
+function vwFolder() {
+  var n = rfList.filter(function (x) { return !x.bad; }).length;
+  document.getElementById('vwFold').hidden = !rfRoot; document.getElementById('vwRef').hidden = !rfReady;
+  document.getElementById('vwFoldN').textContent = rfRoot ? 'Folder: ' + rfRoot.name + (rfReady ? ' (' + n + (n === 1 ? ' recipe)' : ' recipes)') : '') : '';
+}
+function vwTell(text, btn, f) { vwMsg.textContent = text; if (btn) { vwMsg.appendChild(document.createTextNode(' ')); vwMsg.appendChild(rlBtn(btn, f)); } }
+// vwShow(top): shows the recipe asked for, or what has to be done first. Called again by rfUpdate() when the recipes folder has been read.
+async function vwShow(top) {
+  var w = vwWanted(), it, o, no = ++vwNo;
+  if (w === null || (vwE && vwEditing() && w === vwE.base)) { return; }
+  if (w !== vwAt) { vwT = null; vwObj = null; vwAt = ''; vwClear(); vwFind.value = ''; }
+  vwFind.disabled = !rfReady; vwFolder();
+  if (!CAN_DIR) { vwTell('This browser cannot open your recipes folder. Use Brave, Chrome or Edge on a computer. The timers work in any browser: choose Recipe timers in the menu.'); return; }
+  if (rfBusy) { vwTell('Reading your recipes folder...'); return; }
+  if (!rfRoot) { vwTell('Choose the folder that holds your recipes first.', 'Choose recipes folder...', function () { rfPick.click(); }); return; }
+  if (!rfReady) { vwTell('The browser needs your permission to read your recipes folder again.', 'Reconnect', function () { rfConnect(true); }); return; }
+  if (!w) { vwTell('Choose a recipe above: click the box to see all ' + rfList.filter(function (x) { return !x.bad; }).length + ', or type part of a name.'); return; }
+  it = rlItem(w);
+  if (!it) { vwT = null; vwAt = ''; vwClear(); vwTell('There is no recipe called ' + w + ' in your recipes folder. It may have been renamed or removed.'); return; }
+  try { o = await rcRead(it); } catch (e) { if (no === vwNo) { vwClear(); vwTell(e.message); } return; }
+  if (no !== vwNo) { return; }
+  if (vwPath[vwPath.length - 1] !== w) { if (vwPath[vwPath.length - 2] === w) { vwPath.pop(); } else { vwPath.push(w); } }
+  vwTell(''); vwDraw(it, o, w); if (top) { window.scrollTo(0, 0); }
+}
+// vwDraw(it, o, w): builds the page for the recipe file it with contents o.
+function vwDraw(it, o, w) {
+  var title = rs(o.title, 200) || rlBase(it.name), r = rcpFromObj(o, rs(o.title, 200)), d, h, prev = vwPath[vwPath.length - 2], pi, ed = false, no = '', say, me = encodeURIComponent(w);
+  if (!r || typeof r === 'string') { r = { title: rs(o.title, 200), ingredients: [], sources: [], yield: '', notes: [], mine: mnClean(o.my_notes), related: rlClean(o.related) }; }
+  r.path = it.name; vwT = { recipe: r, i: -1, q: function () { return { value: title }; } }; vwObj = o; vwAt = w; vwFind.value = title;
+  vwClear(); vwSec = {};
+  if (vwEditing()) { no = edOpen(it, o, w); ed = !no; if (ed) { vwT = vwE; } } vwPage.classList.toggle('vwed', ed);
+  if (prev && prev !== w) { pi = rlItem(prev); d = rlMk('div', 'vwb'); d.appendChild(vwLink(prev, '\u2190 Back to ' + (pi ? rlName(pi) : prev))); vwBody.appendChild(d); }
+  vwBody.appendChild(rlMk('h2', '', title)); if (r.yield && !ed) { vwBody.appendChild(rlMk('div', 'rvl', 'Yield: ' + r.yield)); }
+  h = rlMk('div', 'vwa'); vwBody.appendChild(h); d = rlMk('div', 'svs'); say = d; d.setAttribute('role', 'status');
+  pi = rlMk('span', 'vwm'); pi.setAttribute('role', 'group'); pi.setAttribute('aria-label', 'View or edit'); h.appendChild(pi);
+  [['View', '#recipe=' + me, !ed], ['Edit', '#edit=' + me, ed]].forEach(function (x) { var b = rlBtn(x[0], function () { if (location.hash !== x[1]) { location.hash = x[1]; } }); b.className = x[2] ? 'on' : ''; b.setAttribute('aria-pressed', x[2] ? 'true' : 'false'); pi.appendChild(b); });
+  if (ed) {
+    edTell = d; edBtn = rlBtn('Save changes', function () { edSave(); }); edBtn.className = 'go'; edBtn.disabled = true; h.appendChild(edBtn); h.appendChild(rlBtn('Save as another file...', edCopy));
+  } else {
+  h.appendChild(rlBtn('Load into a timer', function () { rlLoad(it, function (m) { say.className = 'svs ok'; say.textContent = m + ' '; var a = rlMk('a', '', 'Go to the timers'); a.href = '#timers'; say.appendChild(a); }); })); h.lastChild.className = 'go';
+  }
+  h.appendChild(rlBtn('Expand all', function () { vwAll(true); })); h.appendChild(rlBtn('Collapse all', function () { vwAll(false); }));
+  if (ed) { h.appendChild(d); h = rlMk('div', 'vwh'); vwBody.appendChild(h); } else { vwBody.appendChild(d); if (no) { d.textContent = 'This recipe cannot be edited here: ' + no; d.className = 'svs bad'; } else if (edSaid) { d.textContent = edSaid; d.className = 'svs ok'; } edSaid = ''; }
+  VW_SECS.forEach(function (s) {
+    var sec = rlMk('section', 'vws'), hd = rlMk('h3'), b = rlBtn('', function () { vwToggle(s[0], !!vwShut[s[0]]); }), c = rlMk('div', 'vwc');
+    c.id = 'vwc_' + s[0]; b.className = 'vwt'; b.setAttribute('aria-controls', c.id); hd.appendChild(b); sec.appendChild(hd); sec.appendChild(c); vwBody.appendChild(sec);
+    vwSec[s[0]] = { name: s[1], sec: sec, b: b, c: c, n: 0 };
+  });
+  if (ed) { edFill(h); return; }
+  d = rcSource(o); vwFill('src', d.length ? d : [rlMk('div', 'sbn', 'No source is recorded.')], 0, '');
+  vwFill('ing', rcIngredients(o), r.ingredients.length, 'No ingredients are listed.');
+  vwFill('steps', [rcSteps(o)], o.steps.length, '');
+  vwFill('tips', rcTips(o), r.notes.length, ''); vwSec.tips.sec.hidden = !r.notes.length;
+  vwLists();
+}
+function vwFill(k, list, n, none) {
+  var s = vwSec[k];
+  s.n = n; s.c.innerHTML = ''; list.forEach(function (x) { s.c.appendChild(x); });
+  if (!n && none) { s.c.appendChild(rlMk('div', 'sbn', none)); }
+  vwPaint(k);
+}
+function vwPaint(k) { var s = vwSec[k], shut = !!vwShut[k]; s.b.textContent = (shut ? '\u25b8 ' : '\u25be ') + s.name + (s.n ? ' (' + s.n + ')' : ''); s.b.setAttribute('aria-expanded', shut ? 'false' : 'true'); s.c.hidden = shut; }
+function vwToggle(k, open) { if (open) { delete vwShut[k]; } else { vwShut[k] = 1; } vwPaint(k); if (vwE && k === 'steps' && open) { stepGrowAll(); } try { localStorage.setItem('recipeTimer.viewShut', JSON.stringify(vwShut)); } catch (e) {} }
+function vwAll(open) { VW_SECS.forEach(function (s) { vwToggle(s[0], open); }); }
+// vwLists(): fills the Links and My notes sections. Called again after a link or note is changed (rlSet, mnSet).
+function vwLists() {
+  var r = vwT.recipe, out = [], names = RL_LABELS.map(function (x) { return x[0]; }), back = rlBack(vwT), d;
+  r.related.forEach(function (x) { if (names.indexOf(x.label) < 0) { names.push(x.label); } });
+  names.forEach(function (nm) {
+    var g = r.related.filter(function (x) { return x.label === nm; });
+    if (!g.length) { return; }
+    out.push(rlMk('div', 'rvg', nm));
+    g.forEach(function (x) {
+      var p = rlMk('div', 'rvl'), it = x.recipe ? rlItem(x.recipe) : rlByUrl(x.url);
+      if (x.recipe) { p.appendChild(it ? vwLink(rlBase(it.name), x.title) : rlMk('span', '', x.title + ' (not in your recipes folder)')); }
+      else { p.appendChild(rlWebLink(x.url, x.title)); p.appendChild(rlMk('span', 'vwn', ' (web page)')); if (it && it.name !== r.path) { p.appendChild(document.createTextNode(' ')); p.appendChild(vwLink(rlBase(it.name), 'Your copy')); } }
+      if (x.note) { p.appendChild(rlMk('div', 'rvt', x.note)); }
+      out.push(p);
+    });
+  });
+  if (back.length) {
+    out.push(rlMk('div', 'rvg', 'From your other recipes'));
+    back.forEach(function (b) { var p = rlMk('div', 'rvl'), w = RL_LABELS.filter(function (x) { return x[0] === b.label; })[0]; p.appendChild(document.createTextNode((w ? w[2] : 'Linked from') + ' ')); p.appendChild(vwLink(rlBase(b.it.name), rlName(b.it))); out.push(p); });
+  }
+  if (!out.length) { out.push(rlMk('div', 'sbn', 'No links yet.')); }
+  d = rlMk('div', 'vwe'); d.appendChild(rlBtn('Add or change links', function () { openRelated(vwT); })); if (vwE) { d.appendChild(rlMk('span', 'vwn', ' Links are saved straight away.')); } out.push(d);
+  vwFill('links', out, r.related.length + back.length, '');
+  out = rcMine(r.mine); if (!out.length) { out.push(rlMk('div', 'sbn', 'No notes yet.')); }
+  d = rlMk('div', 'vwe'); d.appendChild(rlBtn('Add or change notes', function () { openMine(vwT); })); if (vwE) { d.appendChild(rlMk('span', 'vwn', ' Notes are saved straight away.')); } out.unshift(d);
+  vwFill('mine', out, r.mine.length, '');
+}
+// The recipe box: click it to see every recipe, type to narrow the list.
+function vwDrop(all) { if (rfReady) { vwHits.hidden = false; recDrop(vwHits, all ? '' : vwFind.value, vwT && vwT.recipe.path, function (it) { vwDropClose(); vwFind.blur(); location.hash = 'recipe=' + encodeURIComponent(rlBase(it.name)); }); } }
+function vwDropClose() { vwHits.hidden = true; vwHits.innerHTML = ''; }
+vwFind.onfocus = function () { vwFind.select(); vwDrop(true); };
+vwFind.onclick = function () { if (vwHits.hidden) { vwDrop(true); } };
+vwFind.oninput = function () { vwDrop(false); };
+vwFind.onblur = function () { vwDropClose(); vwFind.value = vwT ? vwT.q().value : ''; };
+vwFind.onkeydown = function (e) { if (e.key === 'Escape') { vwFind.blur(); } else { recKeys(vwHits, e); } };
+vwHits.onmousedown = function (e) { e.preventDefault(); };
+document.getElementById('vwPickF').onclick = function () { rfPick.click(); };
+document.getElementById('vwRef').onclick = function () { rfRefresh.click(); };
+// Add recipes: a small menu with the three ways to make a recipe file. Its buttons open the Draft, Convert and Save windows.
+var vwAdd = document.getElementById('vwAdd'), vwAddMenu = document.getElementById('vwAddMenu');
+function vwAddShow(on) { vwAddMenu.hidden = !on; vwAdd.setAttribute('aria-expanded', on ? 'true' : 'false'); }
+vwAdd.onclick = function () { vwAddShow(vwAddMenu.hidden); if (!vwAddMenu.hidden) { vwAddMenu.querySelector('button').focus(); } };
+vwAddMenu.addEventListener('click', function () { vwAddShow(false); });
+document.addEventListener('click', function (e) { if (!vwAddMenu.hidden && !vwAddMenu.contains(e.target) && !vwAdd.contains(e.target)) { vwAddShow(false); } });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !vwAddMenu.hidden) { vwAddShow(false); vwAdd.focus(); } });
+// vwSaved(h): a recipe file was just saved with the Save window: when it is in the recipes folder, the message offers to show it.
+async function vwSaved(h) {
+  var p = null, c = [{ t: 'OK', c: 'y' }];
+  try { p = rfRoot && rfRoot.resolve ? await rfRoot.resolve(h) : null; } catch (e) { p = null; }
+  if (p && p.length < 3 && !vwPage.hidden && !vwE) { c.push({ t: 'View this recipe', c: 'go', f: function () { location.hash = 'recipe=' + encodeURIComponent(rlBase(h.name)); } }); }
+  cfAsk('File successfully saved.', 'Saved as ' + h.name + '.' + (rfRoot && !p ? ' It is not in your recipes folder, so it will not be in your recipe list.' : ''), c);
+}
+// The menu.
+function navMenuShow(on) { navMenu.hidden = !on; navBtn.setAttribute('aria-expanded', on ? 'true' : 'false'); }
+navBtn.onclick = function () { navMenuShow(navMenu.hidden); if (!navMenu.hidden) { navMenu.querySelector('a').focus(); } };
+document.getElementById('navView').onclick = function (e) { e.preventDefault(); if (vwWanted() !== null) { navMenuShow(false); return; } location.hash = vwPath.length ? 'recipe=' + encodeURIComponent(vwPath[vwPath.length - 1]) : 'recipe'; };
+document.getElementById('navTimers').onclick = function () { navMenuShow(false); };
+document.addEventListener('click', function (e) { if (!navMenu.hidden && !navMenu.contains(e.target) && !navBtn.contains(e.target)) { navMenuShow(false); } });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !navMenu.hidden) { navMenuShow(false); navBtn.focus(); } });
+navHush.onclick = function () { document.getElementById('silenceAll').click(); };
+window.addEventListener('hashchange', vwRoute);
+// The buttons of the edit form stay just under the top line, however tall that is.
+if (window.ResizeObserver) { new ResizeObserver(function () { document.body.style.setProperty('--navh', document.getElementById('nav').offsetHeight + 'px'); }).observe(document.getElementById('nav')); }
+// ----- Recipe page: editing -----
+// '#edit=file-name' shows the recipe page in edit form. It is not a second editor: the step table, the ingredient rows and the source form of the timer page's own windows are used. edOpen() makes a stand-in timer (vwE, like vwT) and points stepT / stepW at it, and moves the step table (ED_MOVE) into the page; edEnd() puts everything back. So every editing tool works the same in both places.
+//   Nothing is written until Save changes is pressed (edSave). Then only the parts that differ from the file as it was opened are changed (edPut), so anything else in the file stays as it was. My notes and Links are saved straight away, by their own windows.
+// vwE = the recipe being edited (null when not editing): base = its file name, was = the recipe as opened, in file form, sig = the fingerprint of the unchanged form, orig = the file's contents as opened. edHome = where the moved parts belong. edSaid = what to say after saving. edBusy = a save is running.
+var vwE = null, edHome = [], edSaid = '', edBusy = false, edBtn = null, edTell = null, edTimer = 0;
+var ED_MOVE = [document.querySelector('#stepBox .sbo'), document.querySelector('#stepBox .sbt'), sbNote, document.getElementById('sbMarkNote'), document.querySelector('#stepBox .sbb')];
+function edSay(text, cls) { if (edTell) { edTell.textContent = text; edTell.className = 'svs' + (cls ? ' ' + cls : ''); } }
+// edMove(el, to): moves a part of a window into the page and remembers its place.
+function edMove(el, to) { var m = document.createComment('moved to the recipe page'); el.parentNode.insertBefore(m, el); edHome.push([el, m]); to.appendChild(el); }
+// edOpen(it, o, w): starts editing the file it with contents o. Returns '' or what is wrong with the file.
+function edOpen(it, o, w) {
+  var rec = recipeToSteps(o), els = {}, x;
+  if (typeof rec === 'string') { return rec; }
+  if (!sbBox.hidden) { closeSteps('the recipe page'); }
+  if (!ingBox.hidden) { closeIng(); } if (!srcBox.hidden) { srcBox.hidden = true; } drBox.hidden = true;
+  vwE = { base: w, recipe: rec.rcp, steps: rec.w, phase: 'ready', i: -1, n: 0, pauses: [], q: function (s) { return els[s] || (els[s] = { value: '', textContent: '' }); } };
+  rcpEnsure(vwE); vwE.recipe.path = it.name; vwE.recipe.title = rs(o.title, 200); vwE.q('.lab').value = rs(o.title, 200);
+  vwE.orig = JSON.parse(JSON.stringify(o));
+  stepT = vwE; stepW = stepCopy(rec.w); stepUndo = []; stepCurShown = -2; sbUnit.value = stepW.unit; sbBasis.value = stepW.basis;
+  x = rcpExport(vwE, stepW); vwE.was = x.json ? JSON.parse(x.json) : null; vwE.warn = x.warnings; vwE.sig = edSig();
+  return '';
+}
+// edEnd(): stops editing and puts the moved parts back into their windows.
+function edEnd() {
+  if (!vwE) { return; }
+  clearTimeout(edTimer); vwE = null; stepT = null; stepW = null; stepRefs = []; stepUndo = []; edBtn = null; edTell = null;
+  edHome.forEach(function (h) { h[1].parentNode.insertBefore(h[0], h[1]); h[1].parentNode.removeChild(h[1]); }); edHome = [];
+  while (sbBody.firstChild) { sbBody.removeChild(sbBody.firstChild); } while (ingList.firstChild) { ingList.removeChild(ingList.firstChild); } while (srcBody.firstChild) { srcBody.removeChild(srcBody.firstChild); }
+  ingEditing = false; ingChanged = false; ingModeUI(); vwPage.classList.remove('vwed');
+}
+// edSig(): a fingerprint of the form, without My notes and Links (they are saved by themselves). edDirty(): true when there is something to save.
+function edSig() {
+  var x = rcpExport(vwE, stepW), r = vwE.recipe, o;
+  if (x.json) { o = JSON.parse(x.json); delete o.my_notes; delete o.related; return JSON.stringify(o); }
+  return JSON.stringify([vwE.q('.lab').value, r.yield, r.notes, r.sources, r.ingredients, stepClean(stepW), stepW.unit, stepW.basis]);
+}
+function edDirty() { return !!vwE && edSig() !== vwE.sig; }
+// edFill(head): fills the sections with the editing form. head = the place under the buttons for the title and yield.
+function edFill(head) {
+  var r = vwE.recipe, rows, c, d;
+  srcBuild(); rows = [].slice.call(srcBody.children);
+  head.appendChild(rows[0]); head.appendChild(rows[1]);
+  vwFill('tips', [rows[2]], r.notes.length, '');
+  vwFill('src', rows.slice(4), 0, '');
+  c = vwSec.ing.c; c.innerHTML = ''; ingEditing = true; ingModeUI(); edMove(ingList, c); d = rlMk('div', 'vwe'); c.appendChild(d); edMove(ingAddBtn, d); ingEditBuild();
+  c = vwSec.steps.c; c.innerHTML = ''; ED_MOVE.forEach(function (el) { edMove(el, c); }); stepRender();
+  edCounts(); vwLists(); stepGrowAll();
+}
+function edCounts() {
+  var n = { ing: vwE.recipe.ingredients.length, steps: stepClean(stepW).length, tips: vwE.recipe.notes.length };
+  Object.keys(n).forEach(function (k) { if (vwSec[k].n !== n[k]) { vwSec[k].n = n[k]; vwPaint(k); } });
+}
+// edLook(ev): after any change in the form: Save changes is available when something differs from the file. When you leave a box, the red amounts in the steps and the cross-check under the ingredients are brought up to date.
+function edLook(ev) {
+  if (!vwE) { return; }
+  if (ev.type === 'focusout' || ev.type === 'click') {
+    stepRefs.forEach(function (f, i) { if (f && f.a.style.display === 'none' && stepW.rows[i] && f.a.previousSibling) { paintStep(f.a.previousSibling, stepW.rows[i]); } });
+    if (ev.type === 'focusout') { ingCheckRefresh(vwE.recipe); }
+  }
+  clearTimeout(edTimer); edTimer = setTimeout(function () { var y; if (!vwE) { return; } y = edDirty(); edBtn.disabled = !y || edBusy; edCounts(); if (y && !edBusy && !/bad/.test(edTell.className)) { edSay('You have changes that are not saved yet.'); } else if (!y && !edBusy) { edSay(''); } }, 120);
+}
+['input', 'change', 'click', 'focusout', 'drop'].forEach(function (n) { vwBody.addEventListener(n, edLook); });
+// edLeave(to): called when the page is asked to show something else while there are unsaved changes.
+function edLeave(to) {
+  if (edBusy) { return; }
+  cfAsk('Save your changes?', 'You changed ' + label(vwE) + ' and have not saved it yet.', [{ t: 'Keep editing', c: 'y' }, { t: 'Discard changes', c: 'n', f: function () { edGo(to); } }, { t: 'Save changes', c: 'y', f: function () { edSave(to); } }]);
+}
+function edGo(to) { edEnd(); if (location.hash === to) { vwRoute(); } else { location.hash = to; } }
+// edKeep(now, was, orig): a list for the file: an entry that was not changed is taken from the file as it was (with anything this page does not know about), the others are new.
+function edKeep(now, was, orig) {
+  var key = function (x) { var c; if (!x || typeof x !== 'object') { return JSON.stringify(x); } c = JSON.parse(JSON.stringify(x)); delete c.id; return JSON.stringify(c); }, k;
+  now = now || []; was = was || [];
+  if (!Array.isArray(orig) || orig.length !== was.length) { return now; }
+  k = was.map(key);
+  return now.map(function (x, i) { var q = key(x), j = k[i] === q ? i : k.indexOf(q); return j < 0 ? x : JSON.parse(JSON.stringify(orig[j])); });
+}
+// edPut(o, now, was): makes the changes in the file's contents o: only the parts where now differs from was. Returns how many parts were changed.
+function edPut(o, now, was) {
+  var n = 0, same = function (a, b) { return JSON.stringify(a) === JSON.stringify(b); }, s, a, b;
+  was = was || {};
+  ['title', 'yield'].forEach(function (k) { if (!same(now[k], was[k])) { n++; if (now[k]) { o[k] = now[k]; } else { delete o[k]; } } });
+  a = now.source || {}; b = was.source || {};
+  if (!same(a, b)) {
+    n++; s = Array.isArray(o.source) ? o.source[0] : o.source; if (!s || typeof s !== 'object') { s = {}; o.source = s; }
+    SRC_FIELDS.forEach(function (f) { if (a[f[0]] !== b[f[0]]) { if (a[f[0]]) { s[f[0]] = a[f[0]]; } else { delete s[f[0]]; } } });
+    if (!Array.isArray(o.source) && !Object.keys(s).length) { delete o.source; }
+  }
+  ['ingredients', 'steps', 'notes'].forEach(function (k) {
+    var l;
+    if (same(now[k], was[k])) { return; }
+    n++; l = edKeep(now[k], was[k], o[k]);
+    if (k === 'steps') { l.forEach(function (x, i) { x.id = 's' + (i + 1); }); }
+    if (l.length) { o[k] = l; } else { delete o[k]; }
+  });
+  return n;
+}
+function edRest(o) { var c = JSON.parse(JSON.stringify(o)); delete c.my_notes; delete c.related; return JSON.stringify(c); }
+// edSave(to): Save changes. Lists what must be fixed first, warns about new problems, writes the file, then shows the page to (the recipe itself unless told otherwise).
+function edSave(to) {
+  var x, now, warn, num = function (s) { return s.replace(/^Step \d+/, 'Step'); }, old;
+  if (!vwE || edBusy) { return; }
+  x = rcpExport(vwE, stepW);
+  if (x.errors.length) { cfAsk('The recipe cannot be saved yet', listText(x.errors), [{ t: 'OK', c: 'y' }]); return; }
+  now = JSON.parse(x.json); old = vwE.warn.map(num); warn = x.warnings.filter(function (s) { return old.indexOf(num(s)) < 0; });
+  if (warn.length) { cfAsk('Save the changes?', 'Things to check first:\n' + listText(warn), [{ t: 'Go back and fix', c: 'y' }, { t: 'Save anyway', c: 'n', f: function () { edWrite(now, to); } }]); } else { edWrite(now, to); }
+}
+async function edWrite(now, to) {
+  var E = vwE, n, used, it, path;
+  if (!E || edBusy) { return; }
+  edBusy = true; edBtn.disabled = true; vwPage.inert = true; path = E.recipe.path; edSay('Saving...');
+  try {
+    await rcpFileEdit(E, function (o) {
+      if (edRest(o) !== edRest(E.orig)) { throw new Error('Not saved: ' + path + ' was changed somewhere else since you opened it here. To keep your version, press Save as another file... To see the other version, press View and discard your changes.'); }
+      n = edPut(o, now, E.was);
+    });
+    it = rfList.filter(function (y) { return y.name === path; })[0];
+    if (it) { it.ttl = rs(now.title, 200); it.url = now.source ? rs(now.source.url, 1000) : ''; it.label = path.replace(/\.(json|txt)$/i, '').replace(/\.json$/i, '') + ' - ' + now.title; rfFill(); }
+    used = timers.filter(function (t) { return t.recipe && t.recipe.path === path; });
+    used.forEach(function (t) { if (t.recipe.title === E.recipe.title) { t.recipe.title = rs(now.title, 200); } }); if (used.length) { save(); }
+    edSaid = 'Changes saved in ' + path + '.' + (used.length ? ' Timer ' + used.map(function (t) { return t.i + 1; }).join(', ') + ' still has the recipe as it was. Load it again to use the changes.' : '');
+    edBusy = false; vwPage.inert = false; edGo(to || '#recipe=' + encodeURIComponent(E.base));
+  } catch (e) { edBusy = false; vwPage.inert = false; if (vwE === E) { edBtn.disabled = false; edSay(e.message, 'bad'); } }
+}
+// edCopy(): Save as another file...: puts the edited recipe in the Save recipe window, as Save recipe file... does.
+function edCopy() {
+  var x = rcpExport(vwE, stepW);
+  if (x.errors.length) { cfAsk('The recipe cannot be saved yet', listText(x.errors), [{ t: 'OK', c: 'y' }]); return; }
+  svText.value = x.json; svName.value = ''; svNameEdited = false; svOpenBox();
+}
 // ----- Recipe draft window: from pasted recipe text to a recipe file -----
 // This section adds the 'Draft recipe...' window. It works in three stages, so that a person checks the result of each:
 //   1. drMakeDraft(text): reads ordinary recipe text (pasted, or from a .txt file) and writes a DRAFT in the structured recipe text format (see the RecipeText_Template sheet): header lines, an INGREDIENTS block with one 'quantity | unit | ingredient | preparation | alternate measure | note' line each, and a STEPS block with one step per line starting with its type: [check], [timed n] or [reminder]. It uses plain rules, not judgment, so it is only a first draft: lines starting with # explain what it guessed, and the person is meant to edit the draft.
@@ -3644,6 +4604,8 @@ function drCopyTimer() {
   if (!t || isEmptyTimer(t)) { return null; }
   return (t.fromDraft || t.q('.lab').value === c.title) ? t : null;
 }
+// drSteps(t): goes to the timer page and opens the steps window of timer t.
+function drSteps(t) { if (!vwPage.hidden) { location.hash = 'timers'; } openSteps(t); }
 function drLoad() {
   var r, rec, o, rc, free, old, place, ch, running;
   try {
@@ -3663,13 +4625,13 @@ function drLoad() {
         applyRecipe(t, rec);
         t.fromDraft = true; drCopy = { i: t.i, title: rec.title || t.q('.lab').value };
         try { localStorage.setItem('recipeTimer.draftCopy', JSON.stringify(drCopy)); } catch (e1) { /* not saved: only the replace question is lost */ }
-        drBox.hidden = true; openSteps(t);
+        drBox.hidden = true; drSteps(t);
         if (r.warnings.length) { cfAsk('Draft loaded in timer ' + (t.i + 1) + ': ' + r.warnings.length + (r.warnings.length === 1 ? ' thing' : ' things') + ' to check', listText(r.warnings.map(function (w) { return (w.line ? 'Line ' + w.line + ': ' : '') + w.text; })) + '\nSteps marked CHECK THIS (in their tip) need editing. Use Ingredients and Source and notes to edit the rest, then Save recipe file....', [{ t: 'OK', c: 'y' }]); }
       } catch (e2) { cfAsk('Open in timer windows did not work', (e2 && e2.message) ? e2.message : String(e2), [{ t: 'OK', c: 'y' }]); }
     };
     if (old) {
       running = (old.phase === 'running' || old.phase === 'paused');
-      ch = [{ t: 'Cancel' }, { t: 'Open the earlier copy', c: 'y', f: function () { drBox.hidden = true; openSteps(old); } }];
+      ch = [{ t: 'Cancel' }, { t: 'Open the earlier copy', c: 'y', f: function () { drBox.hidden = true; drSteps(old); } }];
       if (free.length) { ch.push({ t: 'Load as a new copy', f: function () { place(free[0], false); } }); }
       if (!running) { ch.push({ t: 'Replace the earlier copy', c: 'n', f: function () { place(old, true); } }); }
       cfAsk('This draft is already open in timer ' + (old.i + 1), 'Timer ' + (old.i + 1) + ' (' + (old.q('.lab').value || 'no label') + ') holds an earlier copy of this recipe' + (running ? ', and it is running, so it cannot be replaced' : '') + '. Replacing it discards any edits you made to that copy in the timer windows and loads the draft as it is now. You can also open the earlier copy to keep working on it' + (free.length ? ', or load the draft into another timer.' : '.'), ch);
@@ -3695,7 +4657,7 @@ try { drSrc.value = localStorage.getItem('recipeTimer.draftSrc') || ''; drText.v
 
 
 // ----- Converting a whole folder of recipes -----
-// The Convert a folder... button (next to Draft recipe...) opens a window in which you choose a folder of recipe documents. Every PDF, Word (.docx) and text file in it, and in the folders directly inside it, is read, turned into a draft with drMakeDraft(), checked with drToJson(), and, if it passes, written as a recipe .json file into a folder called '_converted recipes' inside the Recipes folder (created if needed). Originals are never changed and an existing file is never replaced (a number is added to the name). A conversion is CLEAN when the strict converter reports no problem and no warning, the draft has a title, at least one ingredient and one step, and the draft has no flag for an ingredient without a quantity, a line that may be a group heading plus an ingredient, or a time too short to time. With 'Save only clean conversions' ticked (the default) the others are only listed in the report, with the reasons; with it unticked everything that could be read is saved (problems are repaired as well as they can be, as in Open in timer windows). Needs a browser with folder access (Chrome or Edge) and permission to write to the Recipes folder.
+// The Convert a folder... button (Add recipes, on the recipe page) opens a window in which you choose a folder of recipe documents. Every PDF, Word (.docx) and text file in it, and in the folders directly inside it, is read, turned into a draft with drMakeDraft(), checked with drToJson(), and, if it passes, written as a recipe .json file into a folder called '_converted recipes' inside the Recipes folder (created if needed). Originals are never changed and an existing file is never replaced (a number is added to the name). A conversion is CLEAN when the strict converter reports no problem and no warning, the draft has a title, at least one ingredient and one step, and the draft has no flag for an ingredient without a quantity, a line that may be a group heading plus an ingredient, or a time too short to time. With 'Save only clean conversions' ticked (the default) the others are only listed in the report, with the reasons; with it unticked everything that could be read is saved (problems are repaired as well as they can be, as in Open in timer windows). Needs a browser with folder access (Chrome or Edge) and permission to write to the Recipes folder.
 var bcBox = document.getElementById('bcBox'), bcList = document.getElementById('bcList'), bcStatus = document.getElementById('bcStatus'), bcFolder = document.getElementById('bcFolder'), bcClean = document.getElementById('bcClean'), bcStartBtn = document.getElementById('bcStart'), bcStopBtn = document.getElementById('bcStop'), bcPickBtn = document.getElementById('bcPick'), bcDir = null, bcBusy = false, bcStop = false;
 // bcSay(text, cls): the status line of the window. bcAdd(cls, text): adds one line to the report (cls: ok, skip or bad).
 function bcSay(t, cls) { bcStatus.textContent = t; bcStatus.className = 'svs' + (cls ? ' ' + cls : ''); }
@@ -3941,9 +4903,15 @@ document.getElementById('startAll').onclick = function () {
 document.getElementById('stopAll').onclick = function (e) { if (e && e.shiftKey) { timers.forEach(stopTimer); tick(); } else { askStopAll(); } }; document.getElementById('stopAll').title = 'Stop every timer. If any is running or paused, a warning asks first. Shift+click stops all without asking.';
 // 'Show floating window': opens the always-on-top window (openPop).
 document.getElementById('popOut').onclick = function () { openPop(false); };
-// The help window (infoBox): the yellow 'How to Use' button opens it; its Close button, a click outside, or Escape closes it.
+// The help window (infoBox): the yellow 'How to Use' button opens it with the text for the page you are on, and 'Overview' with a summary of the whole app; its Close button, a click outside, or Escape closes it.
 var infoBox = document.getElementById('infoBox');
-document.getElementById('infoBtn').onclick = function () { infoBox.hidden = false; };
+// helpShow(id, title): shows one of the three texts: the overview (#helpOver), the recipe page (#helpRecipe) or the timer page (#helpTimers).
+function helpShow(id, title) {
+  ['helpOver', 'helpRecipe', 'helpTimers'].forEach(function (x) { document.getElementById(x).hidden = x !== id; });
+  document.getElementById('infoTitle').textContent = title; infoBox.hidden = false; document.getElementById(id).scrollTop = 0; document.getElementById('infoClose').focus({ preventScroll: true });
+}
+document.getElementById('infoBtn').onclick = function () { if (vwPage.hidden) { helpShow('helpTimers', 'How to use the timer page'); } else { helpShow('helpRecipe', 'How to use the recipe page'); } };
+document.getElementById('overBtn').onclick = function () { helpShow('helpOver', 'What Recipe Timer does'); };
 document.getElementById('infoClose').onclick = function () { infoBox.hidden = true; };
 infoBox.onclick = function (e) { if (e.target === infoBox) { infoBox.hidden = true; } };
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { infoBox.hidden = true; } });
@@ -3970,6 +4938,7 @@ chkWake.onchange = wake;
 document.addEventListener('visibilitychange', function () { if (!document.hidden) { wl = null; wake(); } });
 // Leaving the page while a timer is running, paused or ringing makes the browser ask first, because closing the page stops every timer.
 window.onbeforeunload = function () {
+  if (edDirty()) { return 'This recipe has changes that are not saved.'; }
   var busy = timers.some(function (t) { return t.phase === 'running' || t.phase === 'paused' || t.ring; });
   return busy ? 'Timers are running. Leaving this page will stop them.' : undefined;
 };
@@ -4011,6 +4980,7 @@ gapEl.onchange = function () { try { localStorage.setItem('recipeTimer.gap', gap
 openDb(function () { loadFiles(); loadRoot(); rfLoad(); });
 loadWebList(); loadToneList();
 tick();
+vwRoute();
 // Marks that start-up has finished (other code or tests can look for window.iaReady).
 window.iaReady = true;
 })();

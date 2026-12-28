@@ -180,7 +180,7 @@ td.nx { white-space:pre-line; }
 <body><script>if (location.hash !== '#timers') { document.body.classList.add('vw'); } /* the recipe page opens first: keeps the timer page from flashing by */</script>
 <!-- PAGE TITLE. The small grey 'prototype RTnn' is the version of this page; it goes up by one with every change. -->
 <!-- TOP LINE: the menu button (upper left) switches between the timer page and the recipe page; #navSt says what the timers are doing while you read a recipe. -->
-<div id="nav"><button type="button" id="navBtn" title="Menu" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">&#9776;</button><div id="navMenu" hidden><a href="#recipe" id="navView">View a recipe</a><a href="#timers" id="navTimers">Recipe &amp; General timers</a><a href="#menu" id="navMenus">Menus &amp; Shopping</a></div><h1><span id="navT">Cooking Companion</span> <small style="font-size:12px;color:#888;font-weight:400"><span id="navNm">Cooking Companion, </span>prototype RT73</small></h1><span id="navH"><button type="button" id="overBtn" title="What this app does">Overview</button> <button type="button" id="infoBtn" title="How to use this page">How to Use</button></span><span id="navW"><a href="#timers" id="navSt"></a> <button type="button" id="navHush" hidden>Silence</button></span></div>
+<div id="nav"><button type="button" id="navBtn" title="Menu" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">&#9776;</button><div id="navMenu" hidden><a href="#recipe" id="navView">View a Recipe</a><a href="#timers" id="navTimers">Recipe &amp; General Timers</a><a href="#menu" id="navMenus">Menus &amp; Shopping</a></div><h1><span id="navT">Cooking Companion</span> <small style="font-size:12px;color:#888;font-weight:400"><span id="navNm">Cooking Companion, </span>prototype RT74</small></h1><span id="navH"><button type="button" id="overBtn" title="What this app does">Overview</button> <button type="button" id="infoBtn" title="How to use this page">How to Use</button></span><span id="navW"><a href="#timers" id="navSt"></a> <button type="button" id="navHush" hidden>Silence</button></span></div>
 <!-- RECIPE PAGE (filled in by vwDraw): the recipe box with its drop-down list, then the recipe in sections that open and close. -->
 <!-- MENU AND SHOPPING LIST PAGE (#pnPage, drawn by pnShow). #pnPrint is the list on paper. -->
 <div id="pnPage" hidden></div><div id="pnPrint"></div>
@@ -233,11 +233,11 @@ td.nx { white-space:pre-line; }
 <div id="infoBox" hidden><div class="ib"><h2 id="infoTitle"></h2>
 <div class="itxt" id="helpOver" hidden>
 <p>Cooking Companion keeps your recipes in one place and times them while you cook. It has pages for your recipes, menus, shopping list and timers. Switch between them with the <b>menu button</b> (three lines, upper left).</p>
-<h3>View a recipe</h3>
+<h3>View a Recipe</h3>
 <p>This is the page that opens first. Find any of your recipes by typing part of its name, then read it in sections: source, ingredients, steps, recipe notes, links and your own notes. Press <b>Edit</b> to change it.</p>
 <h3>Menus &amp; Shopping</h3>
 <p>Choose the recipes for a meal and press one button to get a shopping list, sorted by category and using the names of your own standing list.</p>
-<h3>Recipe &amp; General timers</h3>
+<h3>Recipe &amp; General Timers</h3>
 <p>Run up to 10 timers at once. A timer can be a simple countdown, or it can follow a recipe step by step: it rings when a timed step ends, waits for you to tick off a job, and reminds you when something is due.</p>
 <h3>How they work together</h3>
 <ul>
@@ -269,7 +269,7 @@ td.nx { white-space:pre-line; }
 <ul>
 <li>Press a section's heading to close or open it. <b>Expand all</b> and <b>Collapse all</b> do every section at once. The page remembers which sections you closed.</li>
 <li>Amounts are shown in bold dark red. A time in square brackets after a step, such as [5 min], is how long its timer runs.</li>
-<li><b>Load into a timer</b> puts the recipe in the next empty timer. Then choose <b>Recipe &amp; General timers</b> in the menu to start it.</li>
+<li><b>Load into a timer</b> puts the recipe in the next empty timer. Then choose <b>Recipe &amp; General Timers</b> in the menu to start it.</li>
 <li>While a timer runs, the top line of this page says so. When one rings, a <b>Silence</b> button appears there. Click the message to go to the timers.</li>
 </ul>
 <h3>Photos</h3>
@@ -366,7 +366,7 @@ td.nx { white-space:pre-line; }
 <ul>
 <li>On the recipe page, press <b>Load into a timer</b>. Or choose the recipe in the <b>Recipes folder</b> list on this page. It goes into the next empty timer, with its steps and ingredients.</li>
 <li>Choose a <b>Ring Sound</b> if the timer has none, then press <b>Start</b>.</li>
-<li>To read or change the recipe itself, choose <b>View a recipe</b> in the menu (three lines, upper left). Your timers keep running. Changes you make in this page's steps window belong to the timer only, until you press <b>Save recipe file...</b> there.</li>
+<li>To read or change the recipe itself, choose <b>View a Recipe</b> in the menu (three lines, upper left). Your timers keep running. Changes you make in this page's steps window belong to the timer only, until you press <b>Save recipe file...</b> there.</li>
 </ul>
 <h3>Setting up a timer</h3>
 <ul>
@@ -3862,7 +3862,7 @@ async function vwShow(top) {
   if (w === null || (vwE && vwEditing() && w === vwE.base)) { return; }
   if (w !== vwAt) { vwT = null; vwObj = null; vwAt = ''; vwClear(); vwFind.value = ''; }
   vwFind.disabled = !rfReady; vwFolder();
-  if (!CAN_DIR) { vwTell('This browser cannot open your recipes folder. Use Brave, Chrome or Edge on a computer. The timers work in any browser: choose Recipe & General timers in the menu.'); return; }
+  if (!CAN_DIR) { vwTell('This browser cannot open your recipes folder. Use Brave, Chrome or Edge on a computer. The timers work in any browser: choose Recipe & General Timers in the menu.'); return; }
   if (rfBusy) { vwTell('Reading your recipes folder...'); return; }
   if (!rfRoot) { vwTell('Choose the folder that holds your recipes first.', 'Choose recipes folder...', function () { rfPick.click(); }); return; }
   if (!rfReady) { vwTell('The browser needs your permission to read your recipes folder again.', 'Reconnect', function () { rfConnect(true); }); return; }

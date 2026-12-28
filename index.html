@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Recipe Timer</title>
+<title>Cooking Companion</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='9' y='3' width='46' height='6' rx='3' fill='%23333'/%3E%3Crect x='9' y='55' width='46' height='6' rx='3' fill='%23333'/%3E%3Cpath d='M17 9C17 24 29 28 29 32C29 36 17 40 17 55M47 9C47 24 35 28 35 32C35 36 47 40 47 55' fill='none' stroke='%23333' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M21 17Q32 12 43 17C41 24 35 28 33 31H31C29 28 23 24 21 17Z' fill='%23333'/%3E%3Crect x='31' y='30' width='2' height='9' fill='%23333'/%3E%3Cpath d='M20 52C23 43 29 40 32 38C35 40 41 43 44 52Z' fill='%23333'/%3E%3C/svg%3E">
 <style>
 /* STYLE SHEET. Colours are set once here as three variables: --bd = border grey, --fill = the pale yellow of boxes you type in, --ac = the blue accent. */
@@ -125,6 +125,7 @@ input.ev[hidden], select.evu[hidden], textarea.act[hidden], .stb[hidden], .stsum
 #rlBox .srcp, #rvBox .srcp { width:800px; } #rlBox [hidden] { display:none !important; } #rlTitle, #rvTitle { overflow-wrap:anywhere; } .rlh { margin:14px 0 2px; font-size:16px; color:#555; } #rlBox .mnh { flex-wrap:wrap; } #rlBox .mnh span { flex:1 1 240px; overflow-wrap:anywhere; } #rlBox .mnh a { font-size:14px; } #rlForm { border:1px solid #bbb; border-radius:8px; padding:8px 12px; margin:0 0 8px; background:#f7faff; flex:none; } #rlHits button, .rldd button { display:block; width:100%; text-align:left; margin:3px 0; } .rldd { max-height:250px; overflow-y:auto; border:1px solid #9aa5b1; border-radius:6px; background:#fff; margin:2px 0 8px; } #rlHits .rldd button, #vwHits .rldd button { font-size:15px; margin:0; border:0; border-bottom:1px solid #eee; border-radius:0; background:#fff; box-shadow:none; transform:none; padding:7px 10px; } #rlHits .rldd button:hover, #rlHits .rldd button.on, #vwHits .rldd button:hover, #vwHits .rldd button.on { background:#dcebfb; } #rvBody { font-size:16px; line-height:1.45; } .rvl { padding:2px 0; overflow-wrap:anywhere; } .rvg { font-weight:700; margin-top:8px; } .rvs { margin:4px 0; padding-left:28px; } .rvs li { padding:4px 0; } .rvt { color:#555; font-size:15px; }
 /* MENU (#nav) AND RECIPE PAGE (#vwPage). body.vw = the recipe page is shown: the timer page is hidden but keeps running. */
 #nav { display:flex; align-items:center; gap:12px; position:relative; } #nav h1 { margin:0; } #navBtn { font-size:22px; line-height:1; padding:6px 11px; } #navMenu { position:absolute; left:0; top:44px; z-index:32; min-width:200px; background:#fff; border:1px solid #9aa5b1; border-radius:8px; box-shadow:0 4px 14px rgba(0,0,0,0.25); overflow:hidden; } #navMenu[hidden] { display:none; } #navMenu a { display:block; padding:12px 16px; font-size:16px; color:#222; text-decoration:none; } #navMenu a:hover, #navMenu a:focus { background:#eef3f8; } #navMenu a.on { font-weight:700; color:#2f6fb3; } #navW { display:none; margin-left:auto; font-weight:600; } #navSt.bad { color:#c0392b; }
+#navNm { display:none; } body.vw #navNm { display:inline; }
 body.vw > .bar, body.vw > table, body.vw > .note { display:none !important; } body.vw #navW { display:block; } body.vw #navMenu { left:20px; top:62px; } body.vw #nav { position:sticky; top:0; z-index:31; background:#fafafa; margin:-20px -20px 0; padding:14px 20px 10px; border-bottom:1px solid #d0d5dd; }
 #vwPage { max-width:820px; margin:16px auto 60px; font-size:17px; line-height:1.5; } #vwPick { display:flex; align-items:center; gap:10px; font-weight:600; } #vwDd { position:relative; flex:1; } #vwFind { width:100%; box-sizing:border-box; font:inherit; font-weight:400; padding:8px 10px; } #vwHits { position:absolute; left:0; right:0; top:100%; z-index:20; background:#fff; border:1px solid #9aa5b1; border-radius:6px; box-shadow:0 4px 14px rgba(0,0,0,0.25); padding:0 8px; font-weight:400; } #vwHits[hidden] { display:none; } #vwHits .rldd { max-height:50vh; } #vwAddW { position:relative; } #vwAdd { white-space:nowrap; padding:8px 12px; } #vwAddMenu { position:absolute; right:0; top:46px; z-index:21; width:330px; max-width:88vw; background:#fff; border:1px solid #9aa5b1; border-radius:8px; box-shadow:0 4px 14px rgba(0,0,0,0.25); overflow:hidden; } #vwAddMenu[hidden], .vwed #vwAddW, .vwed #vwFold, #vwFold[hidden], #vwRef[hidden] { display:none; } #vwAddMenu button, #vwAddMenu button:hover { display:block; width:100%; text-align:left; border:0; border-bottom:1px solid #eee; border-radius:0; background:#fff; box-shadow:none; padding:10px 14px; } #vwAddMenu button:hover, #vwAddMenu button:focus { background:#eef3f8; } #vwAddMenu span { display:block; font-weight:400; font-size:14px; color:#555; } #vwFold { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:8px; font-size:14px; color:#444; } #vwFold button { font-size:13px; padding:3px 9px; } @media (max-width:600px) { #vwPick { flex-wrap:wrap; } #vwDd { flex:1 1 220px; } #vwAddMenu { right:auto; left:0; } } #vwMsg { margin:12px 0; } #vwMsg:empty { display:none; }
 #vwBody .stepamt, #rvBody .stepamt { font-weight:700; color:#B02A1C; } #vwBody .svs:empty { display:none; } #vwBody h2 { margin:14px 0 2px; font-size:26px; color:#2f6fb3; overflow-wrap:anywhere; } .vwa { display:flex; flex-wrap:wrap; gap:10px; margin:12px 0 0; } .vwb { margin-top:12px; } .vws { background:#fff; border:1px solid #d0d5dd; border-radius:8px; margin:12px 0; } .vws[hidden], .vwc[hidden] { display:none; } .vws h3 { margin:0; } button.vwt, button.vwt:hover { display:block; width:100%; text-align:left; font-size:18px; font-weight:700; color:#0E3F22; padding:11px 14px; border:0; border-radius:8px; box-shadow:none; background:#eef3f8; } .vwc { padding:6px 16px 14px; } .vwe { margin:10px 0 4px; } .vwn { color:#666; font-size:15px; } #vwBody .rvt { font-size:16px; } #vwBody .rvs li { padding:6px 0; }
@@ -136,6 +137,13 @@ body.vw > .bar, body.vw > table, body.vw > .note { display:none !important; } bo
 @media (hover: hover) and (pointer: fine) { .ieb .smv { display:none; } } @media not all and (hover: hover) and (pointer: fine) { .ie { grid-template-columns:70px 100px 1.6fr 1.2fr 1fr 1.3fr 100px 206px; } }
 .ieh { display:flex; gap:8px; align-items:center; background:#e8f1fb; border-radius:4px; padding:3px 8px; margin:10px 0 3px; } .ieh label { font-weight:700; color:#2f6fb3; white-space:nowrap; } .ieh input { flex:1; font:inherit; border:1px solid #bbb; border-radius:4px; padding:3px 4px; background:var(--fill); color:#0000cc; min-width:0; box-sizing:border-box; } .ieh.none { background:#f1f1f1; } .ieh.none label { color:#666; font-weight:400; }
 .sf { display:flex; gap:10px; align-items:flex-start; margin:5px 0; } .sf label { width:150px; font-weight:600; padding-top:4px; flex:none; } .sf input, .sf textarea { flex:1; font:inherit; border:1px solid #bbb; border-radius:4px; padding:3px 4px; background:var(--fill); color:#0000cc; box-sizing:border-box; min-width:0; } #srcBox .srcp { width:800px; }
+/* MENU AND SHOPPING LIST (#pnPage). .pnrec = a recipe or menu line, .pni = a line of the shopping list (.off = not to buy), .pnd = the small line under a name. */
+#pnPage { max-width:980px; margin:16px auto 60px; font-size:16px; line-height:1.45; } #pnPage[hidden], #pnPrint, .pnhits[hidden] { display:none; } #pnPage h2 { margin:6px 0 8px; font-size:26px; color:#2f6fb3; } #pnPage .stepamt { font-weight:700; color:#B02A1C; } #pnPage input[type=text], #pnPage input[type=date], #pnPage select { font:inherit; padding:7px 9px; box-sizing:border-box; } .pnh { padding:9px 14px; font-size:17px; color:#0E3F22; background:#eef3f8; border-radius:8px 8px 0 0; } .pnr { display:flex; flex-wrap:wrap; gap:14px; align-items:center; } .pnr .pnl:first-child { flex:1 1 260px; } .pnr .pnl:first-child input { flex:1; } .pnl { display:flex; align-items:center; gap:8px; } .pnl > span { font-weight:600; }
+.pndd { position:relative; margin:6px 0; } .pndd input { width:100%; } .pnhits { position:absolute; left:0; right:0; top:100%; z-index:20; background:#fff; border:1px solid #9aa5b1; border-radius:6px; box-shadow:0 4px 14px rgba(0,0,0,0.25); padding:0 8px; } .pnhits .rldd { max-height:46vh; } .pnrec { display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid #eceff3; } .pnn { flex:1 1 240px; overflow-wrap:anywhere; } .pnd { font-size:14px; color:#555; } button.pnx { min-width:0; width:34px; padding:4px 0; }
+.pni { display:grid; grid-template-columns:32px minmax(0,1fr) 64px 92px 130px 150px 34px; gap:8px; align-items:center; padding:7px 0; border-bottom:1px solid #eceff3; } .pni input[type=text] { width:100%; min-width:0; } .pni input[type=checkbox] { width:19px; height:19px; } .pnnm { font-weight:600; } .pni.off .pnnm, .pni.off .pnd, .pni.off .stepamt { color:#8a8f98 !important; } .pnhd { position:sticky; top:var(--navh, 72px); z-index:6; display:grid; grid-template-columns:32px minmax(0,1fr) 64px 92px 130px 150px 34px; gap:8px; margin:10px 0 0; padding:8px 15px; background:#2f6fb3; color:#fff; font-weight:700; border-radius:0 0 6px 6px; } .pni .pnn { scroll-margin-top:130px; } .pnh2 { grid-column:2 / -1; } .pnh2:empty { display:none; } .pnb { display:flex; flex-wrap:wrap; gap:8px; margin:6px 0; } .pnq { padding:8px 0; border-bottom:1px solid #eceff3; } .pnask { border-color:#d9a400; } .pnask .pnh { background:#fff4cc; } .pnpick { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 2px; } .pnpick small { color:#777; font-weight:400; } .pnnew { flex-basis:100%; } #pnAdd, .pnh2 input[type=text], .pnq input[type=text] { width:100%; } .pncnt { margin:12px 0 0; } .pnxl { margin:8px 0; } .pnxl summary { font-weight:600; cursor:pointer; } .pnxl ul { margin:4px 0; padding-left:24px; } #pnPage h4 { margin:14px 0 4px; font-size:16px; } .pnmine { display:block; padding:3px 0; }
+@media (min-width:761px) { .pni > input[type=text]::placeholder { color:transparent; } }
+@media (max-width:760px) { .pnhd { display:none; } .pni { grid-template-columns:24px 1fr 1fr 34px; } .pni .pnn { grid-column:2 / 4; } .pni button.pnx { grid-column:4; grid-row:1; } .pni .pnqy, .pni .pns { grid-column:2; } .pni .pnu, .pni .pnt { grid-column:3; } }
+@media print { body.pnp > * { display:none !important; } body.pnp > #pnPrint { display:block !important; font-size:12pt; color:#000; columns:2; column-gap:28px; } #pnPrint h2 { margin:0 0 4px; column-span:all; } #pnPrint h3 { margin:10px 0 3px; font-size:12pt; border-bottom:1px solid #999; } .pnpl { break-inside:avoid; margin:3px 0; padding-left:20px; text-indent:-20px; } }
 /* RECIPE PHOTO: .phf = the photo under the title, .php = the buttons for adding or changing it. */
 .phf { margin:10px 0 12px; } .phf[hidden], .php[hidden] { display:none; } .phf img { display:block; max-width:100%; max-height:440px; border-radius:10px; } .php { background:#fff; border:1px solid #d0d5dd; border-radius:8px; padding:12px 16px 14px; margin:12px 0 0; font-size:15px; }
 /* SAVE A RECIPE window (#svBox, class .svp): the pasted-text box (#svText, small fixed-width font), the file-name box and the status line (.svs, green when .ok, red when .bad). */
@@ -172,8 +180,10 @@ td.nx { white-space:pre-line; }
 <body><script>if (location.hash !== '#timers') { document.body.classList.add('vw'); } /* the recipe page opens first: keeps the timer page from flashing by */</script>
 <!-- PAGE TITLE. The small grey 'prototype RTnn' is the version of this page; it goes up by one with every change. -->
 <!-- TOP LINE: the menu button (upper left) switches between the timer page and the recipe page; #navSt says what the timers are doing while you read a recipe. -->
-<div id="nav"><button type="button" id="navBtn" title="Menu" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">&#9776;</button><div id="navMenu" hidden><a href="#recipe" id="navView">View a recipe</a><a href="#timers" id="navTimers">Recipe timers</a></div><h1><span id="navT">Recipe Timer</span> <small style="font-size:12px;color:#888;font-weight:400">prototype RT70</small></h1><span id="navH"><button type="button" id="overBtn" title="What this app does">Overview</button> <button type="button" id="infoBtn" title="How to use this page">How to Use</button></span><span id="navW"><a href="#timers" id="navSt"></a> <button type="button" id="navHush" hidden>Silence</button></span></div>
+<div id="nav"><button type="button" id="navBtn" title="Menu" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">&#9776;</button><div id="navMenu" hidden><a href="#recipe" id="navView">View a recipe</a><a href="#timers" id="navTimers">Recipe timers</a><a href="#menu" id="navMenus">Menu &amp; shopping</a></div><h1><span id="navT">Cooking Companion</span> <small style="font-size:12px;color:#888;font-weight:400"><span id="navNm">Cooking Companion, </span>prototype RT72</small></h1><span id="navH"><button type="button" id="overBtn" title="What this app does">Overview</button> <button type="button" id="infoBtn" title="How to use this page">How to Use</button></span><span id="navW"><a href="#timers" id="navSt"></a> <button type="button" id="navHush" hidden>Silence</button></span></div>
 <!-- RECIPE PAGE (filled in by vwDraw): the recipe box with its drop-down list, then the recipe in sections that open and close. -->
+<!-- MENU AND SHOPPING LIST PAGE (#pnPage, drawn by pnShow). #pnPrint is the list on paper. -->
+<div id="pnPage" hidden></div><div id="pnPrint"></div>
 <div id="vwPage" hidden><div id="vwPick"><label for="vwFind">Recipe</label><div id="vwDd"><input type="text" id="vwFind" autocomplete="off" placeholder="Click to see all your recipes, or type to search"><div id="vwHits" hidden></div></div><div id="vwAddW"><button type="button" id="vwAdd" aria-expanded="false" aria-controls="vwAddMenu">Add recipes &#9662;</button><div id="vwAddMenu" hidden><button type="button" id="drOpen"><b>Draft recipe...</b><span>From text you paste, or one text, Word or PDF file</span></button><button type="button" id="bcOpen"><b>Convert a folder...</b><span>Every PDF, Word and text recipe in a folder</span></button><button type="button" id="svOpen"><b>Paste a recipe file...</b><span>Text that is already in the recipe file format</span></button></div></div></div><div id="vwFold" hidden><span id="vwFoldN"></span> <button type="button" id="vwPickF">Choose recipes folder...</button> <button type="button" id="vwRef">Refresh list</button> <span id="vwFoldT"></span></div><div id="vwMsg" role="status"></div><div id="vwBody"></div></div>
 
 
@@ -222,9 +232,11 @@ td.nx { white-space:pre-line; }
 <!-- HOW TO USE WINDOW (hidden until the yellow button is pressed). It is plain HTML text in sections: Setting up a timer, Step table, Starting, stopping and resetting, The columns on the right, Choosing a sound, Picking a song from your music, When an alarm rings, Good to know. Edit the wording here when a feature changes. -->
 <div id="infoBox" hidden><div class="ib"><h2 id="infoTitle"></h2>
 <div class="itxt" id="helpOver" hidden>
-<p>Recipe Timer keeps your recipes in one place and times them while you cook. It has two pages. Switch between them with the <b>menu button</b> (three lines, upper left).</p>
+<p>Cooking Companion keeps your recipes in one place and times them while you cook. It has pages for your recipes, menus, shopping list and timers. Switch between them with the <b>menu button</b> (three lines, upper left).</p>
 <h3>View a recipe</h3>
 <p>This is the page that opens first. Find any of your recipes by typing part of its name, then read it in sections: source, ingredients, steps, recipe notes, links and your own notes. Press <b>Edit</b> to change it.</p>
+<h3>Menu and shopping list</h3>
+<p>Choose the recipes for a meal and press one button to get a shopping list, sorted by category and using the names of your own standing list.</p>
 <h3>Recipe timers</h3>
 <p>Run up to 10 timers at once. A timer can be a simple countdown, or it can follow a recipe step by step: it rings when a timed step ends, waits for you to tick off a job, and reminds you when something is due.</p>
 <h3>How they work together</h3>
@@ -314,6 +326,39 @@ td.nx { white-space:pre-line; }
 <li>The text goes in the top box. Look it over, then press <b>Make draft</b>. PDFs can still mix up the order, especially with unusual layouts, so check the draft.</li></ul>
 <h3>Group headings that share a line with an ingredient</h3>
 <ul><li>When you press <b>Make draft</b>, a line such as <i>Group 3: 2 medium bell peppers</i> or <i>For the sauce: 1 cup tomatoes</i> is split into a <i>GROUP:</i> line and the ingredient. A line such as <i>Topping: 2 tablespoons parmesan</i> might be a heading plus an ingredient, so the draft keeps it and adds a # Check note above it. If it already is in the timer, press <b>H</b> on it in Ingredients, Edit list: the label becomes the group heading and the ingredient stays.</li></ul>
+</div>
+<div class="itxt" id="helpMenu" hidden>
+<p>Use these two pages to plan a meal and shop for it.</p>
+<h3>Planning a menu</h3>
+<ul>
+<li>Click <b>Add a recipe</b> and choose one, or type part of its name. <b>Add to menu</b> on a recipe's own page does the same.</li>
+<li><b>Make</b> says how much of a recipe to cook. The amounts on the shopping list follow it. The recipe itself does not change.</li>
+<li>Give the menu a name and a date if you like. Menus are saved as you go. <b>New menu</b> starts another one, and <b>Your other menus</b> lets you open, copy or delete the ones you have.</li>
+</ul>
+<h3>Making the shopping list</h3>
+<ul>
+<li>Press <b>Create shopping list</b>. Each ingredient is put with an item of your own list, under its category. An item used in two recipes appears once, with both dishes.</li>
+<li>The amounts in dark red are what the recipes need. <b>Qty</b> and <b>Unit</b> are what you will buy, and you fill those in.</li>
+<li><b>Which item is this?</b> lists ingredients the page could not place. Choose the item to buy. It is remembered. <b>Never list this</b> is for things you never buy.</li>
+<li>To make the list again after changing a menu, press <b>Create shopping list</b> and <b>Add to my list</b>. That menu's amounts are brought up to date, and the rest stays.</li>
+</ul>
+<h3>Working on the list</h3>
+<ul>
+<li>Untick what you already have. Unticked items are not printed or copied.</li>
+<li>Press the <b>three dots</b> beside an item to say that you usually have it, to choose another item when it is the wrong one, or to take it off the list. Items you usually have wait at the bottom of the page.</li>
+<li><b>Add something else</b> finds anything on your list by part of its name, or adds a new item.</li>
+<li>The page remembers the last store you chose for each item. <b>Group by</b> sorts the list by category, store or dish. An item for several dishes appears once, under More than one dish.</li>
+<li><b>Print</b> makes a paper list. <b>Copy as text</b> copies it, so you can paste it into Notes or a message.</li>
+</ul>
+<h3>Changing your items in Excel</h3>
+<ul>
+<li>Your items can also be kept in a spreadsheet called <b>Shopping items.xlsx</b>, in the folder <b>menus and shopping</b>. Add, change or delete rows there, and save it.</li>
+<li>Press <b>Refresh items from Excel</b> on the Shopping list page. You see what will change, and nothing happens until you press <b>Refresh my items</b>.</li>
+<li>Your menus, your current list and the choices the page remembered are kept. When you delete an item that recipes use, you can choose what to use instead.</li>
+<li>The app never changes the spreadsheet. A store you chose in the app is kept until you change that item's store in the spreadsheet.</li>
+</ul>
+<h3>Where it is kept</h3>
+<p>Your menus, items and shopping list are in a folder called <b>menus and shopping</b> in your recipes folder. The browser may ask for permission to save there.</p>
 </div>
 <div class="itxt" id="helpTimers" hidden>
 <p>Up to 10 timers can run at the same time. Each one sounds an alarm for you, either at regular intervals to inform you as to when to take actions for a dish (e.g. stirring) or once when its total time is up.</p>
@@ -467,7 +512,7 @@ Lines starting with # are comments and are ignored.</div>
 </table>
 <!-- THE SCRIPT. All behaviour is in this one script; see the overview at its top. -->
 <script>
-// RECIPE TIMER: HOW THE SCRIPT WORKS (overview)
+// COOKING COMPANION: HOW THE SCRIPT WORKS (overview)
 //
 // The whole script sits inside one function that runs at once ((function () { ... })();), so none of its names leak into the page's global scope. 'use strict' makes JavaScript report careless mistakes such as using a variable that was never declared.
 //
@@ -2560,7 +2605,7 @@ function openPop(auto) {
       '.r.a{background:#fdecea}.r.a .n{color:#c0392b;font-size:18px}' +
       '.r button{font-size:14px;padding:6px 12px}.r button:disabled{opacity:.45}#e{padding:14px 12px;color:#666}';
     d.head.appendChild(st);
-    h.id = 'h'; h.textContent = 'Recipe Timer';
+    h.id = 'h'; h.textContent = 'Cooking Companion';
     d.body.appendChild(h);
     box.id = 'box';
     d.body.appendChild(box);
@@ -2667,7 +2712,7 @@ function tick() {
   try { showAlerts(); } catch (e2) { showErr('alert: ' + e2.message); }
   try { updatePop(now); } catch (e3) { showErr('floating window: ' + e3.message); }
   var nRun = timers.filter(function (t) { return t.phase === 'running'; }).length;
-  document.title = ringing ? ('Ringing: ' + label(ringing)) : (abSig ? 'Time is up' : (nRun > 0 ? ('\u23F1 ' + nRun + (nRun === 1 ? ' timer' : ' timers') + ' running - Recipe Timer') : 'Recipe Timer'));
+  document.title = ringing ? ('Ringing: ' + label(ringing)) : (abSig ? 'Time is up' : (nRun > 0 ? ('\u23F1 ' + nRun + (nRun === 1 ? ' timer' : ' timers') + ' running - Cooking Companion') : 'Cooking Companion'));
   vwNav();
 }
 // loadToneList(): gets the list of online tones (cached for the session in sessionStorage so the site is asked only once).
@@ -3011,6 +3056,7 @@ function rfUpdate() {
   rfSel.hidden = !(rfRoot && (rfReady || rfBusy));
   rfRefresh.hidden = !(rfRoot && rfReady);
   if (vwPage && !vwPage.hidden) { vwShow(false); }
+  if (pnPage) { if (!rfReady && !pnDirty.m && !pnDirty.s) { pnReady = false; } if (!pnPage.hidden) { pnShow(false); } }
 }
 // rfPutRoot(h): remembers the recipes folder's handle in the database.
 function rfPutRoot(h) {
@@ -3032,7 +3078,7 @@ async function rfScan() {
   rfBusy = true; rfReady = false; rfList = []; rfFill(); rfUpdate(); rfSetNote('');
   try {
     for await (e of rfRoot.values()) {
-      if (e.kind === 'directory') { seen.push(e.name + '/'); if (e.name.charAt(0) !== '.' && e.name !== PH_DIR) { subs.push({ h: e, pre: e.name + '/', deep: 1 }); } continue; }
+      if (e.kind === 'directory') { seen.push(e.name + '/'); if (e.name.charAt(0) !== '.' && e.name !== PH_DIR && e.name !== PN_DIR) { subs.push({ h: e, pre: e.name + '/', deep: 1 }); } continue; }
       seen.push(e.name);
       await rfAdd(out, e, '');
     }
@@ -3781,23 +3827,24 @@ function vwEditing() { return /^#edit=/.test(location.hash); }
 function vwClear() { edEnd(); phEnd(); vwBody.innerHTML = ''; }
 // vwRoute(): shows the page the web address asks for.
 function vwRoute() {
-  var w = vwWanted(), on = w !== null, was = !vwPage.hidden, m;
+  var w = vwWanted(), pg = pnWanted(), on = w !== null, was = !vwPage.hidden || !pnPage.hidden, m;
   navMenuShow(false);
   if (vwE && !(vwEditing() && w === vwE.base)) {
     if (edBusy || edDirty()) { m = location.hash; history.pushState(null, '', '#edit=' + encodeURIComponent(vwE.base)); edLeave(m); return; }
     vwClear(); vwAt = '';
   }
-  if (on && !was) { vwY = window.pageYOffset; }
-  document.body.classList.toggle('vw', on); vwPage.hidden = !on; navT.textContent = on ? 'Recipe' : 'Recipe Timer';
-  document.getElementById('navTimers').className = on ? '' : 'on'; document.getElementById('navView').className = on ? 'on' : '';
+  if ((on || pg) && !was) { vwY = window.pageYOffset; }
+  document.body.classList.toggle('vw', on || !!pg); vwPage.hidden = !on; pnPage.hidden = !pg; navT.textContent = on ? 'Recipe' : pg === 'menu' ? 'Menu' : pg ? 'Shopping list' : 'Cooking Companion';
+  document.getElementById('navTimers').className = on || pg ? '' : 'on'; document.getElementById('navMenus').className = pg ? 'on' : ''; document.getElementById('navView').className = on ? 'on' : '';
+  if (pg) { vwNav(); pnShow(true); return; }
   if (!on) { if (was) { window.scrollTo(0, vwY); } return; }
   vwNav(); vwShow(true);
 }
 // vwNav(): on the recipe page, says beside the title what the timers are doing (tick() keeps it up to date), with a button to silence a ringing one.
 function vwNav() {
   var s, ring = timers.some(function (t) { return t.ring; }), gate = timers.filter(function (t) { return t.gate; })[0];
-  if (!vwPage || vwPage.hidden) { return; }
-  s = document.title === 'Recipe Timer' ? '' : document.title.replace(' - Recipe Timer', '');
+  if (!vwPage || (vwPage.hidden && pnPage.hidden)) { return; }
+  s = document.title === 'Cooking Companion' ? '' : document.title.replace(' - Cooking Companion', '');
   if (gate && !ring) { s = 'Waiting for your tick: ' + label(gate); }
   if (navSt.textContent !== s) { navSt.textContent = s; }
   navSt.className = ring ? 'bad' : ''; navHush.hidden = !ring;
@@ -3846,7 +3893,7 @@ function vwDraw(it, o, w) {
   h.appendChild(rlBtn('Load into a timer', function () { rlLoad(it, function (m) { say.className = 'svs ok'; say.textContent = m + ' '; var a = rlMk('a', '', 'Go to the timers'); a.href = '#timers'; say.appendChild(a); }); })); h.lastChild.className = 'go';
   }
   h.appendChild(rlBtn('Expand all', function () { vwAll(true); })); h.appendChild(rlBtn('Collapse all', function () { vwAll(false); }));
-  if (!ed) { pb = rlBtn('Add a photo'); h.appendChild(pb); pan = rlMk('div', 'php'); pan.hidden = true; vwBody.appendChild(pan); }
+  if (!ed) { h.appendChild(rlBtn('Add to menu', function () { pnFromRecipe(it, say); })); pb = rlBtn('Add a photo'); h.appendChild(pb); pan = rlMk('div', 'php'); pan.hidden = true; vwBody.appendChild(pan); }
   if (ed) { h.appendChild(d); h = rlMk('div', 'vwh'); vwBody.appendChild(h); } else { vwBody.appendChild(d); if (no) { d.textContent = 'This recipe cannot be edited here: ' + no; d.className = 'svs bad'; } else if (edSaid) { d.textContent = edSaid; d.className = 'svs ok'; } edSaid = ''; phStart(w, title, fig, pb, pan, say); }
   VW_SECS.forEach(function (s) {
     var sec = rlMk('section', 'vws'), hd = rlMk('h3'), b = rlBtn('', function () { vwToggle(s[0], !!vwShut[s[0]]); }), c = rlMk('div', 'vwc');
@@ -4060,6 +4107,441 @@ document.addEventListener('drop', function (e) {
   e.preventDefault(); f = e.dataTransfer.files[0];
   if (f) { phTake(f); } else { phSay(phAt, 'The picture did not come along. Copy it on the web page instead: ' + PH_HOW, 'bad'); }
 });
+// ----- Menu page and Shopping list page -----
+// '#menu' in the web address = the Menu page: choose the recipes of a meal and how much of each to make. '#shop' = the Shopping list page. Both are drawn in #pnPage.
+//   They are kept in two files in the folder PN_DIR inside the recipes folder: menus.data (pnM: the menus; cur = the one that is open) and shopping.data (pnS: items = your standing list of things to buy, stores, units, match = which item each recipe ingredient belongs to, list = the current shopping list, ask = ingredients the page could not place). The files are JSON; the ending .data keeps them out of the recipe list.
+//   An item: n = name, c = category, s = its usual store, p = you usually have it. Its key is name|category. A line of the list: k = the item's key, need = what the recipes need of it, q / u / s / t = quantity, unit, store and note, off = not to buy, man = added by hand. A need: m = menu, d = dish, a = amount, u = unit, i = the ingredient's name in the recipe.
+var PN_DIR = 'menus and shopping', PN_FILE = { m: 'menus.data', s: 'shopping.data' };
+var pnPage = document.getElementById('pnPage'), pnM = null, pnS = null, pnReady = false, pnBusy = false, pnMod = { m: 0, s: 0 }, pnDirty = { m: false, s: false }, pnTimer = 0, pnRun = false, pnSay = null, pnBy = 'c', PN_MANY = 'More than one dish', PN_NODISH = 'Not for a dish';
+try { if (/^[csd]$/.test(localStorage.getItem('recipeTimer.shopGroup') || '')) { pnBy = localStorage.getItem('recipeTimer.shopGroup'); } } catch (e) { /* not remembered */ }
+function pnWanted() { var m = /^#(menu|shop)$/.exec(location.hash); return m ? m[1] : ''; }
+function pnTell(text, cls, btn, f) { if (!pnSay) { return; } pnSay.textContent = text; pnSay.className = 'svs' + (cls ? ' ' + cls : ''); if (btn) { pnSay.appendChild(document.createTextNode(' ')); pnSay.appendChild(rlBtn(btn, f)); } }
+function pnKey(it) { return it.n + '|' + it.c; }
+function pnItem(k) { return pnS.items.filter(function (x) { return pnKey(x) === k; })[0] || null; }
+function pnCur() { return pnM.menus.filter(function (m) { return m.id === pnM.cur; })[0] || null; }
+function pnList(x) { return Array.isArray(x) ? x.filter(function (y) { return y && typeof y === 'object'; }) : []; }
+// pnRead(which): the contents of one of the two files, or null when there is none yet. Throws when it cannot be read, so it is never replaced by an empty one.
+async function pnRead(which) {
+  var d, h, f, o;
+  try { d = await rfRoot.getDirectoryHandle(PN_DIR); h = await d.getFileHandle(PN_FILE[which]); } catch (e) { if (e && e.name === 'NotFoundError') { pnMod[which] = 0; return null; } throw e; }
+  f = await h.getFile(); o = JSON.parse(await readTextFile(f)); if (!o || typeof o !== 'object') { throw new Error('not readable'); }
+  pnMod[which] = f.lastModified; return o;
+}
+async function pnLoad() {
+  var m, s;
+  m = await pnRead('m') || {}; s = await pnRead('s') || {};
+  m.format = 'recipe-timer-menus'; m.version = 1; m.menus = pnList(m.menus); m.menus.forEach(function (x) { x.recipes = pnList(x.recipes); });
+  s.format = 'recipe-timer-shopping'; s.version = 1; s.items = pnList(s.items).filter(function (x) { return x.n && x.c; }); s.stores = Array.isArray(s.stores) ? s.stores : []; s.units = Array.isArray(s.units) && s.units.length ? s.units : ['bag', 'bottle', 'box', 'bunch', 'can', 'each', 'head', 'jar', 'lb', 'oz', 'package'];
+  s.match = s.match && typeof s.match === 'object' && !Array.isArray(s.match) ? s.match : {}; s.list = pnList(s.list); s.ask = pnList(s.ask); s.list.concat(s.ask).forEach(function (x) { x.need = pnList(x.need); });
+  pnX = null; pnM = m; pnS = s; pnDirty = { m: false, s: false }; pnReady = true;
+}
+// pnSave(which): the menus ('m') or the shopping list ('s') changed: they are written a moment later.
+function pnSave(which) { pnDirty[which] = true; clearTimeout(pnTimer); pnTimer = setTimeout(pnWrite, 400); }
+async function pnWrite() {
+  var ok, d, h, w, f, k, which, txt;
+  if (pnRun || !pnReady) { return; }
+  pnRun = true;
+  try {
+    ok = await rfRoot.queryPermission({ mode: 'readwrite' }); if (ok !== 'granted') { ok = await rfRoot.requestPermission({ mode: 'readwrite' }); }
+    if (ok !== 'granted') { throw new Error('the browser was not allowed to change your recipes folder.'); }
+    d = await rfRoot.getDirectoryHandle(PN_DIR, { create: true });
+    for (k = 0; k < 2; k++) {
+      which = 'ms'.charAt(k); if (!pnDirty[which]) { continue; }
+      h = await d.getFileHandle(PN_FILE[which], { create: true }); f = await h.getFile();
+      if (pnMod[which] ? f.lastModified !== pnMod[which] : f.size) { pnRun = false; pnTell('Not saved: your menus or shopping list were changed in another window.', 'bad', 'Show that version', function () { pnReady = false; pnShow(false); }); return; }
+      txt = JSON.stringify(which === 'm' ? pnM : pnS, null, 1) + '\n'; pnDirty[which] = false;
+      try { w = await h.createWritable(); await w.write(txt); await w.close(); f = await h.getFile(); if (await readTextFile(f) !== txt) { throw new Error('the file did not read back as expected.'); } pnMod[which] = f.lastModified; } catch (e) { pnDirty[which] = true; throw e; }
+    }
+    pnRun = false; if (pnDirty.m || pnDirty.s) { pnWrite(); } else if (pnSay && /^Not saved/.test(pnSay.textContent)) { pnTell('Saved.', 'ok'); }
+  } catch (e2) { pnRun = false; pnTell('Not saved: ' + (e2 && e2.name === 'SecurityError' ? 'the browser needs your permission.' : (e2 && e2.message) || 'unknown error'), 'bad', 'Save now', pnWrite); }
+}
+// pnShow(top): draws the page asked for, or what has to be done first. Called again by rfUpdate() when the recipes folder has been read.
+async function pnShow(top) {
+  var pg = pnWanted();
+  if (!pg) { return; }
+  if (rfReady && !pnReady) {
+    if (pnBusy) { return; }
+    pnBusy = true; try { await pnLoad(); } catch (e) { pnBusy = false; pnPage.innerHTML = ''; pnSay = rlMk('div', 'svs bad'); pnPage.appendChild(pnSay); pnTell('Your menus and shopping list could not be read. Nothing was changed. The files are in the folder ' + PN_DIR + '.', 'bad', 'Try again', function () { pnShow(false); }); return; }
+    pnBusy = false; pg = pnWanted(); if (!pg) { return; }
+  }
+  pnPage.innerHTML = ''; pnSay = rlMk('div', 'svs'); pnSay.setAttribute('role', 'status');
+  if (!rfReady) {
+    pnPage.appendChild(rlMk('h2', '', pg === 'menu' ? 'Menu' : 'Shopping list')); pnPage.appendChild(pnSay);
+    if (!CAN_DIR) { pnTell('This browser cannot open your recipes folder. Use Brave, Chrome or Edge on a computer.'); }
+    else if (rfBusy) { pnTell('Reading your recipes folder...'); }
+    else if (!rfRoot) { pnTell('Choose the folder that holds your recipes first.', '', 'Choose recipes folder...', function () { rfPick.click(); }); }
+    else { pnTell('The browser needs your permission to read your recipes folder again.', '', 'Reconnect', function () { rfConnect(true); }); }
+    return;
+  }
+  if (pg === 'menu') { pnMenuDraw(); } else { pnShopDraw(); }
+  if (top) { window.scrollTo(0, 0); }
+}
+function pnField(label, el) { var l = rlMk('label', 'pnl'); l.appendChild(rlMk('span', '', label)); l.appendChild(el); return l; }
+function pnSelect(list, val, f) { var s = rlMk('select'); list.forEach(function (x) { var o = rlMk('option', '', x[1]); o.value = x[0]; s.appendChild(o); }); s.value = val; s.onchange = function () { f(s.value); }; return s; }
+function pnSec(title) { var s = rlMk('section', 'vws'), c = rlMk('div', 'vwc'); s.appendChild(rlMk('h3', 'pnh', title)); s.appendChild(c); pnPage.appendChild(s); return c; }
+// ----- Menu page -----
+function pnToday() { var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; }; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); }
+function pnNew(from) {
+  var m = { id: 'm' + Date.now().toString(36), name: from ? (from.name + ' (copy)').slice(0, 80) : '', date: pnToday(), recipes: from ? JSON.parse(JSON.stringify(from.recipes)) : [] };
+  pnM.menus = pnM.menus.filter(function (x) { return x.recipes.length || x.name; }); pnM.menus.unshift(m); pnM.cur = m.id; return m;
+}
+function pnName(m) { return m.name || (m.date ? 'Menu for ' + mnShowDate(m.date) : 'Menu without a name'); }
+function pnTimes(x) { return x === 1 ? '' : ' (' + pnFmt(x) + ' x)'; }
+// pnAddRecipe(it): puts recipe file it in the open menu. Returns false when it is there already.
+function pnAddRecipe(it) {
+  var m = pnCur() || pnNew(), b = rlBase(it.name);
+  if (m.recipes.some(function (r) { return r.r === b; })) { return false; }
+  m.recipes.push({ r: b, t: rlName(it), x: 1 }); pnSave('m'); return true;
+}
+// pnFromRecipe(it, say): the Add to menu button on the recipe page.
+async function pnFromRecipe(it, say) {
+  var ok, a;
+  try { if (!pnReady) { await pnLoad(); } } catch (e) { say.className = 'svs bad'; say.textContent = 'Your menus could not be read, so nothing was added.'; return; }
+  ok = pnAddRecipe(it); pnSay = say; say.className = 'svs ok'; say.textContent = (ok ? 'Added to ' : 'Already in ') + pnName(pnCur()) + '. ';
+  a = rlMk('a', '', 'Go to the menu'); a.href = '#menu'; say.appendChild(a);
+}
+function pnMenuDraw() {
+  var m = pnCur(), c, d, nm, dt, find, hits, row, list, go;
+  pnPage.appendChild(rlMk('h2', '', 'Menu')); if (!m) { m = pnNew(); }
+  d = rlMk('div', 'pnr'); nm = rlMk('input'); nm.type = 'text'; nm.maxLength = 80; nm.value = m.name; nm.placeholder = 'Such as Sunday dinner'; nm.onchange = function () { m.name = rs(nm.value, 80); pnSave('m'); };
+  dt = rlMk('input'); dt.type = 'date'; dt.value = m.date || ''; dt.onchange = function () { m.date = dt.value; pnSave('m'); };
+  d.appendChild(pnField('Name', nm)); d.appendChild(pnField('Date', dt)); d.appendChild(rlBtn('New menu', function () { pnNew(); pnShow(true); })); pnPage.appendChild(d);
+  c = pnSec('Recipes' + (m.recipes.length ? ' (' + m.recipes.length + ')' : ''));
+  d = rlMk('div', 'pndd'); find = rlMk('input'); find.type = 'text'; find.autocomplete = 'off'; find.id = 'pnFind'; find.placeholder = 'Add a recipe: click to see them all, or type part of its name'; find.setAttribute('aria-label', 'Add a recipe'); hits = rlMk('div', 'pnhits'); hits.hidden = true;
+  d.appendChild(find); d.appendChild(hits); c.appendChild(d);
+  function drop() { hits.hidden = false; recDrop(hits, find.value, null, function (it) { var ok = pnAddRecipe(it); pnShow(false).then(function () { document.getElementById('pnFind').focus(); pnTell(ok ? rlName(it) + ' added.' : rlName(it) + ' is already in this menu.', ok ? 'ok' : ''); }); }); }
+  function shut() { hits.hidden = true; hits.innerHTML = ''; }
+  find.onclick = drop; find.oninput = drop; find.onblur = shut; find.onkeydown = function (e) { if (e.key === 'Escape') { shut(); } else { if (hits.hidden) { return; } recKeys(hits, e); } }; hits.onmousedown = function (e) { e.preventDefault(); };
+  if (!m.recipes.length) { c.appendChild(rlMk('div', 'sbn', 'No recipes yet. Add the first one above, or press Add to menu on a recipe.')); }
+  m.recipes.forEach(function (r, i) {
+    var it = rlItem(r.r), b;
+    row = rlMk('div', 'pnrec'); b = rlMk('div', 'pnn'); b.appendChild(it ? vwLink(r.r, rlName(it)) : rlMk('span', 'bad', r.t + ' (not in your recipes folder)')); row.appendChild(b);
+    list = [[0.5, 'Half'], [1, 'As written'], [1.5, '1\u00bd times'], [2, 'Double'], [3, '3 times'], [4, '4 times']];
+    row.appendChild(pnField('Make', pnSelect(list, String(r.x), function (v) { r.x = parseFloat(v); pnSave('m'); })));
+    b = rlBtn('\u2715', function () { m.recipes.splice(i, 1); pnSave('m'); pnShow(false); }); b.title = 'Take this recipe off the menu'; b.setAttribute('aria-label', 'Remove ' + r.t); b.className = 'pnx'; row.appendChild(b); c.appendChild(row);
+  });
+  d = rlMk('div', 'vwa'); go = rlBtn('Create shopping list', function () { pnMakeAsk(m); }); go.className = 'go'; go.disabled = !m.recipes.length; d.appendChild(go);
+  d.appendChild(rlBtn('Open the shopping list', function () { location.hash = 'shop'; }));
+  pnPage.appendChild(d); pnPage.appendChild(pnSay);
+  list = pnM.menus.filter(function (x) { return x !== m && (x.recipes.length || x.name); });
+  if (!list.length) { return; }
+  c = pnSec('Your other menus (' + list.length + ')');
+  list.sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; }).forEach(function (x) {
+    var b;
+    row = rlMk('div', 'pnrec'); b = rlMk('div', 'pnn'); b.appendChild(rlMk('b', '', pnName(x))); b.appendChild(rlMk('div', 'pnd', (x.name && x.date ? mnShowDate(x.date) + ': ' : '') + (x.recipes.map(function (r) { return r.t; }).join(', ') || 'no recipes'))); row.appendChild(b);
+    row.appendChild(rlBtn('Open', function () { pnM.cur = x.id; pnSave('m'); pnShow(true); })); row.appendChild(rlBtn('Copy', function () { pnNew(x); pnSave('m'); pnShow(true); }));
+    b = rlBtn('\u2715', function () { cfAsk('Delete this menu?', pnName(x) + ' will be deleted. Its recipes are not changed.', [{ t: 'Keep it', c: 'y' }, { t: 'Delete menu', c: 'n', f: function () { pnM.menus = pnM.menus.filter(function (y) { return y !== x; }); pnSave('m'); pnShow(false); } }]); }); b.className = 'pnx'; b.title = 'Delete this menu'; b.setAttribute('aria-label', 'Delete ' + pnName(x)); row.appendChild(b); c.appendChild(row);
+  });
+}
+// ----- Amounts -----
+var PN_FR = { '\u00bc': 0.25, '\u00bd': 0.5, '\u00be': 0.75, '\u2153': 1 / 3, '\u2154': 2 / 3, '\u215b': 0.125, '\u215c': 0.375, '\u215d': 0.625, '\u215e': 0.875 };
+var PN_NUM = /(\d+)\s*([\u00bc\u00bd\u00be\u2153\u2154\u215b-\u215e])|(\d+)[\s-]+(\d+)\/(\d+)|(\d+)\/(\d+)|([\u00bc\u00bd\u00be\u2153\u2154\u215b-\u215e])|(\d+(?:\.\d+)?)/g;
+function pnVal(m, a, b, c, d, e, f, g, h, i) { return a ? +a + PN_FR[b] : c ? +c + d / e : f ? f / g : h ? PN_FR[h] : +i; }
+// pnFmt(v): a number the way recipes write it, such as 1 and a half as 1 with the half sign.
+function pnFmt(v) {
+  var w = Math.floor(v + 0.01), r = v - w, k, best = '', bd = 0.02;
+  if (Math.abs(r) < 0.02) { return String(w); }
+  for (k in PN_FR) { if (Math.abs(PN_FR[k] - r) < bd) { bd = Math.abs(PN_FR[k] - r); best = k; } }
+  return best ? (w ? w : '') + best : String(Math.round(v * 100) / 100);
+}
+// pnScale(s, x): the amount s times x. Numbers in brackets, such as the size of a can, stay as they are.
+function pnScale(s, x) { return x === 1 ? s : String(s).split(/(\([^)]*\))/).map(function (p) { return p.charAt(0) === '(' ? p : p.replace(PN_NUM, function () { return pnFmt(pnVal.apply(null, arguments) * x); }); }).join(''); }
+function pnNum(s) { var v = null, t = rs(s).replace(PN_NUM, function () { v = v === null ? pnVal.apply(null, arguments) : NaN; return ''; }); return rs(t) || v === null || isNaN(v) ? null : v; }
+// ----- Finding the item for an ingredient -----
+var PN_SKIP = /^(a|an|and|of|or|the|to|for|with|fresh|freshly|large|small|medium|extra|plus|more|good|quality|chopped|sliced|minced|ripe|cold|warm|packed|about)$/;
+function pnNorm(s) { return rs(s).toLowerCase().replace(/[\u2018\u2019]/g, "'"); }
+function pnWords(s) { var o = []; pnNorm(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\([^)]*\)/g, ' ').replace(/[^a-z]+/g, ' ').split(' ').forEach(function (w) { if (!w || PN_SKIP.test(w)) { return; } w = w.replace(/ies$/, 'y').replace(/(tomato|potato)es$/, '$1').replace(/([^su])s$/, '$1'); if (o.indexOf(w) < 0) { o.push(w); } }); return o.sort(); }
+// pnMatch(name): the keys of the items for an ingredient: remembered, or with exactly the same words. [] = never on the list, null = not known.
+function pnMatch(name) {
+  var k = pnNorm(name), l = Object.prototype.hasOwnProperty.call(pnS.match, k) ? pnS.match[k] : null, w, hit;
+  if (Array.isArray(l)) { if (!l.length) { return []; } if (l.every(pnItem)) { return l; } if (l.length > 1) { return null; } }
+  w = pnWords(name).join(' '); hit = w ? pnS.items.filter(function (it) { return pnWords(it.n).join(' ') === w; }) : [];
+  return hit.length === 1 ? [pnKey(hit[0])] : null;
+}
+// pnLive(name): the remembered items of an ingredient that still exist. One of several can be gone after a refresh from Excel.
+function pnLive(name) { var k = pnNorm(name), l = Object.prototype.hasOwnProperty.call(pnS.match, k) ? pnS.match[k] : null; return Array.isArray(l) ? l.filter(pnItem) : []; }
+function pnGuess(name) {
+  var w = pnWords(name);
+  return pnS.items.map(function (it) { var v = pnWords(it.n), n = v.filter(function (x) { return w.indexOf(x) >= 0; }).length; return { it: it, s: n ? n / (v.length + w.length - n) : 0 }; }).filter(function (x) { return x.s > 0.2; }).sort(function (a, b) { return b.s - a.s; }).slice(0, 4).map(function (x) { return x.it; });
+}
+// ----- Making the list -----
+function pnMakeAsk(m) {
+  if (!pnS.list.length && !pnS.ask.length) { pnMake(m, true); return; }
+  cfAsk('You already have a shopping list', 'Start a new list for ' + pnName(m) + ', or add to the list you have? If this menu is on it already, its amounts are brought up to date.', [{ t: 'Add to my list', c: 'y', f: function () { pnMake(m, false); } }, { t: 'Start a new list', c: 'n', f: function () { pnMake(m, true); } }, { t: 'Cancel' }]);
+}
+function pnRow(k) {
+  var r = pnS.list.filter(function (x) { return x.k === k; })[0], it;
+  if (!r) { it = pnItem(k) || {}; r = { k: k, need: [], q: '', u: '', s: it.s || '', t: '' }; if (it.p) { r.off = true; } pnS.list.push(r); }
+  return r;
+}
+function pnPlace(name, need) { var l = pnMatch(name); (l || pnLive(name)).forEach(function (k) { pnRow(k).need.push(need); }); if (!l) { pnAskFor(name, need); } }
+function pnAskFor(name, need) { var a = pnS.ask.filter(function (x) { return x.i === pnNorm(name); })[0]; if (!a) { a = { i: pnNorm(name), need: [] }; pnS.ask.push(a); } a.need.push(need); }
+async function pnMake(m, fresh) {
+  var i, j, r, it, o, ing, miss = [], read = [];
+  pnTell('Reading the recipes...');
+  for (i = 0; i < m.recipes.length; i++) { r = m.recipes[i]; it = rlItem(r.r); try { if (!it) { throw new Error(); } o = await rcRead(it); read.push([r, rlName(it), o]); } catch (e) { miss.push(r.t); } }
+  if (fresh) { pnS.list = []; pnS.ask = []; }
+  else {
+    [pnS.list, pnS.ask].forEach(function (l) { l.forEach(function (x) { x.need = x.need.filter(function (n) { return n.m !== m.id; }); }); });
+    pnS.list = pnS.list.filter(function (x) { return x.need.length || x.man || x.q || x.t; }); pnS.ask = pnS.ask.filter(function (x) { return x.need.length; });
+  }
+  for (i = 0; i < read.length; i++) {
+    r = read[i][0]; ing = Array.isArray(read[i][2].ingredients) ? read[i][2].ingredients : [];
+    for (j = 0; j < ing.length; j++) { o = rcpIngredient(ing[j], j); if (typeof o === 'string' || !rs(o.item)) { continue; } pnPlace(o.item, { m: m.id, d: read[i][1], a: pnScale(rs(o.amount), r.x), u: rs(o.unit), i: pnNorm(o.item) }); }
+  }
+  pnSave('s'); location.hash = 'shop'; await pnShow(true);
+  if (miss.length) { pnTell('These recipes could not be read, so their ingredients are not on the list: ' + miss.join(', ') + '.', 'bad'); }
+}
+// pnNeeds(r): what the recipes need, added up: a list of { n: the ingredient's name when it differs from the item's, a: amount }.
+function pnNeeds(r) {
+  var g = [], w = r.k ? pnWords(r.k.replace(/\|[^|]*$/, '')).join(' ') : '';
+  r.need.forEach(function (n) {
+    var nm = pnWords(n.i).join(' ') === w ? '' : n.i, u = n.u.toLowerCase().replace(/([^s])s$/, '$1').replace(/\.$/, ''), same = { tablespoon: 'tbsp', teaspoon: 'tsp', pound: 'lb', ounce: 'oz' }, v = pnNum(n.a), raw = rs(n.a + ' ' + n.u), x;
+    u = same[u] || u; x = g.filter(function (y) { return y.n === nm && y.u === u && (v === null ? !raw && !y.raw : y.v !== null); })[0];
+    if (x) { if (v === null) { return; } x.v += v; x.w = x.w.length > n.u.length ? x.w : n.u; } else { g.push({ n: nm, u: u, v: v, w: n.u, raw: raw }); }
+  });
+  return g.map(function (x) { return { n: x.n, a: x.v === null ? x.raw || 'some' : rs(pnFmt(x.v) + ' ' + x.w) }; });
+}
+function pnNeedText(r) { return pnNeeds(r).map(function (x) { return x.a + (x.n ? ' ' + x.n : ''); }).join(' + '); }
+function pnDishes(r) { var o = []; r.need.forEach(function (n) { if (o.indexOf(n.d) < 0) { o.push(n.d); } }); return o; }
+function pnNeedEl(r) {
+  var d = rlMk('div', 'pnd'), l = pnNeeds(r), s = pnDishes(r);
+  l.forEach(function (x, i) { if (i) { d.appendChild(document.createTextNode(' + ')); } d.appendChild(rlMk('b', 'stepamt', x.a)); if (x.n) { d.appendChild(document.createTextNode(' ' + x.n)); } });
+  if (s.length) { d.appendChild(document.createTextNode(' \u2013 ' + s.join(', '))); }
+  return d;
+}
+// ----- Refreshing your items from Excel -----
+// The spreadsheet PN_XL sits in the folder PN_DIR. Its first sheet, or the one called Items, has the columns Item, Category, Usual store and Usually have.
+//   An item that is in the spreadsheet has x = { s, p }: what the spreadsheet said about its store and 'usually have' last time. So a deleted row can be told from an item added in the app, and a store chosen in the app is kept until the spreadsheet's own one changes.
+//   pnX = the refresh that is waiting for your yes: gone (items to take off), add, move ([item, new name and category]), set (items whose store or 'usually have' changes), mine (items only in the app), to (which item replaces a gone one).
+var PN_XL = 'Shopping items.xlsx', pnX = null;
+// xlUnzip(buf): the parts of an .xlsx file: a function that gives the text of a part, or '' when there is none.
+function xlUnzip(buf) {
+  var v = new DataView(buf), i = buf.byteLength - 22, n, p, k, files = {}, dec = new TextDecoder();
+  while (i >= 0 && v.getUint32(i, true) !== 0x06054b50) { i--; }
+  if (i < 0) { throw new Error('it is not an Excel .xlsx file.'); }
+  n = v.getUint16(i + 10, true); p = v.getUint32(i + 16, true);
+  for (k = 0; k < n && v.getUint32(p, true) === 0x02014b50; k++) { i = v.getUint16(p + 28, true); files[dec.decode(new Uint8Array(buf, p + 46, i))] = [v.getUint16(p + 10, true), v.getUint32(p + 20, true), v.getUint32(p + 42, true)]; p += 46 + i + v.getUint16(p + 30, true) + v.getUint16(p + 32, true); }
+  return async function (name) {
+    var f = files[name], a, b;
+    if (!f) { return ''; }
+    a = f[2] + 30 + v.getUint16(f[2] + 26, true) + v.getUint16(f[2] + 28, true); b = new Blob([new Uint8Array(buf, a, f[1])]);
+    return new Response(f[0] === 8 ? b.stream().pipeThrough(new DecompressionStream('deflate-raw')) : b).text();
+  };
+}
+function xlTags(node, name) { return Array.from(node.getElementsByTagNameNS('*', name)); }
+function xlXml(t) { var d = new DOMParser().parseFromString(t, 'application/xml'); if (!t || d.getElementsByTagName('parsererror').length) { throw new Error('part of it could not be read.'); } return d; }
+function xlText(el) { return xlTags(el, 't').filter(function (t) { return t.parentNode.localName !== 'rPh'; }).map(function (t) { return t.textContent; }).join(''); }
+// xlRows(buf, sheet): the rows of a sheet (or of the first sheet), each a list of texts.
+async function xlRows(buf, sheet) {
+  var part = xlUnzip(buf), wb = xlXml(await part('xl/workbook.xml')), l = xlTags(wb, 'sheet'), s = l.filter(function (x) { return x.getAttribute('name').toLowerCase() === sheet.toLowerCase(); })[0] || l[0], id, t, ss, rows = [];
+  id = Array.from(s.attributes).filter(function (a) { return a.localName === 'id'; })[0].value;
+  t = xlTags(xlXml(await part('xl/_rels/workbook.xml.rels')), 'Relationship').filter(function (r) { return r.getAttribute('Id') === id; })[0].getAttribute('Target');
+  t = t.charAt(0) === '/' ? t.slice(1) : 'xl/' + t; ss = await part('xl/sharedStrings.xml'); ss = ss ? xlTags(xlXml(ss), 'si').map(xlText) : [];
+  xlTags(xlXml(await part(t)), 'row').forEach(function (r) {
+    var o = [], next = 0;
+    xlTags(r, 'c').forEach(function (c) {
+      var ref = /^[A-Z]+/.exec(c.getAttribute('r') || ''), k = c.getAttribute('t'), v = xlTags(c, 'v')[0], i = next;
+      if (ref) { i = 0; ref[0].split('').forEach(function (ch) { i = i * 26 + ch.charCodeAt(0) - 64; }); i--; }
+      next = i + 1; o[i] = k === 's' ? (v ? ss[+v.textContent] || '' : '') : k === 'inlineStr' ? xlText(c) : k === 'e' ? '' : v ? v.textContent : '';
+    });
+    rows.push(o);
+  });
+  return rows;
+}
+// pnXlItems(rows): the items in the rows: { items, twice: names that are there more than once, noCat: how many have no category }.
+function pnXlItems(rows) {
+  var h = -1, col = {}, out = [], seen = {}, twice = [], noCat = 0;
+  function cell(r, k) { return col[k] === undefined ? '' : String(r[col[k]] || '').replace(/[\r\n\t]+/g, ' ').trim().slice(0, 120); }
+  rows.some(function (r, i) { var l = Array.from(r, function (x) { return pnNorm(x || ''); }); if (l.indexOf('item') < 0 || l.indexOf('category') < 0) { return i > 20; } h = i; col = { n: l.indexOf('item'), c: l.indexOf('category') }; if (l.indexOf('usual store') >= 0) { col.s = l.indexOf('usual store'); } if (l.indexOf('usually have') >= 0) { col.p = l.indexOf('usually have'); } return true; });
+  if (h < 0) { throw new Error('the headings Item and Category were not found on its Items sheet.'); }
+  rows.slice(h + 1).forEach(function (r) {
+    var n = cell(r, 'n').replace(/\|/g, ' '), c = cell(r, 'c').replace(/\|/g, ' ').toUpperCase(), k, same;
+    if (!n) { return; }
+    if (!c) { noCat++; same = pnS.items.filter(function (x) { return pnNorm(x.n) === pnNorm(n); }); c = same.length === 1 ? same[0].c : 'OTHER'; }
+    k = pnNorm(n) + '|' + c; if (seen[k]) { twice.push(n); return; } seen[k] = true;
+    out.push({ n: n, c: c, s: cell(r, 's'), p: /^(y|yes|x|true|1|\u2713|\u2714)$/i.test(cell(r, 'p')) ? 1 : 0 });
+  });
+  if (!out.length) { throw new Error('there are no items in it.'); }
+  return { items: out, twice: twice, noCat: noCat };
+}
+// pnCompare(got): what a refresh would change. Nothing is changed yet.
+function pnCompare(got) {
+  var left = pnS.items.slice(), rest, x = { gone: [], add: [], move: [], set: [], mine: [], to: {}, pair: [], twice: got.twice, noCat: got.noCat };
+  function take(e, f) { var i = left.findIndex(f); if (i < 0) { return false; } x.pair.push([left[i], e]); left.splice(i, 1); return true; }
+  rest = got.items.filter(function (e) { return !take(e, function (a) { return a.n === e.n && a.c === e.c; }); });
+  rest = rest.filter(function (e) { return !take(e, function (a) { return pnNorm(a.n) === pnNorm(e.n) && a.c.toUpperCase() === e.c; }); });
+  x.add = rest.filter(function (e) { return !take(e, function (a) { return pnNorm(a.n) === pnNorm(e.n); }); });
+  x.pair.forEach(function (p) { var a = p[0], e = p[1], o = a.x || { s: '', p: 0 }; if (a.n !== e.n || a.c !== e.c) { x.move.push(p); } if ((e.s !== o.s && e.s !== (a.s || '')) || (e.p !== o.p && e.p !== (a.p ? 1 : 0))) { x.set.push(p); } });
+  x.gone = left.filter(function (a) { return a.x; }); x.mine = left.filter(function (a) { return !a.x; }).map(function (a) { return { it: a, keep: true }; });
+  x.gone.forEach(function (a) { var g = pnUsed(a) ? pnLike(a, x.add)[0] : null; if (g && g.s >= 0.5) { x.to[pnKey(a)] = pnKey(g.it); } });
+  return x;
+}
+function pnUsed(a) { var k = pnKey(a), m; if (pnS.list.some(function (r) { return r.k === k && r.need.length; })) { return true; } for (m in pnS.match) { if (Array.isArray(pnS.match[m]) && pnS.match[m].indexOf(k) >= 0) { return true; } } return false; }
+function pnLike(a, items) { var w = pnWords(a.n); return items.map(function (it) { var v = pnWords(it.n), n = v.filter(function (q) { return w.indexOf(q) >= 0; }).length; return { it: it, s: n ? n / (v.length + w.length - n) : 0 }; }).filter(function (q) { return q.s > 0; }).sort(function (p, q) { return q.s - p.s; }); }
+// pnXlRead(): the Refresh items from Excel button.
+async function pnXlRead() {
+  var d, f;
+  pnTell('Reading ' + PN_XL + '...');
+  try {
+    try { d = await rfRoot.getDirectoryHandle(PN_DIR); f = await (await d.getFileHandle(PN_XL)).getFile(); } catch (e) { if (e && e.name === 'NotFoundError') { throw new Error('there is no spreadsheet called ' + PN_XL + ' in the folder ' + PN_DIR + ', inside your recipes folder.'); } throw e; }
+    pnX = pnCompare(pnXlItems(await xlRows(await f.arrayBuffer(), 'Items'))); pnX.when = new Date(f.lastModified).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+  } catch (e2) { pnX = null; pnTell('Nothing was changed: ' + ((e2 && e2.message) || 'the spreadsheet could not be read.'), 'bad'); return; }
+  await pnShow(true);
+}
+function pnXlDraw() {
+  var x = pnX, c, d, b, big;
+  if (!x) { return false; }
+  function names(title, l) { var t, m; if (!l.length) { return; } t = rlMk('details', 'pnxl'); t.open = l.length <= 12; t.appendChild(rlMk('summary', '', title + ' (' + l.length + ')')); m = rlMk('ul'); l.forEach(function (s) { m.appendChild(rlMk('li', '', s)); }); t.appendChild(m); c.appendChild(t); }
+  function nm(a) { return a.n + ' (' + a.c + ')'; }
+  c = pnSec('Refresh items from Excel'); c.parentNode.classList.add('pnask'); c.appendChild(rlMk('div', 'sbn', 'Spreadsheet last saved ' + x.when + '. If you have just changed it, save it in Excel first.'));
+  if (x.twice.length) { c.appendChild(rlMk('div', 'sbn', 'In the spreadsheet more than once, and read once: ' + x.twice.join(', ') + '.')); }
+  if (x.noCat) { c.appendChild(rlMk('div', 'sbn', x.noCat + (x.noCat === 1 ? ' row has' : ' rows have') + ' no category. A known item keeps the one it has here, and a new one goes in OTHER.')); }
+  big = x.gone.length + x.add.length + x.move.length + x.set.length;
+  if (!big) { c.appendChild(rlMk('p', '', 'Your items already match the spreadsheet.')); }
+  names('Added', x.add.map(nm)); names('Removed', x.gone.map(nm));
+  names('Name or category changed', x.move.map(function (p) { return nm(p[0]) + ' \u2192 ' + nm(p[1]); }));
+  names('Usual store or usually have changed', x.set.map(function (p) { return p[1].n + ': ' + [p[1].s || 'no store', p[1].p ? 'usually have' : ''].filter(Boolean).join(', '); }));
+  d = x.gone.filter(pnUsed);
+  if (d.length) {
+    c.appendChild(rlMk('h4', '', 'Your recipes use these removed items. What should they use instead?'));
+    d.forEach(function (a) {
+      var k = pnKey(a), all = [], l = [['', 'Ask me when it comes up']], row = rlMk('div', 'pnrec');
+      x.pair.forEach(function (p) { all.push(p[1]); }); all = x.add.concat(all);
+      pnLike(a, all).slice(0, 12).forEach(function (g) { l.push([pnKey(g.it), nm(g.it)]); });
+      row.appendChild(rlMk('div', 'pnn', nm(a))); row.appendChild(pnSelect(l, x.to[k] || '', function (v) { if (v) { x.to[k] = v; } else { delete x.to[k]; } })); c.appendChild(row);
+    });
+  }
+  if (x.mine.length) {
+    c.appendChild(rlMk('h4', '', 'Only in the app, not in the spreadsheet. Untick any you do not want to keep.'));
+    x.mine.forEach(function (m) { var l = rlMk('label', 'pnmine'), i = rlMk('input'); i.type = 'checkbox'; i.checked = m.keep; i.onchange = function () { m.keep = i.checked; }; l.appendChild(i); l.appendChild(document.createTextNode(' ' + nm(m.it))); c.appendChild(l); });
+  }
+  d = rlMk('div', 'vwa');
+  if (big || x.mine.length) { b = rlBtn('Refresh my items', pnXlApply); b.className = 'go'; d.appendChild(b); d.appendChild(rlBtn('Cancel', function () { pnX = null; pnShow(true); })); } else { d.appendChild(rlBtn('Close', function () { pnX = null; pnShow(true); })); }
+  c.appendChild(d); return true;
+}
+// pnXlApply(): does what pnX says, after putting a copy of the shopping file beside it.
+async function pnXlApply() {
+  var x = pnX, d, f, h, w, map = {}, gone, seen = {}, m;
+  try {
+    if (await rfRoot.requestPermission({ mode: 'readwrite' }) !== 'granted') { throw new Error('the browser was not allowed to change your recipes folder.'); }
+    if (pnDirty.s || pnDirty.m) { await pnWrite(); }
+    d = await rfRoot.getDirectoryHandle(PN_DIR);
+    if (pnMod.s) { f = await (await d.getFileHandle(PN_FILE.s)).getFile(); if (f.lastModified !== pnMod.s || pnDirty.s) { throw new Error('your shopping list was changed in another window. Reload this page and try again.'); } h = await d.getFileHandle('shopping before last refresh.data', { create: true }); w = await h.createWritable(); await w.write(f); await w.close(); }
+  } catch (e) { pnTell('Nothing was changed: ' + ((e && e.message) || 'unknown error'), 'bad'); return; }
+  if (pnX !== x) { return; }
+  gone = x.gone.concat(x.mine.filter(function (q) { return !q.keep; }).map(function (q) { return q.it; }));
+  x.pair.forEach(function (p) {
+    var a = p[0], e = p[1], o = a.x || { s: '', p: 0 }, k = pnKey(a);
+    if (e.s !== o.s) { if (e.s) { a.s = e.s; } else { delete a.s; } } if (e.p !== o.p) { if (e.p) { a.p = 1; } else { delete a.p; } }
+    a.n = e.n; a.c = e.c; a.x = { s: e.s, p: e.p }; if (pnKey(a) !== k) { map[k] = pnKey(a); }
+  });
+  gone.forEach(function (a) { if (x.to[pnKey(a)]) { map[pnKey(a)] = x.to[pnKey(a)]; } });
+  pnS.items = pnS.items.filter(function (a) { return gone.indexOf(a) < 0; });
+  x.add.forEach(function (e) { var a = { n: e.n, c: e.c, x: { s: e.s, p: e.p } }; if (e.s) { a.s = e.s; } if (e.p) { a.p = 1; } pnS.items.push(a); });
+  pnS.items.forEach(function (a) { if (a.s && pnS.stores.indexOf(a.s) < 0) { pnS.stores.push(a.s); } });
+  function to(k) { return Object.prototype.hasOwnProperty.call(map, k) ? map[k] : k; }
+  for (m in pnS.match) { if (Array.isArray(pnS.match[m])) { pnS.match[m] = pnS.match[m].map(to).filter(function (k, i, l) { return l.indexOf(k) === i; }); } }
+  // The current list: lines follow their item. What recipes need of an item that is gone goes back to 'Which item is this?'.
+  pnS.list = pnS.list.filter(function (r) {
+    var o; r.k = to(r.k); o = seen[r.k];
+    if (o) { o.need = o.need.concat(r.need); ['q', 'u', 's', 't'].forEach(function (z) { o[z] = o[z] || r[z]; }); if (!r.off) { delete o.off; } if (r.man) { o.man = true; } return false; }
+    seen[r.k] = r; if (pnItem(r.k)) { return true; }
+    r.need.forEach(function (n) { pnAskFor(n.i, n); }); r.need = []; return !!(r.man || r.q || r.t);
+  });
+  pnX = null; pnSave('s'); await pnShow(true);
+  pnTell('Your items now match the spreadsheet: ' + x.add.length + ' added, ' + gone.length + ' removed, ' + x.move.length + ' renamed or moved.', 'ok');
+}
+// ----- Shopping list page -----
+function pnCats() { var o = []; pnS.items.forEach(function (x) { if (o.indexOf(x.c) < 0) { o.push(x.c); } }); if (o.indexOf('OTHER') < 0) { o.push('OTHER'); } return o.sort(natCmp); }
+// pnPicker(host, start, done): a box to find an item of your standing list by part of its name, or to add a new one. done(key) is called with the item chosen.
+function pnPicker(host, start, done) {
+  var inp = rlMk('input'), out = rlMk('div', 'pnpick'), cat = 'OTHER';
+  function show() {
+    var v = rs(inp.value, 120), w = pnNorm(v).split(' ').filter(Boolean), l = pnS.items.filter(function (it) { var s = pnNorm(it.n); return w.length && w.every(function (q) { return s.indexOf(q) >= 0; }); }), d, b;
+    out.innerHTML = ''; if (!w.length) { return; }
+    l.sort(function (a, b2) { return (pnNorm(a.n).indexOf(w[0]) ? 1 : 0) - (pnNorm(b2.n).indexOf(w[0]) ? 1 : 0) || natCmp(a.n, b2.n); });
+    l.slice(0, 14).forEach(function (it) { var x = rlBtn(it.n, function () { done(pnKey(it)); }); x.appendChild(rlMk('small', '', ' ' + it.c)); out.appendChild(x); });
+    if (l.length > 14) { out.appendChild(rlMk('div', 'sbn', (l.length - 14) + ' more. Type more letters to narrow the list.')); }
+    if (l.some(function (it) { return pnNorm(it.n) === pnNorm(v); })) { return; }
+    d = rlMk('div', 'pnnew'); d.appendChild(rlMk('span', '', 'Not there? Category ')); d.appendChild(pnSelect(pnCats().map(function (c) { return [c, c]; }), cat, function (x) { cat = x; }));
+    b = rlBtn('Add \u201c' + v + '\u201d to your items', function () { var it = { n: v.replace(/\|/g, ' '), c: cat }; if (!pnItem(pnKey(it))) { pnS.items.push(it); } done(pnKey(it)); }); d.appendChild(b); out.appendChild(d);
+  }
+  inp.type = 'text'; inp.autocomplete = 'off'; inp.placeholder = 'Type part of an item name, such as cheese'; inp.setAttribute('aria-label', 'Find an item'); inp.value = start; inp.oninput = show;
+  inp.onkeydown = function (e) { var b; if (e.key === 'Enter') { b = out.querySelector('button'); if (b) { b.click(); } } }; host.appendChild(inp); host.appendChild(out); return inp;
+}
+// pnRemember(name, keys): from now on ingredient name belongs to these items ([] = never on the list).
+function pnRemember(name, keys) { pnS.match[pnNorm(name)] = keys; }
+function pnAskDraw() {
+  var c;
+  if (!pnS.ask.length) { return; }
+  c = pnSec('Which item is this? (' + pnS.ask.length + ')'); c.parentNode.classList.add('pnask');
+  c.appendChild(rlMk('div', 'sbn', 'These ingredients are not on the list below yet. Choose the item to buy, and the page remembers it for next time.'));
+  pnS.ask.slice().forEach(function (a) {
+    var row = rlMk('div', 'pnq'), d = rlMk('div', 'pnb'), h = rlMk('div');
+    function settle(keys, keep) { pnS.ask = pnS.ask.filter(function (x) { return x !== a; }); if (keep) { pnRemember(a.i, pnLive(a.i).filter(function (k) { return keys.indexOf(k) < 0; }).concat(keys)); } keys.forEach(function (k) { var r = pnRow(k); r.need = r.need.concat(a.need); }); pnSave('s'); pnShow(false); }
+    row.appendChild(rlMk('b', '', a.i)); row.appendChild(pnNeedEl({ k: a.i + '|', need: a.need }));
+    pnGuess(a.i).forEach(function (it) { var b = rlBtn(it.n, function () { settle([pnKey(it)], true); }); d.appendChild(b); });
+    d.appendChild(rlBtn('Another item...', function () { h.innerHTML = ''; pnPicker(h, '', function (k) { settle([k], true); }).focus(); }));
+    d.appendChild(rlBtn('Skip this time', function () { settle([], false); })); d.appendChild(rlBtn('Never list this', function () { settle([], true); }));
+    row.appendChild(d); row.appendChild(h); c.appendChild(row);
+  });
+}
+function pnRowEl(r) {
+  var it = pnItem(r.k) || { n: r.k.replace(/\|[^|]*$/, ''), c: 'OTHER' }, row = rlMk('div', 'pni' + (r.off ? ' off' : '')), ck = rlMk('input'), n = rlMk('div', 'pnn'), h = rlMk('div', 'pnh2'), l, b;
+  function box(cls, k, ph, list, f) { var i = rlMk('input', cls); i.type = 'text'; i.maxLength = 120; i.value = r[k] || ''; i.placeholder = ph; i.setAttribute('aria-label', ph + ' of ' + it.n); if (list) { i.setAttribute('list', list); } i.onchange = function () { r[k] = rs(i.value, 120); if (f) { f(r[k]); } pnSave('s'); }; row.appendChild(i); }
+  ck.type = 'checkbox'; ck.checked = !r.off; ck.title = 'Ticked = to buy'; ck.setAttribute('aria-label', 'Buy ' + it.n); ck.onchange = function () { if (ck.checked) { delete r.off; } else { r.off = true; } row.classList.toggle('off', !!r.off); pnCount(); pnSave('s'); }; row.appendChild(ck);
+  n.appendChild(rlMk('span', 'pnnm', it.n)); if (r.need.length) { n.appendChild(pnNeedEl(r)); } row.appendChild(n);
+  box('pnqy', 'q', 'Qty'); box('pnu', 'u', 'Unit', 'pnUnits', function (v) { if (v && pnS.units.indexOf(v) < 0) { pnS.units.push(v); } });
+  box('pns', 's', 'Store', 'pnStores', function (v) { if (v) { it.s = v; if (pnS.stores.indexOf(v) < 0) { pnS.stores.push(v); } } else { delete it.s; } }); box('pnt', 't', 'Notes');
+  b = rlBtn('\u22ef', function () {
+    if (h.firstChild) { h.innerHTML = ''; return; }
+    l = rlMk('div', 'pnb'); h.appendChild(l);
+    l.appendChild(rlBtn(it.p ? 'I do not usually have this' : 'I usually have this', function () { if (it.p) { delete it.p; delete r.off; } else { it.p = 1; r.off = true; } pnSave('s'); pnShow(false); }));
+    if (r.need.length) { l.appendChild(rlBtn('Wrong item...', function () { h.innerHTML = ''; h.appendChild(rlMk('div', 'sbn', 'Choose the right item. The page remembers it for: ' + r.need.map(function (x) { return x.i; }).filter(function (x, i, a) { return a.indexOf(x) === i; }).join(', ') + '.')); pnPicker(h, '', function (k) { var to; if (k === r.k) { pnShow(false); return; } r.need.forEach(function (x) { pnRemember(x.i, (pnMatch(x.i) || []).filter(function (y) { return y !== r.k && y !== k; }).concat([k])); }); to = pnRow(k); to.need = to.need.concat(r.need); ['q', 'u', 't'].forEach(function (f) { to[f] = to[f] || r[f]; }); pnS.list = pnS.list.filter(function (x) { return x !== r; }); pnSave('s'); pnShow(false); }).focus(); })); }
+    l.appendChild(rlBtn('Take off this list', function () { pnS.list = pnS.list.filter(function (x) { return x !== r; }); pnSave('s'); pnShow(false); }));
+  }); b.className = 'pnx'; b.title = 'More'; b.setAttribute('aria-label', 'More for ' + it.n); row.appendChild(b); row.appendChild(h); return row;
+}
+// pnGroups(): the lines to show, grouped by category (pnBy = c), store (s) or dish (d). An item for several dishes is there once, in a group of its own after the dishes.
+function pnGroups(rows) {
+  var g = {}, o, dish;
+  rows.forEach(function (r) { var it = pnItem(r.k), l = pnBy === 'd' ? pnDishes(r) : [], k = pnBy === 'd' ? (l.length > 1 ? PN_MANY : l[0] || PN_NODISH) : pnBy === 's' ? r.s || 'No store chosen' : it ? it.c : 'OTHER'; (g[k] = g[k] || []).push(r); });
+  dish = pnTitles().concat([PN_MANY, PN_NODISH]);
+  o = Object.keys(g).sort(function (a, b) { return pnBy === 'd' ? dish.indexOf(a) - dish.indexOf(b) : (a === 'No store chosen' ? 1 : 0) - (b === 'No store chosen' ? 1 : 0) || natCmp(a, b); });
+  return o.map(function (k) { return [k, g[k].sort(function (a, b) { return natCmp(a.k.toLowerCase(), b.k.toLowerCase()); })]; });
+}
+function pnBuy() { return pnS.list.filter(function (r) { return !r.off; }); }
+function pnCount() { var e = document.getElementById('pnCnt'), n = pnBuy().length; if (e) { e.textContent = n + (n === 1 ? ' item to buy' : ' items to buy'); } }
+function pnTitles() { var o = []; pnS.list.concat(pnS.ask).forEach(function (r) { pnDishes(r).forEach(function (d) { if (o.indexOf(d) < 0) { o.push(d); } }); }); return o; }
+function pnData(id, list) { var d = rlMk('datalist'); d.id = id; list.forEach(function (x) { var o = rlMk('option'); o.value = x; d.appendChild(o); }); pnPage.appendChild(d); }
+function pnShopDraw() {
+  var d, c, usual, rest, t = pnTitles(), b, inp;
+  pnPage.appendChild(rlMk('h2', '', 'Shopping list')); if (t.length) { pnPage.appendChild(rlMk('div', 'rvl', 'For: ' + t.join(', '))); }
+  d = rlMk('div', 'vwa'); d.appendChild(rlBtn('Back to the menu', function () { location.hash = 'menu'; }));
+  if (pnS.list.length) { b = rlBtn('Print', pnPrint); b.className = 'go'; d.appendChild(b); d.appendChild(rlBtn('Copy as text', pnCopy)); d.appendChild(pnField('Group by', pnSelect([['c', 'Category'], ['s', 'Store'], ['d', 'Dish']], pnBy, function (v) { pnBy = v; try { localStorage.setItem('recipeTimer.shopGroup', v); } catch (e) { /* not remembered */ } pnShow(false); }))); }
+  if (pnS.list.length || pnS.ask.length) { d.appendChild(rlBtn('Clear list', function () { cfAsk('Clear the shopping list?', 'Every line is taken off. Your items, stores and menus are kept.', [{ t: 'Keep it', c: 'y' }, { t: 'Clear list', c: 'n', f: function () { pnS.list = []; pnS.ask = []; pnSave('s'); pnShow(true); } }]); })); }
+  if (!pnX) { d.appendChild(rlBtn('Refresh items from Excel', pnXlRead)); }
+  pnPage.appendChild(d); pnPage.appendChild(pnSay); if (pnXlDraw()) { return; } pnAskDraw();
+  c = pnSec('Add something else'); inp = pnPicker(c, '', function (k) { var had = pnS.list.some(function (x) { return x.k === k; }), r = pnRow(k); r.man = true; delete r.off; pnSave('s'); pnShow(false).then(function () { var e = document.getElementById('pnAdd'); if (e) { e.focus(); } pnTell(k.replace(/\|[^|]*$/, '') + (had ? ' was already on the list.' : ' added.'), 'ok'); }); }); inp.id = 'pnAdd';
+  usual = pnS.list.filter(function (r) { var it = pnItem(r.k); return it && it.p && r.off; }); rest = pnS.list.filter(function (r) { return usual.indexOf(r) < 0; });
+  if (!pnS.list.length) { pnPage.appendChild(rlMk('div', 'sbn', 'The list is empty. Choose recipes on the Menu page and press Create shopping list, or add items above.')); return; }
+  d = rlMk('div', 'pncnt'); b = rlMk('b'); b.id = 'pnCnt'; d.appendChild(b); d.appendChild(document.createTextNode('. Untick what you already have.')); pnPage.appendChild(d);
+  d = rlMk('div', 'pnhd'); ['Buy', 'Item', 'Qty', 'Unit', 'Store', 'Notes', ''].forEach(function (x) { d.appendChild(rlMk('span', '', x)); }); pnPage.appendChild(d);
+  pnGroups(rest).forEach(function (g) { c = pnSec(g[0] + ' (' + g[1].length + ')'); g[1].forEach(function (r) { c.appendChild(pnRowEl(r)); }); });
+  if (usual.length) { c = pnSec('You usually have these (' + usual.length + ')'); c.appendChild(rlMk('div', 'sbn', 'Tick any that have run out.')); usual.sort(function (a, b2) { return natCmp(a.k, b2.k); }).forEach(function (r) { c.appendChild(pnRowEl(r)); }); }
+  pnData('pnUnits', pnS.units); pnData('pnStores', pnS.stores); pnCount();
+}
+// pnLine(r): one line for paper: the quantity to buy, or else what the recipes need.
+function pnLine(r) { var q = rs((r.q || '') + ' ' + (r.u || '')), n = r.need.length ? pnNeedText(r) : ''; return { n: r.k.replace(/\|[^|]*$/, ''), a: [q ? 'buy ' + q : '', n ? 'need ' + n : ''].filter(Boolean).join(', '), t: [pnBy === 'd' && pnDishes(r).length > 1 ? 'for ' + pnDishes(r).join(' and ') : '', pnBy === 's' ? '' : r.s, r.t].filter(Boolean).join(', ') }; }
+function pnPrint() {
+  var p = document.getElementById('pnPrint'), t = pnTitles();
+  p.innerHTML = ''; p.appendChild(rlMk('h2', '', 'Shopping list')); if (t.length) { p.appendChild(rlMk('div', '', 'For: ' + t.join(', '))); }
+  pnGroups(pnBuy()).forEach(function (g) { var d = rlMk('div', 'pnpg'); d.appendChild(rlMk('h3', '', g[0])); g[1].forEach(function (r) { var x = pnLine(r), e = rlMk('div', 'pnpl', '\u2610 '); e.appendChild(rlMk('b', '', x.n)); if (x.a) { e.appendChild(document.createTextNode(' \u2013 ' + x.a)); } if (x.t) { e.appendChild(rlMk('i', '', ' (' + x.t + ')')); } d.appendChild(e); }); p.appendChild(d); });
+  document.body.classList.add('pnp'); window.print();
+}
+window.addEventListener('afterprint', function () { document.body.classList.remove('pnp'); });
+function pnText() { return 'Shopping list\n' + pnGroups(pnBuy()).map(function (g) { return '\n' + g[0] + '\n' + g[1].map(function (r) { var x = pnLine(r); return '\u2610 ' + x.n + (x.a ? ' \u2013 ' + x.a : '') + (x.t ? ' (' + x.t + ')' : ''); }).join('\n'); }).join('\n') + '\n'; }
+async function pnCopy() { try { await navigator.clipboard.writeText(pnText()); pnTell('Copied. Paste it into Notes, a message or an email.', 'ok'); } catch (e) { pnTell('The browser did not allow copying. Use Print instead.', 'bad'); } }
 // ----- Recipe page: editing -----
 // '#edit=file-name' shows the recipe page in edit form. It is not a second editor: the step table, the ingredient rows and the source form of the timer page's own windows are used. edOpen() makes a stand-in timer (vwE, like vwT) and points stepT / stepW at it, and moves the step table (ED_MOVE) into the page; edEnd() puts everything back. So every editing tool works the same in both places.
 //   Nothing is written until Save changes is pressed (edSave). Then only the parts that differ from the file as it was opened are changed (edPut), so anything else in the file stays as it was. My notes and Links are saved straight away, by their own windows.
@@ -5055,11 +5537,11 @@ document.getElementById('popOut').onclick = function () { openPop(false); };
 var infoBox = document.getElementById('infoBox');
 // helpShow(id, title): shows one of the three texts: the overview (#helpOver), the recipe page (#helpRecipe) or the timer page (#helpTimers).
 function helpShow(id, title) {
-  ['helpOver', 'helpRecipe', 'helpTimers'].forEach(function (x) { document.getElementById(x).hidden = x !== id; });
+  ['helpOver', 'helpRecipe', 'helpMenu', 'helpTimers'].forEach(function (x) { document.getElementById(x).hidden = x !== id; });
   document.getElementById('infoTitle').textContent = title; infoBox.hidden = false; document.getElementById(id).scrollTop = 0; document.getElementById('infoClose').focus({ preventScroll: true });
 }
-document.getElementById('infoBtn').onclick = function () { if (vwPage.hidden) { helpShow('helpTimers', 'How to use the timer page'); } else { helpShow('helpRecipe', 'How to use the recipe page'); } };
-document.getElementById('overBtn').onclick = function () { helpShow('helpOver', 'What Recipe Timer does'); };
+document.getElementById('infoBtn').onclick = function () { if (!pnPage.hidden) { helpShow('helpMenu', 'How to use the menu and shopping list'); } else if (vwPage.hidden) { helpShow('helpTimers', 'How to use the timer page'); } else { helpShow('helpRecipe', 'How to use the recipe page'); } };
+document.getElementById('overBtn').onclick = function () { helpShow('helpOver', 'What Cooking Companion does'); };
 document.getElementById('infoClose').onclick = function () { infoBox.hidden = true; };
 infoBox.onclick = function (e) { if (e.target === infoBox) { infoBox.hidden = true; } };
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { infoBox.hidden = true; } });
@@ -5087,6 +5569,7 @@ document.addEventListener('visibilitychange', function () { if (!document.hidden
 // Leaving the page while a timer is running, paused or ringing makes the browser ask first, because closing the page stops every timer.
 window.onbeforeunload = function () {
   if (edDirty()) { return 'This recipe has changes that are not saved.'; }
+  if (pnDirty.m || pnDirty.s) { return 'Your menu or shopping list is not saved yet.'; }
   var busy = timers.some(function (t) { return t.phase === 'running' || t.phase === 'paused' || t.ring; });
   return busy ? 'Timers are running. Leaving this page will stop them.' : undefined;
 };

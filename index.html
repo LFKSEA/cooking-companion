@@ -183,7 +183,7 @@ td.nx { white-space:pre-line; }
 <body><script>if (location.hash !== '#timers') { document.body.classList.add('vw'); } /* the recipe page opens first: keeps the timer page from flashing by */</script>
 <!-- PAGE TITLE. The small grey 'prototype RTnn' is the version of this page; it goes up by one with every change. -->
 <!-- TOP LINE: the menu button (upper left) switches between the timer page and the recipe page; #navSt says what the timers are doing while you read a recipe. -->
-<div id="nav"><button type="button" id="navBtn" title="Menu" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">&#9776;</button><div id="navMenu" hidden><a href="#recipe" id="navView">View a Recipe</a><a href="#timers" id="navTimers">Recipe &amp; General Timers</a><a href="#menu" id="navMenus">Menus &amp; Shopping</a></div><h1><span id="navT">View a Recipe</span> <small style="font-size:12px;color:#888;font-weight:400"><span id="navNm">Cooking Companion, </span>prototype RT77</small></h1><span id="navH"><button type="button" id="overBtn" title="What this app does">Overview</button> <button type="button" id="infoBtn" title="How to use this page">How to Use</button></span><span id="navW"><a href="#timers" id="navSt"></a> <button type="button" id="navHush" hidden>Silence</button></span></div>
+<div id="nav"><button type="button" id="navBtn" title="Menu" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">&#9776;</button><div id="navMenu" hidden><a href="#recipe" id="navView">View a Recipe</a><a href="#timers" id="navTimers">Recipe &amp; General Timers</a><a href="#menu" id="navMenus">Menus &amp; Shopping</a></div><h1><span id="navT">View a Recipe</span> <small style="font-size:12px;color:#888;font-weight:400"><span id="navNm">Cooking Companion, </span>prototype RT78</small></h1><span id="navH"><button type="button" id="overBtn" title="What this app does">Overview</button> <button type="button" id="infoBtn" title="How to use this page">How to Use</button></span><span id="navW"><a href="#timers" id="navSt"></a> <button type="button" id="navHush" hidden>Silence</button></span></div>
 <!-- RECIPE PAGE (filled in by vwDraw): the recipe box with its drop-down list, then the recipe in sections that open and close. -->
 <!-- MENU AND SHOPPING LIST PAGE (#pnPage, drawn by pnShow). #pnPrint is the list on paper. -->
 <div id="pnPage" hidden></div><div id="pnPrint"></div>
@@ -352,7 +352,7 @@ td.nx { white-space:pre-line; }
 <li>Press the <b>three dots</b> beside an item to say that you usually have it, to choose another item when it is the wrong one, or to take it off the list. Items you usually have wait at the bottom of the page.</li>
 <li><b>Add something else</b> finds anything on your list by part of its name, or adds a new item.</li>
 <li>The page remembers the last store you chose for each item. <b>Group by</b> sorts the list by category, store or dish. An item for several dishes appears once, under More than one dish.</li>
-<li><b>Print</b> makes a paper list. <b>Copy as text</b> copies it, so you can paste it into Notes or a message.</li>
+<li><b>Print</b> makes a paper list. <b>Copy as text</b> copies it, so you can paste it into Notes or a message. <b>Export to Excel</b> saves it as a spreadsheet with the same columns and groups. All three leave out the items you unticked. The spreadsheet is a copy: changing it does not change the list here.</li>
 </ul>
 <h3>Changing your items in Excel</h3>
 <ul>
@@ -4591,7 +4591,7 @@ function pnShopDraw() {
   var d, c, usual, rest, t = pnTitles(), b, inp;
   pnPage.appendChild(rlMk('h2', '', 'Shopping list')); if (t.length) { pnPage.appendChild(rlMk('div', 'rvl', 'For: ' + t.join(', '))); }
   d = rlMk('div', 'vwa'); d.appendChild(rlBtn('Back to the menu', function () { location.hash = 'menu'; }));
-  if (pnS.list.length) { b = rlBtn('Print', pnPrint); b.className = 'go'; d.appendChild(b); d.appendChild(rlBtn('Copy as text', pnCopy)); d.appendChild(pnField('Group by', pnSelect([['c', 'Category'], ['s', 'Store'], ['d', 'Dish']], pnBy, function (v) { pnBy = v; try { localStorage.setItem('recipeTimer.shopGroup', v); } catch (e) { /* not remembered */ } pnShow(false); }))); }
+  if (pnS.list.length) { b = rlBtn('Print', pnPrint); b.className = 'go'; d.appendChild(b); d.appendChild(rlBtn('Copy as text', pnCopy)); d.appendChild(rlBtn('Export to Excel', pnExport)); d.appendChild(pnField('Group by', pnSelect([['c', 'Category'], ['s', 'Store'], ['d', 'Dish']], pnBy, function (v) { pnBy = v; try { localStorage.setItem('recipeTimer.shopGroup', v); } catch (e) { /* not remembered */ } pnShow(false); }))); }
   if (pnS.list.length || pnS.ask.length) { d.appendChild(rlBtn('Clear list', function () { cfAsk('Clear the shopping list?', 'Every line is taken off. Your items, stores and menus are kept.', [{ t: 'Keep it', c: 'y' }, { t: 'Clear list', c: 'n', f: function () { pnS.list = []; pnS.ask = []; pnSave('s'); pnShow(true); } }]); })); }
   if (!pnX) { d.appendChild(rlBtn('Refresh items from Excel', pnXlRead)); }
   pnPage.appendChild(d); pnPage.appendChild(pnSay); if (pnXlDraw()) { return; } pnAskDraw();
@@ -4615,6 +4615,60 @@ function pnPrint() {
 window.addEventListener('afterprint', function () { document.body.classList.remove('pnp'); });
 function pnText() { return 'Shopping list\n' + pnGroups(pnBuy()).map(function (g) { return '\n' + g[0] + '\n' + g[1].map(function (r) { var x = pnLine(r); return '\u2610 ' + x.n + (x.a ? ' \u2013 ' + x.a : '') + (x.t ? ' (' + x.t + ')' : ''); }).join('\n'); }).join('\n') + '\n'; }
 async function pnCopy() { try { await navigator.clipboard.writeText(pnText()); pnTell('Copied. Paste it into Notes, a message or an email.', 'ok'); } catch (e) { pnTell('The browser did not allow copying. Use Print instead.', 'bad'); } }
+// ----- Export to Excel -----
+// xlZip(files): an .xlsx file (a zip whose parts are stored, not packed) made of [name, text] pairs.
+function xlZip(files) {
+  var enc = new TextEncoder(), out = [], dir = [], pos = 0, size = 0, T = [], i, k, c;
+  for (i = 0; i < 256; i++) { c = i; for (k = 0; k < 8; k++) { c = c & 1 ? (c >>> 1) ^ 0xEDB88320 : c >>> 1; } T[i] = c >>> 0; }
+  function crc(b) { var x = 0xFFFFFFFF, j; for (j = 0; j < b.length; j++) { x = T[(x ^ b[j]) & 255] ^ (x >>> 8); } return (x ^ 0xFFFFFFFF) >>> 0; }
+  function rec(l) { var n = l.reduce(function (a, x) { return a + x[0]; }, 0), b = new Uint8Array(n), v = new DataView(b.buffer), p = 0; l.forEach(function (x) { if (x[0] === 2) { v.setUint16(p, x[1], true); } else { v.setUint32(p, x[1], true); } p += x[0]; }); return b; }
+  files.forEach(function (f) {
+    var nm = enc.encode(f[0]), b = enc.encode(f[1]), h = [[2, 20], [2, 0x0800], [2, 0], [2, 0], [2, 0x5C21], [4, crc(b)], [4, b.length], [4, b.length], [2, nm.length], [2, 0]], a = rec([[4, 0x04034b50]].concat(h));
+    out.push(a, nm, b); dir.push(rec([[4, 0x02014b50], [2, 20]].concat(h, [[2, 0], [2, 0], [2, 0], [4, 0], [4, pos]])), nm); pos += a.length + nm.length + b.length;
+  });
+  dir.forEach(function (x) { size += x.length; });
+  return new Blob(out.concat(dir, [rec([[4, 0x06054b50], [2, 0], [2, 0], [2, files.length], [2, files.length], [4, size], [4, pos], [2, 0]])]), { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+}
+// pnXlFile(): the spreadsheet of the items to buy (the ticked ones), grouped as on the page. A quantity that is a number is written as a number, so Excel can calculate with it.
+function pnXlFile() {
+  var rows = [], merge = [], t = pnTitles(), n = 0, X = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n', M = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main', O = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships', P = 'http://schemas.openxmlformats.org/package/2006/', C = 'application/vnd.openxmlformats-officedocument.spreadsheetml.';
+  function esc(s) { return String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function row(cells, ht) { n++; rows.push('<row r="' + n + '"' + (ht ? ' ht="' + ht + '" customHeight="1"' : '') + '>' + cells.map(function (c, i) { var at = ' r="' + 'ABCDEFG'.charAt(i) + n + '" s="' + c[1] + '"'; return typeof c[0] === 'number' ? '<c' + at + '><v>' + c[0] + '</v></c>' : c[0] ? '<c' + at + ' t="inlineStr"><is><t xml:space="preserve">' + esc(c[0]) + '</t></is></c>' : '<c' + at + '/>'; }).join('') + '</row>'); }
+  function wide(s, ht) { row(['', '', '', '', '', '', ''].map(function (x, i) { return [i ? '' : s[0], s[1]]; }), ht); merge.push('A' + n + ':G' + n); }
+  wide(['Shopping list', 1], 26); wide([t.length ? 'For: ' + t.join(', ') : '', 2], t.join(', ').length > 105 ? 32 : 0);
+  row(['Buy', 'Item', 'Qty', 'Unit', 'Store', 'Notes', 'Recipes need'].map(function (x) { return [x, 3]; }), 20);
+  pnGroups(pnBuy()).forEach(function (g) {
+    wide([g[0] + ' (' + g[1].length + ')', 4], 20);
+    g[1].forEach(function (r) {
+      var a = pnMine(r) ? { q: r.q || '', u: r.u || '' } : pnAuto(r), v = pnNum(a.q), need = r.need.length ? pnNeedText(r) + ' \u2013 ' + pnDishes(r).join(', ') : '';
+      row([['\u2610', 5], [r.k.replace(/\|[^|]*$/, ''), 6], v === null ? [a.q, 7] : [v, /[\u00bc-\u00be\u2150-\u215e]/.test(pnFmt(v)) ? 8 : 7], [a.u, 9], [r.s || '', 9], [r.t || '', 9], [need, 10]]);
+    });
+  });
+  function font(x, sz, col) { return '<font>' + x + '<sz val="' + sz + '"/><color rgb="FF' + col + '"/><name val="Arial"/><family val="2"/></font>'; }
+  function fill(col) { return '<fill><patternFill patternType="solid"><fgColor rgb="FF' + col + '"/><bgColor indexed="64"/></patternFill></fill>'; }
+  function xf(f, fi, b, h, num) { return '<xf numFmtId="' + (num || 0) + '" fontId="' + f + '" fillId="' + fi + '" borderId="' + b + '" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="' + h + '" vertical="center" wrapText="1"/></xf>'; }
+  return xlZip([
+    ['[Content_Types].xml', X + '<Types xmlns="' + P + 'content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="' + C + 'sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="' + C + 'worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="' + C + 'styles+xml"/></Types>'],
+    ['_rels/.rels', X + '<Relationships xmlns="' + P + 'relationships"><Relationship Id="rId1" Type="' + O + '/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+    ['xl/workbook.xml', X + '<workbook xmlns="' + M + '" xmlns:r="' + O + '"><sheets><sheet name="Shopping list" sheetId="1" r:id="rId1"/></sheets><definedNames><definedName name="_xlnm.Print_Titles" localSheetId="0">\'Shopping list\'!$3:$3</definedName></definedNames></workbook>'],
+    ['xl/_rels/workbook.xml.rels', X + '<Relationships xmlns="' + P + 'relationships"><Relationship Id="rId1" Type="' + O + '/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="' + O + '/styles" Target="styles.xml"/></Relationships>'],
+    ['xl/styles.xml', X + '<styleSheet xmlns="' + M + '"><fonts count="7">' + font('', 11, '222222') + font('<b/>', 18, '2F6FB3') + font('', 11, '555555') + font('<b/>', 11, 'FFFFFF') + font('<b/>', 11, '1B4D2B') + font('<b/>', 11, '222222') + font('', 10, '555555') + '</fonts><fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>' + fill('2F6FB3') + fill('EEF3F8') + '</fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left/><right/><top/><bottom style="thin"><color rgb="FFD0D5DD"/></bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="11">' + '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' + xf(1, 0, 0, 'left') + xf(2, 0, 0, 'left') + xf(3, 2, 0, 'left') + xf(4, 3, 0, 'left') + xf(0, 0, 1, 'center') + xf(5, 0, 1, 'left') + xf(0, 0, 1, 'left') + xf(0, 0, 1, 'left', 12) + xf(0, 0, 1, 'left') + xf(6, 0, 1, 'left') + '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'],
+    ['xl/worksheets/sheet1.xml', X + '<worksheet xmlns="' + M + '"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView showGridLines="0" workbookViewId="0"><pane ySplit="3" topLeftCell="A4" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="A4" sqref="A4"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="16"/><cols>' + [6, 34, 9, 11, 18, 24, 46].map(function (w, i) { return '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + w + '" customWidth="1"/>'; }).join('') + '</cols><sheetData>' + rows.join('') + '</sheetData><mergeCells count="' + merge.length + '">' + merge.map(function (m) { return '<mergeCell ref="' + m + '"/>'; }).join('') + '</mergeCells><pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>']
+  ]);
+}
+// pnExport(): saves the spreadsheet through the browser's Save window, or in the Downloads folder when the browser has none.
+async function pnExport() {
+  var n = pnBuy().length, name = 'Shopping list ' + pnToday() + '.xlsx', h, w, blob, a;
+  if (!n) { pnTell('Nothing is ticked, so there is nothing to export.', 'bad'); return; }
+  try {
+    blob = pnXlFile();
+    if (window.showSaveFilePicker) {
+      h = await window.showSaveFilePicker({ id: 'shopExport', startIn: 'documents', suggestedName: name, types: [{ description: 'Excel spreadsheet', accept: { 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': ['.xlsx'] } }] });
+      w = await h.createWritable(); await w.write(blob); await w.close(); name = h.name;
+    } else { a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 10000); }
+    pnTell('Exported ' + n + (n === 1 ? ' item' : ' items') + ' to ' + name + (h ? '.' : ' in your Downloads folder.'), 'ok');
+  } catch (e) { if (e && e.name === 'AbortError') { return; } pnTell('Not exported: ' + ((e && e.message) || 'unknown error') + ' If the file is open in Excel, close it and try again.', 'bad'); }
+}
 // ----- Recipe page: editing -----
 // '#edit=file-name' shows the recipe page in edit form. It is not a second editor: the step table, the ingredient rows and the source form of the timer page's own windows are used. edOpen() makes a stand-in timer (vwE, like vwT) and points stepT / stepW at it, and moves the step table (ED_MOVE) into the page; edEnd() puts everything back. So every editing tool works the same in both places.
 //   Nothing is written until Save changes is pressed (edSave). Then only the parts that differ from the file as it was opened are changed (edPut), so anything else in the file stays as it was. My notes and Links are saved straight away, by their own windows.

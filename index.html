@@ -147,6 +147,7 @@ body.vw > .bar, body.vw > table, body.vw > .note { display:none !important; } bo
 @media (min-width:761px) { .pni > input[type=text]::placeholder { color:transparent; } }
 @media (max-width:760px) { .pnhd { display:none; } .pni { grid-template-columns:24px 1fr 1fr 34px; } .pni .pnn { grid-column:2 / 4; } .pni button.pnx { grid-column:4; grid-row:1; } .pni .pnqy, .pni .pns { grid-column:2; } .pni .pnu, .pni .pnt { grid-column:3; } }
 @media print { body.pnp > * { display:none !important; } body.pnp > #pnPrint { display:block !important; font-size:12pt; color:#000; columns:2; column-gap:28px; } #pnPrint h2 { margin:0 0 4px; column-span:all; } #pnPrint h3 { margin:10px 0 3px; font-size:12pt; border-bottom:1px solid #999; } .pnpl { break-inside:avoid; margin:3px 0; padding-left:20px; text-indent:-20px; } }
+/* .vwr = your average rating, after the recipe's title. */ .vwr { font-size:20px; color:#9a6700; white-space:nowrap; margin-left:8px; } .vwr small { font-size:13px; font-weight:400; color:#666; } .vwr:empty { display:none; }
 /* RECIPE PHOTO: .phf = the photo under the title, .php = the buttons for adding or changing it. */
 .phf { margin:10px 0 12px; } .phf[hidden], .php[hidden] { display:none; } .phf img { display:block; max-width:100%; max-height:440px; border-radius:10px; } .php { background:#fff; border:1px solid #d0d5dd; border-radius:8px; padding:12px 16px 14px; margin:12px 0 0; font-size:15px; }
 /* SAVE A RECIPE window (#svBox, class .svp): the pasted-text box (#svText, small fixed-width font), the file-name box and the status line (.svs, green when .ok, red when .bad). */
@@ -183,7 +184,7 @@ td.nx { white-space:pre-line; }
 <body><script>if (location.hash !== '#timers') { document.body.classList.add('vw'); } /* the recipe page opens first: keeps the timer page from flashing by */</script>
 <!-- PAGE TITLE. The small grey 'prototype RTnn' is the version of this page; it goes up by one with every change. -->
 <!-- TOP LINE: the menu button (upper left) switches between the timer page and the recipe page; #navSt says what the timers are doing while you read a recipe. -->
-<div id="nav"><button type="button" id="navBtn" title="Menu" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">&#9776;</button><div id="navMenu" hidden><a href="#recipe" id="navView">View a Recipe</a><a href="#timers" id="navTimers">Recipe &amp; General Timers</a><a href="#menu" id="navMenus">Menus &amp; Shopping</a></div><h1><span id="navT">View a Recipe</span> <small style="font-size:12px;color:#888;font-weight:400"><span id="navNm">Cooking Companion, </span>prototype RT80</small></h1><span id="navH"><button type="button" id="overBtn" title="What this app does">Overview</button> <button type="button" id="infoBtn" title="How to use this page">How to Use</button></span><span id="navW"><a href="#timers" id="navSt"></a> <button type="button" id="navHush" hidden>Silence</button></span></div>
+<div id="nav"><button type="button" id="navBtn" title="Menu" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">&#9776;</button><div id="navMenu" hidden><a href="#recipe" id="navView">View a Recipe</a><a href="#timers" id="navTimers">Recipe &amp; General Timers</a><a href="#menu" id="navMenus">Menus &amp; Shopping</a></div><h1><span id="navT">View a Recipe</span> <small style="font-size:12px;color:#888;font-weight:400"><span id="navNm">Cooking Companion, </span>prototype RT82</small></h1><span id="navH"><button type="button" id="overBtn" title="What this app does">Overview</button> <button type="button" id="infoBtn" title="How to use this page">How to Use</button></span><span id="navW"><a href="#timers" id="navSt"></a> <button type="button" id="navHush" hidden>Silence</button></span></div>
 <!-- RECIPE PAGE (filled in by vwDraw): the recipe box with its drop-down list, then the recipe in sections that open and close. -->
 <!-- MENU AND SHOPPING LIST PAGE (#pnPage, drawn by pnShow). #pnPrint is the list on paper. -->
 <div id="pnPage" hidden></div><div id="pnPrint"></div>
@@ -286,6 +287,7 @@ td.nx { white-space:pre-line; }
 <h3>Links and My notes</h3>
 <ul>
 <li><b>Links</b> are the recipes and web pages that go with this one, under five labels: Part of this dish, Serve with, Uses leftovers from, Another version and How-to. Your own recipes open on this page; web pages open in a new tab. Recipes that link to this one are listed under <b>From your other recipes</b>.</li>
+<li>The star after the title is the average of the ratings in <b>My notes</b>. It changes as soon as you add or change a rating. Recipes without a rating have no star.</li>
 <li><b>My notes</b> are your own dated notes and ratings, newest first. <b>Recipe notes</b> are cooking tips that belong to the recipe itself.</li>
 <li>Press <b>Add or change links</b> or <b>Add or change notes</b>. These are saved in the recipe's file straight away. The browser may ask for permission first.</li>
 </ul>
@@ -3930,7 +3932,7 @@ function vwDraw(it, o, w) {
   vwClear(); vwSec = {};
   if (vwEditing()) { no = edOpen(it, o, w); ed = !no; if (ed) { vwT = vwE; } } vwPage.classList.toggle('vwed', ed);
   if (prev && prev !== w) { pi = rlItem(prev); d = rlMk('div', 'vwb'); d.appendChild(vwLink(prev, '\u2190 Back to ' + (pi ? rlName(pi) : prev))); vwBody.appendChild(d); }
-  vwBody.appendChild(rlMk('h2', '', title)); fig = rlMk('div', 'phf'); fig.hidden = true; if (!ed) { vwBody.appendChild(fig); }
+  vwRateEl = rlMk('span', 'vwr'); vwBody.appendChild(rlMk('h2', '', title + ' ')).appendChild(vwRateEl); fig = rlMk('div', 'phf'); fig.hidden = true; if (!ed) { vwBody.appendChild(fig); }
   if (r.yield && !ed) { vwBody.appendChild(rlMk('div', 'rvl', 'Yield: ' + r.yield)); }
   h = rlMk('div', 'vwa'); vwBody.appendChild(h); d = rlMk('div', 'svs'); say = d; d.setAttribute('role', 'status');
   pi = rlMk('span', 'vwm'); pi.setAttribute('role', 'group'); pi.setAttribute('aria-label', 'View or edit'); h.appendChild(pi);
@@ -3965,6 +3967,19 @@ function vwPaint(k) { var s = vwSec[k], shut = !!vwShut[k]; s.b.textContent = (s
 function vwToggle(k, open) { if (open) { delete vwShut[k]; } else { vwShut[k] = 1; } vwPaint(k); if (vwE && k === 'steps' && open) { stepGrowAll(); } try { localStorage.setItem('recipeTimer.viewShut', JSON.stringify(vwShut)); } catch (e) {} }
 function vwAll(open) { VW_SECS.forEach(function (s) { vwToggle(s[0], open); }); }
 // vwLists(): fills the Links and My notes sections. Called again after a link or note is changed (rlSet, mnSet).
+// mnAverage(list): the average of the ratings in your notes, to one decimal place, { v, n: how many }, or null when there are none. A rating counts when it is a number above 0, such as 9, 8.5 or 9/10.
+function mnAverage(list) {
+  var l = list.filter(function (n) { return !n.from && /^\d+(\.\d+)?(\s*\/\s*10)?$/.test(n.rating) && parseFloat(n.rating) > 0; }).map(function (n) { return parseFloat(n.rating); });
+  return l.length ? { v: Math.round(l.reduce(function (a, b) { return a + b; }, 0) / l.length * 10 + 1e-9) / 10, n: l.length } : null;
+}
+// vwRate(): shows the average after the title.
+var vwRateEl = null;
+function vwRate() {
+  var a = mnAverage(vwT.recipe.mine);
+  if (!vwRateEl) { return; }
+  vwRateEl.textContent = a ? '\u2605 ' + a.v.toFixed(1) + ' ' : '';
+  if (a) { vwRateEl.appendChild(rlMk('small', '', a.n === 1 ? '1 rating' : 'average of ' + a.n + ' ratings')); }
+}
 function vwLists() {
   var r = vwT.recipe, out = [], names = RL_LABELS.map(function (x) { return x[0]; }), back = rlBack(vwT), d;
   r.related.forEach(function (x) { if (names.indexOf(x.label) < 0) { names.push(x.label); } });
@@ -3989,7 +4004,7 @@ function vwLists() {
   vwFill('links', out, r.related.length + back.length, '');
   out = rcMine(r.mine); if (!out.length) { out.push(rlMk('div', 'sbn', 'No notes yet.')); }
   d = rlMk('div', 'vwe'); d.appendChild(rlBtn('Add or change notes', function () { openMine(vwT); })); if (vwE) { d.appendChild(rlMk('span', 'vwn', ' Notes are saved straight away.')); } out.unshift(d);
-  vwFill('mine', out, r.mine.length, '');
+  vwFill('mine', out, r.mine.length, ''); vwRate();
 }
 // The recipe box: click it to see every recipe, type to narrow the list.
 function vwDrop(all) { if (rfReady) { vwHits.hidden = false; recDrop(vwHits, all ? '' : vwFind.value, vwT && vwT.recipe.path, function (it) { vwDropClose(); vwFind.blur(); location.hash = 'recipe=' + encodeURIComponent(rlBase(it.name)); }); } }

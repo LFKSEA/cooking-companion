@@ -166,6 +166,7 @@ body.vw > .bar, body.vw > table, body.vw > .note { display:none !important; } bo
 @media (max-width:760px) { .pnhd { display:none; } .pni { grid-template-columns:24px 1fr 1fr 34px; } .pni .pnn { grid-column:2 / 4; } .pni button.pnx { grid-column:4; grid-row:1; } .pni .pnqy, .pni .pns { grid-column:2; } .pni .pnu, .pni .pnt { grid-column:3 / 5; } }
 @media print { body.pnp > * { display:none !important; } body.pnp > #pnPrint { display:block !important; font-size:12pt; color:#000; columns:2; column-gap:28px; } #pnPrint h2 { margin:0 0 4px; column-span:all; } #pnPrint h3 { margin:10px 0 3px; font-size:12pt; border-bottom:1px solid #999; } .pnpl { break-inside:avoid; margin:3px 0; padding-left:20px; text-indent:-20px; } }
 /* .rdf = the rating filter above a list of recipes, .rdr = the rating beside a recipe in the list. */ .rdf { display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; padding:8px 2px; border-bottom:1px solid #e3e7ec; font-size:14px; } .rdf label { display:inline-flex; align-items:center; gap:6px; font-weight:400; } .rdf input.rdn { width:64px; box-sizing:border-box; font-size:14px; padding:4px 6px; } .rdf input[type=checkbox] { width:auto; margin:0; } .rdf select { font-size:14px; padding:4px 6px; } .rdf button { font-size:13px; padding:3px 9px; } .rdf button[hidden] { display:none; } #pnPage .rldd button[data-r], #vwHits .rldd button[data-r] { display:flex; justify-content:space-between; align-items:baseline; gap:14px; } .rdr { flex:none; font-weight:600; color:#9a6700; } .rdr small { font-weight:400; color:#666; }
+/* .ogb = the line about the original of a recipe, .ogd = a line that is different in your version. */ .ogb { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin:12px 0 0; padding:9px 14px; font-size:15px; background:#eef3f8; border:1px solid #c3d0df; border-radius:8px; } .ogb button { margin:0; } .ogt { flex-basis:100%; } #vwBody .ogd { background:#fff0b8; box-shadow:0 0 0 3px #fff0b8; border-radius:2px; }
 /* .vwr = your average rating, after the recipe's title. */ .vwr { font-size:20px; color:#9a6700; white-space:nowrap; margin-left:8px; } .vwr small { font-size:13px; font-weight:400; color:#666; } .vwr:empty { display:none; }
 /* RECIPE PHOTO: .phf = the photo under the title, .php = the buttons for adding or changing it. */
 .phf { margin:10px 0 12px; } .phf[hidden], .php[hidden] { display:none; } .phf img { display:block; max-width:100%; max-height:440px; border-radius:10px; } .php { background:#fff; border:1px solid #d0d5dd; border-radius:8px; padding:12px 16px 14px; margin:12px 0 0; font-size:15px; }
@@ -203,7 +204,7 @@ td.nx { white-space:pre-line; }
 <body><script>if (location.hash !== '#timers') { document.body.classList.add('vw'); } /* the recipe page opens first: keeps the timer page from flashing by */</script>
 <!-- PAGE TITLE. The small grey 'prototype RTnn' is the version of this page; it goes up by one with every change. -->
 <!-- TOP LINE: the menu button (upper left) switches between the timer page and the recipe page; #navSt says what the timers are doing while you read a recipe. -->
-<div id="nav"><button type="button" id="navBtn" title="Menu" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">&#9776;</button><div id="navMenu" hidden><a href="#recipe" id="navView">View a Recipe</a><a href="#timers" id="navTimers">Recipe &amp; General Timers</a><a href="#shop" id="navMenus">Menus &amp; Shopping</a><a href="#factors" id="navFac">Conversion Factors</a><a href="#dishes" id="navDish">Dish Weights, Portions &amp; Salting</a><a href="#food" id="navFood">Food Inventory</a></div><h1><span id="navT">View a Recipe</span> <small style="font-size:12px;color:#888;font-weight:400"><span id="navNm">Cooking Companion, </span>prototype RT117</small></h1><span id="navH"><button type="button" id="overBtn" title="What this app does">Overview</button> <button type="button" id="infoBtn" title="How to use this page">How to Use</button></span><span id="navW"><a href="#timers" id="navSt"></a> <button type="button" id="navHush" hidden>Silence</button></span></div>
+<div id="nav"><button type="button" id="navBtn" title="Menu" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">&#9776;</button><div id="navMenu" hidden><a href="#recipe" id="navView">View a Recipe</a><a href="#timers" id="navTimers">Recipe &amp; General Timers</a><a href="#shop" id="navMenus">Menus &amp; Shopping</a><a href="#factors" id="navFac">Conversion Factors</a><a href="#dishes" id="navDish">Dish Weights, Portions &amp; Salting</a><a href="#food" id="navFood">Food Inventory</a></div><h1><span id="navT">View a Recipe</span> <small style="font-size:12px;color:#888;font-weight:400"><span id="navNm">Cooking Companion, </span>prototype RT120</small></h1><span id="navH"><button type="button" id="overBtn" title="What this app does">Overview</button> <button type="button" id="infoBtn" title="How to use this page">How to Use</button></span><span id="navW"><a href="#timers" id="navSt"></a> <button type="button" id="navHush" hidden>Silence</button></span></div>
 <!-- RECIPE PAGE (filled in by vwDraw): the recipe box with its drop-down list, then the recipe in sections that open and close. -->
 <!-- MENU AND SHOPPING LIST PAGE (#pnPage, drawn by pnShow). #pnPrint is the list on paper. -->
 <div id="pnPage" hidden></div><div id="pnPrint"></div>
@@ -321,6 +322,14 @@ td.nx { white-space:pre-line; }
 <li>The star after the title is the average of the ratings in <b>My notes</b>. It changes as soon as you add or change a rating. Recipes without a rating have no star.</li>
 <li><b>My notes</b> are your own dated notes and ratings, newest first. <b>Recipe notes</b> are cooking tips that belong to the recipe itself.</li>
 <li>Press <b>Add or change links</b> or <b>Add or change notes</b>. These are saved in the recipe's file straight away. The browser may ask for permission first.</li>
+</ul>
+<h3>The original of a recipe</h3>
+<ul>
+<li>The first time you save a change to a recipe, the page keeps the recipe as it was. A line under the buttons then says so. Later changes leave the original alone.</li>
+<li><b>View original</b> shows it. Lines that are different in your version are shaded. <b>Back to my version</b> returns.</li>
+<li><b>Restore original...</b> goes back to it and removes your changed version. Your notes, ratings, links and photo stay.</li>
+<li><b>Use my version as the original...</b> is for a newly added recipe with mistakes in it: correct them first, then make the corrected recipe the original.</li>
+<li>Notes, ratings, links and photos do not count as a change. <b>Save as another file...</b> makes a separate recipe without an original.</li>
 </ul>
 <h3>Editing a recipe</h3>
 <ul>
@@ -470,6 +479,7 @@ td.nx { white-space:pre-line; }
 </ul>
 <h3>My Dish Weights</h3>
 <p>Press the tab <b>My Dish Weights</b> to see the list. Add a dish at the top, or type over a name or a weight to change it. Grams and ounces follow each other. <b>Use</b> goes to Portions &amp; Salting with that dish picked, the <b>&#10005;</b> removes it, and <b>Undo</b> puts it back. The list is in the folder <b>menus and shopping</b> in your recipes folder, in the file <i>dish weights.data</i>. It is separate from your workbook.</p>
+<p><b>Clear all dishes...</b> empties the list, for example when someone else starts using the app with their own dishes. The cleared dishes are kept aside in the same file. <b>Restore cleared dishes</b> puts them back, next to any you have added since. A dish you added again under the same name keeps its new weight.</p>
 </div>
 <div class="itxt" id="helpTimers" hidden>
 <p>Up to 10 timers can run at the same time. Each one sounds an alarm for you, either at regular intervals to inform you as to when to take actions for a dish (e.g. stirring) or once when its total time is up.</p>
@@ -2219,6 +2229,7 @@ function askSkip(t) {
 //     "notes": [ ... ],
 //     "my_notes": [ { "date": "2026-12-27", "rating": "9", "text": "..." }, ... ] }   (your own notes; see the My notes section)
 //     A recipe may also have "related": [ { "label": "Part of this dish", "title": "...", "recipe": "file-name-without-ending" or "url": "https://...", "note": "..." }, ... ]   (see the Related section)
+//     and "original": { "kept": "2026-12-29", "title", "source", "yield", "ingredients", "steps", "notes", "equipment" } = the recipe before your first change (see The original of a recipe).
 //   A 'check' step holds the clock until you tick it. A 'timer' step runs for 'minutes'. 'during' reminders sound inside a timer step and never hold the clock.
 /* ---------- ingredients and source of a recipe ---------- */
 /* t.recipe = { title, ingredients: [{ amount, unit, alt, item, prep, note, group, done }], sources: [{ title, author, publication, published, url, note, file }] }. It is saved with the timer, so the ticks survive a reload and a Restart. Reset or importing a new recipe replaces it. */
@@ -3404,17 +3415,18 @@ function svCheck() {
 }
 // svWrite(): saves svGood to a file through showSaveFilePicker (starting in the recipes folder when one is chosen), then refreshes the recipe list, closes the Save window and shows the message 'File successfully saved.' (with the file name). Cancelling the Save window, or a failure, is reported in the status line and the window stays open. (The Download fallback does not close the window: the browser, not the page, knows whether the file was kept.)
 function svWrite() {
-  var name, opts, p;
+  var name, opts, p, old, ttl = '';
   svCheck();
   if (!svOk) { return; }
   name = svFixName(svName.value); svName.value = name; svNameEdited = true;
   if (!window.showSaveFilePicker) { svSay('This browser cannot open a Save window. Use Download instead.', 'bad'); return; }
+  try { ttl = JSON.parse(svGood).title; } catch (e0) { /* not JSON */ } old = ogFor(name, ttl);
   opts = { suggestedName: name, types: [{ description: 'Recipe file', accept: { 'application/json': ['.json'] } }] };
   if (rfRoot) { opts.startIn = rfRoot; } else { opts.id = 'recipeSave'; opts.startIn = 'documents'; }
   try { p = window.showSaveFilePicker(opts); }
   catch (e) { try { delete opts.startIn; p = window.showSaveFilePicker(opts); } catch (e2) { svSay('The Save window could not be opened (' + ((e2 && e2.message) || 'error') + '). Use Download instead.', 'bad'); return; } }
   p.then(function (h) {
-    return h.createWritable().then(function (w) { return w.write(svGood).then(function () { return w.close(); }); }).then(function () { return h; });
+    return old.then(function (l) { return h.createWritable().then(function (w) { return w.write(ogCarry(svGood, l, h.name)).then(function () { return w.close(); }); }); }).then(function () { return h; });
   }).then(function (h) {
     svSay('Saved ' + h.name + '. If it is in your recipes folder it now shows in the list.', 'ok');
     if (rfRoot) { rfConnect(false); }
@@ -4708,11 +4720,28 @@ function dwPageDraw() {
   }
   keep(); fill(); if (dwGo) { dwGo = false; w.focus({ preventScroll: true }); }
 }
+// Clear all dishes: the rows go to pnD.cleared = { t: the day, rows }, in the same file, so they can be put back at any later time. Clearing again adds to them. dwBack(): puts them back; a dish that is in the list again under the same name keeps its present weight.
+function dwCount(n) { return n + (n === 1 ? ' dish' : ' dishes'); }
+function dwGone() { return pnD.cleared && typeof pnD.cleared === 'object' ? pnList(pnD.cleared.rows).filter(function (r) { return rs(r.n) && r.g > 0; }) : []; }
+function dwClear() {
+  var n = pnD.rows.length; if (!n) { return; }
+  cfAsk('Clear all dishes?', 'This takes all ' + dwCount(n) + ' off the list, so you can start with your own. They are kept aside: Restore cleared dishes puts them back whenever you like. Saved portions stay.', [{ t: 'Cancel', c: 'y' }, { t: 'Clear all dishes', c: 'n', f: function () {
+    var was, old = dwGone().filter(function (r) { return !dwRow(r.n); });
+    was = { r: pnD.rows, c: pnD.cleared, s: dwS.dish }; n = pnD.rows.length; pnD.cleared = { t: pnToday(), rows: old.concat(pnD.rows) }; pnD.rows = []; dwFind = ''; if (dwS.dish && dwS.dish !== DW_NONE) { dwS.dish = ''; dwKeep(); }
+    pnSave('d'); pnShow(false).then(function () { pnTell('Cleared ' + dwCount(n) + '.', 'ok', 'Undo', function () { pnD.rows = was.r; if (was.c) { pnD.cleared = was.c; } else { delete pnD.cleared; } dwS.dish = was.s; dwKeep(); pnSave('d'); pnShow(false).then(function () { pnTell('Put back ' + dwCount(n) + '.', 'ok'); }); }); });
+  } }]);
+}
+function dwBack() {
+  var l = dwGone(), add = l.filter(function (r) { return !dwRow(r.n); }), k = l.length - add.length; if (!l.length) { return; }
+  pnD.rows = pnD.rows.concat(add); dwSort(); delete pnD.cleared; dwFind = ''; pnSave('d');
+  pnShow(false).then(function () { pnTell('Put back ' + dwCount(add.length) + '.' + (k ? ' ' + dwCount(k) + (k === 1 ? ' was' : ' were') + ' already in your list, and kept the weight you have now.' : ''), 'ok'); });
+}
 // dwList(use, changed): the table My dishes. use(name) puts a dish in the calculator, changed() works the page out again.
 function dwList(use, changed) {
-  var c = pnSec('My dishes'), d, nm, gr, oz, b, f, cnt, list;
+  var c = pnSec('My dishes'), d, nm, gr, oz, b, f, cnt, list, clr, bk;
   function pair(g, z, set) { g.oninput = function () { var v = cvAmt(g.value); z.value = v ? dwRound(v / DW_OZ, 10) : ''; }; z.oninput = function () { var v = cvAmt(z.value.replace(/\s*(?:oz|ounces?)$/i, '')); g.value = v ? dwRound(v * DW_OZ, 10) : ''; }; if (set) { g.onchange = set; z.onchange = set; } }
   function cell(i, t) { var s = cvGr(i); s.lastChild.textContent = t; return s; }
+  c.appendChild(rlMk('div', 'sbn', 'Type grams or ounces. The other is worked out for you.'));
   d = rlMk('div', 'cfr dwr cfa'); nm = rlMk('input'); nm.type = 'text'; nm.maxLength = 120; nm.placeholder = 'New dish, such as bowl, salad, large'; nm.setAttribute('aria-label', 'New dish'); gr = cvCell('', 'Weight in grams'); oz = cvCell('', 'Weight in ounces'); pair(gr, oz); b = rlBtn('Add', add); b.className = 'go';
   d.appendChild(nm); d.appendChild(cell(gr, 'g')); d.appendChild(cell(oz, 'oz')); d.appendChild(b); c.appendChild(d);
   function add() {
@@ -4724,11 +4753,11 @@ function dwList(use, changed) {
   }
   [nm, gr, oz].forEach(function (x) { x.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); add(); } }; });
   if (!pnD.rows.length) { d = rlMk('div', 'sbn', 'The list is empty. Add dishes above, or start with the DishWeights table of your own workbook. '); d.appendChild(rlBtn('Start from a workbook...', function () { var i = rlMk('input'); i.type = 'file'; i.accept = '.xlsx,.xlsm'; i.onchange = function () { dwLoad(i.files[0]); }; i.click(); })); c.appendChild(d); }
-  d = rlMk('div', 'cff'); f = rlMk('input'); f.type = 'text'; f.placeholder = 'Type to search'; f.value = dwFind; f.oninput = function () { dwFind = f.value; draw(); }; d.appendChild(pnField('Find', f)); cnt = rlMk('span', 'pnd'); d.appendChild(cnt); c.appendChild(d);
+  d = rlMk('div', 'cff'); f = rlMk('input'); f.type = 'text'; f.placeholder = 'Type to search'; f.value = dwFind; f.oninput = function () { dwFind = f.value; draw(); }; d.appendChild(pnField('Find', f)); cnt = rlMk('span', 'pnd'); d.appendChild(cnt); clr = rlBtn('Clear all dishes...', dwClear); d.appendChild(clr); bk = rlBtn('Restore cleared dishes', dwBack); d.appendChild(bk); c.appendChild(d);
   d = rlMk('div', 'cfr dwr cfh'); ['Dish', 'Grams', 'Ounces', ''].forEach(function (x) { d.appendChild(rlMk('span', '', x)); }); c.appendChild(d); list = rlMk('div', 'cfl'); c.appendChild(list);
   function draw() {
     var q = pnNorm(dwFind).split(' ').filter(Boolean), l = pnD.rows.filter(function (r) { var n = pnNorm(r.n); return q.every(function (x) { return n.indexOf(x) >= 0; }); });
-    list.innerHTML = ''; l.forEach(function (r) { list.appendChild(line(r)); }); cnt.textContent = (q.length ? l.length + ' of ' : '') + pnD.rows.length + ' dishes'; if (q.length && !l.length) { list.appendChild(rlMk('div', 'sbn', 'None of your dishes match.')); }
+    list.innerHTML = ''; l.forEach(function (r) { list.appendChild(line(r)); }); cnt.textContent = (q.length ? l.length + ' of ' : '') + dwCount(pnD.rows.length); clr.hidden = !pnD.rows.length; bk.hidden = !dwGone().length; bk.textContent = 'Restore cleared dishes (' + dwGone().length + ')'; if (q.length && !l.length) { list.appendChild(rlMk('div', 'sbn', 'None of your dishes match.')); }
   }
   function line(r) {
     var e = rlMk('div', 'cfr dwr'), n = rlMk('input'), g = cvCell('', 'Grams for ' + r.n), z = cvCell('', 'Ounces for ' + r.n), x, y;
@@ -4861,7 +4890,7 @@ function vwTell(text, btn, f) { vwMsg.textContent = text; if (btn) { vwMsg.appen
 async function vwShow(top) {
   var w = vwWanted(), it, o, no = ++vwNo;
   if (w === null || (vwE && vwEditing() && w === vwE.base)) { return; }
-  if (w !== vwAt) { vwT = null; vwObj = null; vwAt = ''; vwClear(); vwFind.value = ''; }
+  if (w !== vwAt) { vwOg = ''; vwT = null; vwObj = null; vwAt = ''; vwClear(); vwFind.value = ''; }
   vwFind.disabled = !rfReady; vwFolder();
   if (!CAN_DIR) { vwTell('This browser cannot open your recipes folder. Use Brave, Chrome or Edge on a computer. The timers work in any browser: choose Recipe & General Timers in the menu.'); return; }
   if (rfBusy) { vwTell('Reading your recipes folder...'); return; }
@@ -4922,29 +4951,104 @@ function vwEquip(o) {
 function vwAmounts(o) {
   vwFill('ing', rcIngredients(o, vwX), vwT.recipe.ingredients.length, 'No ingredients are listed.');
   vwFill('steps', [rcSteps(o, vwX)], o.steps.length, '');
+  ogMark();
   if (vwYield) { vwYield.textContent = 'Yield: ' + vwT.recipe.yield + (vwX === 1 ? '' : ' as written, now ' + vwX + ' times that'); }
 }
 var vwYield = null;
+// ----- The original of a recipe -----
+// The first time a change made on the edit page is saved, the recipe as it was goes in the same file, as "original": { kept: date, and the parts in OG_PARTS }. Later changes leave it alone (ogKeep). My notes, links and the photo are not part of it. A file without "original" has not been changed.
+//   The recipe page then has View original. vwOg = the recipe whose original is shown, vwOgCur = its present contents while the original is shown (to shade what differs).
+var OG_PARTS = ['title', 'source', 'yield', 'ingredients', 'steps', 'notes', 'equipment'], vwOg = '', vwOgCur = null;
+function ogCopy(x) { return JSON.parse(JSON.stringify(x)); }
+// ogKey(o): the parts that count, as text to compare. The numbers of the steps, and an empty list against none, make no difference.
+function ogKey(o) { return JSON.stringify(OG_PARTS.map(function (k) { var v = o[k]; if (v === undefined || v === null || v === '' || (Array.isArray(v) && !v.length && k !== 'equipment')) { return null; } return k === 'steps' && Array.isArray(v) ? v.map(function (s) { var c = s; if (s && typeof s === 'object') { c = ogCopy(s); delete c.id; } return c; }) : v; })); }
+// ogMake(o): the contents o with the parts of its original put back.
+function ogMake(o) { var c = ogCopy(o); OG_PARTS.forEach(function (k) { if (o.original[k] === undefined) { delete c[k]; } else { c[k] = ogCopy(o.original[k]); } }); return c; }
+function ogHas(o) { return !!(o && o.original && typeof o.original === 'object' && Array.isArray(o.original.steps)); }
+// ogKeep(o, before): o has just been changed, before = its contents until now. Keeps the original when this is the first change, and drops it when the recipe is the same as its original again. Returns 'new', 'same' or ''.
+function ogKeep(o, before) {
+  if (ogHas(o)) { if (ogKey(o) === ogKey(ogMake(o))) { delete o.original; return 'same'; } return ''; }
+  if (ogKey(o) === ogKey(before)) { return ''; }
+  o.original = { kept: pnToday() }; OG_PARTS.forEach(function (k) { if (before[k] !== undefined) { o.original[k] = ogCopy(before[k]); } }); return 'new';
+}
+// ogFor(name, title, url): starts reading the recipe files that a Save window may replace: those with the same file name or title. The Save window empties a file as soon as it is chosen, so this is done before it opens.
+function ogFor(name, title) {
+  var b = rlBase(name).toLowerCase(), t = pnNorm(title); if (!rfReady) { return Promise.resolve([]); }
+  return Promise.all(rfList.filter(function (it) { return !it.bad && (rlBase(it.name).toLowerCase() === b || (t && pnNorm(it.ttl) === t)); }).slice(0, 8).map(function (it) { return rcRead(it).then(function (o) { return { name: it.name.replace(/^.*\//, ''), o: o }; }, function () { return null; }); }));
+}
+// ogCarry(txt, old, name): the text to save as the file name: with the original of the recipe it replaces, when that is the same recipe.
+function ogCarry(txt, old, name) {
+  var o, u, was;
+  try { o = JSON.parse(txt); } catch (e) { return txt; }
+  if (!o || !Array.isArray(o.steps) || ogHas(o)) { return txt; }
+  u = function (x) { var s = rcpSource(x.source); return s ? rlKey(s.url || '') : ''; };
+  was = old.filter(function (x) { return x && x.name === name && (pnNorm(x.o.title) === pnNorm(o.title) || (u(o) && u(x.o) === u(o))); })[0]; if (!was) { return txt; }
+  if (ogHas(was.o)) { o.original = was.o.original; } ogKeep(o, was.o); return ogHas(o) ? JSON.stringify(o, null, 2) + '\n' : txt;
+}
+// ogBox(o, og): the line under the buttons of the recipe page. og = the original is shown.
+function ogBox(o, og) {
+  var d = rlMk('div', 'ogb'), day = mnShowDate(o.original.kept), t;
+  if (!og) { d.appendChild(rlMk('span', '', 'You have changed this recipe' + (o.original.kept ? ' (first on ' + day + ')' : '') + '. The original is kept.')); d.appendChild(rlBtn('View original', function () { vwOg = vwAt; vwShow(true); })); return d; }
+  t = rlMk('div', 'ogt'); t.appendChild(rlMk('b', '', 'This is the original')); t.appendChild(document.createTextNode(', as it was before your first change' + (o.original.kept ? ' on ' + day : '') + '. ')); t.appendChild(rlMk('span', 'ogs')); d.appendChild(t);
+  d.appendChild(rlBtn('Back to my version', function () { vwOg = ''; vwShow(true); })).className = 'go';
+  d.appendChild(rlBtn('Restore original...', function () { cfAsk('Restore the original?', 'The recipe goes back to how it was before your first change, and your changed version is removed. Your notes, ratings, links and photo stay.', [{ t: 'Cancel', c: 'y' }, { t: 'Restore original', c: 'n', f: function () { ogWrite(function (x) { var c = ogMake(x); OG_PARTS.forEach(function (k) { if (c[k] === undefined) { delete x[k]; } else { x[k] = c[k]; } }); delete x.original; }, 'The original is restored.'); } }]); }));
+  d.appendChild(rlBtn('Use my version as the original...', function () { cfAsk('Use your version as the original?', 'Your version stays as it is and becomes the new original. The original you see now is removed. Do this after correcting mistakes in a newly added recipe.', [{ t: 'Cancel', c: 'y' }, { t: 'Use my version', c: 'n', f: function () { ogWrite(function (x) { delete x.original; }, 'Your version is now the original.'); } }]); }));
+  return d;
+}
+// ogMark(): on the original, shades the lines that are not the same in your version, and says what else differs.
+function ogMark() {
+  var c = vwOgCur, o = vwObj, e = vwBody.querySelector('.ogs'), n = 0, more = [], other = [], txt = function (x) { return x.textContent; };
+  if (!c || !e) { return; }
+  [['ing', rcIngredients(c, vwX), '.rvl'], ['steps', [].slice.call(rcSteps(c, vwX).children), '.rvs > li'], ['tips', rcTips(c), '.rvl']].forEach(function (z) { var l = z[1].map(txt); vwSec[z[0]].c.querySelectorAll(z[2]).forEach(function (x) { var d = l.indexOf(x.textContent) < 0; x.classList.toggle('ogd', d); if (d) { n++; } }); });
+  [['ingredients', 'ingredient'], ['steps', 'step'], ['notes', 'note']].forEach(function (z) { var k = (c[z[0]] || []).length - (o[z[0]] || []).length; if (k > 0) { more.push(k + ' more ' + z[1] + (k === 1 ? '' : 's')); } });
+  ['title', 'source', 'yield', 'equipment'].forEach(function (k) { if (JSON.stringify(c[k]) !== JSON.stringify(o[k])) { other.push(k); } });
+  e.textContent = [n ? 'Shaded lines are different in your version, or are not in it.' : '', more.length ? 'Your version has ' + more.join(' and ') + '.' : '', other.length ? 'Also changed: ' + other.join(', ') + '.' : ''].filter(Boolean).join(' ');
+}
+// ogNamed(path, was, o): a recipe file now has the contents o (was = its title until now): brings the recipe list and the timers that hold it up to date.
+function ogNamed(path, was, o) {
+  var title = o.title, src = rcpSource(o.source), it = rfList.filter(function (y) { return y.name === path; })[0], used;
+  if (it) { it.ttl = rs(title, 200); it.url = src ? rs(src.url, 1000) : ''; it.label = path.replace(/\.(json|txt)$/i, '').replace(/\.json$/i, '') + ' - ' + it.ttl; rfFill(); }
+  used = timers.filter(function (t) { return t.recipe && t.recipe.path === path && t.recipe.title === was; }); used.forEach(function (t) { t.recipe.title = rs(title, 200); }); if (used.length) { save(); }
+}
+// ogWrite(change, said): changes the file of the recipe on the page, shows it again and says so, with Undo.
+async function ogWrite(change, said) {
+  var E = vwT, was = E.recipe.title, back = null, now = '', b, say;
+  vwPage.inert = true;
+  try {
+    await rcpFileEdit(E, function (o) { if (!ogHas(o)) { throw new Error('Not saved: the file has no original any more. Open the recipe again to see it as it is now.'); } back = ogCopy(o); change(o); now = JSON.stringify(o); b = ogCopy(o); });
+    ogNamed(E.recipe.path, was, b); vwOg = ''; edSaid = said; vwPage.inert = false; await vwShow(true);
+    say = vwBody.querySelector('.svs.ok'); if (say) { say.appendChild(document.createTextNode(' ')); say.appendChild(rlBtn('Undo', function () { ogUndo(back, now); })); }
+  } catch (e) { vwPage.inert = false; cfAsk('Nothing was changed', e.message, [{ t: 'OK', c: 'y' }]); }
+}
+async function ogUndo(back, now) {
+  var E = vwT, was = E.recipe.title;
+  try {
+    await rcpFileEdit(E, function (o) { if (JSON.stringify(o) !== now) { throw new Error('This recipe was changed again since then, so it was left as it is.'); } Object.keys(o).forEach(function (k) { delete o[k]; }); Object.assign(o, back); });
+    ogNamed(E.recipe.path, was, back); vwOg = ''; edSaid = 'Undone. Your version and the original are both back.'; await vwShow(true);
+  } catch (e) { cfAsk('Nothing was changed', e.message, [{ t: 'OK', c: 'y' }]); }
+}
 // vwDraw(it, o, w): builds the page for the recipe file it with contents o.
 function vwDraw(it, o, w) {
-  var title = rs(o.title, 200) || rlBase(it.name), r = rcpFromObj(o, rs(o.title, 200)), d, h, prev = vwPath[vwPath.length - 2], pi, ed = false, no = '', say, fig, pan, pb, me = encodeURIComponent(w);
+  var og = false, cur = o, title, r, d, h, prev = vwPath[vwPath.length - 2], pi, ed = false, no = '', say, fig, pan, pb, me = encodeURIComponent(w);
+  if (vwEditing() || !ogHas(o)) { vwOg = ''; } og = !!vwOg; vwOgCur = og ? cur : null; if (og) { o = ogMake(o); }
+  title = rs(cur.title, 200) || rlBase(it.name); r = rcpFromObj(o, rs(cur.title, 200));
   if (!r || typeof r === 'string') { r = { title: rs(o.title, 200), ingredients: [], sources: [], yield: '', notes: [], mine: mnClean(o.my_notes), related: rlClean(o.related) }; }
   r.path = it.name; vwT = { recipe: r, i: -1, q: function () { return { value: title }; } }; vwObj = o; vwAt = w; vwFind.value = title;
   vwClear(); vwSec = {}; if (vwXw !== w) { vwXset(w, 1); } vwYield = null;
   if (vwEditing()) { no = edOpen(it, o, w); ed = !no; if (ed) { vwT = vwE; } } vwPage.classList.toggle('vwed', ed);
   if (prev && prev !== w) { pi = rlItem(prev); d = rlMk('div', 'vwb'); d.appendChild(vwLink(prev, '\u2190 Back to ' + (pi ? rlName(pi) : prev))); vwBody.appendChild(d); }
-  vwRateEl = rlMk('span', 'vwr'); vwBody.appendChild(rlMk('h2', '', title + ' ')).appendChild(vwRateEl); fig = rlMk('div', 'phf'); fig.hidden = true; if (!ed) { vwBody.appendChild(fig); }
+  vwRateEl = rlMk('span', 'vwr'); vwBody.appendChild(rlMk('h2', '', (og ? rs(o.title, 200) || title : title) + ' ')).appendChild(vwRateEl); fig = rlMk('div', 'phf'); fig.hidden = true; if (!ed) { vwBody.appendChild(fig); }
   if (r.yield && !ed) { vwYield = rlMk('div', 'rvl', 'Yield: ' + r.yield); vwBody.appendChild(vwYield); }
   h = rlMk('div', 'vwa'); vwBody.appendChild(h); d = rlMk('div', 'svs'); say = d; d.setAttribute('role', 'status');
-  pi = rlMk('span', 'vwm'); pi.setAttribute('role', 'group'); pi.setAttribute('aria-label', 'View or edit'); h.appendChild(pi);
+  pi = rlMk('span', 'vwm'); pi.setAttribute('role', 'group'); pi.setAttribute('aria-label', 'View or edit'); if (!og) { h.appendChild(pi); }
   [['View', '#recipe=' + me, !ed], ['Edit', '#edit=' + me, ed]].forEach(function (x) { var b = rlBtn(x[0], function () { if (location.hash !== x[1]) { location.hash = x[1]; } }); b.className = x[2] ? 'on' : ''; b.setAttribute('aria-pressed', x[2] ? 'true' : 'false'); pi.appendChild(b); });
   if (ed) {
     edTell = d; edBtn = rlBtn('Save changes', function () { edSave(); }); edBtn.className = 'go'; edBtn.disabled = true; h.appendChild(edBtn); h.appendChild(rlBtn('Save as another file...', edCopy));
-  } else {
+  } else if (!og) {
   h.appendChild(rlBtn('Load into a timer', function () { rlLoad(it, function (m) { say.className = 'svs ok'; say.textContent = m + ' '; var a = rlMk('a', '', 'Go to the timers'); a.href = '#timers'; say.appendChild(a); }, vwX); })); h.lastChild.className = 'go';
   }
   h.appendChild(rlBtn('Expand all', function () { vwAll(true); })); h.appendChild(rlBtn('Collapse all', function () { vwAll(false); }));
-  if (!ed) { h.appendChild(rlBtn('Add to menu', function () { pnFromRecipe(it, say, vwX); })); pb = rlBtn('Add a photo'); h.appendChild(pb); pan = rlMk('div', 'php'); pan.hidden = true; vwBody.appendChild(pan); }
+  if (!ed) { h.appendChild(rlBtn('Add to menu', function () { pnFromRecipe(it, say, vwX); })); pb = rlBtn('Add a photo'); h.appendChild(pb); pan = rlMk('div', 'php'); pan.hidden = true; vwBody.appendChild(pan); if (og) { h.removeChild(pb); h.removeChild(h.lastChild); } if (ogHas(cur)) { vwBody.insertBefore(ogBox(cur, og), pan); } }
   if (ed) { h.appendChild(d); h = rlMk('div', 'vwh'); vwBody.appendChild(h); } else { vwBody.appendChild(d); if (no) { d.textContent = 'This recipe cannot be edited here: ' + no; d.className = 'svs bad'; } else if (edSaid) { d.textContent = edSaid; d.className = 'svs ok'; } edSaid = ''; phStart(w, title, fig, pb, pan, say); if (r.ingredients.length || o.steps.length) { vwBody.appendChild(vwScaleBox(o)); } }
   VW_SECS.forEach(function (s) {
     var sec = rlMk('section', 'vws'), hd = rlMk('h3'), b = rlBtn('', function () { vwToggle(s[0], !!vwShut[s[0]]); }), c = rlMk('div', 'vwc');
@@ -4956,7 +5060,7 @@ function vwDraw(it, o, w) {
   d = rcSource(o); vwFill('src', d.length ? d : [rlMk('div', 'sbn', 'No source is recorded.')], 0, '');
   vwEquip(o); vwAmounts(o);
   vwFill('tips', rcTips(o), r.notes.length, ''); vwSec.tips.sec.hidden = !r.notes.length;
-  vwLists();
+  vwLists(); if (og) { vwSec.links.sec.hidden = vwSec.mine.sec.hidden = true; ogMark(); }
 }
 function vwFill(k, list, n, none) {
   var s = vwSec[k];
@@ -6137,19 +6241,19 @@ function edSave(to) {
   if (warn.length) { cfAsk('Save the changes?', 'Things to check first:\n' + listText(warn), [{ t: 'Go back and fix', c: 'y' }, { t: 'Save anyway', c: 'n', f: function () { edWrite(now, to); } }]); } else { edWrite(now, to); }
 }
 async function edWrite(now, to) {
-  var E = vwE, n, used, it, path;
+  var E = vwE, n, used, it, path, kept = '';
   if (!E || edBusy) { return; }
   edBusy = true; edBtn.disabled = true; vwPage.inert = true; path = E.recipe.path; edSay('Saving...');
   try {
     await rcpFileEdit(E, function (o) {
       if (edRest(o) !== edRest(E.orig)) { throw new Error('Not saved: ' + path + ' was changed somewhere else since you opened it here. To keep your version, press Save as another file... To see the other version, press View and discard your changes.'); }
-      n = edPut(o, now, E.was);
+      kept = ogCopy(o); n = edPut(o, now, E.was); kept = ogKeep(o, kept);
     });
     it = rfList.filter(function (y) { return y.name === path; })[0];
     if (it) { it.ttl = rs(now.title, 200); it.url = now.source ? rs(now.source.url, 1000) : ''; it.label = path.replace(/\.(json|txt)$/i, '').replace(/\.json$/i, '') + ' - ' + now.title; rfFill(); }
     used = timers.filter(function (t) { return t.recipe && t.recipe.path === path; });
     used.forEach(function (t) { if (t.recipe.title === E.recipe.title) { t.recipe.title = rs(now.title, 200); } }); if (used.length) { save(); }
-    edSaid = 'Changes saved in ' + path + '.' + (used.length ? ' Timer ' + used.map(function (t) { return t.i + 1; }).join(', ') + ' still has the recipe as it was. Load it again to use the changes.' : '');
+    edSaid = 'Changes saved in ' + path + '.' + (kept === 'new' ? ' The original is kept too.' : kept === 'same' ? ' The recipe is the same as its original again.' : '') + (used.length ? ' Timer ' + used.map(function (t) { return t.i + 1; }).join(', ') + ' still has the recipe as it was. Load it again to use the changes.' : '');
     edBusy = false; vwPage.inert = false; edGo(to || '#recipe=' + encodeURIComponent(E.base));
   } catch (e) { edBusy = false; vwPage.inert = false; if (vwE === E) { edBtn.disabled = false; edSay(e.message, 'bad'); } }
 }

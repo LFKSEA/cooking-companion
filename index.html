@@ -31,7 +31,7 @@ button:active, button.go:active, button.stop:active, button.st:active, button.sp
 table { border-collapse:collapse; background:#fff; width:100%; }
 th, td { border:1px solid var(--bd); padding:5px 6px; vertical-align:middle; text-align:left; }
 th { background:#000DCC; color:#fff; font-weight:700; white-space:nowrap; text-align:center; }
-/* The blue column headings of the main timer table stay at the top of the browser window while you scroll down the page (the table is a direct child of the page body; the table inside the Edit steps window has its own rule). z-index 5 keeps them above the rows and below every pop-up window. */
+/* The blue column headings of the main timer table stay at the top of the browser window while you scroll down the page (the table is a direct child of the page body; the table inside the View or edit steps window has its own rule). z-index 5 keeps them above the rows and below every pop-up window. */
 body > table thead th { position:sticky; top:0; z-index:5; box-shadow:0 1px 0 #ffffff; }
 /* Boxes you type in (text, number, drop-down) have the pale yellow --fill background and blue text, so inputs stand out. Greyed (disabled) boxes turn grey. textarea.lab is the Timer Label box and textarea.act the Action box. */
 input[type=text], input[type=number], select { font:inherit; border:1px solid #bbb; border-radius:4px; padding:3px 4px; background:var(--fill); color:#0000cc; }
@@ -54,6 +54,11 @@ tr.ring { background:#fdecea; }
 #rows tr:nth-child(odd) td { background:#ffffff; }
 #rows tr:nth-child(even) td { background:#C4DFFA; }
 #rows tr.ring td { background:#fdecea !important; }
+/* .vwsc = the scaling box on the recipe page, .vwsn = the reminder under it, .scn = an amount left as written when the recipe is scaled. */ .vwsc { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin:10px 0; } .vwsc label { font-weight:600; } .vwsc input { font:inherit; width:86px; padding:6px 9px; box-sizing:border-box; margin-left:4px; } .vwsn { flex:1 1 100%; font-size:14px; line-height:1.45; padding:8px 12px; border:1px solid #e2c15c; border-radius:8px; background:#fff6d9; } .vwpan { flex:1 1 100%; font-size:17px; line-height:1.5; padding:12px 16px; border:2px solid #d9730d; border-left-width:10px; border-radius:8px; background:#ffe8cc; color:#3a1f00; } .vwpt { font-size:21px; font-weight:700; color:#a33c00; margin-bottom:2px; } .vwpan[hidden] { display:none; } .scp { background:#ffd8a8; border-radius:4px; padding:0 3px; font-weight:600; } .vweq { margin:4px 0; padding-left:24px; columns:2; column-gap:28px; } .vweq li { break-inside:avoid; margin:2px 0; } @media (max-width:560px) { .vweq { columns:1; } } textarea.edeq { font:inherit; width:100%; max-width:520px; box-sizing:border-box; border:1px solid #bbb; border-radius:4px; padding:6px 8px; background:var(--fill); color:#0000cc; line-height:1.4; } .vwpan .scp { background:none; padding:0; font-weight:700; } .vwsn.bad { color:#c0392b; } .vwsn[hidden], .vwsc button[hidden] { display:none; } .scn { border-bottom:2px dotted #777; }
+/* .pnfx = the scaling factor of a recipe on the menu. */ #pnPage input.pnfx { font:inherit; width:86px; padding:7px 9px; box-sizing:border-box; }
+/* .tdh = the dotted handle under a timer's number: drag it to move the timer. data-mv on a row: drag = the row being moved, b / a = the blue line above / below it, where the timer will land. (draw() rewrites the row's class every tick, so the marks are not classes.) */
+#rows td:first-child { text-align:center; } .tdh { display:block; width:34px; margin:4px auto 0; padding:6px 0; border-radius:6px; cursor:grab; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; touch-action:none; color:#2f6fb3; font-size:22px; line-height:1; } .tdh:hover { background:rgba(47,111,179,0.18); } body.tdg, body.tdg * { cursor:grabbing !important; } body.tdg { user-select:none; -webkit-user-select:none; }
+#rows tr[data-mv=drag] { opacity:0.45; } #rows tr[data-mv=b] td { box-shadow:inset 0 4px 0 #1a56c4; } #rows tr[data-mv=a] td { box-shadow:inset 0 -4px 0 #1a56c4; }
 #rows tr.ring td.sty { background:#FFFC00 !important; }
 @keyframes ia-blink { 0% { opacity:1; } 50% { opacity:0; } 100% { opacity:1; } }
 @media (prefers-reduced-motion: reduce) { .s-Ringing { animation:none; } }
@@ -73,19 +78,19 @@ tr.ring { background:#fdecea; }
 .ab button { font-size:16px; padding:8px 16px; }
 .abtn { margin-top:14px; text-align:right; }
 .ai .ac { font-size:22px; font-weight:700; color:#c0392b; }
-/* The Action box and the 'Edit steps' button in the timer row. The step list that used to show under the button (.stsum) is no longer shown: .stsum is always hidden. The [hidden] rule makes the 'hidden' attribute win over other display rules. */
+/* The Action box and the 'View or edit steps' button in the timer row. The step list that used to show under the button (.stsum) is no longer shown: .stsum is always hidden. The [hidden] rule makes the 'hidden' attribute win over other display rules. */
 textarea.act { font:inherit; border:1px solid #bbb; border-radius:4px; padding:3px 4px; background:var(--fill); color:#0000cc; width:170px; box-sizing:border-box; resize:none; margin-top:4px; vertical-align:top; }
 input.ev[hidden], select.evu[hidden], textarea.act[hidden], .stb[hidden], .stsum[hidden] { display:none !important; }
-.stb { margin-top:2px; } .stsum { display:none !important; }
+.stb { margin-top:2px; } .stsum { display:none !important; } .tsx { margin-top:5px; font-size:14px; } .tsx[hidden], #sbScale[hidden] { display:none; } .tsx .tsxn { width:62px; padding:2px 4px; } .tsx.on { font-weight:700; color:#a33c00; } #sbScale { margin:0 0 8px; } .tsxe { color:#b00020; font-weight:600; } .tsxp { font-weight:700; color:#a33c00; margin-top:3px; font-size:15px; }
 /* STEPS WINDOW (#stepBox): a full-screen dark layer (z-index 45) holding the panel .sb, a white box with a blue border that scrolls inside itself when it is taller than the window. .sbh is its header row of buttons; .sbnx the line with the time to the next alarm. */
 #stepBox { position:fixed; inset:0; background:rgba(0,0,0,0.45); display:flex; align-items:center; justify-content:center; z-index:45; } #stepBox[hidden] { display:none; }
 .sb { background:#fff; border:3px solid #2f6fb3; border-radius:12px; padding:16px 20px; width:1260px; max-width:96vw; max-height:88vh; display:flex; flex-direction:column; box-shadow:0 8px 40px rgba(0,0,0,0.4); }
 .sb h2 { margin:0; color:#2f6fb3; font-size:22px; } .sbh { display:flex; align-items:center; gap:18px; margin:0 0 8px; } .sb button.sbx { width:34px; height:34px; padding:0; font-size:20px; line-height:1; font-weight:700; background-color:#d62828; border-color:#9b1c1c; border-radius:4px; color:#fff; flex:none; } .sb button.sbx:hover { background-color:#b81e1e; } .sbo { display:flex; flex-wrap:wrap; gap:14px; align-items:center; margin-bottom:8px; } .sbt { overflow:auto; }
 /* #sbTab is the table of steps. textarea.sa is the plain text box used to edit a step; input.sv the time box; td.n the row number; td.k the cell with the clock time and the Tick / Dismiss / Mute buttons. */
 /* The last column heading is long, so unlike the other headings (which never wrap) it may wrap onto several lines above the three buttons. */
-#sbTab th.cb { white-space:normal; min-width:90px; max-width:150px; line-height:1.2; font-size:13px; }
-#sbTab { width:100%; } #sbTab textarea.sa { font:inherit; border:1px solid #bbb; border-radius:4px; padding:3px 4px; background:var(--fill); color:#0000cc; width:100%; min-width:400px; box-sizing:border-box; resize:none; overflow:hidden; display:block; line-height:1.3; } #sbTab input.sv { width:90px; } #sbTab td.n { width:28px; text-align:center; } #sbTab td.b { white-space:nowrap; } #sbTab td.k { white-space:nowrap; } .sc { font-weight:600; color:#0E3F22; } .sc.done { font-weight:400; color:#777777; } #sbTab td.r { white-space:nowrap; }
-/* Edit steps window while the recipe runs: finished steps are greyed out and the current step is shaded light green. */
+#sbHd { white-space:normal; min-width:112px; line-height:1.2; } #sbTab th.cb { white-space:normal; min-width:78px; max-width:150px; line-height:1.2; font-size:13px; }
+#sbTab { width:100%; } #sbTab textarea.sa { font:inherit; border:1px solid #bbb; border-radius:4px; padding:3px 4px; background:var(--fill); color:#0000cc; width:100%; min-width:400px; box-sizing:border-box; resize:none; overflow:hidden; display:block; line-height:1.3; } #sbTab input.sv { width:90px; } #sbTab td.n { width:56px; text-align:center; white-space:nowrap; } #sbTab td.b { white-space:nowrap; } #sbTab td.k { white-space:nowrap; } .sc { font-weight:600; color:#0E3F22; } .sc.done { font-weight:400; color:#777777; } #sbTab td.r { white-space:nowrap; }
+/* View or edit steps window while the recipe runs: finished steps are greyed out and the current step is shaded light green. */
 /* Alternate row shading, as in the main timer table: first row white, second light blue. The grey (done, skipped) and green (current) rules below come later, so they win. */
 #sbTab tr:nth-child(even) td { background:#C4DFFA; }
 /* Row states set by the script (stepProgress): tr.sdone = step finished (grey), tr.sskip = skipped (grey, struck through), tr.scur = the current step (light green, with a darker green bar at its left edge). They come after the alternating white/blue rule on purpose, so they win. */
@@ -97,7 +102,7 @@ input.ev[hidden], select.evu[hidden], textarea.act[hidden], .stb[hidden], .stsum
 .icx { margin-top:10px; padding-top:8px; border-top:1px solid #c9d2dc; font-size:13px; color:#333; }
 /* Reading view of a step (.sview, built by paintStep): plain text; .stepamt = an ingredient amount (bold dark red); .tip = the tip (italic). In done and skipped rows the amounts turn grey too. */
 /* Drag handle, + button and delete button in the last column of the steps table, and the blue drop line while a step is dragged. The up and down arrows (.smv) show only on touch screens. */
-#sbTab td.b { white-space:nowrap; } #sbTab .sdh { display:inline-block; vertical-align:middle; cursor:grab; user-select:none; -webkit-user-select:none; color:#2f6fb3; font-size:20px; line-height:1; padding:0 6px; } #sbTab .sdh:active { cursor:grabbing; } #sbTab .sin { vertical-align:middle; margin:0 4px; padding:0 9px; font-weight:700; } #sbTab tr.sdrag { opacity:0.45; } #sbTab tr.sdropb td { box-shadow:inset 0 4px 0 #1a56c4; } #sbTab tr.sdropa td { box-shadow:inset 0 -4px 0 #1a56c4; }
+#sbTab td.b { white-space:nowrap; } #sbTab .sdh { display:inline-block; vertical-align:middle; cursor:grab; user-select:none; -webkit-user-select:none; color:#2f6fb3; font-size:22px; line-height:1; padding:6px 5px; margin-left:3px; border-radius:6px; } #sbTab .sdh:hover, .ie .sdh:hover { background:rgba(47,111,179,0.18); } #sbTab .sdh:active { cursor:grabbing; } #sbTab .sin { vertical-align:middle; margin:0 4px; padding:0 9px; font-weight:700; } #sbTab tr.sdrag { opacity:0.45; } #sbTab tr.sdropb td { box-shadow:inset 0 4px 0 #1a56c4; } #sbTab tr.sdropa td { box-shadow:inset 0 -4px 0 #1a56c4; }
 /* The + (insert), cross (delete) and arrow buttons are all the same size: squares 30 points wide and high. */
 #sbTab .sin, #sbTab .sdel, #sbTab .smv { width:30px; height:30px; min-width:0; padding:0; box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center; font-size:18px; line-height:1; vertical-align:middle; }
 /* The blue column headings stay at the top of the steps table's scroll box while you scroll down through the steps. */
@@ -110,7 +115,7 @@ input.ev[hidden], select.evu[hidden], textarea.act[hidden], .stb[hidden], .stsum
 #sbTab tr.sdone .sview, #sbTab tr.sskip .sview { color:#8c8c8c; } #sbTab tr.sdone .sview .stepamt, #sbTab tr.sskip .sview .stepamt { color:#8c8c8c; } #sbTab tr.sskip .sview { text-decoration:line-through; }
 /* The step text may get narrower so the whole table fits in the window without sideways scrolling (the first column holds the drag handle and the + button). */
 #sbTab textarea.sa, #sbTab .sview { min-width:230px; }
-/* Ingredients and Source pop-ups of the Edit steps window */
+/* Ingredients and Source pop-ups of the View or edit steps window */
 /* INGREDIENTS (#ingBox) and SOURCE (#srcBox) pop-ups: full-screen dark layers (z-index 48, above the steps window) with a white panel each. NOTE: the panel's class name is 'ing' (and 'srcp'), so no other element may be given the class 'ing'; it would be drawn as a boxed window. */
 #ingBox, #srcBox, #mnBox, #rlBox, #rvBox { position:fixed; inset:0; background:rgba(0,0,0,0.45); display:flex; align-items:center; justify-content:center; z-index:48; } #ingBox[hidden], #srcBox[hidden], #mnBox[hidden], #rlBox[hidden], #rvBox[hidden] { display:none; }
 .ing, .srcp { background:#fff; border:3px solid #2f6fb3; border-radius:12px; padding:16px 20px; width:640px; max-width:94vw; max-height:86vh; display:flex; flex-direction:column; box-shadow:0 8px 40px rgba(0,0,0,0.4); }
@@ -137,7 +142,7 @@ body.vw > .bar, body.vw > table, body.vw > .note { display:none !important; } bo
 /* The recipe page while editing (.vwed). The Skip and Clock time columns belong to a running timer, so they are not shown here. */
 #vwPage.vwed { max-width:1240px; } .vwed .vwa { position:sticky; top:var(--navh, 72px); z-index:6; background:#fafafa; padding:8px 0; margin:6px 0; align-items:center; } .vwed .vwa .svs { flex:1 1 200px; margin:0; } .vwa button.go:disabled { background:#d2d2d2; border-color:#a8a8a8; color:#777; box-shadow:none; cursor:not-allowed; } .vwh { margin:4px 0; } .vwed .sbi { display:none; } .vwed #vwc_steps, .vwed #ingList { font-size:14px; } .vwed .sbt, .vwed #ingList { overflow-x:auto; } .vwed .ie { min-width:900px; } .vwed .sbb span { display:flex; flex-wrap:wrap; gap:8px; align-items:center; } .vwed .srcl textarea, .vwed .sf textarea { min-height:140px; } .vwed #sbTab th:nth-child(3), .vwed #sbTab td:nth-child(3), .vwed #sbTab th:nth-child(7), .vwed #sbTab td:nth-child(7) { display:none; } @media (max-width:600px) { .vwed .vwa { position:static; } #nav h1 { flex:1 1 0; min-width:0; } .vwed .sbo label { max-width:100%; } .vwed .sbo select { max-width:100%; } .vwed .sbfmt { white-space:normal; } .vwed .sf { flex-direction:column; gap:2px; } .vwed .sf input, .vwed .sf textarea { width:100%; flex:none; } }
 /* Editing the ingredient list (.ie rows: seven boxes and the buttons, laid out on a grid; .ih is the heading row) and the Source and notes form (.sf rows: a label and a box). */
-.ie { display:grid; grid-template-columns:70px 100px 1.6fr 1.2fr 1fr 1.3fr 100px 140px; gap:4px; align-items:center; margin:3px 0; } .ie input { font:inherit; border:1px solid #bbb; border-radius:4px; padding:3px 4px; background:var(--fill); color:#0000cc; min-width:0; box-sizing:border-box; width:100%; } .ie.ih { font-weight:700; color:#2f6fb3; font-size:13px; } .ieb { display:flex; gap:3px; align-items:center; } .ieb button { width:30px; height:30px; min-width:0; padding:0; box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center; font-size:18px; line-height:1; } .ieb .ihd { font-size:14px; } .ieb .sin { font-weight:700; } .ieb .sdh { cursor:grab; user-select:none; -webkit-user-select:none; color:#2f6fb3; font-size:20px; line-height:1; padding:0 6px; } .ieb .sdh:active { cursor:grabbing; } .ie.sdrag { opacity:0.45; } .ie.sdropb { box-shadow:0 -3px 0 #1a56c4; } .ie.sdropa, .ieh.sdropa { box-shadow:0 3px 0 #1a56c4; }
+.ie { display:grid; grid-template-columns:28px 70px 100px 1.6fr 1.2fr 1fr 1.3fr 100px 112px; gap:4px; align-items:center; margin:3px 0; } .ie input { font:inherit; border:1px solid #bbb; border-radius:4px; padding:3px 4px; background:var(--fill); color:#0000cc; min-width:0; box-sizing:border-box; width:100%; } .ie.ih { font-weight:700; color:#2f6fb3; font-size:13px; } .ieb { display:flex; gap:3px; align-items:center; } .ieb button { width:30px; height:30px; min-width:0; padding:0; box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center; font-size:18px; line-height:1; } .ieb .ihd { font-size:14px; } .ieb .sin { font-weight:700; } .ie .sdh { text-align:center; border-radius:6px; cursor:grab; user-select:none; -webkit-user-select:none; color:#2f6fb3; font-size:22px; line-height:1; padding:4px 0; } .ie .sdh:active { cursor:grabbing; } .ie.sdrag { opacity:0.45; } .ie.sdropb { box-shadow:0 -3px 0 #1a56c4; } .ie.sdropa, .ieh.sdropa { box-shadow:0 3px 0 #1a56c4; }
 @media (hover: hover) and (pointer: fine) { .ieb .smv { display:none; } } @media not all and (hover: hover) and (pointer: fine) { .ie { grid-template-columns:70px 100px 1.6fr 1.2fr 1fr 1.3fr 100px 206px; } }
 .ieh { display:flex; gap:8px; align-items:center; background:#e8f1fb; border-radius:4px; padding:3px 8px; margin:10px 0 3px; } .ieh label { font-weight:700; color:#2f6fb3; white-space:nowrap; } .ieh input { flex:1; font:inherit; border:1px solid #bbb; border-radius:4px; padding:3px 4px; background:var(--fill); color:#0000cc; min-width:0; box-sizing:border-box; } .ieh.none { background:#f1f1f1; } .ieh.none label { color:#666; font-weight:400; }
 .sf { display:flex; gap:10px; align-items:flex-start; margin:5px 0; } .sf label { width:150px; font-weight:600; padding-top:4px; flex:none; } .sf input, .sf textarea { flex:1; font:inherit; border:1px solid #bbb; border-radius:4px; padding:3px 4px; background:var(--fill); color:#0000cc; box-sizing:border-box; min-width:0; } #srcBox .srcp { width:800px; }
@@ -146,6 +151,7 @@ body.vw > .bar, body.vw > table, body.vw > .note { display:none !important; } bo
 .pndd { position:relative; margin:6px 0; } .pndd input { width:100%; } .pnhits { position:absolute; left:0; right:0; top:100%; z-index:20; background:#fff; border:1px solid #9aa5b1; border-radius:6px; box-shadow:0 4px 14px rgba(0,0,0,0.25); padding:0 8px; } .pnhits .rldd { max-height:46vh; } .pnrec { display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid #eceff3; } .pnn { flex:1 1 240px; overflow-wrap:anywhere; } .pnd { font-size:14px; color:#555; } button.pnx { min-width:0; width:34px; padding:4px 0; }
 .pni { display:grid; grid-template-columns:32px minmax(0,1fr) 64px clamp(134px,16vw,168px) 130px 150px 34px; gap:8px; align-items:center; padding:7px 0; border-bottom:1px solid #eceff3; } .pni input[type=text] { width:100%; min-width:0; } .pni input[type=checkbox] { width:19px; height:19px; } .pnnm { font-weight:600; } .pni.off .pnnm, .pni.off .pnd, .pni.off .stepamt { color:#8a8f98 !important; } .pnhd { position:sticky; top:var(--navh, 72px); z-index:6; display:grid; grid-template-columns:32px minmax(0,1fr) 64px clamp(134px,16vw,168px) 130px 150px 34px; gap:8px; margin:10px 0 0; padding:8px 15px; background:#2f6fb3; color:#fff; font-weight:700; border-radius:0 0 6px 6px; } .pni .pnn { scroll-margin-top:130px; } .pnh2 { grid-column:2 / -1; } .pnh2:empty { display:none; } .pnb { display:flex; flex-wrap:wrap; gap:8px; margin:6px 0; } .pnq { padding:8px 0; border-bottom:1px solid #eceff3; } .pnask { border-color:#d9a400; } .pnask .pnh { background:#fff4cc; } .pnpick { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 2px; } .pnpick small { color:#777; font-weight:400; } .pnnew { flex-basis:100%; } #pnAdd, .pnh2 input[type=text], .pnq input[type=text] { width:100%; } .pncnt { margin:12px 0 0; } .pnxl { margin:8px 0; } .pnxl summary { font-weight:600; cursor:pointer; } .pnxl ul { margin:4px 0; padding-left:24px; } #pnPage h4 { margin:14px 0 4px; font-size:16px; } .pnmine { display:block; padding:3px 0; }
 @media (min-width:761px) { .pni > input[type=text]::placeholder { color:transparent; } }
+@media (max-width:560px) { .pnrec:has(> .pnl) { display:grid; grid-template-columns:1fr auto; } .pnrec > .pnl { grid-column:1 / 3; grid-row:2; } .pnrec > .pnl select { flex:none; } }
 @media (max-width:760px) { .pnhd { display:none; } .pni { grid-template-columns:24px 1fr 1fr 34px; } .pni .pnn { grid-column:2 / 4; } .pni button.pnx { grid-column:4; grid-row:1; } .pni .pnqy, .pni .pns { grid-column:2; } .pni .pnu, .pni .pnt { grid-column:3 / 5; } }
 @media print { body.pnp > * { display:none !important; } body.pnp > #pnPrint { display:block !important; font-size:12pt; color:#000; columns:2; column-gap:28px; } #pnPrint h2 { margin:0 0 4px; column-span:all; } #pnPrint h3 { margin:10px 0 3px; font-size:12pt; border-bottom:1px solid #999; } .pnpl { break-inside:avoid; margin:3px 0; padding-left:20px; text-indent:-20px; } }
 /* .rdf = the rating filter above a list of recipes, .rdr = the rating beside a recipe in the list. */ .rdf { display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; padding:8px 2px; border-bottom:1px solid #e3e7ec; font-size:14px; } .rdf label { display:inline-flex; align-items:center; gap:6px; font-weight:400; } .rdf input.rdn { width:64px; box-sizing:border-box; font-size:14px; padding:4px 6px; } .rdf input[type=checkbox] { width:auto; margin:0; } .rdf select { font-size:14px; padding:4px 6px; } .rdf button { font-size:13px; padding:3px 9px; } .rdf button[hidden] { display:none; } #pnPage .rldd button[data-r], #vwHits .rldd button[data-r] { display:flex; justify-content:space-between; align-items:baseline; gap:14px; } .rdr { flex:none; font-weight:600; color:#9a6700; } .rdr small { font-weight:400; color:#666; }
@@ -186,7 +192,7 @@ td.nx { white-space:pre-line; }
 <body><script>if (location.hash !== '#timers') { document.body.classList.add('vw'); } /* the recipe page opens first: keeps the timer page from flashing by */</script>
 <!-- PAGE TITLE. The small grey 'prototype RTnn' is the version of this page; it goes up by one with every change. -->
 <!-- TOP LINE: the menu button (upper left) switches between the timer page and the recipe page; #navSt says what the timers are doing while you read a recipe. -->
-<div id="nav"><button type="button" id="navBtn" title="Menu" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">&#9776;</button><div id="navMenu" hidden><a href="#recipe" id="navView">View a Recipe</a><a href="#timers" id="navTimers">Recipe &amp; General Timers</a><a href="#menu" id="navMenus">Menus &amp; Shopping</a></div><h1><span id="navT">View a Recipe</span> <small style="font-size:12px;color:#888;font-weight:400"><span id="navNm">Cooking Companion, </span>prototype RT86</small></h1><span id="navH"><button type="button" id="overBtn" title="What this app does">Overview</button> <button type="button" id="infoBtn" title="How to use this page">How to Use</button></span><span id="navW"><a href="#timers" id="navSt"></a> <button type="button" id="navHush" hidden>Silence</button></span></div>
+<div id="nav"><button type="button" id="navBtn" title="Menu" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">&#9776;</button><div id="navMenu" hidden><a href="#recipe" id="navView">View a Recipe</a><a href="#timers" id="navTimers">Recipe &amp; General Timers</a><a href="#menu" id="navMenus">Menus &amp; Shopping</a></div><h1><span id="navT">View a Recipe</span> <small style="font-size:12px;color:#888;font-weight:400"><span id="navNm">Cooking Companion, </span>prototype RT95</small></h1><span id="navH"><button type="button" id="overBtn" title="What this app does">Overview</button> <button type="button" id="infoBtn" title="How to use this page">How to Use</button></span><span id="navW"><a href="#timers" id="navSt"></a> <button type="button" id="navHush" hidden>Silence</button></span></div>
 <!-- RECIPE PAGE (filled in by vwDraw): the recipe box with its drop-down list, then the recipe in sections that open and close. -->
 <!-- MENU AND SHOPPING LIST PAGE (#pnPage, drawn by pnShow). #pnPrint is the list on paper. -->
 <div id="pnPage" hidden></div><div id="pnPrint"></div>
@@ -269,6 +275,9 @@ td.nx { white-space:pre-line; }
 <h3>Finding a recipe</h3>
 <ul>
 <li>Click the <b>Recipe</b> box to see all your recipes, or type part of a name to narrow the list. Click a recipe, or use the arrow keys and press Enter.</li>
+<li><b>Load into a timer</b> takes the scaling along. You can also scale a recipe that is already in a timer: use the <b>Scale recipe</b> box under its <b>View or edit steps</b> button, or the one in the steps window. The alarms and the ingredient list then use the scaled amounts. Cooking times do not change.</li>
+<li><b>Equipment</b> lists the pans and tools named in the steps, so you can get them out first. Everyday things such as knives, spoons and bowls are left out. To correct the list, press <b>Edit</b> and type one item on each line. Your list is then saved with the recipe.</li>
+<li><b>Scale recipe up or down</b> shows the ingredients and steps for a bigger or smaller batch: 0.5 is half, 2 is double, and any number above 0 works. Amounts for one piece, cooking times, temperatures, pan sizes, tips and notes stay as written. An orange box names the recipe's pans, which are also marked orange in the steps, so you can check their size. The recipe file does not change, and the scaling stays when you go to another page and come back. It goes back to 1 when you open a different recipe or close this one with the &#10005;. <b>Add to menu</b> and <b>Load into a timer</b> take the scaling along.</li>
 <li>The <b>&#10005;</b> in the Recipe box closes the recipe you are viewing and opens the full list. It does not delete anything, and a rating you have set stays set.</li>
 <li>To choose by rating, fill in <b>Rating from</b> and <b>to</b> above the list. Both numbers are included, so from 8 to 9 shows ratings of 8.0 up to 9.0. Leave one empty for no limit on that side: from 9 shows 9.0 and higher. <b>Not rated</b> shows only the recipes you have not rated. <b>Sort by</b> puts the highest rated first. The number in brackets is how many ratings the average is made of. The rating stays set until you press <b>Clear</b> or reload the page. The list on the Menu page works the same way.</li>
 <li>After you follow a link to another recipe, <b>Back to...</b> at the top returns to the one before. The browser's Back button works too.</li>
@@ -341,7 +350,7 @@ td.nx { white-space:pre-line; }
 <h3>Planning a menu</h3>
 <ul>
 <li>Click <b>Add a recipe</b> and choose one, or type part of its name. <b>Add to menu</b> on a recipe's own page does the same.</li>
-<li><b>Make</b> says how much of a recipe to cook. The amounts on the shopping list follow it. The recipe itself does not change.</li>
+<li><b>Scale recipe up or down</b> is a number the amounts are multiplied by: 1 is the recipe as written, 0.5 is half, 2 is double. Type any number above 0, such as 0.75 or 1.25, or use the small arrows to go up or down by a half. The amounts on the shopping list follow it. The recipe itself does not change.</li>
 <li>Give the menu a name and a date if you like. Menus are saved as you go. <b>New menu</b> starts another one, and <b>Your other menus</b> lets you open, copy or delete the ones you have.</li>
 </ul>
 <h3>Making the shopping list</h3>
@@ -380,29 +389,30 @@ td.nx { white-space:pre-line; }
 </ul>
 <h3>Setting up a timer</h3>
 <ul>
+<li>To change the order of the timers, drag the dotted <b>handle</b> under a timer's number up or down. A blue line shows where it will land. Running timers keep running. You can also click the handle and press the up or down arrow key. Press Escape while dragging to leave the order as it was.</li>
 <li><b>Timer Label</b>: an optional name, such as Eggs. It appears on the alerts.</li>
-<li><b>Action</b> (the box under Interval Time): what to do when the alarm sounds, such as Stir or Baste. It appears on the big alert, the floating window and the notification, and can be spoken aloud. With Ring Timing set to At the end only the Action box is greyed out and not used. With Ring Timing set to Step table, each step has its own action in the Edit steps table.</li>
-<li><b>Interval Time</b>: how often to ring, in seconds, minutes or hours (at least 10 seconds). It is greyed out when Ring Timing is set to At the end only. With Step table it is replaced by an Edit steps button (see Step table below). When Ring Timing is At the end only, the boxes and the Action box are greyed out and cannot be selected. Clicking them shows a note to set Ring Timing to equal interval or step table.</li>
+<li><b>Action</b> (the box under Interval Time): what to do when the alarm sounds, such as Stir or Baste. It appears on the big alert, the floating window and the notification, and can be spoken aloud. With Ring Timing set to At the end only the Action box is greyed out and not used. With Ring Timing set to Step table, each step has its own action in the View or edit steps table.</li>
+<li><b>Interval Time</b>: how often to ring, in seconds, minutes or hours (at least 10 seconds). It is greyed out when Ring Timing is set to At the end only. With Step table it is replaced by a View or edit steps button (see Step table below). When Ring Timing is At the end only, the boxes and the Action box are greyed out and cannot be selected. Clicking them shows a note to set Ring Timing to equal interval or step table.</li>
 <li><b>Total Time</b>: how long the timer runs, in seconds, minutes, hours or days. Choose No limit to keep going until you stop it. With Ring Timing set to Step table it is filled in from the last step (see Step table below).</li>
-<li><b>Ring Timing</b>: Equal interval sounds an alarm each time the Interval Time passes. At the end only sounds one alarm when the total time is up. Step table sounds an alarm at each step of a list you build with the Edit steps button, for example 5 and 20 minutes after you press Start (see Step table below).</li>
+<li><b>Ring Timing</b>: Equal interval sounds an alarm each time the Interval Time passes. At the end only sounds one alarm when the total time is up. Step table sounds an alarm at each step of a list you build with the View or edit steps button, for example 5 and 20 minutes after you press Start (see Step table below).</li>
 <li><b>Ring Repeat</b>: how many times each alarm plays (1 to 10), or Until silenced, which repeats the sound until you dismiss it.</li>
 <li><b>Ring Sound</b>: choose Tones, Spoken label, Online sound or My audio file. Tones opens a second list with the simple alarm tones and melodies (Beep, Chime, Bell and so on), plus any sound files kept in the shared tones folder. Choosing a sound plays a short preview. See Choosing a sound and Picking a song from your music below.</li>
 </ul>
 <h3>Step table</h3>
 <ul>
 <li>Choose <b>Step table</b> in Ring Timing when a recipe has steps at uneven times, for example saute the onions, add the eggplant 5 minutes later and the zucchini 15 minutes after that. Equal intervals (every 5 minutes) stay under Equal interval.</li>
-<li>The Interval Time box is replaced by an <b>Edit steps</b> button. It opens a table with one row per step: type what to do in the Step column and its time in the next column. Press Enter in the last time box to add a row at the end, or press the <b>+</b> on any row to insert a row below it. The dotted handle drags a row to a new place, the + inserts a blank row and the cross deletes it. A recipe can carry a short tip with a step; it shows as a small grey line under the step in this window. Tick <b>Skip</b> beside any step to leave it out, before or after the timer starts: a skipped Timed step is dropped and every later step moves earlier by its length, with the reminders inside it. Untick it to put the step back. On the current step, Skip asks first, because the time already used cannot be given back. To close the window press the red <b>X</b> at the top left, press Escape, or click outside it; your steps are saved when it closes.</li>
+<li>The Interval Time box is replaced by a <b>View or edit steps</b> button. It opens a table with one row per step: type what to do in the Step column and its time in the next column. Press Enter in the last time box to add a row at the end, or press the <b>+</b> on any row to insert a row below it. The dotted handle beside the step number drags a row to a new place, the + inserts a blank row and the cross deletes it. A recipe can carry a short tip with a step; it shows as a small grey line under the step in this window. Tick <b>Skip</b> beside any step to leave it out, before or after the timer starts: a skipped Timed step is dropped and every later step moves earlier by its length, with the reminders inside it. Untick it to put the step back. On the current step, Skip asks first, because the time already used cannot be given back. To close the window press the red <b>X</b> at the top left, press Escape, or click outside it; your steps are saved when it closes.</li>
 <li>At the top of the table choose the <b>time unit</b> (seconds, minutes or hours) and how the times are counted. <b>The wait after the previous step</b> (the default) means each number is the wait since the step before, so 0, 5, 15 rings at 5 and 20 minutes. <b>Counted from the start</b> means each number is measured from when you press Start, so 0, 5, 15 rings at 5 and 15 minutes. The <b>Rings at</b> column shows the real time of each alarm so you can check it.</li>
 <li>A time with a colon is always hours and minutes: 1:30 is 1 hour 30 minutes. A plain number uses the unit you chose.</li>
 <li>A first time of 0 is the <b>starting step</b>. It does not ring. It shows as Now so you know what to do first. The Next alarm in column and the floating window show Now and Next while the timer runs.</li>
 <li>The <b>last step</b> is the cooking finished time. The Total Time box fills in by itself with that time and is greyed out and locked while Step table is chosen. The timer, Time left and Finishes at all end at the last step, and its alarm is the finish alarm.</li>
-<li>While a step timer is running or paused, press <b>Edit steps</b> to see a <b>Clock time</b> column: the real time each step will ring, such as 7:42:10 PM. Both the Rings at and Clock time columns include any time you have paused: after a pause every step that has not rung yet moves later by the time paused, and they keep moving later while the timer is paused. Hover over a Rings at time to see the plan and the time paused. Steps that have already rung show done. A <b>Pause</b> button always sits at the top, beside the window title (greyed out while the timer is not running). While a Check waits for you, a separate green <b>Tick</b> button appears beside it; the clock is already held then. After you press Pause, it changes to a green <b>Resume</b> button, so you can pause and resume without leaving the window. The red <b>X</b> at the top left, Escape, or a click outside the window closes it and leaves the timer as it is. Changes you make in the table apply the next time you press Start, and the column is blank for edited rows until then.</li>
+<li>While a step timer is running or paused, press <b>View or edit steps</b> to see a <b>Clock time</b> column: the real time each step will ring, such as 7:42:10 PM. Both the Rings at and Clock time columns include any time you have paused: after a pause every step that has not rung yet moves later by the time paused, and they keep moving later while the timer is paused. Hover over a Rings at time to see the plan and the time paused. Steps that have already rung show done. A <b>Pause</b> button always sits at the top, beside the window title (greyed out while the timer is not running). While a Check waits for you, a separate green <b>Tick</b> button appears beside it; the clock is already held then. After you press Pause, it changes to a green <b>Resume</b> button, so you can pause and resume without leaving the window. The red <b>X</b> at the top left, Escape, or a click outside the window closes it and leaves the timer as it is. Changes you make in the table apply the next time you press Start, and the column is blank for edited rows until then.</li>
 <li>Steps must be at least 10 seconds apart. Changes to the table apply the next time you press Start. If something is wrong, a message under Status says what to fix.</li>
 </ul>
 <h3>Starting, stopping and resetting</h3>
 <ul>
 <li><b>Start</b> begins that timer. Once a timer has run, finished or been stopped, the button reads <b>Restart</b>: it runs the timer again from the beginning with the same settings, or with any changes you make to the boxes first. If a choice is missing, a message under Status says which one.</li>
-<li><b>Pause</b> freezes a running timer, for example when a step is taking longer than planned. Status shows Paused, any ringing alarm is silenced, and the countdowns stand still. Press <b>Resume</b> (the same button) and every remaining alarm moves later by the time you spent paused, so the gaps between the remaining steps stay the same. You can pause and resume as often as you like. A paused timer is not kept if you reload the page. The Pause button stays visible all the time (greyed out when nothing is running). While a Check waits for you, the clock is already held, so Pause is greyed out and a green <b>Tick</b> button sits beside it. If a button in the Edit steps window cannot do its job, a message box now says why instead of doing nothing. While a Check waits, <b>Dismiss</b> silences only the sound that is playing (it comes back about a minute later), and <b>Mute</b> stops the repeating sound for that Check until you press Unmute or tick it. The same Mute button also sits on the waiting step's own row in the Edit steps table, and it mutes only that Check: the next Check will sound as usual. A Check that comes up stays silent for its first minute (the big alert, if you have ticked it, still shows at once, and the waiting line counts down to the sound); then it sounds, and repeats about once a minute until you tick it.</li>
+<li><b>Pause</b> freezes a running timer, for example when a step is taking longer than planned. Status shows Paused, any ringing alarm is silenced, and the countdowns stand still. Press <b>Resume</b> (the same button) and every remaining alarm moves later by the time you spent paused, so the gaps between the remaining steps stay the same. You can pause and resume as often as you like. A paused timer is not kept if you reload the page. The Pause button stays visible all the time (greyed out when nothing is running). While a Check waits for you, the clock is already held, so Pause is greyed out and a green <b>Tick</b> button sits beside it. If a button in the View or edit steps window cannot do its job, a message box now says why instead of doing nothing. While a Check waits, <b>Dismiss</b> silences only the sound that is playing (it comes back about a minute later), and <b>Mute</b> stops the repeating sound for that Check until you press Unmute or tick it. The same Mute button also sits on the waiting step's own row in the View or edit steps table, and it mutes only that Check: the next Check will sound as usual. A Check that comes up stays silent for its first minute (the big alert, if you have ticked it, still shows at once, and the waiting line counts down to the sound); then it sounds, and repeats about once a minute until you tick it.</li>
 <li><b>Stop</b> ends the timer and silences it. It also ends a paused timer. If the timer is running or paused, a warning asks first, with the safe choice highlighted: for a paused timer choose <b>Resume</b> to carry on, for a running timer choose <b>Keep running</b> or <b>Pause instead</b>. <b>Restart</b> and <b>Stop all</b> ask in the same way. Press Escape to close a warning without changing anything. To skip the warning, hold <b>Shift</b> while you click <b>Stop</b>, <b>Restart</b> or <b>Stop all</b>: it then acts at once. Shift+click does not work on a touch screen.</li>
 <li><b>Reset</b> stops the timer, clears its progress and empties Timer Label, Action, Interval Time (or the steps), Total Time and the unit boxes. It sets Ring Timing to At the end only and Ring Repeat to Until silenced, and keeps the Ring Sound. The small ▾ button beside Reset opens two choices: <b>Reset, keep sound</b> (same as Reset) and <b>Reset + sound</b>, which also clears the Ring Sound, any chosen audio file or web address, and the Stop after boxes (back to 15 s).</li>
 <li><b>Start all</b>, <b>Stop all</b>, <b>Reset all</b> and <b>Silence all</b> in the top bar work on every timer. The small ▾ beside <b>Reset all</b> offers the same two choices for every timer: keep the sounds, or clear them too.</li>
@@ -442,10 +452,10 @@ td.nx { white-space:pre-line; }
 <li><b>Keep screen awake</b> asks the browser not to dim the screen while timers run.</li>
 </ul>
 <h3>Editing the ingredient list</h3>
-<ul><li>In the steps window press <b>Ingredients</b>, then <b>Edit list</b>. Each ingredient is a row of boxes (quantity, unit, ingredient, preparation, alternate measure, note, group). Drag the dotted <b>handle</b> to move a line (dropped under another heading, it joins that group). The <b>+</b> adds a blank line below it (Shift+click: above it), the cross deletes it, and <b>H</b> turns it into a group heading. On a touch screen, up and down arrows move a line.</li>
+<ul><li>In the steps window press <b>Ingredients</b>, then <b>Edit list</b>. Each ingredient is a row of boxes (quantity, unit, ingredient, preparation, alternate measure, note, group). Drag the dotted <b>handle</b> at the start of a line to move it (dropped under another heading, it joins that group). The <b>+</b> adds a blank line below it (Shift+click: above it), the cross deletes it, and <b>H</b> turns it into a group heading. On a touch screen, up and down arrows move a line.</li>
 <li>A line such as <i>Group 1</i> that is really a heading, not an ingredient: press its <b>H</b> button. Its text becomes the heading of the ingredient lines below it (they are in the same group until the next heading), and the line itself is removed. A group heading bar then shows above each group: change its text to rename the group, or press <b>Remove heading</b> to take it off the lines.</li></ul>
 <h3>Moving and inserting steps</h3>
-<ul><li>In the Edit steps window each row has a dotted <b>drag handle</b> at the right end of the row. Drag it up or down and drop it: a blue line shows where the step will land. The <b>+</b> button beside the handle inserts a blank step below that row (Shift+click inserts it above) and puts the cursor in it. Dragging needs a browser with drag and drop (Chrome, Edge, Safari or Firefox on a computer). On a touch screen, where dragging does not work, up and down arrows appear beside the handle and move a step one place. There is no separate Add step button: press the + on the last row to add a step at the end. The cross deletes the step; <b>Undo delete</b> at the bottom of the window puts back the steps you deleted, most recent first, each in the place it came from (it also undoes <b>Clear all</b>). It forgets them when you close the window.</li></ul>
+<ul><li>In the View or edit steps window each row has a dotted <b>drag handle</b> at the right end of the row. Drag it up or down and drop it: a blue line shows where the step will land. The <b>+</b> button beside the handle inserts a blank step below that row (Shift+click inserts it above) and puts the cursor in it. Dragging needs a browser with drag and drop (Chrome, Edge, Safari or Firefox on a computer). On a touch screen, where dragging does not work, up and down arrows appear beside the handle and move a step one place. There is no separate Add step button: press the + on the last row to add a step at the end. The cross deletes the step; <b>Undo delete</b> at the bottom of the window puts back the steps you deleted, most recent first, each in the place it came from (it also undoes <b>Clear all</b>). It forgets them when you close the window.</li></ul>
 <h3>Reformatting amounts when you leave a step</h3>
 <ul><li>Recipes often give an ingredient as <i>quantity, unit, ingredient</i>, for example <i>3/4 tsp salt</i>. When you leave a step's text box, such an amount in the step text is rewritten as <i>salt (3/4 tsp)</i>, with the bracketed amount in bold dark red. The step flashes orange for a moment when something was changed. Text already in brackets or marked is left alone. The ingredient is the words after the unit, up to a comma, a full stop, a bracket, a number or a small joining word (and, for, in, with and so on). The tick box at the bottom of the steps window turns this off; the choice is remembered.</li></ul>
 <h3>My notes</h3>
@@ -474,8 +484,9 @@ td.nx { white-space:pre-line; }
 <div id="stepBox" hidden><div class="sb"><div class="sbh"><button type="button" class="sbx" id="sbClose" title="Close this window (your steps are saved)" aria-label="Close">&#10005;</button><h2 id="sbTitle">Steps</h2><button type="button" class="st" id="sbStart" title="Start this timer">Start</button><button type="button" class="pz" id="sbPause" title="Pause this timer">Pause</button><button type="button" class="st" id="sbTick" hidden>Tick</button><button type="button" id="sbDismiss" title="Silence the sound and close the big alert. The timer keeps waiting for you." hidden>Dismiss</button><button type="button" id="sbMute" title="Stop this Check from repeating its sound" hidden>Mute</button><button type="button" class="sp" id="sbStop" title="Stop this timer">Stop</button><button type="button" id="sbReset" title="Stop this timer and clear its steps and label">Reset</button><button type="button" id="sbImport" title="Find one of your recipes and fill this table with it">Import recipe...</button><button type="button" id="sbSave" title="Save this recipe (the steps, ingredients, source and notes) as a recipe file">Save recipe file...</button><input type="file" id="sbFile" accept=".json,application/json" hidden></div>
 <div class="sbnx" id="sbNext"></div>
 <div class="sbo"><label>Time unit <select id="sbUnit"><option value="seconds">seconds</option><option value="minutes">minutes</option><option value="hours">hours</option></select></label> <label>Times are <select id="sbBasis"><option value="gap">the wait after the previous step</option><option value="start">counted from the start</option></select></label><span class="sbi"><button type="button" id="sbIng" title="Show the ingredients, with a tick box for each one you have prepared, or edit the list">Ingredients</button><button type="button" id="sbSrc" title="Recipe title, yield, notes and where the recipe comes from (you can edit them)">Source and notes</button><button type="button" id="sbMine" title="Your own dated notes and ratings from the times you made this recipe">My notes</button><button type="button" id="sbRel" title="Your other recipes and web pages that go with this recipe">Related</button></span></div>
-<div class="sbt"><table id="sbTab"><thead><tr><th>#</th><th>Type</th><th>Skip</th><th>Step (action)</th><th id="sbHd">Wait</th><th>Rings at</th><th>Clock time</th><th class="cb">Move, insert or delete step</th></tr></thead><tbody id="sbBody"></tbody></table></div>
-<div class="sbn" id="sbNote"></div><div class="sbn" id="sbLive" hidden></div><div class="sbn" id="sbMarkNote">To mark text related to an ingredient, select the text and hit Ctrl+Shift+M (the Control key, also on a Mac). To move a step, drag the dotted handle at the right end of its row to a new place. The + beside it inserts a blank step below that row (Shift+click: above it).</div>
+<div class="vwsc" id="sbScale" hidden></div>
+<div class="sbt"><table id="sbTab"><thead><tr><th>#</th><th>Type</th><th>Skip</th><th>Step (action)</th><th id="sbHd">Wait</th><th>Rings at</th><th>Clock time</th><th class="cb">Insert or delete step</th></tr></thead><tbody id="sbBody"></tbody></table></div>
+<div class="sbn" id="sbNote"></div><div class="sbn" id="sbLive" hidden></div><div class="sbn" id="sbMarkNote">To mark text related to an ingredient, select the text and hit Ctrl+Shift+M (the Control key, also on a Mac). To move a step, drag the dotted handle beside its number to a new place. The + at the right end of a row inserts a blank step below it (Shift+click: above it).</div>
 <div class="sbb"><span><button type="button" id="sbClear">Clear all</button> <button type="button" id="sbUndo" disabled>Undo delete</button> <label class="sbfmt" title="When you leave a step, an amount written as quantity, unit, ingredient (for example 3/4 tsp salt) is rewritten as ingredient (quantity unit), shown in bold dark red"><input type="checkbox" id="sbFmt" checked> Format quantity unit ingredient as ingredient (quantity unit)</label> <button type="button" id="sbMark" title="Select text in a step, then press this to show it in bold dark red as an ingredient (Ctrl+Shift+M). Press again on marked text to take the mark off.">Mark ingredient (Ctrl+Shift+M)</button></span></div></div></div>
 <!-- INGREDIENTS WINDOW. Title and count, the list (#ingList, built by ingBuild), Tick all / Clear all and Close. -->
 <div id="ingBox" hidden><div class="ing"><div class="ingh"><button type="button" class="ibx" id="ingClose" title="Close" aria-label="Close">&#10005;</button><h2 id="ingTitle">Ingredients</h2><span class="ic" id="ingCount"></span></div><div class="ingl" id="ingList"></div><div class="ingb"><span><button type="button" id="ingEdit" title="Edit the ingredient list: quantity, unit, ingredient, preparation, alternate measure, note and group">Edit list</button> <button type="button" id="ingAdd" hidden>Add ingredient</button> <button type="button" id="ingAll">Tick all</button> <button type="button" id="ingNone">Clear all</button></span><button type="button" class="go" id="ingDone">Close</button></div></div></div>
@@ -538,7 +549,7 @@ Lines starting with # are comments and are ignored.</div>
 //      t.recipe the recipe's ingredient list and sources (see the ingredients section)
 //      t.gate   the Check step the clock is currently held on (null when nothing is waiting); t.ring is the alarm sound being played; t.ack means 'show the big alert'
 // 3. THE CLOCK. A background worker (end of script) posts a message every 250 ms, and an ordinary 1-second timer is kept as a backup (the worker keeps time even when the tab is hidden; without workers an ordinary 250 ms timer is used). Each message calls tick(): for every timer it calls serve() (is something due?), starts the sound of a waiting Check when its minute is up, calls serviceRing() (plays or repeats the alarm sound) and draw() (updates the row on screen). tick() then refreshes the steps window, the big alert and the floating window.
-// 4. THE STEPS WINDOW. 'Edit steps' opens #stepBox. The table in it is rebuilt from stepW (a working copy of t.steps) by stepRender(); the window is closed by closeSteps(), which saves the edits back to t.steps. While a timer runs, stepClockRefresh() fills in the Rings at / Clock time columns and stepProgress() greys finished steps and shades the current one green.
+// 4. THE STEPS WINDOW. 'View or edit steps' opens #stepBox. The table in it is rebuilt from stepW (a working copy of t.steps) by stepRender(); the window is closed by closeSteps(), which saves the edits back to t.steps. While a timer runs, stepClockRefresh() fills in the Rings at / Clock time columns and stepProgress() greys finished steps and shades the current one green.
 // 5. RECIPES. A recipe file is JSON. recipeToSteps() turns it into steps; applyRecipe() loads it into a timer. Files come from the Import button or from the recipes folder; the Save recipe window writes a file back out. The Draft recipe window (drMakeDraft, drToJson, near the end of the script) turns pasted recipe text into an editable draft in a structured text format and then, strictly by rules, into the recipe file.
 // 6. SAVING. save() writes every timer's settings and steps to localStorage; restore() reads them back at start-up. Audio files you pick are kept in IndexedDB (putFile/loadFiles). Folder choices are kept as IndexedDB handles.
 //
@@ -831,7 +842,7 @@ function ringNow(t) {
   if (chkBig.checked) { t.ack = true; }
   if (chkNote.checked && window.Notification && Notification.permission === 'granted') {
     try {
-      n = new Notification(label(t) + ' - ' + (t.action || 'time is up'), { body: t.alarmText, tag: 'ia' + t.i, requireInteraction: true });
+      n = new Notification(label(t) + ' - ' + (t.action || 'time is up'), { body: t.alarmText, tag: 'ia' + t.id, requireInteraction: true });
       n.onclick = function () { window.focus(); n.close(); };
     } catch (e) {}
   }
@@ -927,14 +938,14 @@ function parseSteps(t) {
   var MS = MIN_SEC * 1000;
   if (!w) { return 'Press Add steps and fill in the steps first.'; }
   rows = stepClean(w);
-  if (!rows.length) { return 'Press Edit steps and fill in the steps first.'; }
+  if (!rows.length) { return 'Press View or edit steps and fill in the steps first.'; }
   gaps = (w.basis === 'gap');
   for (i = 0; i < rows.length; i++) {
     r = rows[i]; tk = String(r.v).replace(/\s+/g, '');
     if (tk === '') { return 'Step ' + (i + 1) + (r.a ? ' (' + r.a + ')' : '') + ' needs a time. Use 0 for the starting step.'; }
     ms = stepMs(tk, w.unit);
     if (ms === null) { return 'Step ' + (i + 1) + ': "' + tk + '" is not a ' + (gaps ? 'wait' : 'time') + '. Use h:mm (for example 1:30) or a number.'; }
-    if (gaps) { run += ms; out.push({ ms: run, act: plainText(String(r.a)).replace(/^\s+|\s+$/g, ''), k: i, kd: rk(r) }); } else { out.push({ ms: ms, act: plainText(String(r.a)).replace(/^\s+|\s+$/g, ''), k: i, kd: rk(r) }); }
+    if (gaps) { run += ms; out.push({ ms: run, act: tmText(t, String(r.a), tmX(t)).replace(/^\s+|\s+$/g, ''), k: i, kd: rk(r) }); } else { out.push({ ms: ms, act: tmText(t, String(r.a), tmX(t)).replace(/^\s+|\s+$/g, ''), k: i, kd: rk(r) }); }
   }
   var pl = stepPlan({ unit: w.unit, basis: w.basis, rows: rows }); out = out.filter(function (e) { return !pl.drop[e.k]; }).map(function (e) { return { ms: pl.eff[e.k], act: e.act, k: e.k, kd: e.kd }; });
   if (!out.length) { return 'Every step is skipped. Untick Skip on at least one step.'; }
@@ -952,13 +963,57 @@ function parseSteps(t) {
   if (out.length > MAX_ALARMS) { return 'That is more than ' + MAX_ALARMS + ' alarms.'; }
   return { list: out.map(function (e) { return { ms: e.ms, act: e.act, kd: e.kd, k: e.k }; }), gap: gap, note: note.join(' '), startAct: startAct };
 }
-// updateStepSummary(t): updates the 'Edit steps (n)' button in the main row (with the number skipped, for example 'Edit steps (36, 2 skipped)'). The list of step names that used to appear under the button is no longer shown: the steps are read and edited in the steps window. The .stsum element under the button is kept but left empty and hidden by the style sheet.
+// ----- Scaling a recipe in a timer -----
+// The factor is kept with the timer (t.recipe.scale). The steps and ingredients stay as written; they are multiplied only when they are shown or announced, so the factor can be changed at any time and 'Save recipe file' saves the recipe as written.
+function tmHas(t) { return !!(t && t !== vwE && t.steps && t.recipe && t.recipe.ingredients && t.recipe.ingredients.length); }
+function tmX(t) { return t && t !== vwE && t.recipe && t.recipe.ingredients && t.recipe.ingredients.length && t.recipe.scale > 0 ? t.recipe.scale : 1; }
+// tmText(t, s, x): the text of a step as it is shown and announced.
+function tmText(t, s, x) { return x === 1 ? plainText(s) : scStep(s, t.recipe.ingredients, x).map(function (p) { return p.t; }).join(''); }
+// tmScale(t, v): sets the factor. A running timer goes on; the steps it still has to announce get the new amounts.
+function tmScale(t, v) {
+  var old = tmX(t), map = {}, fix = function (s) { return Object.prototype.hasOwnProperty.call(map, s) ? map[s] : s; }, trim = function (s) { return s.replace(/^\s+|\s+$/g, ''); };
+  if (!t || !t.recipe || v === old) { return; }
+  t.recipe.scale = v;
+  if (t.steps) { stepClean(t.steps).forEach(function (r) { map[trim(tmText(t, String(r.a), old))] = trim(tmText(t, String(r.a), v)); }); }
+  if (t.sched) { t.sched.forEach(function (e) { e.act = fix(e.act); }); if (t.gate && t.sched.indexOf(t.gate) < 0) { t.gate.act = fix(t.gate.act); } t.cur = fix(t.cur || ''); t.action = fix(t.action || ''); }
+  tmRow(t); save(); if (stepT === t) { stepRender(); stepCurShown = -2; stepProgress(); } tick();
+}
+// tmBox(t, tell): the number box for the factor. tell(text) shows what is wrong with a number that is refused.
+function tmBox(t, tell) {
+  var n = document.createElement('input'); n.type = 'number'; n.min = '0.5'; n.max = '100'; n.step = '0.5'; n.className = 'tsxn'; n.value = tmX(t); n.title = '1 is the recipe as written, 0.5 is half, 2 is double. Any number above 0 works.';
+  n.setAttribute('aria-label', 'Scale recipe up or down'); n.onfocus = function () { n.select(); };
+  n.onchange = function () { var v = Math.round(parseFloat(n.value) * 1000) / 1000; if (!(v > 0 && v <= 100)) { n.value = tmX(t); tell('The scaling factor must be a number above 0, up to 100. Use 0.5 for half a recipe.'); return; } tell(''); n.value = v; tmScale(t, v); };
+  return n;
+}
+// tmRow(t): the scaling box under the 'View or edit steps' button of the timer's row.
+function tmRow(t) {
+  var d = t.q('.tsx'), n;
+  if (!d) { return; }
+  d.hidden = !tmHas(t) || t.q('.mode').value !== 'Step table';
+  n = d.querySelector('input'); if (!n) { d.appendChild(document.createTextNode('Scale recipe: ')); n = tmBox(t, function (s) { msg(t, s); }); d.appendChild(n); }
+  n.value = tmX(t); d.classList.toggle('on', tmX(t) !== 1);
+}
+// tmWin(): the scaling box and its reminder in the steps window.
+function tmWin() {
+  var d = document.getElementById('sbScale'), t = stepT, x, l, b, s, p, e;
+  if (!d || !t || t === vwE) { return; }
+  d.innerHTML = ''; d.hidden = !(t.recipe && t.recipe.ingredients && t.recipe.ingredients.length); if (d.hidden) { return; }
+  x = tmX(t); l = rlMk('label', '', 'Scale recipe up or down '); e = rlMk('span', 'tsxe'); e.setAttribute('role', 'status'); l.appendChild(tmBox(t, function (m) { e.textContent = m; })); d.appendChild(l);
+  if (x !== 1) { b = rlBtn('Back to 1', function () { tmScale(t, 1); }); d.appendChild(b); }
+  d.appendChild(e);
+  if (x === 1) { return; }
+  s = rlMk('div', 'vwsn'); s.appendChild(rlMk('b', '', 'Scaled: amounts are for ' + x + ' times the recipe.')); s.appendChild(document.createTextNode(' Times are as written. When you click a step to edit it, its box shows the amounts as written.')); 
+  p = eqPans({ equipment: t.recipe.equip, steps: stepClean(stepW).map(function (r) { return { text: r.a }; }) });
+  if (p.pans.length || p.bare) { s.appendChild(rlMk('div', 'tsxp', '\u26a0\ufe0e Check your pans' + (p.pans.length ? '. As written: ' + p.pans.join(', ') : '. They may be too ' + (x > 1 ? 'small.' : 'big.')))); }
+  d.appendChild(s);
+}
+// updateStepSummary(t): updates the 'View or edit steps (n)' button in the main row (with the number skipped, for example 'View or edit steps (36, 2 skipped)'). The list of step names that used to appear under the button is no longer shown: the steps are read and edited in the steps window. The .stsum element under the button is kept but left empty and hidden by the style sheet.
 function updateStepSummary(t) {
   var w = t.steps, n = w ? w.rows.length : 0, i, sk = 0;
-  t.q('.stsum').textContent = '';
+  t.q('.stsum').textContent = ''; tmRow(t);
   if (!n) { t.q('.stb').textContent = 'Add steps...'; return; }
   for (i = 0; i < n; i++) { if (w.rows[i].s) { sk++; } }
-  t.q('.stb').textContent = 'Edit steps (' + n + (sk ? ', ' + sk + ' skipped' : '') + ')';
+  t.q('.stb').textContent = 'View or edit steps (' + n + (sk ? ', ' + sk + ' skipped' : '') + ')';
 }
 // syncStepTotal(t): fills the Total Time box (and its unit) with the time of the last Timed step in the plan, in whole hours, minutes or seconds.
 function syncStepTotal(t) {
@@ -1031,7 +1086,7 @@ function stepProgress() {
   }
 }
 // ----- Live display in the steps window -----
-/* The line at the top of the Edit steps window: the time until the timer's next alarm, or what it is waiting for. */
+/* The line at the top of the View or edit steps window: the time until the timer's next alarm, or what it is waiting for. */
 // stepNextText(t): the line at the top of the steps window: what a waiting Check is waiting for (with how long, and the countdown to its first sound or 'sound muted'), or the time until the next alarm (with its clock time and name), or Paused / Finished / Stopped / Not started yet.
 function stepNextText(t) {
   var now = Date.now(), e, kind, ref;
@@ -1386,7 +1441,7 @@ function paintAmounts(el, text, ings) {
 function paintStep(view, r) {
   var ings = stepT && stepT.recipe && stepT.recipe.ingredients && stepT.recipe.ingredients.length ? stepT.recipe.ingredients : null, main = document.createElement('span'), tp;
   while (view.firstChild) { view.removeChild(view.firstChild); }
-  paintAmounts(main, (r && r.a) || '', ings);
+  if (tmX(stepT) !== 1) { scPaint(main, (r && r.a) || '', ings, tmX(stepT)); } else { paintAmounts(main, (r && r.a) || '', ings); }
   view.appendChild(main);
   if (r && r.d) { tp = document.createElement('div'); tp.className = 'tip'; tp.textContent = r.d; view.appendChild(tp); }
 }
@@ -1500,7 +1555,7 @@ function stepAutoFormat(q, a, tr, i) {
   tr.classList.add('srest'); setTimeout(function () { tr.classList.remove('srest'); }, 1600);
 }
 // ----- Moving and inserting steps -----
-// Each step row has, in its last column, a drag handle (the six dots), a + button and the delete button. Drag the handle to another place and drop it: a blue line shows where the step will land (above or below the row you are over, depending on which half of the row the pointer is in). Pressing + inserts a blank step below that row (Shift+click: above it) and puts the cursor in it. The up and down arrows (class smv) are hidden on computers with a mouse or trackpad and shown on touch screens, where dragging does not work. Dragging uses the browser's own drag and drop.
+// Each step row has a drag handle (the six dots) beside its number, and a + button and the delete button in its last column. Drag the handle to another place and drop it: a blue line shows where the step will land (above or below the row you are over, depending on which half of the row the pointer is in). Pressing + inserts a blank step below that row (Shift+click: above it) and puts the cursor in it. The up and down arrows (class smv) are hidden on computers with a mouse or trackpad and shown on touch screens, where dragging does not work. Dragging uses the browser's own drag and drop.
 // stepDragFrom = the index of the row being dragged, or -1 when nothing is being dragged.
 var stepDragFrom = -1;
 // stepDropMark(i, before): shows the drop line above (before true) or below row i, and clears it from every other row.
@@ -1536,7 +1591,7 @@ function stepInsert(at) {
   if (stepRefs[at] && stepRefs[at].a) { stepRefs[at].a.focus(); }
 }
 // stepRow(i): builds table row i of the steps window from stepW.rows[i] and stores its parts in stepRefs[i].
-//   Columns: number, Type menu (Timed / Check / Reminder), Skip box, the step text, the time box, the 'Rings at' text, the clock-time cell with the Tick / Dismiss / Mute buttons, and the last column: the move up / move down arrows (touch screens only), the drag handle, the + (insert) button and the delete button.
+//   Columns: number with the drag handle, Type menu (Timed / Check / Reminder), Skip box, the step text, the time box, the 'Rings at' text, the clock-time cell with the Tick / Dismiss / Mute buttons, and the last column: the move up / move down arrows (touch screens only), the + (insert) button and the delete button.
 //   The step text exists twice: a plain text area (for editing) and a formatted reading view (paintStep). Normally the reading view shows; clicking or tabbing into it switches to the text area, and leaving the text area switches back. Empty rows stay in edit mode. In the text area the first line is the step text and any lines below it are the tip (Shift+Enter starts a new line; Enter moves to the time box).
 function stepRow(i) {
   var r = stepW.rows[i], tr = document.createElement('tr'), c0 = document.createElement('td'), c1 = document.createElement('td'), c2 = document.createElement('td'), c3 = document.createElement('td'), c4 = document.createElement('td'), ct = document.createElement('td'), ts = document.createElement('select');
@@ -1571,7 +1626,7 @@ function stepRow(i) {
   ib2.onclick = function (e) { stepInsert(e && e.shiftKey ? i : i + 1); };
   tr.ondragover = function (e) { var rc; if (stepDragFrom < 0) { return; } e.preventDefault(); try { e.dataTransfer.dropEffect = 'move'; } catch (e2) { /* ignore */ } rc = tr.getBoundingClientRect(); stepDropMark(i, e.clientY < rc.top + rc.height / 2); };
   tr.ondrop = function (e) { var rc, from = stepDragFrom; if (from < 0) { return; } e.preventDefault(); rc = tr.getBoundingClientRect(); stepDragClear(); stepMoveTo(from, e.clientY < rc.top + rc.height / 2 ? i : i + 1); };
-  c1.appendChild(view); c1.appendChild(a); c2.appendChild(v); c3.appendChild(at); c4.appendChild(bu); c4.appendChild(bd); c4.appendChild(dh2); c4.appendChild(ib2); c4.appendChild(bx);
+  c1.appendChild(view); c1.appendChild(a); c2.appendChild(v); c3.appendChild(at); c4.appendChild(bu); c4.appendChild(bd); c0.appendChild(dh2); c4.appendChild(ib2); c4.appendChild(bx);
   tr.appendChild(c0); ct.appendChild(ts); tr.appendChild(ct); tr.appendChild(cs); tr.appendChild(c1); tr.appendChild(c2); tr.appendChild(c3); tr.appendChild(ckc); tr.appendChild(c4);
   sbBody.appendChild(tr);
   stepRefs[i] = { a: a, v: v, at: at, ck: ck, tb: tb, ts: ts, tr: tr, sk: sk, dm: dm, mb: mb, sc: sc };
@@ -1585,7 +1640,7 @@ function stepRender() {
   for (i = 0; i < stepW.rows.length; i++) { stepRow(i); }
   stepRefresh();
   stepGrowAll();
-  stepUndoUI();
+  stepUndoUI(); tmWin();
 }
 // openSteps(t): opens the steps window for timer t. Makes a working copy of its steps (or a blank list), sets the unit and basis menus and the title, draws the table, shows the window, fits the text boxes and puts the cursor in the first empty row.
 function openSteps(t) {
@@ -1663,7 +1718,7 @@ function stepApply() {
   stepRender();
 }
 // winFail(what, e): something failed inside the steps window. Show what failed and the error text in the message box (and in the browser console) instead of doing nothing.
-/* If something goes wrong inside the Edit steps window, say what, in the message box, instead of doing nothing. */
+/* If something goes wrong inside the View or edit steps window, say what, in the message box, instead of doing nothing. */
 function winFail(what, e) {
   var m = (e && e.message) ? e.message : String(e), st = (e && e.stack) ? String(e.stack).split('\n').slice(0, 3).join('\n') : '';
   if (window.console && console.error) { console.error(what + ' failed:', e); }
@@ -1671,7 +1726,7 @@ function winFail(what, e) {
 }
 // ----- Keeping the steps window attached to its timer, and the red status line -----
 /* A red line under the Next-alarm line that says what Start is doing, step by step, so a Start that seems to do nothing still tells us where it stopped. */
-/* If the Edit steps window is on screen but has lost its timer (stepT is empty), reattach it to the timer it was last opened for and rebuild the table from that timer's saved steps, so Start and the other buttons work. The red line says when and how the window was last closed. This runs before any click, key press or focus inside the window. */
+/* If the View or edit steps window is on screen but has lost its timer (stepT is empty), reattach it to the timer it was last opened for and rebuild the table from that timer's saved steps, so Start and the other buttons work. The red line says when and how the window was last closed. This runs before any click, key press or focus inside the window. */
 function stepEnsure() {
   var t = stepLast;
   if (sbBox.hidden || stepT || !t) { return; }
@@ -1694,8 +1749,8 @@ sbStart.onclick = function () {
   var t = stepT, go;
   sdiag('Start pressed at ' + new Date().toLocaleTimeString() + '.');
   try {
-    if (!t) { sdiag('Start stopped: this window is not attached to a timer (stepT is empty). Close the window and open it again with Edit steps.'); return; }
-    if (!stepW) { sdiag('Start stopped: the window has no step list (stepW is empty). Close the window and open it again with Edit steps.'); return; }
+    if (!t) { sdiag('Start stopped: this window is not attached to a timer (stepT is empty). Close the window and open it again with View or edit steps.'); return; }
+    if (!stepW) { sdiag('Start stopped: the window has no step list (stepW is empty). Close the window and open it again with View or edit steps.'); return; }
     go = function () {
       var m;
       try {
@@ -2010,7 +2065,7 @@ function gateStart(t, e) {
   t.action = e.act; t.alarmText = 'Waiting for you at ' + new Date(now).toLocaleTimeString();
   if (chkBig.checked) { t.ack = true; }
   if (chkNote.checked && window.Notification && Notification.permission === 'granted') {
-    try { new Notification(label(t) + ' - ' + e.act, { body: 'Waiting for you', tag: 'ia' + t.i, requireInteraction: true }); } catch (e5) {}
+    try { new Notification(label(t) + ' - ' + e.act, { body: 'Waiting for you', tag: 'ia' + t.id, requireInteraction: true }); } catch (e5) {}
   }
 }
 /* Dismiss: silence the sound that is playing and close the big alert. The timer keeps waiting, and the once-a-minute repeat of a waiting Check carries on (it makes a sound but does not open the alert again). */
@@ -2144,8 +2199,8 @@ function rcpFromObj(obj, title) {
   }
   if (Array.isArray(obj.notes)) { for (i = 0; i < obj.notes.length && i < 50; i++) { r = rs(obj.notes[i], 600); if (r) { nts.push(r); } } }
   s = rcpSource(obj.source); if (s) { srcs.push(s); }
-  if (!ing.length && !srcs.length && !yld && !nts.length && !mine.length && !rel.length) { return null; }
-  return { title: title || '', ingredients: ing, sources: srcs, yield: yld, notes: nts, mine: mine, related: rel, path: '' };
+  if (!ing.length && !srcs.length && !yld && !nts.length && !mine.length && !rel.length && !Array.isArray(obj.equipment)) { return null; }
+  return { title: title || '', ingredients: ing, sources: srcs, yield: yld, notes: nts, mine: mine, related: rel, equip: eqClean(obj.equipment), path: '' };
 }
 // rcpSanitize(x): the same cleaning for a recipe read back from saved settings (invalid entries are dropped rather than reported). Yield and notes are kept too.
 function rcpSanitize(x) {
@@ -2156,7 +2211,7 @@ function rcpSanitize(x) {
   if (Array.isArray(x.notes)) { for (i = 0; i < x.notes.length && i < 50; i++) { r = rs(x.notes[i], 600); if (r) { nts.push(r); } } }
   yld = rs(x.yield, 120);
   mine = mnClean(x.mine); rel = rlClean(x.related);
-  return (ing.length || srcs.length || yld || nts.length || mine.length || rel.length) ? { title: rs(x.title, 200), ingredients: ing, sources: srcs, yield: yld, notes: nts, mine: mine, related: rel, path: (x.path === null || (x.path === undefined && x.title)) ? null : String(x.path || '') } : null;
+  return (ing.length || srcs.length || yld || nts.length || mine.length || rel.length || Array.isArray(x.equip)) ? { title: rs(x.title, 200), ingredients: ing, sources: srcs, yield: yld, notes: nts, mine: mine, related: rel, equip: eqClean(x.equip), scale: x.scale > 0 && x.scale <= 100 ? Number(x.scale) : 1, path: (x.path === null || (x.path === undefined && x.title)) ? null : String(x.path || '') } : null;
 }
 // rcpMerge(t, add): adds a second recipe's ingredients, sources and notes to the one already on timer t (used by 'Add to the end'). Ingredients without a group are filed under their recipe's title so the two lists stay apart. The yield of the first recipe is kept (the second's is used only if the first has none).
 function rcpMerge(t, add) {
@@ -2170,6 +2225,7 @@ function rcpMerge(t, add) {
   old.mine = (old.mine || []).concat((add.mine || []).map(function (n) { return { date: n.date, rating: n.rating, text: n.text, from: add.title || 'the added recipe' }; }));
   old.related = (old.related || []).concat(rlClean(add.related).map(function (l) { l.from = add.title || 'the added recipe'; return l; }));
   if (!old.yield) { old.yield = add.yield || ''; }
+  old.equip = old.equip && add.equip ? eqClean(old.equip.concat(add.equip)) : null; // null = worked out from all the steps
 }
 // ingText(it): one ingredient as a line of text: amount, unit, (alternative amount), item, then ', preparation'.
 // ingAmount(it): just the first part of it: amount, unit and alternative amount.
@@ -2213,7 +2269,7 @@ function ingCrossCheck(r) {
 }
 // ingBuild(): draws the ingredient list in the Ingredients window: a group heading whenever the group changes, then one row per ingredient with a tick box ('prepared'), its text and its note, then the cross-check line. Ticking a box records it in the ingredient (it.done), updates the counts and saves, so the ticks survive a reload.
 function ingBuild() {
-  var r = stepT && stepT.recipe, last = '', i, it, row, cb, tx, nt, hd;
+  var r = stepT && stepT.recipe, last = '', i, it, row, cb, tx, nt, hd, sc;
   if (!r) { return; }
   if (ingEditing) { ingEditBuild(); return; }
   while (ingList.firstChild) { ingList.removeChild(ingList.firstChild); }
@@ -2222,9 +2278,9 @@ function ingBuild() {
     if (it.group && it.group !== last) { hd = document.createElement('div'); hd.className = 'ig'; hd.textContent = it.group; ingList.appendChild(hd); last = it.group; }
     row = document.createElement('label'); row.className = 'ii' + (it.done ? ' done' : '');
     cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = it.done;
-    tx = document.createElement('span'); tx.className = 'it'; tx.textContent = ingText(it);
+    tx = document.createElement('span'); tx.className = 'it'; if (tmX(stepT) !== 1) { sc = scAmount(it, tmX(stepT)); tx.textContent = (sc.t ? sc.t + ' ' : '') + it.item + (it.prep ? ', ' + it.prep : ''); } else { tx.textContent = ingText(it); }
     row.appendChild(cb); row.appendChild(tx);
-    if (it.note) { nt = document.createElement('span'); nt.className = 'in'; nt.textContent = it.note; row.appendChild(nt); }
+    if (it.note) { nt = document.createElement('span'); nt.className = 'in'; nt.textContent = tmX(stepT) !== 1 ? scNote(it.note, tmX(stepT)) : it.note; row.appendChild(nt); }
     cb.onchange = (function (item, rw, box) { return function () { item.done = box.checked; rw.className = 'ii' + (item.done ? ' done' : ''); ingCountRefresh(); save(); stepClockRefresh(); }; })(it, row, cb);
     ingList.appendChild(row);
   }
@@ -2237,7 +2293,7 @@ function openIng() {
   if (!t) { return; }
   r = rcpEnsure(t);
   ingEditing = (r.ingredients.length === 0); ingChanged = false; ingModeUI();
-  ingTitle.textContent = 'Ingredients for ' + label(t);
+  ingTitle.textContent = 'Ingredients for ' + label(t) + (tmX(t) !== 1 ? ' (scaled: ' + tmX(t) + ' times)' : '');
   ingBuild(); ingBox.hidden = false;
 }
 // ingSetAll(v): 'Tick all' / 'Clear all': sets every ingredient's prepared flag to v, redraws, saves.
@@ -2363,10 +2419,10 @@ function ingInsert(r, at, group) {
   r.ingredients.splice(at, 0, { amount: '', unit: '', alt: '', item: '', prep: '', note: '', group: group || '', done: false });
   ingChanged = true; save(); ingEditBuild(); b = ingList.querySelectorAll('.ie-amount')[at]; if (b) { b.focus(); }
 }
-// ingEditRow(r, it, i): the editable row for ingredient i: seven text boxes, then H (make this line a group heading), the drag handle, + and delete. Each box writes straight into the ingredient (it); the buttons change the list and rebuild the table.
+// ingEditRow(r, it, i): the editable row for ingredient i: the drag handle, seven text boxes, then H (make this line a group heading), + and delete. Each box writes straight into the ingredient (it); the buttons change the list and rebuild the table.
 function ingEditRow(r, it, i) {
   var row = document.createElement('div'), bx = document.createElement('span'), dh = document.createElement('span'), mkb, move;
-  row.className = 'ie';
+  row.className = 'ie'; row.appendChild(dh);
   ['amount', 'unit', 'item', 'prep', 'alt', 'note', 'group'].forEach(function (k) {
     var inp = document.createElement('input');
     inp.type = 'text'; inp.className = 'ie-' + k; inp.value = it[k] || '';
@@ -2381,7 +2437,7 @@ function ingEditRow(r, it, i) {
   mkb('\u25BC', 'Move down one place', function () { if (i < r.ingredients.length - 1) { move(i, i + 1); } }, 'smv');
   dh.className = 'sdh'; dh.textContent = '\u283f'; dh.title = 'Drag this handle to move the ingredient to another place'; dh.draggable = true;
   dh.ondragstart = function (e) { ingDragFrom = i; row.classList.add('sdrag'); try { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/x-recipe-ingredient', String(i)); if (e.dataTransfer.setDragImage) { e.dataTransfer.setDragImage(row, 24, 16); } } catch (e1) { /* the drag still works without a picture */ } };
-  dh.ondragend = ingDragClear; bx.appendChild(dh);
+  dh.ondragend = ingDragClear;
   mkb('+', 'Insert a blank ingredient below this one (Shift+click: above it)', function (e) { ingInsert(r, e && e.shiftKey ? i : i + 1, it.group); }, 'sin');
   mkb('\u2715', 'Delete this ingredient', function () { r.ingredients.splice(i, 1); ingChanged = true; save(); ingEditBuild(); }, 'sdel');
   ingDropOn(row, r, function (low) { return low ? i + 1 : i; }, it);
@@ -2394,7 +2450,7 @@ function ingEditBuild() {
   if (!r) { return; }
   while (ingList.firstChild) { ingList.removeChild(ingList.firstChild); }
   hd = document.createElement('div'); hd.className = 'ie ih';
-  ['Quantity', 'Unit', 'Ingredient', 'Preparation', 'Alternate measure', 'Note', 'Group', ''].forEach(function (h) { var s = document.createElement('span'); s.textContent = h; hd.appendChild(s); });
+  ['', 'Quantity', 'Unit', 'Ingredient', 'Preparation', 'Alternate measure', 'Note', 'Group', ''].forEach(function (h) { var s = document.createElement('span'); s.textContent = h; hd.appendChild(s); });
   ingList.appendChild(hd);
   r.ingredients.forEach(function (it, i) {
     var g = it.group || '';
@@ -2801,11 +2857,11 @@ function restore() {
     applyMode(t);
   });
 }
-// applyMode(t): shows or hides the boxes in row t that belong to the chosen Ring Timing. 'Step table': hide Interval and Action, show the 'Edit steps' button and summary, and lock Total Time (it is worked out from the steps). 'At the end only': Interval and Action are locked. Otherwise ('Equal interval') the interval, total and action boxes are all in use.
+// applyMode(t): shows or hides the boxes in row t that belong to the chosen Ring Timing. 'Step table': hide Interval and Action, show the 'View or edit steps' button and summary, and lock Total Time (it is worked out from the steps). 'At the end only': Interval and Action are locked. Otherwise ('Equal interval') the interval, total and action boxes are all in use.
 function applyMode(t) {
   var m = t.q('.mode').value, endOnly = (m === 'At the end only'), stp = (m === 'Step table');
   t.q('.ev').hidden = stp; t.q('.evu').hidden = stp; t.q('.act').hidden = stp;
-  t.q('.stb').hidden = !stp; t.q('.stsum').hidden = !stp;
+  t.q('.stb').hidden = !stp; t.q('.stsum').hidden = !stp; tmRow(t);
   t.q('.ev').disabled = endOnly;
   t.q('.evu').disabled = endOnly; t.q('.act').disabled = endOnly;
   t.q('.ev').parentNode.classList.toggle('offc', endOnly);
@@ -2908,6 +2964,20 @@ function putFile(i, blob, name) {
 function delFile(i) {
   if (!db) { return; }
   try { db.transaction('f', 'readwrite').objectStore('f').delete(i); } catch (e) {}
+}
+// moveFiles(was): after timers are moved, stores each audio file under its timer's new number. was[old number] = new number. All in one transaction, so a file is never lost halfway.
+function moveFiles(was) {
+  var st, got = [];
+  if (!db) { return; }
+  try {
+    st = db.transaction('f', 'readwrite').objectStore('f');
+    st.openCursor().onsuccess = function (ev) {
+      var cur = ev.target.result;
+      if (cur) { got.push([cur.key, cur.value]); cur.continue(); return; }
+      got = got.filter(function (g) { return was[g[0]] !== undefined && was[g[0]] !== g[0]; });
+      got.forEach(function (g) { st.delete(g[0]); }); got.forEach(function (g) { st.put(g[1], was[g[0]]); });
+    };
+  } catch (e) { /* the files stay where they were */ }
 }
 // clearFile(t): forgets timer t's chosen audio file and any album or track choice.
 function clearFile(t) {
@@ -3188,7 +3258,7 @@ rfFind.onblur = function () { rfDropShut(); rfFind.value = ''; };
 rfFind.onkeydown = function (e) { if (e.key === 'Escape') { rfFind.blur(); } else { recKeys(rfHits, e); } };
 rfHits.onmousedown = function (e) { e.preventDefault(); };
 // rfLoadItem(it): does the loading for the search boxes and for the Related window. Returns the message saying which timer got the recipe, or '' when it was not loaded.
-async function rfLoadItem(it) {
+async function rfLoadItem(it, x) {
   var txt, rec, free, m;
   try { txt = await readTextFile(await it.h.getFile()); }
   catch (e) { importInfo('Recipes folder', it.name + ': the file could not be read. Press Refresh list, or Reconnect.'); return ''; }
@@ -3196,9 +3266,9 @@ async function rfLoadItem(it) {
   if (typeof rec === 'string') { importInfo('Recipes folder', it.name + ': ' + rec); return ''; }
   free = timers.filter(isEmptyTimer);
   if (!free.length) { importInfo('Recipes folder', 'No empty timer row is left, so ' + it.name + ' was not loaded. Reset a timer row first.'); return ''; }
-  if (rec.rcp) { rec.rcp.path = it.name; }
+  if (rec.rcp) { rec.rcp.path = it.name; if (x > 0) { rec.rcp.scale = x; } }
   applyRecipe(free[0], rec);
-  m = it.name + ' loaded into timer ' + (free[0].i + 1) + ' (' + rec.w.rows.length + ' steps).';
+  m = it.name + ' loaded into timer ' + (free[0].i + 1) + ' (' + rec.w.rows.length + ' steps' + (tmX(free[0]) !== 1 ? ', scaled: ' + tmX(free[0]) + ' times' : '') + ').';
   rfSetNote(m, true); return m;
 }
 if (!CAN_DIR) { rfPick.hidden = true; rfSetNote('This browser cannot browse a folder. Use Import recipes... instead.'); }
@@ -3341,6 +3411,7 @@ function rcpExport(t, w) {
     o.yield = drTrim(r.yield); o.notes = (r.notes || []).map(drTrim).filter(function (n) { return n !== ''; });
     o.my_notes = (r.mine || []).filter(function (n) { return !n.from; }).map(function (n) { var x = { date: n.date }; if (n.rating) { x.rating = n.rating; } x.text = n.text; return x; });
     o.related = (r.related || []).filter(function (l) { return !l.from; }).map(function (l) { var x = { label: l.label, title: l.title }; if (l.recipe) { x.recipe = l.recipe; } else { x.url = l.url; } if (l.note) { x.note = l.note; } return x; });
+    if (Array.isArray(r.equip)) { o.equipment = eqClean(r.equip); }
     if (r.sources && r.sources.length) { SRC_FIELDS.forEach(function (f) { var v = drTrim(r.sources[0][f[0]]); if (v) { o.source[f[0]] = v; } }); if (r.sources.length > 1) { warns.push('Only the first of the ' + r.sources.length + ' sources is saved.'); } }
     (r.ingredients || []).forEach(function (it, k) {
       var x;
@@ -3629,7 +3700,7 @@ async function rlOwn(l) {
   return it;
 }
 function rlDo(l, f) { rlOwn(l).then(function (it) { rlSay('', ''); return f(it); }).then(null, function (e) { rlSay(e.message, 'bad'); }); }
-async function rlLoad(it, say) { var m = await rfLoadItem(it); if (m) { say(m, 'ok'); } }
+async function rlLoad(it, say, x) { var m = await rfLoadItem(it, x); if (m) { say(m, 'ok'); } }
 // rlDraw(): redraws the links under their labels, then the links from other recipes.
 function rlDraw() {
   var r = rlT && rlT.recipe, l = (r && r.related) || [], back = rlBack(rlT), names = RL_LABELS.map(function (x) { return x[0]; });
@@ -3843,17 +3914,170 @@ function rcSource(o) {
   });
   return out;
 }
-function rcIngredients(o) {
-  var out = [], g = '', d, a;
-  (Array.isArray(o.ingredients) ? o.ingredients : []).forEach(function (x, i) { var n = rcpIngredient(x, i); if (typeof n === 'string') { return; } if (n.group !== g) { g = n.group; if (g) { out.push(rlMk('div', 'rvg', g)); } } d = rlMk('div', 'rvl'); a = ingAmount(n); if (a) { d.appendChild(rlMk('span', 'stepamt', a)); } d.appendChild(document.createTextNode(ingText(n).slice(a.length) + (n.note ? ' (' + n.note + ')' : ''))); out.push(d); });
+// ----- Scaling a recipe (recipe page) -----
+// The scaling box on the recipe page multiplies the amounts shown in the ingredient list and the steps. The recipe file is never changed. Cooking times, temperatures, pan and package sizes, and amounts for one piece ('1 Tbsp on each') stay as written.
+// SC_RE finds a number (or a range), and the words after it that say what is counted. SC_SIZE = such a measure followed by a thing is a size (a 15 ounce can). SC_EACH = the amount is for one piece or one pound.
+var SC_NUM = '(?:\\d{1,3}(?:,\\d{3})+|\\d+\\s*[\\u00bc-\\u00be\\u2153-\\u215e]|\\d+[\\s-]+\\d+\\/\\d+|\\d+\\/\\d+|[\\u00bc-\\u00be\\u2153-\\u215e]|\\d+(?:\\.\\d+)?)';
+var SC_ADJ = '(?:(?:heaping|heaped|scant|level|rounded|generous|full|big|large|medium|small|thin|thick|very|leafy|fluid|fl|packed|more)\\s+)*';
+var SC_UNIT = '(?:cups?|c|tablespoons?|tbsp|tbs|t|teaspoons?|tsp|ounces?|oz|grams?|g|kg|ml|l|liters?|litres?|pounds?|lbs?|pints?|quarts?|gallons?|sticks?|cloves?|slices?|sprigs?|bunch(?:es)?|cans?|jars?|packages?|packs?|bags?|bottles?|box(?:es)?|large|medium|small|pinch(?:es)?|dash(?:es)?|handfuls?|heads?|stalks?|ribs?|ears?|sheets?|bars?|drops?)';
+var SC_RE = new RegExp('(^|[^\\w.\\/\\u00bc-\\u00be\\u2153-\\u215e-])(' + SC_NUM + ')(?:(\\s*(?:to|or|-|\\u2013)\\s*)(' + SC_NUM + '))?(?![\\d\\/\\u00bc-\\u00be\\u2153-\\u215e])(?:(\\s*)(' + SC_ADJ + ')(' + SC_UNIT + ')(?![a-z\\u00e0-\\u00ff]))?', 'gi');
+var SC_SIZE = /^\.?[\s-]+(?:cans?|jars?|packages?|packs?|bags?|bottles?|box(?:es)?|blocks?|baskets?|ramekins?|dish(?:es)?|pans?|pots?|skillets?|bowls?|molds?|cups?|balls?|scoops?|portions?|pieces?|patties|fillets?|steaks?|measur\w*|saucepans?|containers?|cartons?|tins?)\b/i;
+var SC_EACH = /\b(?:each|apiece|every|at a time|per)\b/i;
+var SC_BOTH = /\b(tsp|tbsp|teaspoons?|tablespoons?|cups?|oz|ounces?|lb|pounds?) each(?= of\b)/gi;
+var SC_NOT = /^\s*(?:-|\u2013)?\s*(?:inch(?:es)?|in\.|"|\u201d|\u2033|cm|mm|%|percent|\u00b0|degrees?|minutes?|mins?|hours?|seconds?|x\s*\d|count|times?|calories)/i;
+var SC_WORDS = { cup: 'cups', tablespoon: 'tablespoons', teaspoon: 'teaspoons', ounce: 'ounces', gram: 'grams', pound: 'pounds', pint: 'pints', quart: 'quarts', gallon: 'gallons', liter: 'liters', stick: 'sticks', clove: 'cloves', slice: 'slices', sprig: 'sprigs', bunch: 'bunches', can: 'cans', jar: 'jars', package: 'packages', pack: 'packs', bag: 'bags', bottle: 'bottles', box: 'boxes', pinch: 'pinches', dash: 'dashes', handful: 'handfuls', head: 'heads', stalk: 'stalks', rib: 'ribs', ear: 'ears', sheet: 'sheets', bar: 'bars', drop: 'drops' };
+// scUnit(u, v): the measure word for the amount v: 1 cup, 2 cups.
+function scUnit(u, v) {
+  var k, w = u.toLowerCase();
+  for (k in SC_WORDS) { if (w === k || w === SC_WORDS[k]) { return v > 1.01 ? SC_WORDS[k] : k; } }
+  return u;
+}
+// scLead(rest, v): after a number without a measure: the next word in the singular or plural, such as 2 pieces. Returns [new text, length of the old text].
+var SC_THINGS = { piece: 'pieces', loaf: 'loaves', recipe: 'recipes', batch: 'batches', block: 'blocks', shot: 'shots', strip: 'strips', branch: 'branches', spear: 'spears', fillet: 'fillets' };
+function scLead(rest, v) {
+  var m = /^(\s+)([a-z]+)\b/i.exec(rest), k;
+  if (m) { for (k in SC_THINGS) { if (m[2] === k || m[2] === SC_THINGS[k]) { return [m[1] + (v > 1.01 ? SC_THINGS[k] : k), m[0].length]; } } }
+  return ['', 0];
+}
+// scFmt(v, u): the number for the amount v of measure u. Grams and milliliters are written without fractions. Awkward parts of a cup or tablespoon become tablespoons or teaspoons. Returns [number, measure].
+function scFmt(v, u) {
+  var w = String(u || '').toLowerCase(), f, m;
+  if (/^(g|grams?|ml)$/.test(w)) { return [String(v >= 10 ? Math.round(v) : Math.round(v * 10) / 10), u]; }
+  f = pnFmt(v); if (f.indexOf('.') < 0) { return [f, u]; }
+  if (/^(cups?|c)$/.test(w) && v < 1) { m = scFmt(v * 16, 'Tbsp'); if (m[0].indexOf('.') < 0) { return m; } }
+  if ((/^(tablespoons?|tbsp|tbs)$/.test(w) || u === 'T') && v < 1) { f = pnFmt(v * 3); if (f.indexOf('.') < 0) { return [f, 'tsp']; } f = pnFmt(v); }
+  return [f, u];
+}
+function scVal(s) { var v = 0; String(s).replace(/(\d),(?=\d{3})/g, '$1').replace(PN_NUM, function () { v = pnVal.apply(null, arguments); return ''; }); return v; }
+// scText(s, x, lead, ctx): the text s with its amounts multiplied by x. lead = s starts with an amount, so its first number counts even without a measure, such as (2, diced). ctx(at) = the words around position at, used to see whether an amount is for one piece. Returns pieces { t, st: '' plain, 'x' changed, 'n' an amount left as written }.
+function scText(s, x, lead, ctx) {
+  var out = [], last = 0, first = true, box = false, th, m, all, at, rest, a, b, u, own, skip, clause;
+  function put(t, st) { if (t) { out.push({ t: t, st: st }); } }
+  SC_RE.lastIndex = 0;
+  while ((m = SC_RE.exec(s)) !== null) {
+    at = m.index + m[1].length; all = m[0].slice(m[1].length); rest = s.slice(at + all.length); u = m[7] || ''; own = lead && first && /^\W*(?:from |or |about |approx\.? |a little |over |under )*$/i.test(s.slice(0, at)); first = false;
+    if (!u && (!own || /^-/.test(rest) || (lead !== 'own' && SC_NOT.test(rest)))) { continue; }
+    if (u === 't' || (!lead && /^(?:large|medium|small)$/i.test(u))) { continue; }
+    clause = ctx ? ctx(at) : (s.slice(0, at).split(/[,;(\/]/).pop() + s.slice(at).split(/[,;)\/]/)[0]);
+    skip = (/^cups?$/i.test(u) && /\b(?:among|between|into|muffin|custard) (?:the |all )?$/i.test(s.slice(0, at))) || SC_EACH.test(clause.replace(SC_BOTH, "$1")) || (/^(?:ounces?|oz|grams?|g|pounds?|lbs?|cups?|quarts?|pints?|ml|tsp|tbsp|teaspoons?|tablespoons?)$/i.test(u) && SC_SIZE.test(rest));
+    if (!skip && box && /^(?:ounces?|oz|grams?|g|pounds?|lbs?)$/i.test(u)) { put(s.slice(last, at + all.length) + ' each', ''); last = at + all.length; continue; }
+    if (own && scVal(m[2]) === 1 && !m[4] && /^(?:cans?|jars?|packages?|packs?|bags?|bottles?|box(?:es)?)$/i.test(u)) { box = true; }
+    put(s.slice(last, at), ''); last = at + all.length;
+    if (skip) { put(all, 'n'); continue; }
+    a = scVal(m[2]) * x; b = m[4] ? scVal(m[4]) * x : 0; th = u ? ['', 0] : scLead(rest, b || a); last += th[1];
+    if (b) { put(scFmtIn(a, u) + m[3].replace(/^(\s*)(-|\u2013)(\s*)$/, '\u2013') + scFmtIn(b, u) + (u ? (m[5] || '') + m[6] + scUnit(u, b) : th[0]), 'x'); }
+    else { a = [scFmt(a, m[6] ? '' : u), a]; put(a[0][0] + (u ? (m[5] || (a[0][1] === u ? '' : ' ')) + m[6] + scUnit(a[0][1] || u, a[1]) : th[0]), 'x'); }
+  }
+  put(s.slice(last), ''); return out;
+}
+function scFmtIn(v, u) { return /^(?:g|grams?|ml)$/i.test(u) ? scFmt(v, u)[0] : pnFmt(v); }
+function scJoin(p) { return p.map(function (q) { return q.t; }).join(''); }
+// scAmount(it, x): the first part of an ingredient line (amount, unit and alternative amount) multiplied by x: { t: the text, same: an amount that was left as written }.
+function scAmount(it, x) {
+  var u = it.unit, alt = it.alt, p, h, same;
+  if (!it.amount) { h = u; same = false; }
+  else if (/\bper\b/i.test(u)) { h = it.amount + ' ' + u; same = true; }
+  else if (/^[\d(\u00bc-\u00be\u2153-\u215e]/.test(u) || !u) { h = scJoin(scText(it.amount, x, 'own')) + (u ? ' ' + u : ''); }
+  else { p = scText(it.amount + ' ' + u, x, 'own'); h = scJoin(p); same = !p.some(function (q) { return q.st === 'x'; }) && /\d|[\u00bc-\u215e]/.test(it.amount); if (same) { h = pnFmt(x) + ' \u00d7 ' + h; same = false; } }
+  if (alt) {
+    if (/\b(?:can|jar|package|pack|bag|bottle|box)\b/i.test(u) && rs(it.amount) === '1' && !SC_EACH.test(alt)) { alt += ' each'; }
+    else if (!(/^\d+ to \d+(?: count)?$/.test(alt) && /shrimp|scallop/i.test(it.item))) { alt = scJoin(scText(alt, x, true)); } // 16 to 20 is the size of the shrimp
+    h += (h ? ' ' : '') + '(' + alt + ')';
+  }
+  return { t: h, same: !!same };
+}
+// scNote(s, x): an ingredient's note. Amounts change only in notes that divide the ingredient over the recipe, such as '1 Tbsp for the squash and 2 Tbsp for the pasta water'.
+function scNote(s, x) { return /\b(?:for the|used in|goe?s? in|to finish)\b/i.test(s) && !/\b(?:per|source|says?|check|scan|directions)\b/i.test(s) ? scJoin(scText(s, x, false)) : s; }
+// scStep(text, ings, x): a step's text in pieces { t, st }, as scText. Amounts in brackets that belong to an ingredient and amounts written in the sentence ('2 Tbsp of the oil') are both multiplied.
+function scStep(text, ings, x) {
+  var segs = stepAmtScan(text, ings && ings.length ? ings : null), full = segs.map(function (s) { return s.t; }).join(''), off = 0, out = [];
+  segs.forEach(function (s) {
+    var base = off, own = s.hits.some(function (h) { return /inch/i.test(ings[h].unit); }), p; off += s.t.length;
+    if (s.ing) { p = scText(s.t, x, own ? 'own' : true); out.push({ t: scJoin(p), st: p.some(function (q) { return q.st === 'x'; }) ? 'x' : (/\d|[\u00bc-\u215e]/.test(s.t) ? 'n' : 'i') }); return; }
+    scText(s.t, x, false, function (at) { var k = base + at; return full.slice(0, k).split(/[.;:](?=\s)/).pop() + full.slice(k).split(/[.;:,](?=\s|$)/)[0]; }).forEach(function (q) { out.push(q); });
+  });
   return out;
 }
-function rcSteps(o) {
-  var ol = rlMk('ol', 'rvs'), ings = (Array.isArray(o.ingredients) ? o.ingredients : []).map(rcpIngredient).filter(function (x) { return typeof x !== 'string'; });
+// ----- Pans named in the steps -----
+// PAN_RE finds a pan, pot or dish that is described: by a size ('a 9 by 13-inch baking dish'), a kind ('large nonstick skillet') or a special name ('Dutch oven'). Plain words such as 'the pan' or 'the skillet' are left out unless nothing better is named.
+var PAN_SZ = '(?:\\d+(?:\\.\\d+)?(?:\\s*[\\u00bc-\\u00be]|\\s\\d\\/\\d)?(?:[\\s-]*(?:inch(?:es)?|\\u2033|\\u201d|"))?[\\s-]*(?:x|by|to|or|-|\\u2013|\\u00d7)[\\s-]*)?\\d+(?:\\.\\d+)?(?:\\s*[\\u00bc-\\u00be]|\\s\\d\\/\\d)?[\\s-]*(?:(?:inch(?:es)?|quarts?|qt|cups?|ounces?|oz)\\b|\\u2033|\\u201d|")';
+var PAN_XY = '\\d+\\s*(?:x|by|\\u00d7)\\s*\\d+(?:\\s*(?:x|by|\\u00d7)\\s*\\d+)?(?:[\\s-]*inch(?:es)?)?';
+var PAN_AD = '(?:deep-dish|extra-large|large|medium|small|wide|deep|shallow|heavy|heavy-bottomed|nonstick|non-stick|cast[- ]iron|oven-?safe|oven-?proof|ovenproof|rimmed|unrimmed|high-sided|straight-sided|nonreactive|square|round|rectangular|oval|metal|glass|lidded|covered|half|quarter|enameled|stainless(?:[- ]steel)?|or|and|or larger)';
+var PAN_SP = '(?:dutch oven|slow cooker|instant pot|pressure cooker|muffin (?:tins?|pans?)|loaf pans?|springform pans?|tart pans?|pie (?:plates?|dish(?:es)?|pans?|tins?)|gratin dish(?:es)?|ramekins?|roasting pans?|bundt pans?|cake pans?|casserole dish(?:es)?|baking (?:dish(?:es)?|pans?|sheets?)|sheet pans?|cookie sheets?|broiler pans?|grill pans?|woks?|stockpots?|soup pots?|cr[e\\u00ea]pe pans?|griddles?)';
+var PAN_NM = '(?:skillets?|frying pans?|saut[e\\u00e9] pans?|saucepans?|pans?|pots?|casseroles?|dish(?:es)?)';
+var PAN_RE = new RegExp('(?:(?:\\b(?:two|three|four|six|eight)|\\b\\d)\\s+)?(?:(?:(?:\\b' + PAN_XY + '|\\b' + PAN_SZ + ')|\\b' + PAN_AD + ')[\\s,-]+)*(?:\\b' + PAN_SP + '|\\b' + PAN_NM + ')(?![a-z-])', 'gi');
+var PAN_BARE = new RegExp('^' + PAN_NM + '$', 'i');
+// panFind(s): the described pans in the text s: [{ i: position, t: words }].
+function panFind(s) {
+  var out = [], m, t, cut;
+  PAN_RE.lastIndex = 0;
+  while ((m = PAN_RE.exec(s)) !== null) {
+    t = m[0]; cut = /^(?:(?:and|or)[\s,-]+)+/i.exec(t); cut = cut ? cut[0].length : 0; t = t.slice(cut);
+    if (PAN_BARE.test(t) || /^covered\b/i.test(t) || /\b(?:serving|second|other)\s+$/i.test(s.slice(0, m.index))) { continue; }
+    out.push({ i: m.index + cut, t: t });
+  }
+  return out;
+}
+// panList(o): the different pans of recipe o, the fullest description of each: '12-inch nonstick skillet' stands for 'nonstick skillet' too. bare = the steps only say 'the pan' or 'the pot'.
+function panList(o) {
+  var l = [], bare = false;
+  function words(t) { return t.toLowerCase().replace(/non-stick/g, 'nonstick').replace(/(pan|pot|skillet|sheet|plate|ramekin|tin|wok)s\b/g, '$1').replace(/dishes\b/g, 'dish').split(/[\s,-]+/).filter(Boolean); }
+  (Array.isArray(o.steps) ? o.steps : []).forEach(function (s) {
+    [s.text].concat((Array.isArray(s.during) ? s.during : []).map(function (d) { return d.text; })).forEach(function (t) {
+      t = plainText(rs(t, 2000)); if (/\b(?:pan|pot|skillet|saucepan|dish)s?\b/i.test(t)) { bare = true; }
+      panFind(t).forEach(function (p) { l.push({ t: p.t.replace(/,$/, '').replace(/\b[A-Z]{3,}\b/g, function (c) { return c.toLowerCase(); }), w: words(p.t) }); });
+    });
+  });
+  l = l.filter(function (a, i) {
+    return !l.some(function (b, k) { return k !== i && a.w[a.w.length - 1] === b.w[b.w.length - 1] && a.w.every(function (w) { return b.w.indexOf(w) >= 0; }) && (b.w.length > a.w.length || k < i); });
+  });
+  return { pans: l.map(function (a) { return (/^(?:Dutch|Instant)/i.test(a.t) ? a.t.charAt(0).toUpperCase() : a.t.charAt(0).toLowerCase()) + a.t.slice(1); }), bare: bare };
+}
+// ----- Equipment -----
+// A recipe file can have a list "equipment": ["12-inch skillet", "food processor"]. When it has none, the list is worked out from the steps: the pans (panList) and the tools in EQ_TOOLS. Everyday things (knives, spoons, bowls, whisks) are left out.
+var EQ_TOOLS = [['blender or food processor', /\b(?:blender or (?:a )?food processor|food processor or (?:a )?blender)\b/i], ['immersion blender', /\b(?:immersion|stick|hand) blender\b/i], ['food processor', /\bfood processor\b/i], ['blender', /\bblender\b/i], ['stand mixer', /\bstand mixer\b/i], ['electric mixer', /\b(?:electric|hand|hand-held|handheld)? ?mixer\b/i], ['spice grinder', /\bspice grinder\b/i], ['mortar and pestle', /\bmortar\b/i], ['microwave', /\bmicrowave\b/i], ['grill', /\bgrill\b(?! pan)/i], ['smoker', /\bsmoker\b/i], ['sous vide cooker', /\bsous[- ]vide\b/i], ['air fryer', /\bair fryer\b/i], ['rice cooker', /\brice cooker\b/i], ['toaster oven', /\btoaster oven\b/i], ['ice cream maker', /\bice cream (?:maker|machine)\b/i], ['juicer', /\bjuicer\b/i], ['thermometer', /\bthermometer\b/i], ['steamer', /\bsteamer\b/i], ['wire rack', /\b(?:wire|cooling|roasting) rack\b/i], ['pizza stone', /\b(?:pizza|baking) stone\b/i], ['mandoline', /\bmandoline?\b/i], ['potato masher', /\bpotato masher\b/i], ['rolling pin', /\brolling pin\b/i], ['strainer', /\b(?:strainer|sieve)\b/i], ['colander', /\bcolander\b/i], ['cheesecloth', /\bcheesecloth\b/i], ['skewers', /\bskewers\b/i], ['skewer', /\b(?:a|the|one) skewer\b/i], ['toothpicks', /\btoothpicks?\b/i], ['kitchen twine', /\b(?:twine|butcher.s string|kitchen string)\b/i], ['pastry brush', /\bpastry brush\b/i], ['pastry blender', /\bpastry (?:blender|cutter)\b/i], ['cookie cutter', /\b(?:cookie|biscuit) cutters?\b/i], ['pastry bag', /\b(?:pastry|piping) bag\b/i], ['zipper bag', /\b(?:zip(?:per)?|ziploc|resealable)[a-z-]*(?: [a-z-]+){0,2} bags?\b/i], ['parchment paper', /\bparchment\b/i], ['foil', /\bfoil\b/i], ['plastic wrap', /\bplastic wrap\b/i]];
+// eqClean(l): a saved list, cleaned: short texts without repeats; null when the recipe has no list of its own.
+function eqClean(l) { return Array.isArray(l) ? l.map(function (x) { return rs(x, 120); }).filter(function (x, i, a) { return x && a.indexOf(x) === i; }).slice(0, 60) : null; }
+// eqAuto(o): the equipment named in the steps of recipe o (and in a note that starts with 'Equipment:' or 'Special equipment:').
+function eqAuto(o) {
+  var p = panList({ steps: o.steps }), out = p.pans.slice(), txt = '', w, cut;
+  (Array.isArray(o.steps) ? o.steps : []).forEach(function (s) { txt += plainText(rs(s.text, 2000)) + '. '; (Array.isArray(s.during) ? s.during : []).forEach(function (d) { txt += plainText(rs(d.text, 1000)) + '. '; }); });
+  if (!out.length) { ['skillet', 'saucepan', 'pot', 'pan'].forEach(function (x) { if (new RegExp('\\b' + x + '\\b', 'i').test(txt) && !(x === 'pan' && out.length)) { out.push(x); } }); }
+  (Array.isArray(o.notes) ? o.notes : []).forEach(function (n) { var m = /\bequipment:\s*([^.]*)/i.exec(rs(n, 2000)); if (m) { txt += m[1] + '. '; } });
+  cut = txt;
+  EQ_TOOLS.forEach(function (t) {
+    if (!t[1].test(cut)) { return; }
+    w = t[0]; out.push(w); if (/blender|mixer/.test(w)) { cut = cut.replace(new RegExp(t[1].source, 'gi'), ' '); }
+  });
+  if (out.indexOf('blender or food processor') >= 0) { out = out.filter(function (x) { return x !== 'blender' && x !== 'food processor'; }); }
+  if (out.indexOf('skewers') >= 0) { out = out.filter(function (x) { return x !== 'skewer'; }); }
+  return out;
+}
+// eqList(o): what the Equipment section shows: { own: the list is saved in the recipe file, list }.
+function eqList(o) { var l = eqClean(o.equipment); return { own: !!l, list: l || eqAuto(o) }; }
+// scPaint(el, text, ings, x): writes a scaled step into el, with the pans it names marked.
+function scPaint(el, text, ings, x) {
+  scStep(text, ings, x).forEach(function (p) {
+    var at = 0;
+    if (!p.st) {
+      panFind(p.t).forEach(function (f) { var s = rlMk('span', 'scp', f.t); s.title = 'Check the size: the amounts have changed'; el.appendChild(document.createTextNode(p.t.slice(at, f.i))); el.appendChild(s); at = f.i + f.t.length; });
+      el.appendChild(document.createTextNode(p.t.slice(at))); return;
+    }
+    var sp = rlMk('span', p.st === 'n' ? 'scn' : 'stepamt', p.t); if (p.st === 'n') { sp.title = 'As written in the recipe, not scaled'; } el.appendChild(sp);
+  });
+}
+// rcIngredients(o, x), rcSteps(o, x): the ingredient lines and the steps of recipe o. x = the scaling factor (the reading window leaves it out: as written).
+function rcIngredients(o, x) {
+  var out = [], g = '', d, a, on = !!x && x !== 1;
+  (Array.isArray(o.ingredients) ? o.ingredients : []).forEach(function (y, i) { var n = rcpIngredient(y, i), sc; if (typeof n === 'string') { return; } if (n.group !== g) { g = n.group; if (g) { out.push(rlMk('div', 'rvg', g)); } } d = rlMk('div', 'rvl'); if (on) { sc = scAmount(n, x); if (sc.t) { d.appendChild(rlMk('span', sc.same ? 'scn' : 'stepamt', sc.t)); if (sc.same) { d.lastChild.title = 'As written in the recipe, not scaled'; } } d.appendChild(document.createTextNode((sc.t ? ' ' : '') + n.item + (n.prep ? ', ' + n.prep : '') + (n.note ? ' (' + scNote(n.note, x) + ')' : ''))); out.push(d); return; } a = ingAmount(n); if (a) { d.appendChild(rlMk('span', 'stepamt', a)); } d.appendChild(document.createTextNode(ingText(n).slice(a.length) + (n.note ? ' (' + n.note + ')' : ''))); out.push(d); });
+  return out;
+}
+function rcSteps(o, x) {
+  var paint = x && x !== 1 ? function (el, text, l) { scPaint(el, text, l, x); } : paintAmounts, ol = rlMk('ol', 'rvs'), ings = (Array.isArray(o.ingredients) ? o.ingredients : []).map(rcpIngredient).filter(function (x) { return typeof x !== 'string'; });
   o.steps.forEach(function (s) {
     var li = rlMk('li');
-    paintAmounts(li, rs(s.text, 2000), ings); if (s.type === 'timer') { li.appendChild(document.createTextNode(' [' + s.minutes + ' min]')); }
-    (Array.isArray(s.during) ? s.during : []).forEach(function (m) { var d = rlMk('div', 'rvt', 'At ' + m.at_minutes + ' min: '); paintAmounts(d, rs(m.text, 1000), ings); li.appendChild(d); });
+    paint(li, rs(s.text, 2000), ings); if (s.type === 'timer') { li.appendChild(document.createTextNode(' [' + s.minutes + ' min]')); }
+    (Array.isArray(s.during) ? s.during : []).forEach(function (m) { var d = rlMk('div', 'rvt', (Number(m.every_minutes) > 0 ? 'Every ' + m.every_minutes : 'At ' + m.at_minutes) + ' min: '); paint(d, rs(m.text, 1000), ings); li.appendChild(d); });
     if (s.detail) { li.appendChild(rlMk('div', 'rvt', plainText(rs(s.detail, 2000)))); }
     ol.appendChild(li);
   });
@@ -3900,7 +4124,7 @@ var navBtn = document.getElementById('navBtn'), navMenu = document.getElementByI
 var vwPage = document.getElementById('vwPage'), vwFind = document.getElementById('vwFind'), vwHits = document.getElementById('vwHits'), vwMsg = document.getElementById('vwMsg'), vwBody = document.getElementById('vwBody');
 // vwT = the recipe shown. vwObj = the contents of its file. vwAt = its file name. vwPath = the recipes looked at, for the Back link. vwNo = counts the requests, so a slow one never replaces a newer one. vwY = how far down the timer page was scrolled. vwShut = the closed sections.
 var vwXup = false, vwShut0 = false, vwT = null, vwObj = null, vwAt = '', vwPath = [], vwNo = 0, vwY = 0, vwShut = {}, vwSec = {};
-var VW_SECS = [['src', 'Source'], ['ing', 'Ingredients'], ['steps', 'Steps'], ['tips', 'Recipe notes'], ['links', 'Links'], ['mine', 'My notes']];
+var VW_SECS = [['src', 'Source'], ['eq', 'Equipment'], ['ing', 'Ingredients'], ['steps', 'Steps'], ['tips', 'Recipe notes'], ['links', 'Links'], ['mine', 'My notes']];
 try { vwShut = JSON.parse(localStorage.getItem('recipeTimer.viewShut') || '{}') || {}; } catch (eV) { vwShut = {}; }
 function vwLink(base, text) { var a = rlMk('a', '', text); a.href = '#recipe=' + encodeURIComponent(base); return a; }
 // vwWanted(): the file name asked for in the web address: null = the timer page, '' = no recipe chosen yet.
@@ -3963,27 +4187,76 @@ async function vwShow(top) {
   if (vwPath[vwPath.length - 1] !== w) { if (vwPath[vwPath.length - 2] === w) { vwPath.pop(); } else { vwPath.push(w); } }
   vwTell(''); vwDraw(it, o, w); if (top) { window.scrollTo(0, 0); }
 }
+// vwScaleBox(o): the scaling box above the ingredients. vwX = the factor in use, vwXw = the recipe it belongs to. It stays while you visit other pages or edit the recipe (and when the page is reloaded), and goes back to 1 when a different recipe is opened or this one is closed with the x. It is never written in the recipe file.
+var vwX = 1, vwXw = '';
+try { (function () { var k = JSON.parse(sessionStorage.getItem('recipeScale') || 'null'); if (k && k.x > 0 && k.x <= 100) { vwX = k.x; vwXw = String(k.w); } })(); } catch (e) { /* starts at 1 */ }
+function vwXset(w, x) { vwXw = w; vwX = x; try { sessionStorage.setItem('recipeScale', JSON.stringify({ w: w, x: x })); } catch (e) { /* kept until the page is reloaded */ } }
+
+function vwScaleBox(o) {
+  var d = rlMk('div', 'vwsc'), l = rlMk('label', '', 'Scale recipe up or down '), n = rlMk('input'), b, say = rlMk('div', 'vwsn'), pan = rlMk('div', 'vwpan'), pl = eqPans(o);
+  function show(bad) {
+    var c;
+    n.value = vwX; b.hidden = vwX === 1; say.className = 'vwsn' + (bad ? ' bad' : ''); say.hidden = !bad && vwX === 1; say.textContent = '';
+    pan.hidden = bad || vwX === 1 || !(pl.pans.length || pl.bare); pan.innerHTML = '';
+    if (bad) { say.textContent = 'The scaling factor must be a number above 0, up to 100. Use 0.5 for half a recipe.'; return; }
+    if (vwX === 1) { return; }
+    pan.appendChild(rlMk('div', 'vwpt', '\u26a0\ufe0e ' + (vwX > 1 ? 'Will it fit? Check your pans' : 'Check your pans: they may be too big')));
+    if (pl.pans.length) { c = rlMk('div', '', 'As written, this recipe uses: '); pl.pans.forEach(function (t, i) { if (i) { c.appendChild(document.createTextNode(', ')); } c.appendChild(rlMk('b', 'scp', t)); }); pan.appendChild(c); }
+    pan.appendChild(rlMk('div', '', vwX > 1 ? 'For ' + vwX + ' times the amounts, use bigger pans, more pans, or cook in batches. The cooking time may change too.' : 'A smaller amount spreads thinner and can cook faster or dry out. Use smaller pans, and check early.'));
+    say.appendChild(rlMk('b', '', 'Amounts in red are for ' + vwX + ' times the recipe.')); say.appendChild(document.createTextNode(' Amounts with a '));
+    say.appendChild(rlMk('span', 'scn', 'dotted line')); say.appendChild(document.createTextNode(', such as those for one piece, are as written. So are cooking times, temperatures, tips and notes, and counts in a sentence, such as \u201cthe last 4 noodles\u201d. The recipe file does not change.'));
+  }
+  function set(v) {
+    v = Math.round(v * 1000) / 1000; if (!(v > 0 && v <= 100)) { show(true); return; }
+    if (v !== vwX) { vwXset(vwAt, v); vwEquip(o); vwAmounts(o); } show(false);
+  }
+  n.type = 'number'; n.min = '0.5'; n.max = '100'; n.step = '0.5'; n.title = '1 is the recipe as written, 0.5 is half, 2 is double. Any number above 0 works.';
+  n.onfocus = function () { n.select(); }; n.onchange = function () { set(parseFloat(n.value)); };
+  b = rlBtn('Back to 1', function () { set(1); n.focus(); }); l.appendChild(n); d.appendChild(l); d.appendChild(b); say.setAttribute('role', 'status'); pan.setAttribute('role', 'status'); d.appendChild(pan); d.appendChild(say); show(false); return d;
+}
+// eqPans(o): the pans for the warning, as panList: from the saved equipment list when the recipe has one.
+function eqPans(o) {
+  var l = eqClean(o.equipment);
+  return l && l.length ? { pans: l.filter(eqIsPan), bare: false } : panList(o);
+}
+function eqIsPan(t) { return panFind(t).length > 0 || PAN_BARE.test(t); }
+// vwEquip(o): the Equipment section. When the recipe is scaled, the pans are marked as they are in the steps.
+function vwEquip(o) {
+  var e = eqList(o), ul = rlMk('ul', 'vweq'), out = [];
+  e.list.forEach(function (t) { var li = rlMk('li'), n = /^[a-z]/.test(t) ? t.charAt(0).toUpperCase() + t.slice(1) : t; li.appendChild(rlMk('span', vwX !== 1 && eqIsPan(t) ? 'scp' : '', n)); ul.appendChild(li); });
+  if (e.list.length) { out.push(ul); }
+  if (!e.own) { out.push(rlMk('div', 'sbn', e.list.length ? 'Taken from the steps. To correct the list, press Edit.' : 'The steps do not name any. To make a list, press Edit.')); }
+  else if (!e.list.length) { out.push(rlMk('div', 'sbn', 'No special equipment.')); }
+  vwFill('eq', out, e.list.length, '');
+}
+// vwAmounts(o): draws the ingredients and the steps for the factor vwX.
+function vwAmounts(o) {
+  vwFill('ing', rcIngredients(o, vwX), vwT.recipe.ingredients.length, 'No ingredients are listed.');
+  vwFill('steps', [rcSteps(o, vwX)], o.steps.length, '');
+  if (vwYield) { vwYield.textContent = 'Yield: ' + vwT.recipe.yield + (vwX === 1 ? '' : ' as written, now ' + vwX + ' times that'); }
+}
+var vwYield = null;
 // vwDraw(it, o, w): builds the page for the recipe file it with contents o.
 function vwDraw(it, o, w) {
   var title = rs(o.title, 200) || rlBase(it.name), r = rcpFromObj(o, rs(o.title, 200)), d, h, prev = vwPath[vwPath.length - 2], pi, ed = false, no = '', say, fig, pan, pb, me = encodeURIComponent(w);
   if (!r || typeof r === 'string') { r = { title: rs(o.title, 200), ingredients: [], sources: [], yield: '', notes: [], mine: mnClean(o.my_notes), related: rlClean(o.related) }; }
   r.path = it.name; vwT = { recipe: r, i: -1, q: function () { return { value: title }; } }; vwObj = o; vwAt = w; vwFind.value = title;
-  vwClear(); vwSec = {};
+  vwClear(); vwSec = {}; if (vwXw !== w) { vwXset(w, 1); } vwYield = null;
   if (vwEditing()) { no = edOpen(it, o, w); ed = !no; if (ed) { vwT = vwE; } } vwPage.classList.toggle('vwed', ed);
   if (prev && prev !== w) { pi = rlItem(prev); d = rlMk('div', 'vwb'); d.appendChild(vwLink(prev, '\u2190 Back to ' + (pi ? rlName(pi) : prev))); vwBody.appendChild(d); }
   vwRateEl = rlMk('span', 'vwr'); vwBody.appendChild(rlMk('h2', '', title + ' ')).appendChild(vwRateEl); fig = rlMk('div', 'phf'); fig.hidden = true; if (!ed) { vwBody.appendChild(fig); }
-  if (r.yield && !ed) { vwBody.appendChild(rlMk('div', 'rvl', 'Yield: ' + r.yield)); }
+  if (r.yield && !ed) { vwYield = rlMk('div', 'rvl', 'Yield: ' + r.yield); vwBody.appendChild(vwYield); }
   h = rlMk('div', 'vwa'); vwBody.appendChild(h); d = rlMk('div', 'svs'); say = d; d.setAttribute('role', 'status');
   pi = rlMk('span', 'vwm'); pi.setAttribute('role', 'group'); pi.setAttribute('aria-label', 'View or edit'); h.appendChild(pi);
   [['View', '#recipe=' + me, !ed], ['Edit', '#edit=' + me, ed]].forEach(function (x) { var b = rlBtn(x[0], function () { if (location.hash !== x[1]) { location.hash = x[1]; } }); b.className = x[2] ? 'on' : ''; b.setAttribute('aria-pressed', x[2] ? 'true' : 'false'); pi.appendChild(b); });
   if (ed) {
     edTell = d; edBtn = rlBtn('Save changes', function () { edSave(); }); edBtn.className = 'go'; edBtn.disabled = true; h.appendChild(edBtn); h.appendChild(rlBtn('Save as another file...', edCopy));
   } else {
-  h.appendChild(rlBtn('Load into a timer', function () { rlLoad(it, function (m) { say.className = 'svs ok'; say.textContent = m + ' '; var a = rlMk('a', '', 'Go to the timers'); a.href = '#timers'; say.appendChild(a); }); })); h.lastChild.className = 'go';
+  h.appendChild(rlBtn('Load into a timer', function () { rlLoad(it, function (m) { say.className = 'svs ok'; say.textContent = m + ' '; var a = rlMk('a', '', 'Go to the timers'); a.href = '#timers'; say.appendChild(a); }, vwX); })); h.lastChild.className = 'go';
   }
   h.appendChild(rlBtn('Expand all', function () { vwAll(true); })); h.appendChild(rlBtn('Collapse all', function () { vwAll(false); }));
-  if (!ed) { h.appendChild(rlBtn('Add to menu', function () { pnFromRecipe(it, say); })); pb = rlBtn('Add a photo'); h.appendChild(pb); pan = rlMk('div', 'php'); pan.hidden = true; vwBody.appendChild(pan); }
-  if (ed) { h.appendChild(d); h = rlMk('div', 'vwh'); vwBody.appendChild(h); } else { vwBody.appendChild(d); if (no) { d.textContent = 'This recipe cannot be edited here: ' + no; d.className = 'svs bad'; } else if (edSaid) { d.textContent = edSaid; d.className = 'svs ok'; } edSaid = ''; phStart(w, title, fig, pb, pan, say); }
+  if (!ed) { h.appendChild(rlBtn('Add to menu', function () { pnFromRecipe(it, say, vwX); })); pb = rlBtn('Add a photo'); h.appendChild(pb); pan = rlMk('div', 'php'); pan.hidden = true; vwBody.appendChild(pan); }
+  if (ed) { h.appendChild(d); h = rlMk('div', 'vwh'); vwBody.appendChild(h); } else { vwBody.appendChild(d); if (no) { d.textContent = 'This recipe cannot be edited here: ' + no; d.className = 'svs bad'; } else if (edSaid) { d.textContent = edSaid; d.className = 'svs ok'; } edSaid = ''; phStart(w, title, fig, pb, pan, say); if (r.ingredients.length || o.steps.length) { vwBody.appendChild(vwScaleBox(o)); } }
   VW_SECS.forEach(function (s) {
     var sec = rlMk('section', 'vws'), hd = rlMk('h3'), b = rlBtn('', function () { vwToggle(s[0], !!vwShut[s[0]]); }), c = rlMk('div', 'vwc');
     c.id = 'vwc_' + s[0]; b.className = 'vwt'; b.setAttribute('aria-controls', c.id); hd.appendChild(b); sec.appendChild(hd); sec.appendChild(c); vwBody.appendChild(sec);
@@ -3991,8 +4264,7 @@ function vwDraw(it, o, w) {
   });
   if (ed) { edFill(h); return; }
   d = rcSource(o); vwFill('src', d.length ? d : [rlMk('div', 'sbn', 'No source is recorded.')], 0, '');
-  vwFill('ing', rcIngredients(o), r.ingredients.length, 'No ingredients are listed.');
-  vwFill('steps', [rcSteps(o)], o.steps.length, '');
+  vwEquip(o); vwAmounts(o);
   vwFill('tips', rcTips(o), r.notes.length, ''); vwSec.tips.sec.hidden = !r.notes.length;
   vwLists();
 }
@@ -4061,7 +4333,7 @@ function vwList() { vwXup = false; vwFind.value = ''; vwFind.focus(); vwDrop(tru
 document.getElementById('vwX').onmousedown = function (e) { e.preventDefault(); };
 document.getElementById('vwX').onclick = function () {
   if (!vwWanted()) { vwList(); return; }
-  vwDropClose(); vwFind.value = vwName(); vwFind.blur(); vwXup = true; location.hash = 'recipe';
+  vwDropClose(); vwFind.value = vwName(); vwFind.blur(); vwXup = true; vwXset('', 1); location.hash = 'recipe';
 };
 document.getElementById('vwPickF').onclick = function () { rfPick.click(); };
 document.getElementById('vwRef').onclick = function () { rfRefresh.click(); };
@@ -4297,19 +4569,30 @@ function pnNew(from) {
   pnM.menus = pnM.menus.filter(function (x) { return x.recipes.length || x.name; }); pnM.menus.unshift(m); pnM.cur = m.id; return m;
 }
 function pnName(m) { return m.name || (m.date ? 'Menu for ' + mnShowDate(m.date) : 'Menu without a name'); }
-function pnTimes(x) { return x === 1 ? '' : ' (' + pnFmt(x) + ' x)'; }
+function pnTimes(x) { return x === 1 ? '' : ' (' + x + ' x)'; }
 // pnAddRecipe(it): puts recipe file it in the open menu. Returns false when it is there already.
-function pnAddRecipe(it) {
+function pnAddRecipe(it, x) {
   var m = pnCur() || pnNew(), b = rlBase(it.name);
   if (m.recipes.some(function (r) { return r.r === b; })) { return false; }
-  m.recipes.push({ r: b, t: rlName(it), x: 1 }); pnSave('m'); return true;
+  m.recipes.push({ r: b, t: rlName(it), x: x || 1 }); pnSave('m'); return true;
 }
 // pnFromRecipe(it, say): the Add to menu button on the recipe page.
-async function pnFromRecipe(it, say) {
+async function pnFromRecipe(it, say, x) {
   var ok, a;
   try { if (!pnReady) { await pnLoad(); } } catch (e) { say.className = 'svs bad'; say.textContent = 'Your menus could not be read, so nothing was added.'; return; }
-  ok = pnAddRecipe(it); pnSay = say; say.className = 'svs ok'; say.textContent = (ok ? 'Added to ' : 'Already in ') + pnName(pnCur()) + '. ';
+  ok = pnAddRecipe(it, x); pnSay = say; say.className = 'svs ok'; say.textContent = (ok ? 'Added to ' : 'Already in ') + pnName(pnCur()) + (ok && x && x !== 1 ? ', scaled ' + x + ' times' : '') + '. ';
   a = rlMk('a', '', 'Go to the menu'); a.href = '#menu'; say.appendChild(a);
+}
+// pnFactor(r): the box with the scaling factor of recipe r of the menu: any number above 0, up to 100. The arrows go up or down by a half. Anything else is refused and the factor stays as it was.
+function pnFactor(r) {
+  var n = rlMk('input', 'pnfx'); n.type = 'number'; n.min = '0.5'; n.max = '100'; n.step = '0.5'; n.value = r.x; n.title = '1 is the recipe as written, 0.5 is half, 2 is double. Any number above 0 works.';
+  n.onfocus = function () { n.select(); };
+  n.onchange = function () {
+    var v = Math.round(parseFloat(n.value) * 1000) / 1000;
+    if (!(v > 0 && v <= 100)) { n.value = r.x; pnTell('The scaling factor must be a number above 0, up to 100. Use 0.5 for half a recipe. ' + r.t + ' stays at ' + r.x + '.', 'bad'); return; }
+    n.value = v; pnTell('', ''); if (v !== r.x) { r.x = v; pnSave('m'); }
+  };
+  return n;
 }
 function pnMenuDraw() {
   var m = pnCur(), c, d, nm, dt, find, hits, row, list, go;
@@ -4324,11 +4607,11 @@ function pnMenuDraw() {
   function shut() { hits.hidden = true; hits.innerHTML = ''; }
   find.onclick = drop; find.oninput = drop; recHold(d, hits, find, drop, shut); find.onkeydown = function (e) { if (e.key === 'Escape') { shut(); } else { if (hits.hidden) { return; } recKeys(hits, e); } };
   if (!m.recipes.length) { c.appendChild(rlMk('div', 'sbn', 'No recipes yet. Add the first one above, or press Add to menu on a recipe.')); }
+  else { c.appendChild(rlMk('div', 'sbn', 'Scaling: 1 is the recipe as written, 0.5 is half, 2 is double. You can type any number, such as 0.75 or 1.25.')); }
   m.recipes.forEach(function (r, i) {
     var it = rlItem(r.r), b;
     row = rlMk('div', 'pnrec'); b = rlMk('div', 'pnn'); b.appendChild(it ? vwLink(r.r, rlName(it)) : rlMk('span', 'bad', r.t + ' (not in your recipes folder)')); row.appendChild(b);
-    list = [[0.5, 'Half'], [1, 'As written'], [1.5, '1\u00bd times'], [2, 'Double'], [3, '3 times'], [4, '4 times']];
-    row.appendChild(pnField('Make', pnSelect(list, String(r.x), function (v) { r.x = parseFloat(v); pnSave('m'); })));
+    row.appendChild(pnField('Scale recipe up or down', pnFactor(r)));
     b = rlBtn('\u2715', function () { m.recipes.splice(i, 1); pnSave('m'); pnShow(false); }); b.title = 'Take this recipe off the menu'; b.setAttribute('aria-label', 'Remove ' + r.t); b.className = 'pnx'; row.appendChild(b); c.appendChild(row);
   });
   d = rlMk('div', 'vwa'); go = rlBtn('Create shopping list', function () { pnMakeAsk(m); }); go.className = 'go'; go.disabled = !m.recipes.length; d.appendChild(go);
@@ -4351,6 +4634,7 @@ function pnVal(m, a, b, c, d, e, f, g, h, i) { return a ? +a + PN_FR[b] : c ? +c
 // pnFmt(v): a number the way recipes write it, such as 1 and a half as 1 with the half sign.
 function pnFmt(v) {
   var w = Math.floor(v + 0.01), r = v - w, k, best = '', bd = 0.02;
+  if (v > 0 && v < 0.03) { return String(Number(v.toPrecision(1))); } // a tiny amount must not turn into 0
   if (Math.abs(r) < 0.02) { return String(w); }
   for (k in PN_FR) { if (Math.abs(PN_FR[k] - r) < bd) { bd = Math.abs(PN_FR[k] - r); best = k; } }
   return best ? (w ? w : '') + best : String(Math.round(v * 100) / 100);
@@ -4789,7 +5073,7 @@ function edEnd() {
 function edSig() {
   var x = rcpExport(vwE, stepW), r = vwE.recipe, o;
   if (x.json) { o = JSON.parse(x.json); delete o.my_notes; delete o.related; return JSON.stringify(o); }
-  return JSON.stringify([vwE.q('.lab').value, r.yield, r.notes, r.sources, r.ingredients, stepClean(stepW), stepW.unit, stepW.basis]);
+  return JSON.stringify([vwE.q('.lab').value, r.yield, r.notes, r.equip || null, r.sources, r.ingredients, stepClean(stepW), stepW.unit, stepW.basis]);
 }
 function edDirty() { return !!vwE && edSig() !== vwE.sig; }
 // edFill(head): fills the sections with the editing form. head = the place under the buttons for the title and yield.
@@ -4799,12 +5083,28 @@ function edFill(head) {
   head.appendChild(rows[0]); head.appendChild(rows[1]);
   vwFill('tips', [rows[2]], r.notes.length, '');
   vwFill('src', rows.slice(4), 0, '');
+  edEquip();
   c = vwSec.ing.c; c.innerHTML = ''; ingEditing = true; ingModeUI(); edMove(ingList, c); d = rlMk('div', 'vwe'); c.appendChild(d); edMove(ingAddBtn, d); ingEditBuild();
   c = vwSec.steps.c; c.innerHTML = ''; ED_MOVE.forEach(function (el) { edMove(el, c); }); stepRender();
   edCounts(); vwLists(); stepGrowAll();
 }
+// edEquip(): the Equipment box on the edit page: one item on each line. Until you change it, it follows the steps (vwE.recipe.equip = null) and nothing about equipment is written in the file. The button goes back to that.
+var edEq = null, edEqB = null, edEqS = null;
+function edEquip() {
+  var d = rlMk('div', 'vwe');
+  edEq = rlMk('textarea', 'edeq'); edEq.setAttribute('aria-label', 'Equipment, one item on each line'); edEq.maxLength = 4000;
+  edEq.oninput = function () { var l = eqClean(edEq.value.split('\n')); vwE.recipe.equip = JSON.stringify(l) === JSON.stringify(edEqAuto()) ? null : l; edEqShow(); };
+  edEqB = rlBtn('Take it from the steps again', function () { vwE.recipe.equip = null; edEqShow(true); });
+  edEqS = rlMk('div', 'sbn'); d.appendChild(edEqB); vwFill('eq', [edEqS, edEq, d], 0, ''); edEqShow(true);
+}
+function edEqAuto() { return eqClean(eqAuto({ steps: stepClean(stepW).map(function (s) { return { text: s.a }; }), notes: vwE.recipe.notes })); }
+function edEqShow(fill) {
+  var own = Array.isArray(vwE.recipe.equip), l;
+  if (fill) { l = own ? vwE.recipe.equip : edEqAuto(); edEq.value = l.join('\n'); edEq.rows = Math.max(3, l.length + 1); }
+  edEqB.hidden = !own; edEqS.textContent = 'One item on each line. ' + (own ? 'This list is saved with the recipe.' : 'This list is taken from the steps. Change it, and your list is saved with the recipe instead.');
+}
 function edCounts() {
-  var n = { ing: vwE.recipe.ingredients.length, steps: stepClean(stepW).length, tips: vwE.recipe.notes.length };
+  var n = { ing: vwE.recipe.ingredients.length, steps: stepClean(stepW).length, tips: vwE.recipe.notes.length, eq: edEq ? eqClean(edEq.value.split('\n')).length : 0 };
   Object.keys(n).forEach(function (k) { if (vwSec[k].n !== n[k]) { vwSec[k].n = n[k]; vwPaint(k); } });
 }
 // edLook(ev): after any change in the form: Save changes is available when something differs from the file. When you leave a box, the red amounts in the steps and the cross-check under the ingredients are brought up to date.
@@ -4814,7 +5114,7 @@ function edLook(ev) {
     stepRefs.forEach(function (f, i) { if (f && f.a.style.display === 'none' && stepW.rows[i] && f.a.previousSibling) { paintStep(f.a.previousSibling, stepW.rows[i]); } });
     if (ev.type === 'focusout') { ingCheckRefresh(vwE.recipe); }
   }
-  clearTimeout(edTimer); edTimer = setTimeout(function () { var y; if (!vwE) { return; } y = edDirty(); edBtn.disabled = !y || edBusy; edCounts(); if (y && !edBusy && !/bad/.test(edTell.className)) { edSay('You have changes that are not saved yet.'); } else if (!y && !edBusy) { edSay(''); } }, 120);
+  clearTimeout(edTimer); edTimer = setTimeout(function () { var y; if (!vwE) { return; } y = edDirty(); edBtn.disabled = !y || edBusy; edCounts(); if (!vwE.recipe.equip && document.activeElement !== edEq) { edEqShow(true); } if (y && !edBusy && !/bad/.test(edTell.className)) { edSay('You have changes that are not saved yet.'); } else if (!y && !edBusy) { edSay(''); } }, 120);
 }
 ['input', 'change', 'click', 'focusout', 'drop'].forEach(function (n) { vwBody.addEventListener(n, edLook); });
 // edLeave(to): called when the page is asked to show something else while there are unsaved changes.
@@ -4842,6 +5142,7 @@ function edPut(o, now, was) {
     SRC_FIELDS.forEach(function (f) { if (a[f[0]] !== b[f[0]]) { if (a[f[0]]) { s[f[0]] = a[f[0]]; } else { delete s[f[0]]; } } });
     if (!Array.isArray(o.source) && !Object.keys(s).length) { delete o.source; }
   }
+  if (!same(now.equipment, was.equipment)) { n++; if (now.equipment) { o.equipment = now.equipment; } else { delete o.equipment; } }
   ['ingredients', 'steps', 'notes'].forEach(function (k) {
     var l;
     if (same(now[k], was[k])) { return; }
@@ -5634,16 +5935,67 @@ function showIvTip(x, y) {
 function inRect(r, x, y) { return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom; }
 document.addEventListener('mousedown', function (e) { if (!ivTip.hidden) { hideIvTip(); } }, true);
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !ivTip.hidden) { hideIvTip(); } });
+// ----- Moving timers -----
+// Each timer has a dotted handle under its number. Dragging it (mouse, pen or finger) shows a blue line where the timer will land; Escape cancels. With the handle selected, the up and down arrow keys move the timer one place.
+// timerMove(from, to): moves the timer at position from (0 is the first) so that it ends up at position to. The timer object itself moves, so a running timer keeps running. Everything kept by position follows: t.i, the number shown, the audio files in the database, the draft copy, the rows of the floating window, and the saved settings.
+function timerMove(from, to) {
+  var x, n = timers.length, was = [], c;
+  if (!(from >= 0 && from < n && to >= 0 && to < n) || from === to) { return false; }
+  x = timers.splice(from, 1)[0]; timers.splice(to, 0, x);
+  rowsEl.insertBefore(x.tr, timers[to + 1] ? timers[to + 1].tr : null);
+  c = drCopyGet();
+  timers.forEach(function (t, k) { was[t.i] = k; });
+  timers.forEach(function (t, k) { t.i = k; tmNumber(t); paintRow(t); });
+  if (c && typeof c.i === 'number' && was[c.i] !== undefined) { c.i = was[c.i]; try { localStorage.setItem('recipeTimer.draftCopy', JSON.stringify(c)); } catch (e) { /* only the replace question is lost */ } }
+  moveFiles(was);
+  if (pipRows.length === n) { c = pipRows.splice(from, 1)[0]; pipRows.splice(to, 0, c); pipRows.forEach(function (o) { o.r.parentNode.appendChild(o.r); }); }
+  save(); tick(); return true;
+}
+function tmNumber(t) { var h = t.q('.tdh'); t.q('.tno').textContent = t.i + 1; h.title = 'Drag to move this timer'; h.setAttribute('aria-label', 'Move timer ' + (t.i + 1) + ': drag, or press the up or down arrow key'); }
+function tmHandle(t) {
+  var h = t.q('.tdh'), on = false, y = 0, to = -1, loop = 0;
+  tmNumber(t);
+  function clear() { timers.forEach(function (o) { delete o.tr.dataset.mv; }); }
+  // mark(): finds the row under the pointer and shows the line above or below it. to = the position the timer would get.
+  function mark() {
+    var k, rc, at = timers.length;
+    for (k = 0; k < timers.length; k++) { rc = timers[k].tr.getBoundingClientRect(); if (y < rc.top + rc.height / 2) { at = k; break; } }
+    clear(); t.tr.dataset.mv = 'drag'; to = at > t.i ? at - 1 : at;
+    if (to !== t.i) { if (at < timers.length) { timers[at].tr.dataset.mv = 'b'; } else { timers[at - 1].tr.dataset.mv = 'a'; } }
+  }
+  // roll(): scrolls the page while the pointer is held near the top or bottom edge.
+  function roll() {
+    var e = 70, v = y < e ? y - e : (y > window.innerHeight - e ? y - window.innerHeight + e : 0);
+    if (!on) { return; }
+    if (v) { window.scrollBy(0, Math.max(-14, Math.min(14, v / 4))); mark(); }
+    loop = requestAnimationFrame(roll);
+  }
+  function end(drop) { var go = to; if (!on) { return; } on = false; cancelAnimationFrame(loop); clear(); document.body.classList.remove('tdg'); document.removeEventListener('keydown', esc, true); if (drop && go >= 0) { timerMove(t.i, go); } }
+  function esc(e) { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); end(false); } }
+  h.onpointerdown = function (e) {
+    if (e.button || on || !e.isPrimary) { return; }
+    e.preventDefault(); h.focus({ preventScroll: true }); try { h.setPointerCapture(e.pointerId); } catch (e1) { /* the drag still works while the pointer stays on the page */ }
+    on = true; to = -1; y = e.clientY; t.tr.dataset.mv = 'drag'; document.body.classList.add('tdg'); document.addEventListener('keydown', esc, true); loop = requestAnimationFrame(roll);
+  };
+  h.onpointermove = function (e) { if (on) { y = e.clientY; mark(); } };
+  h.onpointerup = function () { end(true); };
+  h.onpointercancel = h.onlostpointercapture = function () { end(false); };
+  h.onkeydown = function (e) {
+    var d = e.key === 'ArrowUp' ? -1 : (e.key === 'ArrowDown' ? 1 : 0);
+    if (!d || on) { return; }
+    e.preventDefault(); if (timerMove(t.i, t.i + d)) { h.focus({ preventScroll: true }); t.tr.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+  };
+}
 // addRow(i): builds timer row i.
-//   1. Creates a table row whose cells are written as HTML text: number, Timer Label, Interval Time (number + unit), Total Time, Ring Timing menu, Ring Repeat menu, Ring Sound (a group menu with hidden sub-boxes for tones, your own file or album and song, and online sounds), Controls (Start, Pause, Tick, Dismiss, Mute, Stop, Reset with its drop-down, Edit steps and its summary), Status, Progress, Next alarm in, Time left and Finishes at.
+//   1. Creates a table row whose cells are written as HTML text: number, Timer Label, Interval Time (number + unit), Total Time, Ring Timing menu, Ring Repeat menu, Ring Sound (a group menu with hidden sub-boxes for tones, your own file or album and song, and online sounds), Controls (Start, Pause, Tick, Dismiss, Mute, Stop, Reset with its drop-down, View or edit steps and its summary), Status, Progress, Next alarm in, Time left and Finishes at.
 //   2. Creates the timer object t = { i: row number, tr: the row, q(selector): find an element in this row, phase: 'ready', ring, buffer, n, rung, missed, count, intervalMs, start, nextDue } and adds it to the 'timers' array. Everything else a timer remembers is added to t while it runs.
 //   3. Connects every control in the row to its function (below).
 function addRow(i) {
   var tr = document.createElement('tr'), t;
   tr.innerHTML =
-    '<td><b>' + (i + 1) + '</b></td>' +
+    '<td><b class="tno">' + (i + 1) + '</b><span class="tdh" role="button" tabindex="0">\u283f</span></td>' +
     '<td><textarea class="lab" rows="2" placeholder="Label"></textarea></td>' +
-    '<td><input type="number" class="num ev" min="0" step="any"> <select class="evu">' + opts(['seconds', 'minutes', 'hours'], '', true) + '</select><br><button type="button" class="stb" hidden>Add steps...</button><div class="stsum file" hidden></div><textarea class="act" rows="2" placeholder="Action, e.g. Stir"></textarea></td>' +
+    '<td><input type="number" class="num ev" min="0" step="any"> <select class="evu">' + opts(['seconds', 'minutes', 'hours'], '', true) + '</select><br><button type="button" class="stb" hidden>Add steps...</button><div class="stsum file" hidden></div><div class="tsx" hidden></div><textarea class="act" rows="2" placeholder="Action, e.g. Stir"></textarea></td>' +
     '<td><input type="number" class="num tot" min="0" step="any"> <select class="totu">' + opts(['seconds', 'minutes', 'hours', 'days', 'No limit'], '', true) + '</select></td>' +
     '<td><select class="mode">' + opts(['Equal interval', 'At the end only', 'Step table'], 'At the end only', true) + '</select></td>' +
     '<td><select class="rep">' + opts(['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'Until silenced'], 'Until silenced', true) + '</select></td>' +
@@ -5657,9 +6009,9 @@ function addRow(i) {
     '<td><progress class="pg" max="1" value="0"></progress> <span class="pc"></span></td>' +
     '<td class="nx"></td><td class="lf"></td><td class="rg"></td>';
   rowsEl.appendChild(tr);
-  t = { i: i, tr: tr, q: function (s) { return tr.querySelector(s); }, phase: 'ready', ring: null, buffer: null,
+  t = { i: i, id: i, tr: tr, q: function (s) { return tr.querySelector(s); }, phase: 'ready', ring: null, buffer: null,
         n: 0, rung: 0, missed: 0, count: 0, intervalMs: 0, start: 0, nextDue: 0 };
-  timers.push(t);
+  timers.push(t); tmHandle(t);
 // Row buttons. Start: Shift+click starts at once; otherwise askRestart() starts it, or asks first if it is already running.
   t.q('.st').onclick = function (e) { if (e && e.shiftKey) { start(t); save(); } else { askRestart(t); } };
 // Stop: Shift+click stops at once; otherwise askStop() asks first when the timer is running or paused.
@@ -5723,7 +6075,7 @@ function addRow(i) {
   t.q('.lab').oninput = function () { var v = this.value; if (/[\r\n]/.test(v)) { this.value = v.replace(/[\r\n]+/g, ' '); } };
   t.q('.act').onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); } };
   t.q('.act').oninput = function () { var v = this.value; if (/[\r\n]/.test(v)) { this.value = v.replace(/[\r\n]+/g, ' '); } };
-// The 'Edit steps' button opens the steps window for this timer.
+// The 'View or edit steps' button opens the steps window for this timer.
   t.q('.stb').onclick = function () { openSteps(t); };
 // Clicking the greyed Interval box while Ring Timing is 'At the end only' explains why it is greyed out.
   t.q('.ev').parentNode.onclick = function (e) {

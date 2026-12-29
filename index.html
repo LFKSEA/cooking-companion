@@ -127,6 +127,7 @@ input.ev[hidden], select.evu[hidden], textarea.act[hidden], .stb[hidden], .stsum
 #nav { display:flex; align-items:center; gap:12px; position:relative; } #nav h1 { margin:0; } #navBtn { font-size:22px; line-height:1; padding:6px 11px; } #navMenu { position:absolute; left:0; top:44px; z-index:32; min-width:200px; background:#fff; border:1px solid #9aa5b1; border-radius:8px; box-shadow:0 4px 14px rgba(0,0,0,0.25); overflow:hidden; } #navMenu[hidden] { display:none; } #navMenu a { display:block; padding:12px 16px; font-size:16px; color:#222; text-decoration:none; } #navMenu a:hover, #navMenu a:focus { background:#eef3f8; } #navMenu a.on { font-weight:700; color:#2f6fb3; } #navW { display:none; margin-left:auto; font-weight:600; } #navSt.bad { color:#c0392b; }
 #navNm { display:none; } body.vw #navNm { display:inline; }
 body.vw > .bar, body.vw > table, body.vw > .note { display:none !important; } body.vw #navW { display:block; } body.vw #navMenu { left:20px; top:62px; } body.vw #nav { position:sticky; top:0; z-index:31; background:#fafafa; margin:-20px -20px 0; padding:14px 20px 10px; border-bottom:1px solid #d0d5dd; }
+/* .pnau = a quantity or unit filled in from the recipes, not yet changed by you. */ .pni input.pnau { color:#666; font-style:italic; }
 /* RECIPE SEARCH ON THE TIMER PAGE: #rfDd = the box in the recipes folder bar with its list #rfHits; #imBox = the window of the Import buttons, with its list #imHits. */
 #rfDd { position:relative; width:380px; max-width:100%; } #rfDd[hidden], #rfHits[hidden], #imBox[hidden], #imBox [hidden] { display:none; } #rfFind, #imFind { width:100%; box-sizing:border-box; font:inherit; font-size:16px; padding:7px 10px; } #rfHits { position:absolute; left:0; right:0; top:100%; z-index:30; background:#fff; border:1px solid #9aa5b1; border-radius:6px; box-shadow:0 4px 14px rgba(0,0,0,0.25); padding:0 8px; } #rfHits .rldd { max-height:50vh; }
 #imBox { position:fixed; inset:0; background:rgba(0,0,0,0.45); display:flex; align-items:flex-start; justify-content:center; padding-top:8vh; box-sizing:border-box; z-index:48; } #imBox .ib { max-height:84vh; box-sizing:border-box; } #imHits { min-height:0; } #imHits .rldd { max-height:46vh; } #imBox .abtn { display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; } #imMsg button { margin-left:8px; }
@@ -183,7 +184,7 @@ td.nx { white-space:pre-line; }
 <body><script>if (location.hash !== '#timers') { document.body.classList.add('vw'); } /* the recipe page opens first: keeps the timer page from flashing by */</script>
 <!-- PAGE TITLE. The small grey 'prototype RTnn' is the version of this page; it goes up by one with every change. -->
 <!-- TOP LINE: the menu button (upper left) switches between the timer page and the recipe page; #navSt says what the timers are doing while you read a recipe. -->
-<div id="nav"><button type="button" id="navBtn" title="Menu" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">&#9776;</button><div id="navMenu" hidden><a href="#recipe" id="navView">View a Recipe</a><a href="#timers" id="navTimers">Recipe &amp; General Timers</a><a href="#menu" id="navMenus">Menus &amp; Shopping</a></div><h1><span id="navT">Cooking Companion</span> <small style="font-size:12px;color:#888;font-weight:400"><span id="navNm">Cooking Companion, </span>prototype RT75</small></h1><span id="navH"><button type="button" id="overBtn" title="What this app does">Overview</button> <button type="button" id="infoBtn" title="How to use this page">How to Use</button></span><span id="navW"><a href="#timers" id="navSt"></a> <button type="button" id="navHush" hidden>Silence</button></span></div>
+<div id="nav"><button type="button" id="navBtn" title="Menu" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">&#9776;</button><div id="navMenu" hidden><a href="#recipe" id="navView">View a Recipe</a><a href="#timers" id="navTimers">Recipe &amp; General Timers</a><a href="#menu" id="navMenus">Menus &amp; Shopping</a></div><h1><span id="navT">Cooking Companion</span> <small style="font-size:12px;color:#888;font-weight:400"><span id="navNm">Cooking Companion, </span>prototype RT76</small></h1><span id="navH"><button type="button" id="overBtn" title="What this app does">Overview</button> <button type="button" id="infoBtn" title="How to use this page">How to Use</button></span><span id="navW"><a href="#timers" id="navSt"></a> <button type="button" id="navHush" hidden>Silence</button></span></div>
 <!-- RECIPE PAGE (filled in by vwDraw): the recipe box with its drop-down list, then the recipe in sections that open and close. -->
 <!-- MENU AND SHOPPING LIST PAGE (#pnPage, drawn by pnShow). #pnPrint is the list on paper. -->
 <div id="pnPage" hidden></div><div id="pnPrint"></div>
@@ -341,7 +342,8 @@ td.nx { white-space:pre-line; }
 <h3>Making the shopping list</h3>
 <ul>
 <li>Press <b>Create shopping list</b>. Each ingredient is put with an item of your own list, under its category. An item used in two recipes appears once, with both dishes.</li>
-<li>The amounts in dark red are what the recipes need. <b>Qty</b> and <b>Unit</b> are what you will buy, and you fill those in.</li>
+<li>The amounts in dark red are what the recipes need. <b>Qty</b> and <b>Unit</b> are what you will buy. They start in grey with what the recipes need. Type over them when you will buy something else, such as 1 bag. They then stay as you typed them, even when the menu changes. They start empty when the recipes' amounts cannot be added together, such as 2 cloves and 1 tsp.</li>
+<li>The recipe's own word for an ingredient is shown only when it says something that your item's name does not.</li>
 <li><b>Which item is this?</b> lists ingredients the page could not place. Choose the item to buy. It is remembered. <b>Never list this</b> is for things you never buy.</li>
 <li>To make the list again after changing a menu, press <b>Create shopping list</b> and <b>Add to my list</b>. That menu's amounts are brought up to date, and the rest stays.</li>
 </ul>
@@ -4339,12 +4341,37 @@ async function pnMake(m, fresh) {
   pnSave('s'); location.hash = 'shop'; await pnShow(true);
   if (miss.length) { pnTell('These recipes could not be read, so their ingredients are not on the list: ' + miss.join(', ') + '.', 'bad'); }
 }
-// pnNeeds(r): what the recipes need, added up: a list of { n: the ingredient's name when it differs from the item's, a: amount }.
+// pnUnit(u): a unit written one way, so that Tablespoons and Tbsp are the same.
+function pnUnit(u) { var same = { tablespoon: 'tbsp', teaspoon: 'tsp', pound: 'lb', ounce: 'oz' }; u = rs(u).toLowerCase().replace(/([^s])s$/, '$1').replace(/\.$/, ''); return same[u] || u; }
+// pnAuto(r): the quantity and unit to start with, { q, u }: what the recipes need, as one amount. Spoons and cups, or ounces and pounds, are added together. Both are empty when the amounts cannot be added (2 cloves and 1 tsp, or the juice and the peel). 'Some' and pinches are left out when there is a real amount.
+var PN_VOL = [['cup', 48, 'cup'], ['tbsp', 3, 'Tbsp'], ['tsp', 1, 'tsp']], PN_WT = [['lb', 16, 'lb'], ['oz', 1, 'oz']];
+function pnAuto(r) {
+  var no = { q: '', u: '' }, l = r.need.filter(function (n) { return rs(n.a + n.u); }), big = l.filter(function (n) { return !/^(pinch|pinche|dash|dashe)$/.test(pnUnit(n.u)); }), us, sum = 0, t, i, v, w;
+  function part(n) { return pnWords(n.i).filter(function (x) { return /^(juice|zest|peel|rind|white|yolk)$/.test(x); }).join(' '); }
+  if (big.length) { l = big; }
+  if (!l.length) { return no; }
+  if (l.length === 1) { return { q: rs(l[0].a), u: rs(l[0].u) }; }
+  if (l.some(function (n) { return pnNum(n.a) === null || part(n) !== part(l[0]); })) { return no; }
+  us = l.map(function (n) { return pnUnit(n.u); });
+  if (us.some(function (u) { return u !== us[0]; }) && us.every(function (u) { return !u || /^(small|medium|large)$/.test(u); })) { l.forEach(function (n) { sum += pnNum(n.a); }); return { q: pnFmt(sum), u: '' }; }
+  if (us.every(function (u) { return u === us[0]; })) {
+    w = ''; l.forEach(function (n) { sum += pnNum(n.a); if (rs(n.u).length > w.length) { w = rs(n.u); } });
+    return { q: pnFmt(sum), u: us[0] === 'cup' ? (sum > 1.01 ? 'cups' : 'cup') : w };
+  }
+  t = [PN_VOL, PN_WT].filter(function (p) { return us.every(function (u) { return p.some(function (x) { return x[0] === u; }); }); })[0];
+  if (!t) { return no; }
+  l.forEach(function (n, k) { sum += pnNum(n.a) * t.filter(function (x) { return x[0] === us[k]; })[0][1]; });
+  for (i = 0; i < t.length; i++) { if (!w && us.indexOf(t[i][0]) < 0) { continue; } w = t[i]; v = pnFmt(sum / w[1]); if (v.indexOf('.') < 0) { break; } }
+  return { q: v, u: w[0] === 'cup' && sum / 48 > 1.01 ? 'cups' : w[2] };
+}
+// pnMine(r): true once you have changed the quantity or unit of a line (r.e). Until then they follow the recipes and are not stored.
+function pnMine(r) { return !!(r.e || r.q || r.u); }
+// pnNeeds(r): what the recipes need, added up: a list of { n: the ingredient's name when it has a word that the item's name does not have, a: amount }.
 function pnNeeds(r) {
-  var g = [], w = r.k ? pnWords(r.k.replace(/\|[^|]*$/, '')).join(' ') : '';
+  var g = [], w = r.k ? pnWords(r.k.replace(/\|[^|]*$/, '')) : [];
   r.need.forEach(function (n) {
-    var nm = pnWords(n.i).join(' ') === w ? '' : n.i, u = n.u.toLowerCase().replace(/([^s])s$/, '$1').replace(/\.$/, ''), same = { tablespoon: 'tbsp', teaspoon: 'tsp', pound: 'lb', ounce: 'oz' }, v = pnNum(n.a), raw = rs(n.a + ' ' + n.u), x;
-    u = same[u] || u; x = g.filter(function (y) { return y.n === nm && y.u === u && (v === null ? !raw && !y.raw : y.v !== null); })[0];
+    var p = pnWords(n.i), nm = p.length && p.every(function (y) { return w.indexOf(y) >= 0; }) ? '' : n.i, u = pnUnit(n.u), v = pnNum(n.a), raw = rs(n.a + ' ' + n.u), x;
+    x = g.filter(function (y) { return y.n === nm && y.u === u && (v === null ? !raw && !y.raw : y.v !== null); })[0];
     if (x) { if (v === null) { return; } x.v += v; x.w = x.w.length > n.u.length ? x.w : n.u; } else { g.push({ n: nm, u: u, v: v, w: n.u, raw: raw }); }
   });
   return g.map(function (x) { return { n: x.n, a: x.v === null ? x.raw || 'some' : rs(pnFmt(x.v) + ' ' + x.w) }; });
@@ -4492,7 +4519,7 @@ async function pnXlApply() {
   // The current list: lines follow their item. What recipes need of an item that is gone goes back to 'Which item is this?'.
   pnS.list = pnS.list.filter(function (r) {
     var o; r.k = to(r.k); o = seen[r.k];
-    if (o) { o.need = o.need.concat(r.need); ['q', 'u', 's', 't'].forEach(function (z) { o[z] = o[z] || r[z]; }); if (!r.off) { delete o.off; } if (r.man) { o.man = true; } return false; }
+    if (o) { o.need = o.need.concat(r.need); ['q', 'u', 's', 't', 'e'].forEach(function (z) { if (r[z]) { o[z] = o[z] || r[z]; } }); if (!r.off) { delete o.off; } if (r.man) { o.man = true; } return false; }
     seen[r.k] = r; if (pnItem(r.k)) { return true; }
     r.need.forEach(function (n) { pnAskFor(n.i, n); }); r.need = []; return !!(r.man || r.q || r.t);
   });
@@ -4535,8 +4562,8 @@ function pnAskDraw() {
   });
 }
 function pnRowEl(r) {
-  var it = pnItem(r.k) || { n: r.k.replace(/\|[^|]*$/, ''), c: 'OTHER' }, row = rlMk('div', 'pni' + (r.off ? ' off' : '')), ck = rlMk('input'), n = rlMk('div', 'pnn'), h = rlMk('div', 'pnh2'), l, b;
-  function box(cls, k, ph, list, f) { var i = rlMk('input', cls); i.type = 'text'; i.maxLength = 120; i.value = r[k] || ''; i.placeholder = ph; i.setAttribute('aria-label', ph + ' of ' + it.n); if (list) { i.setAttribute('list', list); } i.onchange = function () { r[k] = rs(i.value, 120); if (f) { f(r[k]); } pnSave('s'); }; row.appendChild(i); }
+  var it = pnItem(r.k) || { n: r.k.replace(/\|[^|]*$/, ''), c: 'OTHER' }, row = rlMk('div', 'pni' + (r.off ? ' off' : '')), ck = rlMk('input'), n = rlMk('div', 'pnn'), h = rlMk('div', 'pnh2'), l, b, au = pnMine(r) ? null : pnAuto(r), qu = {};
+  function box(cls, k, ph, list, f) { var i = rlMk('input', cls); i.type = 'text'; i.maxLength = 120; i.value = (au && au[k]) || r[k] || ''; i.placeholder = ph; if (au && au[k]) { i.classList.add('pnau'); } i.setAttribute('aria-label', ph + ' of ' + it.n); if (list) { i.setAttribute('list', list); } if (k === 'q' || k === 'u') { qu[k] = i; i.onfocus = function () { i.select(); }; } i.onchange = function () { r[k] = rs(i.value, 120); if (qu[k]) { r.q = rs(qu.q.value, 120); r.u = rs(qu.u.value, 120); r.e = 1; qu.q.classList.remove('pnau'); qu.u.classList.remove('pnau'); } if (f) { f(r[k]); } pnSave('s'); }; row.appendChild(i); }
   ck.type = 'checkbox'; ck.checked = !r.off; ck.title = 'Ticked = to buy'; ck.setAttribute('aria-label', 'Buy ' + it.n); ck.onchange = function () { if (ck.checked) { delete r.off; } else { r.off = true; } row.classList.toggle('off', !!r.off); pnCount(); pnSave('s'); }; row.appendChild(ck);
   n.appendChild(rlMk('span', 'pnnm', it.n)); if (r.need.length) { n.appendChild(pnNeedEl(r)); } row.appendChild(n);
   box('pnqy', 'q', 'Qty'); box('pnu', 'u', 'Unit', 'pnUnits', function (v) { if (v && pnS.units.indexOf(v) < 0) { pnS.units.push(v); } });
@@ -4545,7 +4572,7 @@ function pnRowEl(r) {
     if (h.firstChild) { h.innerHTML = ''; return; }
     l = rlMk('div', 'pnb'); h.appendChild(l);
     l.appendChild(rlBtn(it.p ? 'I do not usually have this' : 'I usually have this', function () { if (it.p) { delete it.p; delete r.off; } else { it.p = 1; r.off = true; } pnSave('s'); pnShow(false); }));
-    if (r.need.length) { l.appendChild(rlBtn('Wrong item...', function () { h.innerHTML = ''; h.appendChild(rlMk('div', 'sbn', 'Choose the right item. The page remembers it for: ' + r.need.map(function (x) { return x.i; }).filter(function (x, i, a) { return a.indexOf(x) === i; }).join(', ') + '.')); pnPicker(h, '', function (k) { var to; if (k === r.k) { pnShow(false); return; } r.need.forEach(function (x) { pnRemember(x.i, (pnMatch(x.i) || []).filter(function (y) { return y !== r.k && y !== k; }).concat([k])); }); to = pnRow(k); to.need = to.need.concat(r.need); ['q', 'u', 't'].forEach(function (f) { to[f] = to[f] || r[f]; }); pnS.list = pnS.list.filter(function (x) { return x !== r; }); pnSave('s'); pnShow(false); }).focus(); })); }
+    if (r.need.length) { l.appendChild(rlBtn('Wrong item...', function () { h.innerHTML = ''; h.appendChild(rlMk('div', 'sbn', 'Choose the right item. The page remembers it for: ' + r.need.map(function (x) { return x.i; }).filter(function (x, i, a) { return a.indexOf(x) === i; }).join(', ') + '.')); pnPicker(h, '', function (k) { var to; if (k === r.k) { pnShow(false); return; } r.need.forEach(function (x) { pnRemember(x.i, (pnMatch(x.i) || []).filter(function (y) { return y !== r.k && y !== k; }).concat([k])); }); to = pnRow(k); to.need = to.need.concat(r.need); ['q', 'u', 't', 'e'].forEach(function (f) { if (r[f]) { to[f] = to[f] || r[f]; } }); pnS.list = pnS.list.filter(function (x) { return x !== r; }); pnSave('s'); pnShow(false); }).focus(); })); }
     l.appendChild(rlBtn('Take off this list', function () { pnS.list = pnS.list.filter(function (x) { return x !== r; }); pnSave('s'); pnShow(false); }));
   }); b.className = 'pnx'; b.title = 'More'; b.setAttribute('aria-label', 'More for ' + it.n); row.appendChild(b); row.appendChild(h); return row;
 }
@@ -4578,7 +4605,7 @@ function pnShopDraw() {
   if (usual.length) { c = pnSec('You usually have these (' + usual.length + ')'); c.appendChild(rlMk('div', 'sbn', 'Tick any that have run out.')); usual.sort(function (a, b2) { return natCmp(a.k, b2.k); }).forEach(function (r) { c.appendChild(pnRowEl(r)); }); }
   pnData('pnUnits', pnS.units); pnData('pnStores', pnS.stores); pnCount();
 }
-// pnLine(r): one line for paper: the quantity to buy, or else what the recipes need.
+// pnLine(r): one line for paper: the quantity to buy when you have entered one, and what the recipes need.
 function pnLine(r) { var q = rs((r.q || '') + ' ' + (r.u || '')), n = r.need.length ? pnNeedText(r) : ''; return { n: r.k.replace(/\|[^|]*$/, ''), a: [q ? 'buy ' + q : '', n ? 'need ' + n : ''].filter(Boolean).join(', '), t: [pnBy === 'd' && pnDishes(r).length > 1 ? 'for ' + pnDishes(r).join(' and ') : '', pnBy === 's' ? '' : r.s, r.t].filter(Boolean).join(', ') }; }
 function pnPrint() {
   var p = document.getElementById('pnPrint'), t = pnTitles();

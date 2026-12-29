@@ -122,7 +122,7 @@ input.ev[hidden], select.evu[hidden], textarea.act[hidden], .stb[hidden], .stsum
 /* MY NOTES (#mnBox): the form (#mnForm) and one .mn block per note: .mnh is its line with the date, rating and buttons, .mnt its text. */
 #mnBox .srcp { width:800px; } #mnBox [hidden] { display:none !important; } #mnTitle { overflow-wrap:anywhere; } .mn { border-bottom:1px solid #e4e4e4; padding:10px 2px; } .mnh { display:flex; align-items:center; gap:8px; } .mnh span { flex:1; font-weight:700; color:#0E3F22; white-space:pre-wrap; } .mnh button { font-size:13px; padding:2px 10px; } .mnt { margin-top:5px; font-size:16px; line-height:1.45; white-space:pre-wrap; overflow-wrap:anywhere; } #mnForm { border:1px solid #bbb; border-radius:8px; padding:8px 12px; margin:0 0 8px; background:#f7faff; flex:none; } #mnForm input { flex:none; width:170px; }
 /* RELATED (#rlBox: the form #rlForm, matches #rlHits, and links that use the My notes styles) and the reading window (#rvBox). */
-#rlBox .srcp, #rvBox .srcp { width:800px; } #rlBox [hidden] { display:none !important; } #rlTitle, #rvTitle { overflow-wrap:anywhere; } .rlh { margin:14px 0 2px; font-size:16px; color:#555; } #rlBox .mnh { flex-wrap:wrap; } #rlBox .mnh span { flex:1 1 240px; overflow-wrap:anywhere; } #rlBox .mnh a { font-size:14px; } #rlForm { border:1px solid #bbb; border-radius:8px; padding:8px 12px; margin:0 0 8px; background:#f7faff; flex:none; } #rlHits button, .rldd button { display:block; width:100%; text-align:left; margin:3px 0; } .rldd { max-height:250px; overflow-y:auto; border:1px solid #9aa5b1; border-radius:6px; background:#fff; margin:2px 0 8px; } #rlHits .rldd button, #vwHits .rldd button, #rfHits .rldd button, #imHits .rldd button { font-size:15px; margin:0; border:0; border-bottom:1px solid #eee; border-radius:0; background:#fff; box-shadow:none; transform:none; padding:7px 10px; } #rlHits .rldd button:hover, #rlHits .rldd button.on, #vwHits .rldd button:hover, #vwHits .rldd button.on, #rfHits .rldd button:hover, #rfHits .rldd button.on, #imHits .rldd button:hover, #imHits .rldd button.on { background:#dcebfb; } #rvBody { font-size:16px; line-height:1.45; } .rvl { padding:2px 0; overflow-wrap:anywhere; } .rvg { font-weight:700; margin-top:8px; } .rvs { margin:4px 0; padding-left:28px; } .rvs li { padding:4px 0; } .rvt { color:#555; font-size:15px; }
+#rlBox .srcp, #rvBox .srcp { width:800px; } #rlBox [hidden] { display:none !important; } #rlTitle, #rvTitle { overflow-wrap:anywhere; } .rlh { margin:14px 0 2px; font-size:16px; color:#555; } #rlBox .mnh { flex-wrap:wrap; } #rlBox .mnh span { flex:1 1 240px; overflow-wrap:anywhere; } #rlBox .mnh a { font-size:14px; } #rlForm { border:1px solid #bbb; border-radius:8px; padding:8px 12px; margin:0 0 8px; background:#f7faff; flex:none; } #rlHits button, .rldd button { display:block; width:100%; text-align:left; margin:3px 0; } .rldd { max-height:250px; overflow-y:auto; border:1px solid #9aa5b1; border-radius:6px; background:#fff; margin:2px 0 8px; } #rlHits .rldd button, #vwHits .rldd button, #rfHits .rldd button, #imHits .rldd button, #pnPage .pnhits .rldd button { font-size:15px; margin:0; border:0; border-bottom:1px solid #eee; border-radius:0; background:#fff; box-shadow:none; transform:none; padding:7px 10px; } #rlHits .rldd button:hover, #rlHits .rldd button.on, #vwHits .rldd button:hover, #vwHits .rldd button.on, #rfHits .rldd button:hover, #rfHits .rldd button.on, #imHits .rldd button:hover, #imHits .rldd button.on, #pnPage .pnhits .rldd button:hover, #pnPage .pnhits .rldd button.on { background:#dcebfb; } #rvBody { font-size:16px; line-height:1.45; } .rvl { padding:2px 0; overflow-wrap:anywhere; } .rvg { font-weight:700; margin-top:8px; } .rvs { margin:4px 0; padding-left:28px; } .rvs li { padding:4px 0; } .rvt { color:#555; font-size:15px; }
 /* MENU (#nav) AND RECIPE PAGE (#vwPage). body.vw = the recipe page is shown: the timer page is hidden but keeps running. */
 #nav { display:flex; align-items:center; gap:12px; position:relative; } #nav h1 { margin:0; } #navBtn { font-size:22px; line-height:1; padding:6px 11px; } #navMenu { position:absolute; left:0; top:44px; z-index:32; min-width:200px; background:#fff; border:1px solid #9aa5b1; border-radius:8px; box-shadow:0 4px 14px rgba(0,0,0,0.25); overflow:hidden; } #navMenu[hidden] { display:none; } #navMenu a { display:block; padding:12px 16px; font-size:16px; color:#222; text-decoration:none; } #navMenu a:hover, #navMenu a:focus { background:#eef3f8; } #navMenu a.on { font-weight:700; color:#2f6fb3; } #navW { display:none; margin-left:auto; font-weight:600; } #navSt.bad { color:#c0392b; }
 body.vw > .bar, body.vw > table, body.vw > .note { display:none !important; } body.vw #navW { display:block; } body.vw #navMenu { left:20px; top:62px; } body.vw #nav { position:sticky; top:0; z-index:31; background:#fafafa; margin:-20px -20px 0; padding:14px 20px 10px; border-bottom:1px solid #d0d5dd; }
@@ -147,6 +147,7 @@ body.vw > .bar, body.vw > table, body.vw > .note { display:none !important; } bo
 @media (min-width:761px) { .pni > input[type=text]::placeholder { color:transparent; } }
 @media (max-width:760px) { .pnhd { display:none; } .pni { grid-template-columns:24px 1fr 1fr 34px; } .pni .pnn { grid-column:2 / 4; } .pni button.pnx { grid-column:4; grid-row:1; } .pni .pnqy, .pni .pns { grid-column:2; } .pni .pnu, .pni .pnt { grid-column:3; } }
 @media print { body.pnp > * { display:none !important; } body.pnp > #pnPrint { display:block !important; font-size:12pt; color:#000; columns:2; column-gap:28px; } #pnPrint h2 { margin:0 0 4px; column-span:all; } #pnPrint h3 { margin:10px 0 3px; font-size:12pt; border-bottom:1px solid #999; } .pnpl { break-inside:avoid; margin:3px 0; padding-left:20px; text-indent:-20px; } }
+/* .rdf = the rating filter above a list of recipes, .rdr = the rating beside a recipe in the list. */ .rdf { display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; padding:8px 2px; border-bottom:1px solid #e3e7ec; font-size:14px; } .rdf label { display:inline-flex; align-items:center; gap:6px; font-weight:400; } .rdf input.rdn { width:64px; box-sizing:border-box; font-size:14px; padding:4px 6px; } .rdf input[type=checkbox] { width:auto; margin:0; } .rdf select { font-size:14px; padding:4px 6px; } .rdf button { font-size:13px; padding:3px 9px; } .rdf button[hidden] { display:none; } #pnPage .rldd button[data-r], #vwHits .rldd button[data-r] { display:flex; justify-content:space-between; align-items:baseline; gap:14px; } .rdr { flex:none; font-weight:600; color:#9a6700; } .rdr small { font-weight:400; color:#666; }
 /* .vwr = your average rating, after the recipe's title. */ .vwr { font-size:20px; color:#9a6700; white-space:nowrap; margin-left:8px; } .vwr small { font-size:13px; font-weight:400; color:#666; } .vwr:empty { display:none; }
 /* RECIPE PHOTO: .phf = the photo under the title, .php = the buttons for adding or changing it. */
 .phf { margin:10px 0 12px; } .phf[hidden], .php[hidden] { display:none; } .phf img { display:block; max-width:100%; max-height:440px; border-radius:10px; } .php { background:#fff; border:1px solid #d0d5dd; border-radius:8px; padding:12px 16px 14px; margin:12px 0 0; font-size:15px; }
@@ -184,7 +185,7 @@ td.nx { white-space:pre-line; }
 <body><script>if (location.hash !== '#timers') { document.body.classList.add('vw'); } /* the recipe page opens first: keeps the timer page from flashing by */</script>
 <!-- PAGE TITLE. The small grey 'prototype RTnn' is the version of this page; it goes up by one with every change. -->
 <!-- TOP LINE: the menu button (upper left) switches between the timer page and the recipe page; #navSt says what the timers are doing while you read a recipe. -->
-<div id="nav"><button type="button" id="navBtn" title="Menu" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">&#9776;</button><div id="navMenu" hidden><a href="#recipe" id="navView">View a Recipe</a><a href="#timers" id="navTimers">Recipe &amp; General Timers</a><a href="#menu" id="navMenus">Menus &amp; Shopping</a></div><h1><span id="navT">View a Recipe</span> <small style="font-size:12px;color:#888;font-weight:400"><span id="navNm">Cooking Companion, </span>prototype RT82</small></h1><span id="navH"><button type="button" id="overBtn" title="What this app does">Overview</button> <button type="button" id="infoBtn" title="How to use this page">How to Use</button></span><span id="navW"><a href="#timers" id="navSt"></a> <button type="button" id="navHush" hidden>Silence</button></span></div>
+<div id="nav"><button type="button" id="navBtn" title="Menu" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">&#9776;</button><div id="navMenu" hidden><a href="#recipe" id="navView">View a Recipe</a><a href="#timers" id="navTimers">Recipe &amp; General Timers</a><a href="#menu" id="navMenus">Menus &amp; Shopping</a></div><h1><span id="navT">View a Recipe</span> <small style="font-size:12px;color:#888;font-weight:400"><span id="navNm">Cooking Companion, </span>prototype RT83</small></h1><span id="navH"><button type="button" id="overBtn" title="What this app does">Overview</button> <button type="button" id="infoBtn" title="How to use this page">How to Use</button></span><span id="navW"><a href="#timers" id="navSt"></a> <button type="button" id="navHush" hidden>Silence</button></span></div>
 <!-- RECIPE PAGE (filled in by vwDraw): the recipe box with its drop-down list, then the recipe in sections that open and close. -->
 <!-- MENU AND SHOPPING LIST PAGE (#pnPage, drawn by pnShow). #pnPrint is the list on paper. -->
 <div id="pnPage" hidden></div><div id="pnPrint"></div>
@@ -267,6 +268,7 @@ td.nx { white-space:pre-line; }
 <h3>Finding a recipe</h3>
 <ul>
 <li>Click the <b>Recipe</b> box to see all your recipes, or type part of a name to narrow the list. Click a recipe, or use the arrow keys and press Enter.</li>
+<li>To choose by rating, fill in <b>Rating from</b> and <b>to</b> above the list. Both numbers are included, so from 8 to 9 shows ratings of 8.0 up to 9.0. Leave one empty for no limit on that side: from 9 shows 9.0 and higher. <b>Not rated</b> shows only the recipes you have not rated. <b>Sort by</b> puts the highest rated first. The number in brackets is how many ratings the average is made of. The rating stays set until you press <b>Clear</b> or reload the page. The list on the Menu page works the same way.</li>
 <li>After you follow a link to another recipe, <b>Back to...</b> at the top returns to the one before. The browser's Back button works too.</li>
 </ul>
 <h3>Reading a recipe</h3>
@@ -3120,7 +3122,7 @@ async function rfAdd(out, e, pre) {
   if (!/\.(json|txt)$/i.test(e.name)) { return; }
   try { txt = await readTextFile(await e.getFile()); ob = JSON.parse(txt); ttl = String((ob && ob.title) || ''); bad = !(ob && Array.isArray(ob.steps)); src = ob && ob.source ? rs((Array.isArray(ob.source) ? ob.source[0] || {} : ob.source).url, 1000) : ''; } catch (x) { bad = true; }
   base = e.name.replace(/\.(json|txt)$/i, '').replace(/\.json$/i, '');
-  out.push({ name: pre + e.name, h: e, label: pre + base + (bad ? '  (not a readable recipe file)' : (ttl ? ' - ' + ttl : '')), bad: bad, ttl: rs(ttl, 200), url: src, rel: rlClean(ob && ob.related) });
+  out.push({ name: pre + e.name, h: e, label: pre + base + (bad ? '  (not a readable recipe file)' : (ttl ? ' - ' + ttl : '')), bad: bad, ttl: rs(ttl, 200), url: src, rel: rlClean(ob && ob.related), rt: mnAverage(mnClean(ob && ob.my_notes)) });
 }
 // rfScan(): lists the recipe files in the folder and in its sub-folders, up to three deep (at most 200 sub-folders, ignoring names that start with a dot and the photo folder), sorted naturally. If it finds none it says what the browser can see in the folder, and points out rich-text (.rtf) files, which cannot be read.
 async function rfScan() {
@@ -3498,6 +3500,7 @@ async function mnRead(t, it) {
 // mnSet(t, raw): puts the notes of a file on the timer, keeping those that came from a second, merged recipe.
 function mnSet(t, raw) {
   t.recipe.mine = mnClean(raw).concat((t.recipe.mine || []).filter(function (n) { return n.from; }));
+  if (t.recipe.path) { rfList.forEach(function (it) { if (it.name === t.recipe.path) { it.rt = mnAverage(t.recipe.mine); } }); }
   save(); if (stepT === t) { stepInfoButtons(t); } if (mnT === t) { mnDraw(); } if (vwT === t) { vwLists(); }
 }
 // mnChange(list, old, now): the list with note old replaced by now. old null = add now at the top; now null = delete old. Returns null when old is not in the list.
@@ -3682,17 +3685,50 @@ function rlMatches() {
 // rlName(it): the recipe's title for the list.
 function rlName(it) { return it.ttl || rlBase(it.name); }
 // recDrop(host, text, skip, pick): fills host with the list of recipes whose name has every word of text (all of them when text is empty), leaving out the file named skip. pick(it) is called with the one chosen. recMark(host, i): highlights line i of the list and scrolls it into view (host.at = the highlighted line, -1 = none). recKeys(host, e): the arrow keys move through the list and Enter picks the highlighted recipe.
+// The rating filter, for the lists on the recipe page and the menu page (host.flt = the function that draws the list again). recF is shared by both and is not remembered when the page is closed: a and b = the lowest and highest rating, as typed; un = only recipes without a rating; by = sort by name (n) or rating (r). The rating is the average, to one decimal place (it.rt).
+var recF = { a: '', b: '', un: false, by: 'n' };
+function recNum(s) { var v = parseFloat(s); return isNaN(v) ? null : v; }
+function recOn() { return recF.un || recNum(recF.a) !== null || recNum(recF.b) !== null; }
+function recFits(it) {
+  var a = recNum(recF.a), b = recNum(recF.b);
+  if (recF.un) { return !it.rt; }
+  return (a === null && b === null) || (!!it.rt && (a === null || it.rt.v >= a) && (b === null || it.rt.v <= b));
+}
+// recBar(host): the line with the filter. It is made once for each list and stays in place while the list below it is drawn again, so the box you type in keeps the cursor.
+function recBar(host) {
+  var d = host.bar, n;
+  function num(k, text) { var l = rlMk('label', '', text), i = rlMk('input', 'rdn'); i.type = 'number'; i.min = 0; i.max = 10; i.step = 0.5; i.setAttribute('aria-label', k === 'a' ? 'Lowest rating' : 'Highest rating'); i.oninput = function () { recF[k] = i.value; host.flt(); }; l.appendChild(i); d.appendChild(l); return i; }
+  if (!d) {
+    d = host.bar = rlMk('div', 'rdf'); n = host.els = {};
+    n.a = num('a', 'Rating from'); n.b = num('b', 'to');
+    n.un = rlMk('input'); n.un.type = 'checkbox'; n.un.onchange = function () { recF.un = n.un.checked; host.flt(); }; n.l = rlMk('label'); n.l.appendChild(n.un); n.l.appendChild(document.createTextNode('Not rated')); d.appendChild(n.l);
+    n.by = rlMk('select'); [['n', 'Name'], ['r', 'Highest rating']].forEach(function (x) { var o = rlMk('option', '', x[1]); o.value = x[0]; n.by.appendChild(o); }); n.by.onchange = function () { recF.by = n.by.value; host.flt(); }; n.l = rlMk('label', '', 'Sort by'); n.l.appendChild(n.by); d.appendChild(n.l);
+    n.x = rlBtn('Clear', function () { recF.a = recF.b = ''; recF.un = false; n.a.value = n.b.value = ''; host.flt(); }); d.appendChild(n.x);
+    d.onkeydown = function (e) { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); document.activeElement.blur(); } else if (e.key === 'Enter' && e.target.className === 'rdn') { e.preventDefault(); host.find.focus(); } };
+  }
+  n = host.els; ['a', 'b'].forEach(function (k) { if (document.activeElement !== n[k]) { n[k].value = recF[k]; } n[k].disabled = recF.un; });
+  n.un.checked = recF.un; n.by.value = recF.by; n.x.hidden = !recOn();
+  return d;
+}
+// recHold(wrap, host, find, draw, shut): sets up a list with the rating filter. It stays open while you use the filter, and closes when you leave the whole of wrap.
+function recHold(wrap, host, find, draw, shut) {
+  host.flt = draw; host.find = find;
+  host.onmousedown = function (e) { if (!/^(INPUT|SELECT|OPTION)$/.test(e.target.tagName)) { e.preventDefault(); } };
+  wrap.addEventListener('focusout', function (e) { if (!host.hidden && !(e.relatedTarget && wrap.contains(e.relatedTarget))) { shut(); } });
+}
 function recDrop(host, text, skip, pick) {
-  var v = rs(text).toLowerCase().replace(/[\u2018\u2019]/g, "'"), w = v ? v.split(' ') : [], hits, box;
-  while (host.firstChild) { host.removeChild(host.firstChild); }
+  var v = rs(text).toLowerCase().replace(/[\u2018\u2019]/g, "'"), w = v ? v.split(' ') : [], hits, box, bar = host.flt ? recBar(host) : null, on = !!bar && recOn(), top = !!bar && recF.by === 'r';
+  if (bar && bar.parentNode !== host) { host.insertBefore(bar, host.firstChild); }
+  while (host.lastChild && host.lastChild !== bar) { host.removeChild(host.lastChild); }
   host.at = -1;
-  hits = rfList.filter(function (x) { var s = (rlName(x) + ' ' + rlBase(x.name)).toLowerCase(); return !x.bad && x.name !== skip && w.every(function (q) { return s.indexOf(q) >= 0; }); });
-  hits.sort(function (a, b) { var p = rlName(a), q = rlName(b); return (v ? (p.toLowerCase().indexOf(v) === 0 ? 0 : 1) - (q.toLowerCase().indexOf(v) === 0 ? 0 : 1) : 0) || natCmp(p, q); });
-  if (!hits.length) { host.appendChild(rlMk('div', 'sbn', 'None of your recipes match. Try fewer words' + (host === rlHits ? ', or paste a web address.' : '.'))); return; }
-  host.appendChild(rlMk('div', 'sbn', v ? hits.length + (hits.length === 1 ? ' recipe matches' : ' recipes match') : 'All ' + hits.length + (skip ? ' other' : '') + ' recipes. Type to narrow the list.'));
+  hits = rfList.filter(function (x) { var s = (rlName(x) + ' ' + rlBase(x.name)).toLowerCase(); return !x.bad && x.name !== skip && (!on || recFits(x)) && w.every(function (q) { return s.indexOf(q) >= 0; }); });
+  hits.sort(function (a, b) { var p = rlName(a), q = rlName(b); if (top && (a.rt || b.rt)) { if (!a.rt || !b.rt) { return a.rt ? -1 : 1; } if (a.rt.v !== b.rt.v) { return b.rt.v - a.rt.v; } if (a.rt.n !== b.rt.n) { return b.rt.n - a.rt.n; } } return (v && !top ? (p.toLowerCase().indexOf(v) === 0 ? 0 : 1) - (q.toLowerCase().indexOf(v) === 0 ? 0 : 1) : 0) || natCmp(p, q); });
+  if (!hits.length) { host.appendChild(rlMk('div', 'sbn', on && !recF.un && recNum(recF.a) !== null && recNum(recF.b) !== null && recNum(recF.a) > recNum(recF.b) ? 'The first rating is higher than the second, so no recipes match.' : on ? 'None of your recipes match. Change the rating' + (v ? ' or try fewer words.' : '.') : 'None of your recipes match. Try fewer words' + (host === rlHits ? ', or paste a web address.' : '.'))); return; }
+  host.appendChild(rlMk('div', 'sbn', v || on ? hits.length + (on && skip ? ' other' : '') + (hits.length === 1 ? ' recipe matches' : ' recipes match') : 'All ' + hits.length + (skip ? ' other' : '') + ' recipes. Type to narrow the list.'));
   box = rlMk('div', 'rldd'); box.setAttribute('role', 'listbox'); box.setAttribute('aria-label', 'Your recipes');
   hits.forEach(function (x, i) {
     var p = rlName(x), same = (hits[i - 1] && rlName(hits[i - 1]) === p) || (hits[i + 1] && rlName(hits[i + 1]) === p), b = rlBtn(p + (same ? '  (' + rlBase(x.name) + ')' : ''), function () { pick(x); });
+    if (bar && x.rt) { b.setAttribute('data-r', ''); b.textContent = ''; b.appendChild(rlMk('span', '', p + (same ? '  (' + rlBase(x.name) + ')' : ''))); p = b.appendChild(rlMk('span', 'rdr', '\u2605 ' + x.rt.v.toFixed(1) + ' ')); p.appendChild(rlMk('small', '', '(' + x.rt.n + ')')); p.title = x.rt.n === 1 ? '1 rating' : 'Average of ' + x.rt.n + ' ratings'; }
     b.tabIndex = -1; b.setAttribute('role', 'option'); box.appendChild(b);
   });
   host.appendChild(box); if (v) { recMark(host, 0); }
@@ -4007,14 +4043,14 @@ function vwLists() {
   vwFill('mine', out, r.mine.length, ''); vwRate();
 }
 // The recipe box: click it to see every recipe, type to narrow the list.
-function vwDrop(all) { if (rfReady) { vwHits.hidden = false; recDrop(vwHits, all ? '' : vwFind.value, vwT && vwT.recipe.path, function (it) { vwDropClose(); vwFind.blur(); location.hash = 'recipe=' + encodeURIComponent(rlBase(it.name)); }); } }
+var vwDropAll = true;
+function vwDrop(all) { vwDropAll = !!all; if (rfReady) { vwHits.hidden = false; recDrop(vwHits, all ? '' : vwFind.value, vwT && vwT.recipe.path, function (it) { vwDropClose(); vwFind.value = vwT ? vwT.q().value : ''; if (document.activeElement) { document.activeElement.blur(); } location.hash = 'recipe=' + encodeURIComponent(rlBase(it.name)); }); } }
 function vwDropClose() { vwHits.hidden = true; vwHits.innerHTML = ''; }
-vwFind.onfocus = function () { vwFind.select(); vwDrop(true); };
+vwFind.onfocus = function () { if (!vwHits.hidden) { return; } vwFind.select(); vwDrop(true); };
 vwFind.onclick = function () { if (vwHits.hidden) { vwDrop(true); } };
 vwFind.oninput = function () { vwDrop(false); };
-vwFind.onblur = function () { vwDropClose(); vwFind.value = vwT ? vwT.q().value : ''; };
+recHold(document.getElementById('vwDd'), vwHits, vwFind, function () { vwDrop(vwDropAll); }, function () { vwDropClose(); vwFind.value = vwT ? vwT.q().value : ''; });
 vwFind.onkeydown = function (e) { if (e.key === 'Escape') { vwFind.blur(); } else { recKeys(vwHits, e); } };
-vwHits.onmousedown = function (e) { e.preventDefault(); };
 document.getElementById('vwPickF').onclick = function () { rfPick.click(); };
 document.getElementById('vwRef').onclick = function () { rfRefresh.click(); };
 // Add recipes: a small menu with the three ways to make a recipe file. Its buttons open the Draft, Convert and Save windows.
@@ -4274,7 +4310,7 @@ function pnMenuDraw() {
   d.appendChild(find); d.appendChild(hits); c.appendChild(d);
   function drop() { hits.hidden = false; recDrop(hits, find.value, null, function (it) { var ok = pnAddRecipe(it); pnShow(false).then(function () { document.getElementById('pnFind').focus(); pnTell(ok ? rlName(it) + ' added.' : rlName(it) + ' is already in this menu.', ok ? 'ok' : ''); }); }); }
   function shut() { hits.hidden = true; hits.innerHTML = ''; }
-  find.onclick = drop; find.oninput = drop; find.onblur = shut; find.onkeydown = function (e) { if (e.key === 'Escape') { shut(); } else { if (hits.hidden) { return; } recKeys(hits, e); } }; hits.onmousedown = function (e) { e.preventDefault(); };
+  find.onclick = drop; find.oninput = drop; recHold(d, hits, find, drop, shut); find.onkeydown = function (e) { if (e.key === 'Escape') { shut(); } else { if (hits.hidden) { return; } recKeys(hits, e); } };
   if (!m.recipes.length) { c.appendChild(rlMk('div', 'sbn', 'No recipes yet. Add the first one above, or press Add to menu on a recipe.')); }
   m.recipes.forEach(function (r, i) {
     var it = rlItem(r.r), b;

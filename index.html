@@ -183,7 +183,7 @@ td.nx { white-space:pre-line; }
 <body><script>if (location.hash !== '#timers') { document.body.classList.add('vw'); } /* the recipe page opens first: keeps the timer page from flashing by */</script>
 <!-- PAGE TITLE. The small grey 'prototype RTnn' is the version of this page; it goes up by one with every change. -->
 <!-- TOP LINE: the menu button (upper left) switches between the timer page and the recipe page; #navSt says what the timers are doing while you read a recipe. -->
-<div id="nav"><button type="button" id="navBtn" title="Menu" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">&#9776;</button><div id="navMenu" hidden><a href="#recipe" id="navView">View a Recipe</a><a href="#timers" id="navTimers">Recipe &amp; General Timers</a><a href="#menu" id="navMenus">Menus &amp; Shopping</a></div><h1><span id="navT">View a Recipe</span> <small style="font-size:12px;color:#888;font-weight:400"><span id="navNm">Cooking Companion, </span>prototype RT78</small></h1><span id="navH"><button type="button" id="overBtn" title="What this app does">Overview</button> <button type="button" id="infoBtn" title="How to use this page">How to Use</button></span><span id="navW"><a href="#timers" id="navSt"></a> <button type="button" id="navHush" hidden>Silence</button></span></div>
+<div id="nav"><button type="button" id="navBtn" title="Menu" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">&#9776;</button><div id="navMenu" hidden><a href="#recipe" id="navView">View a Recipe</a><a href="#timers" id="navTimers">Recipe &amp; General Timers</a><a href="#menu" id="navMenus">Menus &amp; Shopping</a></div><h1><span id="navT">View a Recipe</span> <small style="font-size:12px;color:#888;font-weight:400"><span id="navNm">Cooking Companion, </span>prototype RT79</small></h1><span id="navH"><button type="button" id="overBtn" title="What this app does">Overview</button> <button type="button" id="infoBtn" title="How to use this page">How to Use</button></span><span id="navW"><a href="#timers" id="navSt"></a> <button type="button" id="navHush" hidden>Silence</button></span></div>
 <!-- RECIPE PAGE (filled in by vwDraw): the recipe box with its drop-down list, then the recipe in sections that open and close. -->
 <!-- MENU AND SHOPPING LIST PAGE (#pnPage, drawn by pnShow). #pnPrint is the list on paper. -->
 <div id="pnPage" hidden></div><div id="pnPrint"></div>
@@ -352,7 +352,7 @@ td.nx { white-space:pre-line; }
 <li>Press the <b>three dots</b> beside an item to say that you usually have it, to choose another item when it is the wrong one, or to take it off the list. Items you usually have wait at the bottom of the page.</li>
 <li><b>Add something else</b> finds anything on your list by part of its name, or adds a new item.</li>
 <li>The page remembers the last store you chose for each item. <b>Group by</b> sorts the list by category, store or dish. An item for several dishes appears once, under More than one dish.</li>
-<li><b>Print</b> makes a paper list. <b>Copy as text</b> copies it, so you can paste it into Notes or a message. <b>Export to Excel</b> saves it as a spreadsheet with the same columns and groups. All three leave out the items you unticked. The spreadsheet is a copy: changing it does not change the list here.</li>
+<li><b>Print</b> makes a paper list. <b>Copy as text</b> copies it, so you can paste it into Notes or a message. <b>Export to Excel</b> saves it as a spreadsheet with the same columns and groups: <b>Shopping List.xlsx</b>, in the folder <i>menus and shopping</i> inside your recipes folder. Each export replaces the one before. Close the spreadsheet in Excel first. If you changed it since the last export, the page asks before replacing it. All three leave out the items you unticked. The spreadsheet is a copy: changing it does not change the list here.</li>
 </ul>
 <h3>Changing your items in Excel</h3>
 <ul>
@@ -4591,7 +4591,7 @@ function pnShopDraw() {
   var d, c, usual, rest, t = pnTitles(), b, inp;
   pnPage.appendChild(rlMk('h2', '', 'Shopping list')); if (t.length) { pnPage.appendChild(rlMk('div', 'rvl', 'For: ' + t.join(', '))); }
   d = rlMk('div', 'vwa'); d.appendChild(rlBtn('Back to the menu', function () { location.hash = 'menu'; }));
-  if (pnS.list.length) { b = rlBtn('Print', pnPrint); b.className = 'go'; d.appendChild(b); d.appendChild(rlBtn('Copy as text', pnCopy)); d.appendChild(rlBtn('Export to Excel', pnExport)); d.appendChild(pnField('Group by', pnSelect([['c', 'Category'], ['s', 'Store'], ['d', 'Dish']], pnBy, function (v) { pnBy = v; try { localStorage.setItem('recipeTimer.shopGroup', v); } catch (e) { /* not remembered */ } pnShow(false); }))); }
+  if (pnS.list.length) { b = rlBtn('Print', pnPrint); b.className = 'go'; d.appendChild(b); d.appendChild(rlBtn('Copy as text', pnCopy)); d.appendChild(rlBtn('Export to Excel', function () { pnExport(); })); d.appendChild(pnField('Group by', pnSelect([['c', 'Category'], ['s', 'Store'], ['d', 'Dish']], pnBy, function (v) { pnBy = v; try { localStorage.setItem('recipeTimer.shopGroup', v); } catch (e) { /* not remembered */ } pnShow(false); }))); }
   if (pnS.list.length || pnS.ask.length) { d.appendChild(rlBtn('Clear list', function () { cfAsk('Clear the shopping list?', 'Every line is taken off. Your items, stores and menus are kept.', [{ t: 'Keep it', c: 'y' }, { t: 'Clear list', c: 'n', f: function () { pnS.list = []; pnS.ask = []; pnSave('s'); pnShow(true); } }]); })); }
   if (!pnX) { d.appendChild(rlBtn('Refresh items from Excel', pnXlRead)); }
   pnPage.appendChild(d); pnPage.appendChild(pnSay); if (pnXlDraw()) { return; } pnAskDraw();
@@ -4656,18 +4656,33 @@ function pnXlFile() {
     ['xl/worksheets/sheet1.xml', X + '<worksheet xmlns="' + M + '"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView showGridLines="0" workbookViewId="0"><pane ySplit="3" topLeftCell="A4" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="A4" sqref="A4"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="16"/><cols>' + [6, 34, 9, 11, 18, 24, 46].map(function (w, i) { return '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + w + '" customWidth="1"/>'; }).join('') + '</cols><sheetData>' + rows.join('') + '</sheetData><mergeCells count="' + merge.length + '">' + merge.map(function (m) { return '<mergeCell ref="' + m + '"/>'; }).join('') + '</mergeCells><pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>']
   ]);
 }
-// pnExport(): saves the spreadsheet through the browser's Save window, or in the Downloads folder when the browser has none.
-async function pnExport() {
-  var n = pnBuy().length, name = 'Shopping list ' + pnToday() + '.xlsx', h, w, blob, a;
+// pnExport(go): saves the spreadsheet as PN_OUT in the folder PN_DIR, replacing the last export. It asks first when the file is open in Excel (Excel then keeps a small file with ~$ before the name beside it) or was changed since the page wrote it. go = your answer was to replace it.
+var PN_OUT = 'Shopping List.xlsx', pnOutBusy = false;
+async function pnExport(go) {
+  var n = pnBuy().length, blob, ok, d, h, f = null, w, open = false, was = '', why;
+  if (pnOutBusy) { return; }
   if (!n) { pnTell('Nothing is ticked, so there is nothing to export.', 'bad'); return; }
+  pnOutBusy = true;
   try {
     blob = pnXlFile();
-    if (window.showSaveFilePicker) {
-      h = await window.showSaveFilePicker({ id: 'shopExport', startIn: 'documents', suggestedName: name, types: [{ description: 'Excel spreadsheet', accept: { 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': ['.xlsx'] } }] });
-      w = await h.createWritable(); await w.write(blob); await w.close(); name = h.name;
-    } else { a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 10000); }
-    pnTell('Exported ' + n + (n === 1 ? ' item' : ' items') + ' to ' + name + (h ? '.' : ' in your Downloads folder.'), 'ok');
-  } catch (e) { if (e && e.name === 'AbortError') { return; } pnTell('Not exported: ' + ((e && e.message) || 'unknown error') + ' If the file is open in Excel, close it and try again.', 'bad'); }
+    ok = await rfRoot.queryPermission({ mode: 'readwrite' }); if (ok !== 'granted') { ok = await rfRoot.requestPermission({ mode: 'readwrite' }); }
+    if (ok !== 'granted') { throw new Error('the browser was not allowed to change your recipes folder.'); }
+    d = await rfRoot.getDirectoryHandle(PN_DIR, { create: true });
+    if (go !== true) {
+      try { f = await (await d.getFileHandle(PN_OUT)).getFile(); } catch (e) { if (!e || e.name !== 'NotFoundError') { throw e; } }
+      if (f && f.size) {
+        try { await d.getFileHandle('~$' + PN_OUT); open = true; } catch (e2) { /* not open, or it cannot be told */ }
+        try { was = localStorage.getItem('recipeTimer.shopExport') || ''; } catch (e3) { /* not remembered */ }
+        why = open ? PN_OUT + ' seems to be open in Excel. Close it there first, then press Replace it.' : was !== f.lastModified + '|' + f.size ? PN_OUT + ' was changed since this page last saved it, or was saved from another browser. Replacing it loses those changes.' : '';
+        if (why) { cfAsk('Replace the last export?', why, [{ t: 'Cancel', c: 'y' }, { t: 'Replace it', c: 'n', f: function () { pnExport(true); } }]); pnOutBusy = false; return; }
+      }
+    }
+    h = await d.getFileHandle(PN_OUT, { create: true }); w = await h.createWritable(); await w.write(blob); await w.close(); f = await h.getFile();
+    if (f.size !== blob.size) { throw new Error('the file was not saved completely.'); }
+    try { localStorage.setItem('recipeTimer.shopExport', f.lastModified + '|' + f.size); } catch (e4) { /* asks next time */ }
+    pnTell('Exported ' + n + (n === 1 ? ' item' : ' items') + ' to ' + PN_OUT + ' in the folder ' + PN_DIR + '.', 'ok');
+  } catch (e5) { pnTell('Not exported: ' + ((e5 && e5.message) || 'unknown error') + ' If the file is open in Excel, close it and try again.', 'bad'); }
+  pnOutBusy = false;
 }
 // ----- Recipe page: editing -----
 // '#edit=file-name' shows the recipe page in edit form. It is not a second editor: the step table, the ingredient rows and the source form of the timer page's own windows are used. edOpen() makes a stand-in timer (vwE, like vwT) and points stepT / stepW at it, and moves the step table (ED_MOVE) into the page; edEnd() puts everything back. So every editing tool works the same in both places.

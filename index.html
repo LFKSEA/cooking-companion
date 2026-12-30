@@ -122,7 +122,7 @@ input.ev[hidden], select.evu[hidden], textarea.act[hidden], .stb[hidden], .stsum
 .ingh { display:flex; align-items:center; gap:14px; margin:0 0 10px; } .ing h2, .srcp h2 { margin:0; color:#2f6fb3; font-size:21px; flex:1; } .ic { font-weight:700; color:#0E3F22; white-space:nowrap; } button.ibx { width:34px; height:34px; padding:0; font-size:20px; line-height:1; font-weight:700; background-color:#d62828; border-color:#9b1c1c; border-radius:4px; color:#fff; flex:none; }
 .ingl, .srcl { overflow:auto; } .ig { font-weight:700; color:#2f6fb3; margin:12px 0 4px; } .ii { display:flex; align-items:baseline; gap:10px; padding:6px 4px; border-bottom:1px solid #e4e4e4; font-size:17px; cursor:pointer; } .ii input { width:20px; height:20px; flex:none; } .ii .it { flex:none; max-width:70%; } .ii .in { font-size:13px; color:#666666; } .ii.done { background:#f0f0f0; } .ii.done .it { color:#8c8c8c; text-decoration:line-through; }
 .ingb { display:flex; justify-content:space-between; gap:10px; margin-top:12px; } .sg { margin:0 0 14px; } .sg h3 { margin:0 0 6px; font-size:18px; } .sl { margin:4px 0; font-size:16px; line-height:1.4; } .sl a { color:#0000cc; word-break:break-all; } .srcc { margin-left:10px; font-size:13px; padding:2px 10px; }
-.sbi { margin-left:auto; display:flex; gap:10px; } .sbi button:disabled { opacity:0.45; cursor:not-allowed; }
+#ingBox .ingh { flex-wrap:wrap; } #ingBox .ingh h2 { flex:1 1 200px; min-width:0; overflow-wrap:anywhere; } #ingCv:disabled { opacity:0.45; cursor:not-allowed; } .sbi { margin-left:auto; display:flex; gap:10px; } .sbi button:disabled { opacity:0.45; cursor:not-allowed; }
 /* Save a recipe file pop-up */
 /* MY NOTES (#mnBox): the form (#mnForm) and one .mn block per note: .mnh is its line with the date, rating and buttons, .mnt its text. */
 #mnBox .srcp { width:800px; } #mnBox [hidden] { display:none !important; } #mnTitle { overflow-wrap:anywhere; } .mn { border-bottom:1px solid #e4e4e4; padding:10px 2px; } .mnh { display:flex; align-items:center; gap:8px; } .mnh span { flex:1; font-weight:700; color:#0E3F22; white-space:pre-wrap; } .mnh button { font-size:13px; padding:2px 10px; } .mnt { margin-top:5px; font-size:16px; line-height:1.45; white-space:pre-wrap; overflow-wrap:anywhere; } #mnForm { border:1px solid #bbb; border-radius:8px; padding:8px 12px; margin:0 0 8px; background:#f7faff; flex:none; } #mnForm input { flex:none; width:170px; }
@@ -206,7 +206,7 @@ td.nx { white-space:pre-line; }
 <body><script>if (location.hash !== '#timers') { document.body.classList.add('vw'); } /* the recipe page opens first: keeps the timer page from flashing by */</script>
 <!-- PAGE TITLE. The small grey 'prototype RTnn' is the version of this page; it goes up by one with every change. -->
 <!-- TOP LINE: the menu button (upper left) switches between the timer page and the recipe page; #navSt says what the timers are doing while you read a recipe. -->
-<div id="nav"><button type="button" id="navBtn" title="Menu" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">&#9776;</button><div id="navMenu" hidden><a href="#recipe" id="navView">View a Recipe</a><a href="#timers" id="navTimers">Recipe &amp; General Timers</a><a href="#shop" id="navMenus">Menus &amp; Shopping</a><a href="#factors" id="navFac">Conversion Factors</a><a href="#dishes" id="navDish">Dish Weights, Portions &amp; Salting</a><a href="#diary" id="navDiary">Meal Diary</a><a href="#food" id="navFood">Food Inventory</a></div><h1><span id="navT">View a Recipe</span> <small style="font-size:12px;color:#888;font-weight:400"><span id="navNm">Cooking Companion, </span>prototype CC136</small></h1><span id="navH"><button type="button" id="overBtn" title="What this app does">Overview</button> <button type="button" id="infoBtn" title="How to use this page">How to Use</button></span><span id="navW"><a href="#timers" id="navSt"></a> <button type="button" id="navHush" hidden>Silence</button></span></div>
+<div id="nav"><button type="button" id="navBtn" title="Menu" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">&#9776;</button><div id="navMenu" hidden><a href="#recipe" id="navView">View a Recipe</a><a href="#timers" id="navTimers">Recipe &amp; General Timers</a><a href="#shop" id="navMenus">Menus &amp; Shopping</a><a href="#factors" id="navFac">Conversion Factors</a><a href="#dishes" id="navDish">Dish Weights, Portions &amp; Salting</a><a href="#diary" id="navDiary">Meal Diary</a><a href="#food" id="navFood">Food Inventory</a></div><h1><span id="navT">View a Recipe</span> <small style="font-size:12px;color:#888;font-weight:400"><span id="navNm">Cooking Companion, </span>prototype CC137</small></h1><span id="navH"><button type="button" id="overBtn" title="What this app does">Overview</button> <button type="button" id="infoBtn" title="How to use this page">How to Use</button></span><span id="navW"><a href="#timers" id="navSt"></a> <button type="button" id="navHush" hidden>Silence</button></span></div>
 <!-- RECIPE PAGE (filled in by vwDraw): the recipe box with its drop-down list, then the recipe in sections that open and close. -->
 <!-- MENU AND SHOPPING LIST PAGE (#pnPage, drawn by pnShow). #pnPrint is the list on paper. -->
 <div id="pnPage" hidden></div><div id="pnPrint"></div>
@@ -425,7 +425,7 @@ td.nx { white-space:pre-line; }
 <p>Your menus, items and shopping list are in a folder called <b>menus and shopping</b> in your recipes folder. The browser may ask for permission to save there.</p>
 </div>
 <div class="itxt" id="helpFac" hidden>
-<p>The page has two tabs. <b>Weight &amp; Volume Converter</b> converts an amount of one ingredient. <b>All Conversion Factors</b> is your list of what ingredients weigh. The converter uses that list, and so does <b>Convert to weight</b> in the Ingredients section of a recipe.</p>
+<p>The page has two tabs. <b>Weight &amp; Volume Converter</b> converts an amount of one ingredient. <b>All Conversion Factors</b> is your list of what ingredients weigh. The converter uses that list, and so does <b>Convert to weight</b> in the Ingredients section of a recipe and in the Ingredients window of a timer.</p>
 <h3>Converting an ingredient</h3>
 <ul>
 <li>Click the <b>Ingredient</b> box and choose one, or type part of its name.</li>
@@ -593,6 +593,7 @@ td.nx { white-space:pre-line; }
 </ul>
 <h3>Editing the ingredient list</h3>
 <ul><li>In the steps window press <b>Ingredients</b>, then <b>Edit list</b>. Each ingredient is a row of boxes (quantity, unit, ingredient, preparation, alternate measure, note, group). Drag the dotted <b>handle</b> at the start of a line to move it (dropped under another heading, it joins that group). The <b>+</b> adds a blank line below it (Shift+click: above it), the cross deletes it, and <b>H</b> turns it into a group heading. On a touch screen, up and down arrows move a line.</li>
+<li><b>Convert to weight</b>, at the top of the Ingredients window, lists the ingredients measured by volume with their weight in grams, for the scaling of the timer. It works like the same button on the recipe page.</li>
 <li>A line such as <i>Group 1</i> that is really a heading, not an ingredient: press its <b>H</b> button. Its text becomes the heading of the ingredient lines below it (they are in the same group until the next heading), and the line itself is removed. A group heading bar then shows above each group: change its text to rename the group, or press <b>Remove heading</b> to take it off the lines.</li></ul>
 <h3>Moving and inserting steps</h3>
 <ul><li>In the View or edit steps window each row has a dotted <b>drag handle</b> at the right end of the row. Drag it up or down and drop it: a blue line shows where the step will land. The <b>+</b> button beside the handle inserts a blank step below that row (Shift+click inserts it above) and puts the cursor in it. Dragging needs a browser with drag and drop (Chrome, Edge, Safari or Firefox on a computer). On a touch screen, where dragging does not work, up and down arrows appear beside the handle and move a step one place. There is no separate Add step button: press the + on the last row to add a step at the end. The cross deletes the step; <b>Undo delete</b> at the bottom of the window puts back the steps you deleted, most recent first, each in the place it came from (it also undoes <b>Clear all</b>). It forgets them when you close the window.</li></ul>
@@ -629,7 +630,7 @@ td.nx { white-space:pre-line; }
 <div class="sbn" id="sbNote"></div><div class="sbn" id="sbLive" hidden></div><div class="sbn" id="sbMarkNote">To mark text related to an ingredient, select the text and hit Ctrl+Shift+M (the Control key, also on a Mac). To move a step, drag the dotted handle beside its number to a new place. The + at the right end of a row inserts a blank step below it (Shift+click: above it).</div>
 <div class="sbb"><span><button type="button" id="sbClear">Clear all</button> <button type="button" id="sbUndo" disabled>Undo delete</button> <label class="sbfmt" title="When you leave a step, an amount written as quantity, unit, ingredient (for example 3/4 tsp salt) is rewritten as ingredient (quantity unit), shown in bold dark red"><input type="checkbox" id="sbFmt" checked> Format quantity unit ingredient as ingredient (quantity unit)</label> <button type="button" id="sbMark" title="Select text in a step, then press this to show it in bold dark red as an ingredient (Ctrl+Shift+M). Press again on marked text to take the mark off.">Mark ingredient (Ctrl+Shift+M)</button></span></div></div></div>
 <!-- INGREDIENTS WINDOW. Title and count, the list (#ingList, built by ingBuild), Tick all / Clear all and Close. -->
-<div id="ingBox" hidden><div class="ing"><div class="ingh"><button type="button" class="ibx" id="ingClose" title="Close" aria-label="Close">&#10005;</button><h2 id="ingTitle">Ingredients</h2><span class="ic" id="ingCount"></span></div><div class="ingl" id="ingList"></div><div class="ingb"><span><button type="button" id="ingEdit" title="Edit the ingredient list: quantity, unit, ingredient, preparation, alternate measure, note and group">Edit list</button> <button type="button" id="ingAdd" hidden>Add ingredient</button> <button type="button" id="ingAll">Tick all</button> <button type="button" id="ingNone">Clear all</button></span><button type="button" class="go" id="ingDone">Close</button></div></div></div>
+<div id="ingBox" hidden><div class="ing"><div class="ingh"><button type="button" class="ibx" id="ingClose" title="Close" aria-label="Close">&#10005;</button><h2 id="ingTitle">Ingredients</h2><button type="button" id="ingCv" title="The weight in grams of the ingredients measured by volume (cups, tablespoons, teaspoons)">Convert to weight</button><span class="ic" id="ingCount"></span></div><div class="ingl" id="ingList"></div><div class="ingb"><span><button type="button" id="ingEdit" title="Edit the ingredient list: quantity, unit, ingredient, preparation, alternate measure, note and group">Edit list</button> <button type="button" id="ingAdd" hidden>Add ingredient</button> <button type="button" id="ingAll">Tick all</button> <button type="button" id="ingNone">Clear all</button></span><button type="button" class="go" id="ingDone">Close</button></div></div></div>
 <!-- SOURCE WINDOW. Where the recipe came from (#srcBody is built by openSrc). -->
 <div id="srcBox" hidden><div class="srcp"><div class="ingh"><button type="button" class="ibx" id="srcClose" title="Close" aria-label="Close">&#10005;</button><h2 id="srcTitle">Source</h2></div><div class="srcl" id="srcBody"></div><div class="ingb"><span></span><button type="button" class="go" id="srcDone">Close</button></div></div></div>
 <!-- MY NOTES WINDOW. Your dated notes about making the recipe (#mnList is built by mnDraw) and the form to add or edit one. -->
@@ -2536,7 +2537,7 @@ function srcFirst(r) {
 function ingModeUI() {
   ingEditBtn.textContent = ingEditing ? 'Done editing' : 'Edit list';
   ingAddBtn.hidden = !ingEditing;
-  document.getElementById('ingAll').disabled = ingEditing; document.getElementById('ingNone').disabled = ingEditing;
+  document.getElementById('ingAll').disabled = ingEditing; document.getElementById('ingCv').disabled = ingEditing; document.getElementById('ingNone').disabled = ingEditing;
   ingBox.children[0].style.width = ingEditing ? '1020px' : '';
 }
 // ingPrune(r): leaves edit mode tidy: removes ingredient rows with every box empty.
@@ -5147,41 +5148,46 @@ async function dwLoad(f) {
   catch (e) { pnTell('Nothing was added: ' + ((e && e.message) || 'the file could not be opened.'), 'bad'); }
 }
 // ----- The Convert to weight window -----
-var cvBox = document.getElementById('cvBox'), cvBody = document.getElementById('cvBody'), cvSay = document.getElementById('cvSay');
+// cvC = the recipe in the window: title, ings = its ingredients, x = the scaling factor, t = its timer when it was opened from the Ingredients window of a timer (else null).
+var cvC = null, cvBox = document.getElementById('cvBox'), cvBody = document.getElementById('cvBody'), cvSay = document.getElementById('cvSay');
 function cvKey(it) { return rs(it.item).toLowerCase() + '|' + rs(it.prep).toLowerCase(); }
 // cvGrams(l, g): the weight of the volume l (from cvLine) when a cup weighs g grams, for the scaling in use.
-function cvGrams(l, g) { return l.v.map(function (n) { return scFmt(n * l.c * g * vwX, 'g')[0]; }).join(' to ') + ' g'; }
-// cvOpen(): the Convert to weight button in the Ingredients section.
-async function cvOpen() {
-  var o = vwObj, bad = '';
+function cvGrams(l, g) { return l.v.map(function (n) { return scFmt(n * l.c * g * cvC.x, 'g')[0]; }).join(' to ') + ' g'; }
+// cvFromRecipe(), cvFromTimer(): the Convert to weight buttons in the Ingredients section of a recipe and in the Ingredients window of a timer.
+function cvFromRecipe() { cvOpen({ title: rs(vwObj && vwObj.title, 200), ings: (Array.isArray(vwObj.ingredients) ? vwObj.ingredients : []).map(rcpIngredient), x: vwX, t: null }); }
+function cvFromTimer() { var t = stepT; if (t && t.recipe && !ingEditing) { cvOpen({ title: label(t), ings: t.recipe.ingredients, x: tmX(t), t: t }); } }
+document.getElementById('ingCv').onclick = cvFromTimer;
+async function cvOpen(c) {
+  var bad = ''; cvC = c;
   pnSay = cvSay; pnTell('', ''); cvBody.innerHTML = ''; cvBody.appendChild(rlMk('p', '', 'Reading your conversion factors...')); cvBox.hidden = false; document.getElementById('cvDone').focus();
-  try { if (!rfReady) { throw new Error('not connected'); } await cvNeed(); } catch (e) { bad = rfReady ? 'Your conversion factors could not be read. Nothing was changed. They are in the file ' + PN_FILE.c + ', in the folder ' + PN_DIR + '.' : 'Connect your recipes folder first: close this window and use the button at the top of the page.'; }
-  if (cvBox.hidden || vwObj !== o) { return; }
+  try { if (!rfReady) { throw new Error('not connected'); } await cvNeed(); } catch (e) { bad = rfReady ? 'Your conversion factors could not be read. Nothing was changed. They are in the file ' + PN_FILE.c + ', in the folder ' + PN_DIR + '.' : 'Connect your recipes folder first: close this window' + (c.t ? ' and the steps window,' : '') + ' and use the button at the top of the page.'; }
+  if (cvBox.hidden || cvC !== c) { return; }
   if (bad) { cvBody.innerHTML = ''; pnTell(bad, 'bad'); return; }
   cvDraw(); cvBody.scrollTop = 0;
 }
-function cvClose() { cvBox.hidden = true; }
-function cvGo(name) { cvNew = name || ''; cvFind = ''; cvClose(); location.hash = '#factorlist'; }
+function cvClose() { cvBox.hidden = true; if (cvC && cvC.t && !ingBox.hidden) { document.getElementById('ingCv').focus(); } }
+// cvGo(name): goes to the list on the Conversion Factors page. The windows of a timer are closed first, which saves its steps; the timer keeps running.
+function cvGo(name) { cvNew = name || ''; cvFind = ''; cvClose(); if (cvC && cvC.t) { if (!ingBox.hidden) { closeIng(); } if (!sbBox.hidden) { closeSteps('the conversion factors'); } } location.hash = '#factorlist'; }
 // cvDraw(): the list: one line for each ingredient measured by volume.
 function cvDraw() {
   var rows = [], tab, names, t, b, note;
-  cvBody.innerHTML = ''; document.getElementById('cvTitle').textContent = 'Weights for ' + (rs(vwObj && vwObj.title, 200) || 'this recipe');
-  (Array.isArray(vwObj.ingredients) ? vwObj.ingredients : []).forEach(function (x, i) { var it = rcpIngredient(x, i), l = it && cvLine(it); if (l) { rows.push({ it: it, l: l }); } });
+  cvBody.innerHTML = ''; document.getElementById('cvTitle').textContent = 'Weights for ' + (cvC.title || 'this recipe');
+  cvC.ings.forEach(function (it) { var l = it && it.item && cvLine(it); if (l) { rows.push({ it: it, l: l }); } });
   if (!rows.length) { cvBody.appendChild(rlMk('p', '', 'No ingredient in this recipe is measured by volume (cups, tablespoons, teaspoons and so on).')); return; }
   if (!pnC.rows.length) { cvBody.appendChild(rlMk('p', '', 'Your list of conversion factors is empty. Press Conversion factors below to start it.')); return; }
   tab = pnC.rows.map(function (r) { return { n: r.n, g: r.g / r.a / cvCups(r.u) }; }); names = tab.map(function (r) { return r.n; }).sort(natCmp);
-  if (vwX !== 1) { cvBody.appendChild(rlMk('p', 'cvx', 'For ' + vwX + ' times the recipe.')); }
+  if (cvC.x !== 1) { cvBody.appendChild(rlMk('p', 'cvx', 'For ' + cvC.x + ' times the recipe.')); }
   t = rlMk('table', 'cvt'); b = rlMk('tr'); ['Ingredient', 'Weight', 'Line used from your list'].forEach(function (h) { var c = rlMk('th', '', h); c.scope = 'col'; b.appendChild(c); }); t.appendChild(rlMk('thead')).appendChild(b); b = t.appendChild(rlMk('tbody'));
   rows.forEach(function (r) {
     var tr = rlMk('tr'), a = rlMk('td'), w = rlMk('td', 'cvw'), c = rlMk('td'), s = rlMk('select'), k = cvKey(r.it), alt = rs(r.it.alt);
-    a.appendChild(rlMk('b', '', r.it.item)); if (r.it.prep) { a.appendChild(document.createTextNode(', ' + r.it.prep)); } a.appendChild(rlMk('div', 'cva', scAmount(r.it, vwX).t));
+    a.appendChild(rlMk('b', '', r.it.item)); if (r.it.prep) { a.appendChild(document.createTextNode(', ' + r.it.prep)); } a.appendChild(rlMk('div', 'cva', scAmount(r.it, cvC.x).t));
     [''].concat(names).forEach(function (n) { var o = rlMk('option', '', n || 'Not in your list'); o.value = n; s.appendChild(o); }); s.setAttribute('aria-label', 'Line used for ' + r.it.item);
     function show() {
       var p = pnC.pick, mine = Object.prototype.hasOwnProperty.call(p, k) && (p[k] === '' || names.indexOf(p[k]) >= 0), m = mine ? null : cvMatch(r.it.item, r.it.prep, tab), line = mine ? tab.filter(function (x) { return x.n === p[k]; })[0] : m && m.r;
       s.value = line ? line.n : ''; w.textContent = ''; note = c.querySelector('.cvc'); if (note) { c.removeChild(note); }
       tr.className = line ? (m && !m.sure ? 'chk' : '') : 'non';
       w.appendChild(line ? rlMk('b', '', cvGrams(r.l, line.g)) : document.createTextNode('\u2014'));
-      if (/\d\s*(?:g|grams?|kg|oz|ounces?|lbs?|pounds?)\b/i.test(alt)) { w.appendChild(rlMk('div', 'cva', 'recipe: ' + scAmount({ amount: '', unit: '', alt: alt, item: r.it.item }, vwX).t.replace(/^\(|\)$/g, ''))); }
+      if (/\d\s*(?:g|grams?|kg|oz|ounces?|lbs?|pounds?)\b/i.test(alt)) { w.appendChild(rlMk('div', 'cva', 'recipe: ' + scAmount({ amount: '', unit: '', alt: alt, item: r.it.item }, cvC.x).t.replace(/^\(|\)$/g, ''))); }
       if (m && !m.sure) { c.appendChild(rlMk('div', 'cvc', 'Closest line: please check')); }
       if (!line) { note = rlMk('div', 'cvc'); note.appendChild(rlBtn('Add it to your list', function () { cvGo(r.it.item); })); c.appendChild(note); }
     }
@@ -5526,7 +5532,7 @@ function vwDraw(it, o, w) {
   VW_SECS.forEach(function (s) {
     var sec = rlMk('section', 'vws'), hd = rlMk('h3'), b = rlBtn('', function () { vwToggle(s[0], !!vwShut[s[0]]); }), c = rlMk('div', 'vwc');
     c.id = 'vwc_' + s[0]; b.className = 'vwt'; b.setAttribute('aria-controls', c.id); hd.appendChild(b); sec.appendChild(hd); sec.appendChild(c); vwBody.appendChild(sec);
-    if (s[0] === 'ing' && !ed && r.ingredients.length) { b = rlMk('div', 'vwhd'); sec.insertBefore(b, hd); b.appendChild(hd); b.appendChild(rlBtn('Convert to weight', cvOpen)); b = hd.firstChild; }
+    if (s[0] === 'ing' && !ed && r.ingredients.length) { b = rlMk('div', 'vwhd'); sec.insertBefore(b, hd); b.appendChild(hd); b.appendChild(rlBtn('Convert to weight', cvFromRecipe)); b = hd.firstChild; }
     vwSec[s[0]] = { name: s[1], sec: sec, b: b, c: c, n: 0 };
   });
   // The introduction stands under the buttons, above the scaling box and the yield. On the edit page it is a box at the top instead.

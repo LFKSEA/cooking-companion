@@ -147,7 +147,7 @@ body.vw > .bar, body.vw > table, body.vw > .note { display:none !important; } bo
 .ieh { display:flex; gap:8px; align-items:center; background:#e8f1fb; border-radius:4px; padding:3px 8px; margin:10px 0 3px; } .ieh label { font-weight:700; color:#2f6fb3; white-space:nowrap; } .ieh input { flex:1; font:inherit; border:1px solid #bbb; border-radius:4px; padding:3px 4px; background:var(--fill); color:#0000cc; min-width:0; box-sizing:border-box; } .ieh.none { background:#f1f1f1; } .ieh.none label { color:#666; font-weight:400; }
 .sf { display:flex; gap:10px; align-items:flex-start; margin:5px 0; } .sf label { width:150px; font-weight:600; padding-top:4px; flex:none; } .sf input, .sf textarea { flex:1; font:inherit; border:1px solid #bbb; border-radius:4px; padding:3px 4px; background:var(--fill); color:#0000cc; box-sizing:border-box; min-width:0; } #srcBox .srcp { width:800px; }
 /* .pnsv = the boxes to save a shopping list and to choose a saved one. */ .pnsv { border-color:#2f6fb3; } #pnPage .pnsv input[type=text] { width:auto; flex:1; min-width:0; max-width:460px; } .pnsv .pnl { flex:1 1 300px; max-width:540px; } .pnsv .pnn input { width:100%; }
-/* FOOD INVENTORY: .fdr = one food, .fdf = the boxes to add or change it, .fdl = a line of Limits. */ .fdr { display:grid; grid-template-columns:minmax(0,1fr) 210px 120px auto; gap:4px 14px; align-items:center; padding:8px 0; border-bottom:1px solid #eceff3; } #pnPage:has(.fdr) > .svs { box-sizing:border-box; min-height:52px; margin:8px 0 0; } #pnPage:has(.fdr, .fdpl) > .svs:not(:empty) { position:sticky; top:var(--navh, 72px); z-index:7; background:#fff; border:1px solid #9aa5b1; border-radius:6px; padding:8px 12px; } .fdr[hidden] { display:none; } .fdr:last-child { border-bottom:0; } .fdr .pnn, .fdn { overflow-wrap:anywhere; } .fdn { display:flex; align-items:center; gap:8px; } .fdb { display:flex; gap:6px; } .fdb button { margin:0; padding-left:9px; padding-right:9px; } .fds { font-size:14px; font-weight:600; color:#555; } .fds.bad { color:#B02A1C; } .fds.soon { color:#8a5a00; } .fdc { margin-left:8px; padding:1px 7px; font-size:13px; font-weight:600; color:#6b4a00; background:#fff4cc; border:1px solid #e0c060; border-radius:10px; white-space:nowrap; } .fdc.fdrt { color:#fff; background:#c00000; border-color:#c00000; font-weight:700; } #pnPage button.fdrb { margin:0; } #pnPage button.fdrb.on { color:#fff; background:#c00000; border-color:#c00000; font-weight:700; } .fdo { border-color:#c98a82; } .fdo .pnh { background:#fbeceb; color:#8c1f14; } .fdf { display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; } .fdr + .fdf { padding:12px; margin:4px 0; background:#eef3f8; border:1px solid #d0d5dd; border-radius:6px; } .fdf button { margin:0; } .fdg { flex-basis:100%; height:0; } .fdf .pnl:has(.fdw) { flex:1 1 320px; } #pnPage input.fdw { flex:1; min-width:0; } #pnPage input.fdq { width:80px; } #pnPage input.fdu { width:130px; } .fdl { display:grid; grid-template-columns:minmax(0,200px) 80px minmax(0,1fr); gap:14px; align-items:center; padding:6px 0; border-bottom:1px solid #eceff3; } .fdl:last-child { border-bottom:0; } .fdl.fdpl { grid-template-columns:minmax(0,300px) 80px auto; justify-content:start; } .fdl button { margin:0; } #pnPage .vws input.fdp { width:240px; max-width:100%; } .fdpe { padding:10px; background:#eef3f8; border-bottom:1px solid #d0d5dd; } #pnPage select.fdon { border:2px solid #2f6fb3; font-weight:700; } @media (max-width:760px) { .fdr { grid-template-columns:minmax(0,1fr) auto; } .fdr .pnn { grid-column:1 / 3; } .fdr .fds { grid-column:1 / 3; grid-row:2; } .fdr .fdn { grid-column:1; grid-row:3; } .fdr .fdb { grid-column:2; grid-row:3; } .fds:empty { display:none; } .fdg { display:none; } .fdf:not(.fdt) .pnl { flex-basis:100%; } .fdf:not(.fdt) .pnl > input:not([type=checkbox]) { flex:1; min-width:0; } .fdf .pnl > span { min-width:92px; } .fdt .pnl > span { min-width:0; } .fdl { grid-template-columns:minmax(0,1fr) 80px; } .fdl .pnd { grid-column:1 / 3; } .fdl.fdpl { grid-template-columns:minmax(0,1fr) auto auto; justify-content:stretch; } .fdl.fdpl .pnd { grid-column:auto; } #pnPage .vws input.fdp { width:190px; } }
+/* FOOD INVENTORY: .fdr = one food, .fdf = the boxes to add or change it, .fdl = a line of Limits. */ .fdr { display:grid; grid-template-columns:minmax(0,1fr) 210px 120px auto; gap:4px 14px; align-items:center; padding:8px 0; border-bottom:1px solid #eceff3; } #pnPage:has(.fdr) > .svs { box-sizing:border-box; min-height:52px; margin:8px 0 0; } #pnPage:has(.fdr, .fdpl) > .svs:not(:empty) { position:sticky; top:var(--navh, 72px); z-index:7; background:#fff; border:1px solid #9aa5b1; border-radius:6px; padding:8px 12px; } .fdr[hidden] { display:none; } .fdr:last-child { border-bottom:0; } .fdr .pnn, .fdn { overflow-wrap:anywhere; } .fdn { display:flex; align-items:center; gap:8px; } .fdb { display:flex; gap:6px; } .fdb button { margin:0; padding-left:9px; padding-right:9px; } .fds { font-size:14px; font-weight:600; color:#555; } .fds.bad { color:#B02A1C; } .fds.soon { color:#8a5a00; } .fdc { margin-left:8px; padding:1px 7px; font-size:13px; font-weight:600; color:#6b4a00; background:#fff4cc; border:1px solid #e0c060; border-radius:10px; white-space:nowrap; } .fdc.fdrt { color:#fff; background:#c00000; border-color:#c00000; font-weight:700; } #pnPage button.fdrb { margin:0; } #pnPage button.fdrb.on { color:#fff; background:#c00000; border-color:#c00000; font-weight:700; } .fdo { border-color:#c98a82; } .fdo .pnh { background:#fbeceb; color:#8c1f14; } .fdf { display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; } .fdr + .fdf { padding:12px; margin:4px 0; background:#eef3f8; border:1px solid #d0d5dd; border-radius:6px; } .fdf button { margin:0; } .fdg { flex-basis:100%; height:0; } .fdf .pnl:has(.fdw) { flex:1 1 320px; } #pnPage input.fdw { flex:1; min-width:0; } #pnPage input.fdq { width:80px; } #pnPage input.fdu { width:130px; } #pnPage input.fdun { width:170px; } .fdl { display:grid; grid-template-columns:minmax(0,200px) 80px minmax(0,1fr); gap:14px; align-items:center; padding:6px 0; border-bottom:1px solid #eceff3; } .fdl:last-child { border-bottom:0; } .fdl.fdpl { grid-template-columns:minmax(0,300px) 80px auto; justify-content:start; } .fdl button { margin:0; } #pnPage .vws input.fdp { width:240px; max-width:100%; } .fdpe { padding:10px; background:#eef3f8; border-bottom:1px solid #d0d5dd; } #pnPage select.fdon { border:2px solid #2f6fb3; font-weight:700; } @media (max-width:760px) { .fdr { grid-template-columns:minmax(0,1fr) auto; } .fdr .pnn { grid-column:1 / 3; } .fdr .fds { grid-column:1 / 3; grid-row:2; } .fdr .fdn { grid-column:1; grid-row:3; } .fdr .fdb { grid-column:2; grid-row:3; } .fds:empty { display:none; } .fdg { display:none; } .fdf:not(.fdt) .pnl { flex-basis:100%; } .fdf:not(.fdt) .pnl > input:not([type=checkbox]) { flex:1; min-width:0; } .fdf .pnl > span { min-width:92px; } .fdt .pnl > span { min-width:0; } .fdl { grid-template-columns:minmax(0,1fr) 80px; } .fdl .pnd { grid-column:1 / 3; } .fdl.fdpl { grid-template-columns:minmax(0,1fr) auto auto; justify-content:stretch; } .fdl.fdpl .pnd { grid-column:auto; } #pnPage .vws input.fdp { width:190px; } }
 /* .pnst = a line of All Stores. */ .pnm.pnst, .pnm.pnst.cfh { grid-template-columns:minmax(0,1fr) auto; }
 /* .pntabs = Menus, Shopping List, All Items and All Stores. */ .pntabs { display:flex; gap:4px; border-bottom:3px solid #2f6fb3; margin:4px 0 16px; } .pntabs a { padding:11px 20px; font-size:18px; font-weight:700; color:#2f5f98; text-decoration:none; background:#e6edf5; border:1px solid #c3d0df; border-bottom:0; border-radius:8px 8px 0 0; } .pntabs a:hover { background:#d5e2f0; } .pntabs a.on { background:#2f6fb3; border-color:#2f6fb3; color:#fff; } @media (max-width:600px) { .pntabs { gap:3px; } .pntabs a { padding:10px 3px; font-size:14px; flex:1 1 auto; text-align:center; } }
 /* .pnm = a line of All Items: category, item and its button. */ .pnm { display:grid; grid-template-columns:190px minmax(0,1fr) auto; gap:4px 14px; align-items:center; padding:3px 18px; border-bottom:1px solid #eceff3; background:#fff; } .pnm > span { overflow-wrap:anywhere; } .pnm button { margin:0; } .pnm.cfh { background:#2f6fb3; padding:10px 18px; border-radius:6px 6px 0 0; } .pnm .pnmc { color:#555; } @media (max-width:600px) { .pnm .pnmc { font-size:14px; } } .pnme { display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; padding:10px 18px; background:#eef3f8; border-bottom:1px solid #d0d5dd; } .pnme .pnl:first-child { flex:1 1 280px; } #pnPage .pnme .pnl:first-child input { flex:1; min-width:0; } .pnme button { margin:0; } @media (max-width:600px) { .pnm, .pnm.cfh { grid-template-columns:100px minmax(0,1fr) auto; padding-left:10px; padding-right:10px; gap:4px 10px; } }
@@ -155,6 +155,8 @@ body.vw > .bar, body.vw > table, body.vw > .note { display:none !important; } bo
 /* .pnmv = a line that has just moved to another group. */ @keyframes pnmv { from { background:#ffe9a8; } to { background:transparent; } } .pni.pnmv { animation:pnmv 2.5s ease-out; }
 /* .pnv = a line of the shopping list to read. */ .pnv { display:grid; grid-template-columns:minmax(0,1fr) 150px 230px; gap:4px 14px; padding:8px 0; border-bottom:1px solid #eceff3; } .pnv:last-child { border-bottom:0; } .pnv > div { overflow-wrap:anywhere; } #pnPage .vwm button { border-radius:0; margin:0; min-width:70px; } #pnPage .vwm button:first-child { border-radius:6px 0 0 6px; } #pnPage .vwm button:last-child { border-radius:0 6px 6px 0; border-left:0; } #pnPage .vwm button.on { background:#2f6fb3; color:#fff; font-weight:700; } @media (max-width:600px) { .pnv { grid-template-columns:minmax(0,1fr) auto; } .pnvq { max-width:130px; text-align:right; } .pnvt { grid-column:1 / 3; font-size:14px; } .pnvt:empty { display:none; } }
 /* .pnaf = the boxes for an item that is being added to the shopping list. */ .pnaf { display:flex; flex-wrap:wrap; gap:10px 16px; margin:10px 0; } .pnaw { font-size:18px; font-weight:700; } .pnaw small { font-weight:400; color:#666; } #pnPage .pnaf input.pnafu { width:130px; } .pnaf .pnl:has(.pnafd) { flex:1 1 320px; } #pnPage .pnaf input.pnafd { flex:1; min-width:0; }
+/* .dyg = a day of the Meal Diary, .dyr = a line of it, .dyx = the table of Search the Diary. */ .dya { padding:4px 0; } #pnPage .dya .pnl:has(.dwd) { flex:1 1 320px; max-width:none; } .dyg { display:grid; grid-template-columns:110px minmax(0,1fr); gap:0 12px; padding:5px 0; border-bottom:1px solid #eceff3; } .dyg:last-child { border-bottom:0; } .dyw { font-weight:600; color:#2f5f98; padding-top:4px; } .dyr { display:flex; align-items:flex-start; gap:10px; padding:2px 0; } .dyt { flex:1; min-width:0; overflow-wrap:anywhere; padding-top:4px; } #pnPage button.dye { flex:none; margin:0; padding:3px 10px; font-size:14px; } .dyf { padding:10px; margin:4px 0; background:#eef3f8; border:1px solid #d0d5dd; border-radius:6px; } .dys b { color:#8b0000; } .dys { font-size:18px; margin:4px 0; } #pnPage input.dyi { width:380px; max-width:100%; min-width:0; flex:1 1 0; } .cff .pnl:has(.dyi) { flex:0 1 480px; min-width:0; max-width:100%; } .dyq { margin:4px 0 12px; padding:8px 14px; background:#eef3f8; border:1px solid #d0d5dd; border-radius:8px; max-width:620px; } #pnPage .dyq table, #pnPage .dyq tr, #pnPage .dyq td { background:none; } #pnPage .dyq td { padding:4px 18px 4px 0; border:0; vertical-align:top; } #pnPage .dyq button.cwu { font:inherit; color:#0000cc; background:none; border:0; box-shadow:none; padding:0; margin:0; text-align:left; text-decoration:underline; transform:none; } .dys b.dyn { font-size:22px; } .dyv { margin:0 0 8px; color:#444; } @media (max-width:600px) { .dyg { grid-template-columns:1fr; } #pnPage .dyx td:first-child { width:78px; } } .dyx td:nth-child(-n+3) { white-space:nowrap; width:1%; } #pnPage .dyx thead th { position:sticky; top:var(--navh, 72px); z-index:5; } #pnPage .dyx tbody tr:nth-child(odd) td { background:#e9eef8; } #pnPage .dyx td { vertical-align:top; } #pnPage table.dyx button.cwu { white-space:nowrap; } #pnPage .dyx td.dyb { text-align:center; font-weight:700; color:#8b0000; } .dyo { color:#c00000; } .dyx mark { background:#ffee80; color:inherit; } @media (max-width:600px) { #pnPage table.dyx button.cwu { white-space:normal; overflow-wrap:normal; } #pnPage .dyx th { white-space:normal; overflow-wrap:normal; } }
+/* .cwg = the boxes of the Weight & Volume Converter, .on = the box typed in, .cwn = the line used from the list, .cwr = the weight beside an ingredient. */ .cwc { padding:8px 14px; } .cwc .dwl { margin:0; } .cwg { display:flex; flex-wrap:wrap; gap:8px 26px; margin:8px 0; } .cwb { display:grid; gap:8px; min-width:0; } .cwb.v { grid-template-columns:repeat(4,minmax(0,1fr)); flex:4 1 300px; max-width:460px; } .cwb.w { grid-template-columns:repeat(3,minmax(0,1fr)); flex:3 1 225px; max-width:343px; } #pnPage .cwb .pnl { display:block; margin:0; min-width:0; max-width:none; } #pnPage .cwb .pnl > span { display:block; min-width:0; font-size:14px; color:#2f5f98; } #pnPage .cwb input { width:100%; min-width:0; box-sizing:border-box; border-width:2px; padding:5px 7px; } #pnPage .cwb input:disabled { background:#eee; } #pnPage .cwb .on input { border:2px solid #2f6fb3; font-weight:700; } .cwf { display:flex; flex-wrap:wrap; align-items:center; gap:4px 18px; min-height:36px; } .cwf > button { margin:0 0 0 auto; } .cws b { color:#B02A1C; } .cwn { font-size:14px; color:#444; } .cwn button { margin:0 0 0 4px; font-size:14px; padding:3px 8px; } .cwt { width:100%; border-collapse:collapse; } #pnPage .cwt th { background:#2f6fb3; color:#fff; font-size:14px; text-align:left; padding:5px 8px; } #pnPage .cwt td { padding:5px 8px; border-bottom:1px solid #e3e7ec; overflow-wrap:anywhere; vertical-align:middle; } .cwt b { color:#8b0000; } .cwt small { color:#555; margin-left:10px; } .cwx { width:44px; text-align:right; } #pnPage .cwt button.cwu { font:inherit; color:#0000cc; background:none; border:0; box-shadow:none; padding:2px 0; margin:0; text-align:left; text-decoration:underline; transform:none; white-space:normal; } .cwe { margin-top:8px; text-align:right; } .cwe[hidden] { display:none; } @media (max-width:600px) { .cwt small { display:block; margin:0; } #pnPage .cwt td, #pnPage .cwt th { padding:5px 4px; font-size:14px; } } .cwr { flex:none; float:right; margin-left:12px; color:#8b0000; font-weight:600; }
 /* .cfr = a line of the Conversion Factors page, .cfh = its headings, .cfa = the line to add one. */ .cfr { display:grid; grid-template-columns:minmax(0,1fr) 76px 92px 116px 64px; gap:8px; align-items:center; padding:6px 10px; border-bottom:1px solid #eceff3; } .cfr input { width:100%; min-width:0; } .cfr select { width:100%; } .cfg { display:flex; align-items:center; gap:6px; } .cfa { background:#eef3f8; border:1px solid #d0d5dd; border-radius:8px; margin:12px 0; padding:10px; } .cfa button { margin:0; } .cfh { position:sticky; top:var(--navh, 72px); z-index:6; background:#2f6fb3; color:#fff; font-weight:700; } .cfl { background:#fff; } .cfl button.pnx { justify-self:center; } .cff { display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; margin:14px 0 8px; } .cfn { background:#e3f4e3; } @media (max-width:600px) { .cfh { display:none; } .cfr { grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.5fr) 54px; } .cfr > :first-child { grid-column:1 / 4; } .cfr > :last-child { grid-column:4; grid-row:1; } .cfr > :nth-child(2) { grid-column:1; } }
 /* .dw = the Dish Weights page: .dwl = a line of boxes, .dwf = a result, .dwt = a small table, .dw2 = Portions and Salting side by side, .dwr = a line of My dishes. */ .dwl { display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; margin:8px 0; } #pnPage .dwl input { width:110px; } #pnPage .dwl input[aria-label='Name of the food'] { width:auto; flex:1 1 150px; min-width:0; } .dwl .pnl:has(.dwd) { flex:1 1 320px; } .dwd { flex:1; font-weight:400; } #pnPage .dwd input { width:100%; } .dwf { font-size:18px; margin:8px 0; } .dwf b { color:#B02A1C; font-size:22px; } .dwf.bad { color:#c0392b; font-weight:600; font-size:16px; } .dw2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr)); gap:0 14px; align-items:start; } .dwt { border-collapse:collapse; width:100%; margin:6px 0 12px; } #pnPage .dwt th { background:#2f6fb3; color:#fff; font-size:14px; text-align:left; vertical-align:top; padding:6px 8px; white-space:normal; } #pnPage .dwt td { padding:6px 8px; border-bottom:1px solid #e3e7ec; } .dwt th button.pnx { float:right; width:28px; padding:1px 0; margin:0 0 0 6px; } .dw2 > .vws { min-width:0; } @media (max-width:600px) { #pnPage .dwt th, #pnPage .dwt td { padding:5px 4px; font-size:13px; } #pnPage .dwn td { font-size:16px; } } .dwh { font-weight:400; font-size:13px; } .dws { overflow-x:auto; } .dwn td:first-child { width:80px; font-weight:600; } .cfr.dwr { grid-template-columns:minmax(0,1fr) 116px 116px 118px; } .dwb { display:flex; gap:8px; align-items:center; justify-content:flex-end; } .dwb button { margin:0; } @media (max-width:600px) { .cfr.dwr { grid-template-columns:1fr 1fr auto; } .cfr.dwr > :first-child { grid-column:1 / 4; grid-row:1; } .cfr.dwr > :nth-child(2) { grid-column:1; grid-row:2; } .cfr.dwr > :nth-child(3) { grid-column:2; grid-row:2; } .cfr.dwr > :last-child { grid-column:3; grid-row:2; } }
 /* MENU AND SHOPPING LIST (#pnPage). .pnrec = a recipe or menu line, .pni = a line of the shopping list (.off = not to buy), .pnd = the small line under a name. The Unit column (clamp) holds words as long as tablespoons on a small window and medium to large on a wide one; .pni and .pnhd must have the same columns. */
@@ -204,7 +206,7 @@ td.nx { white-space:pre-line; }
 <body><script>if (location.hash !== '#timers') { document.body.classList.add('vw'); } /* the recipe page opens first: keeps the timer page from flashing by */</script>
 <!-- PAGE TITLE. The small grey 'prototype RTnn' is the version of this page; it goes up by one with every change. -->
 <!-- TOP LINE: the menu button (upper left) switches between the timer page and the recipe page; #navSt says what the timers are doing while you read a recipe. -->
-<div id="nav"><button type="button" id="navBtn" title="Menu" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">&#9776;</button><div id="navMenu" hidden><a href="#recipe" id="navView">View a Recipe</a><a href="#timers" id="navTimers">Recipe &amp; General Timers</a><a href="#shop" id="navMenus">Menus &amp; Shopping</a><a href="#factors" id="navFac">Conversion Factors</a><a href="#dishes" id="navDish">Dish Weights, Portions &amp; Salting</a><a href="#food" id="navFood">Food Inventory</a></div><h1><span id="navT">View a Recipe</span> <small style="font-size:12px;color:#888;font-weight:400"><span id="navNm">Cooking Companion, </span>prototype CC123</small></h1><span id="navH"><button type="button" id="overBtn" title="What this app does">Overview</button> <button type="button" id="infoBtn" title="How to use this page">How to Use</button></span><span id="navW"><a href="#timers" id="navSt"></a> <button type="button" id="navHush" hidden>Silence</button></span></div>
+<div id="nav"><button type="button" id="navBtn" title="Menu" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">&#9776;</button><div id="navMenu" hidden><a href="#recipe" id="navView">View a Recipe</a><a href="#timers" id="navTimers">Recipe &amp; General Timers</a><a href="#shop" id="navMenus">Menus &amp; Shopping</a><a href="#factors" id="navFac">Conversion Factors</a><a href="#dishes" id="navDish">Dish Weights, Portions &amp; Salting</a><a href="#diary" id="navDiary">Meal Diary</a><a href="#food" id="navFood">Food Inventory</a></div><h1><span id="navT">View a Recipe</span> <small style="font-size:12px;color:#888;font-weight:400"><span id="navNm">Cooking Companion, </span>prototype CC132</small></h1><span id="navH"><button type="button" id="overBtn" title="What this app does">Overview</button> <button type="button" id="infoBtn" title="How to use this page">How to Use</button></span><span id="navW"><a href="#timers" id="navSt"></a> <button type="button" id="navHush" hidden>Silence</button></span></div>
 <!-- RECIPE PAGE (filled in by vwDraw): the recipe box with its drop-down list, then the recipe in sections that open and close. -->
 <!-- MENU AND SHOPPING LIST PAGE (#pnPage, drawn by pnShow). #pnPrint is the list on paper. -->
 <div id="pnPage" hidden></div><div id="pnPrint"></div>
@@ -262,9 +264,11 @@ td.nx { white-space:pre-line; }
 <h3>Menus &amp; Shopping</h3>
 <p>Four tabs. <b>Shopping List</b>: what you will buy, from a menu or filled in by yourself. <b>Menus</b>: choose the recipes for a meal and press one button to get a shopping list. <b>All Items</b>: everything you could buy, by category. <b>All Stores</b>: the stores you can choose from.</p>
 <h3>Conversion Factors</h3>
-<p>Your own list of what a cup, tablespoon or teaspoon of each ingredient weighs. The recipe page uses it to turn volumes into grams.</p>
+<p>Two tabs. <b>Weight &amp; Volume Converter</b>: turn cups or spoons of an ingredient into grams or ounces, and back. <b>All Conversion Factors</b>: your own list of what each ingredient weighs. The recipe page uses it too.</p>
 <h3>Dish Weights, Portions &amp; Salting</h3>
 <p>Weigh food without taking it out of its dish, divide it into equal portions, and see how much salt it needs.</p>
+<h3>Meal Diary</h3>
+<p>A record of what was served and when. Search for a dish or a food to see all its dates and the days between them.</p>
 <h3>Food Inventory</h3>
 <p>What is in your freezers, where it is, and what to use first.</p>
 <h3>Recipe &amp; General Timers</h3>
@@ -420,8 +424,18 @@ td.nx { white-space:pre-line; }
 <p>Your menus, items and shopping list are in a folder called <b>menus and shopping</b> in your recipes folder. The browser may ask for permission to save there.</p>
 </div>
 <div class="itxt" id="helpFac" hidden>
-<p>This is your list of what ingredients weigh. <b>Convert to weight</b>, in the Ingredients section of a recipe, uses it.</p>
+<p>The page has two tabs. <b>Weight &amp; Volume Converter</b> converts an amount of one ingredient. <b>All Conversion Factors</b> is your list of what ingredients weigh. The converter uses that list, and so does <b>Convert to weight</b> in the Ingredients section of a recipe.</p>
+<h3>Converting an ingredient</h3>
+<ul>
+<li>Click the <b>Ingredient</b> box and choose one, or type part of its name.</li>
+<li>Type an amount in any box: cups, tablespoons, teaspoons, milliliters (ml), grams, ounces or pounds. The other boxes follow. You can type 1.5 or 1 1/2. The box you typed in has a blue border.</li>
+<li><b>Measure</b>, under the boxes, gives the amount in measuring cups and spoons, to the nearest quarter teaspoon.</li>
+<li>When you choose another ingredient, the amount you typed stays.</li>
+<li><b>Save to list</b>, or the Enter key in an amount box, keeps the conversion under <b>Saved conversions</b>. The list is still there the next time you open the app. Click an ingredient in it to put that conversion back in the converter. The <b>&#10005;</b> removes a line, and <b>Clear the list</b> removes them all.</li>
+<li><b>Change it</b> opens that ingredient on the other tab. When you correct its weight there, its saved conversions follow.</li>
+</ul>
 <h3>Changing the list</h3>
+<p>Press the tab <b>All Conversion Factors</b>.</p>
 <ul>
 <li>To add an ingredient, fill in the line at the top and press <b>Add</b>. For small amounts, weigh a tablespoon or teaspoon and choose that unit.</li>
 <li>To change a line, type over it. Changes are saved as you go. The <b>&#10005;</b> removes a line, and <b>Undo</b> puts it back.</li>
@@ -430,6 +444,27 @@ td.nx { white-space:pre-line; }
 </ul>
 <h3>Where it is kept</h3>
 <p>The list is in the folder <b>menus and shopping</b> in your recipes folder, in the file <i>conversion factors.data</i>. Changing it does not change your workbook, and changing the workbook does not change this list.</p>
+</div>
+<div class="itxt" id="helpDiary" hidden>
+<p>Keep a record of what was served, and see when you last had something.</p>
+<h3>Diary</h3>
+<ul>
+<li>Choose the date, type what was served and press <b>Add</b>, or press Enter. As you type, dishes from your diary and your recipes are offered. Add each dish by itself.</li>
+<li><b>Edit</b> changes the date or the words of a line, or deletes it.</li>
+<li><b>Show</b> goes to one month. <b>Show older</b>, at the bottom, adds earlier days.</li>
+</ul>
+<h3>Search the Diary</h3>
+<ul>
+<li>Type a food, such as <i>salmon</i>, or part of a dish. The table shows every date it was served, newest first, with everything served that day. The matching words are marked in yellow.</li>
+<li><b>Last served</b>, above the table, is the number of days from the last date up to today.</li>
+<li><b>Days between</b> is the number of days from the date in the row below to this one. The oldest date has a dash.</li>
+<li><b>Search tips</b> shows what you can type: <i>chicken lemon</i> for both words, <i>chicken OR beef</i> for either, <i>"lentil soup"</i> for a phrase, <i>salmon NOT salad</i> to leave out a word, <i>=minestrone</i> for the whole name only, and brackets, as in <i>(pork OR lamb) NOT stew</i>. Capitals do not matter.</li>
+<li>These rules look at one dish at a time, not at everything served that day.</li>
+<li>Whole words are found, with their plurals: <i>egg</i> finds eggs, but not eggplant.</li>
+<li>Click a date to open its month on the Diary tab, where you can edit it.</li>
+</ul>
+<h3>Where it is kept</h3>
+<p>The diary is in the folder <b>menus and shopping</b> in your recipes folder, in the file <i>meal diary.data</i>. Changing it does not change your workbook, and changing the workbook does not change the diary.</p>
 </div>
 <div class="itxt" id="helpFood" hidden>
 <p>Keep track of what is in your freezers, and see what to use first.</p>
@@ -453,6 +488,7 @@ td.nx { white-space:pre-line; }
 <ul>
 <li>Press <b>Add food...</b>. The date frozen starts as today. Clear it for food that was not frozen today or that you do not want to date.</li>
 <li><b>Edit</b> changes everything about a food. You can also delete it there.</li>
+<li>You can type units in short, such as <i>oz</i>, <i>lb</i>, <i>g</i>, <i>c</i> or <i>tbsp</i>. The page writes them in full.</li>
 <li><b>To check</b> marks a food you want to look at. To see only those, choose <b>To check</b> beside Show on the All Food tab.</li>
 </ul>
 <h3>How the page decides</h3>
@@ -3287,7 +3323,7 @@ function rfUpdate() {
   if (!imBox.hidden) { imDraw(); }
   rfRefresh.hidden = !(rfRoot && rfReady);
   if (vwPage && !vwPage.hidden) { vwShow(false); }
-  if (pnPage) { if (!rfReady && !pnDirty.m && !pnDirty.s) { pnReady = false; } if (!rfReady && !pnDirty.c) { cvOk = false; } if (!rfReady && !pnDirty.d) { dwOk = false; } if (!rfReady && !pnDirty.f) { fdOk = false; } if (!pnPage.hidden) { pnShow(false); } }
+  if (pnPage) { if (!rfReady && !pnDirty.m && !pnDirty.s) { pnReady = false; } if (!rfReady && !pnDirty.c) { cvOk = false; } if (!rfReady && !pnDirty.d) { dwOk = false; } if (!rfReady && !pnDirty.f) { fdOk = false; } if (!rfReady && !pnDirty.y) { dyOk = false; } if (!pnPage.hidden) { pnShow(false); } }
 }
 // rfPutRoot(h): remembers the recipes folder's handle in the database.
 function rfPutRoot(h) {
@@ -4371,7 +4407,22 @@ function fdDue(r) { var a = fdDay(r.by), l = fdLimit(r), b = r.fz && fdDay(r.fz)
 function fdLeft(r) { var d = fdDue(r); return d === null ? null : d - fdDay(pnToday()); }
 function fdMo(n) { return n + (n === 1 ? ' month' : ' months'); }
 function fdLong(days) { var m; if (days < 31) { return days + (days === 1 ? ' day' : ' days'); } m = Math.round(days / 30.4375 * 10) / 10; return fdMo(m >= 10 ? Math.round(m) : m); }
-function fdQty(r) { var q = rs(r.q), u = rs(r.u); return !q ? u : !u ? q : /^[.\d]/.test(u) ? q + ' \u00d7 ' + u : q + ' ' + u; }
+// fdUnit(u, q): the unit u with its abbreviations written in full, for the amount q: 608 g = grams, 0.6 c = cup, 1 lb 8 oz = 1 pound 8 ounces, 4 qt bags = 4 quart bags. Other words stay as they are. The food file keeps what was typed until the food is saved again.
+var FD_UNITS = { gram: 'g gm gms gr', kilogram: 'kg kgs', milligram: 'mg', ounce: 'oz ozs', pound: 'lb lbs', cup: 'c', tablespoon: 'tbsp tbsps tbs tbl', teaspoon: 'tsp tsps', pint: 'pt pts', quart: 'qt qts', gallon: 'gal gals', milliliter: 'ml mls', liter: 'l', 'package': 'pkg pkgs pkt', piece: 'pc pcs', each: 'ea', dozen: 'doz dz' }, FD_FULL = {};
+Object.keys(FD_UNITS).forEach(function (k) { FD_UNITS[k].split(' ').concat(k, k + 's').forEach(function (x) { FD_FULL[x] = k; }); });
+function fdUnit(u, q) {
+  u = rs(u);
+  return u.replace(/[A-Za-z]+\.?/g, function (x, at) {
+    var w = x.replace('.', ''), k = w === 'T' ? 'tablespoon' : w === 't' ? 'teaspoon' : FD_FULL[w.toLowerCase()], before = u.slice(0, at), after = u.slice(at + x.length), n;
+    if (!k || !FD_FULL.hasOwnProperty(k) || /[A-Za-z'\u2019]$/.test(before) || /^['\u2019\d]/.test(after)) { return x; }
+    if (k === 'each' || k === 'dozen') { return k; }
+    if (/^[\s-]*[A-Za-z]/.test(after) && !/^\s*(?:x|and|or|per|ea|each)\b/i.test(after)) { return (/\d$/.test(before) ? ' ' : '') + k; }
+    n = /((?:\d+\s+)?\d+\/\d+|\d*\.?\d+)[\s-]*$/.exec(before);
+    if (!n && /^fl\.?\s*$/i.test(before)) { n = [0, rs(q).replace(/^[~<>\s]+/, '')]; } else if (n) { n = [0, n[1]]; } else if (rs(before)) { return k; } else { n = [0, rs(q).replace(/^[~<>\s]+/, '')]; }
+    n = n[1] ? pnNum(n[1].replace(/^\./, "0.")) : null; return (/\d$/.test(before) ? ' ' : '') + k + (n !== null && n > 0 && n <= 1 ? '' : 's');
+  }).replace(/^fl\.?\s*(?=ounce)/i, 'fluid ');
+}
+function fdQty(r) { var q = rs(r.q), u = fdUnit(r.u, r.q); return !q ? u : !u ? q : /^[.\d]/.test(u) ? q + ' \u00d7 ' + u : q + ' ' + u; }
 function fdPlace(r) { return [r.a, r.s].filter(Boolean).join(', '); }
 function fdWhen(r) {
   var o = [], age, l = fdLimit(r);
@@ -4401,19 +4452,19 @@ function fdSort(l) { return l.sort(function (a, b) { return natCmp(a.n, b.n) || 
 // fdForm(r, done): the boxes to add food (r = null) or change it. done(row) is called with the saved line, or without one when it was cancelled or deleted.
 function fdForm(r, done) {
   var f = rlMk('div', 'fdf'), x = r || { fz: pnToday() }, e = {}, d, b;
-  function box(k, label, cls, list, max) { var i = rlMk('input', cls); i.type = 'text'; i.autocomplete = 'off'; i.maxLength = max || 120; i.value = x[k] === undefined ? '' : x[k]; if (list) { i.setAttribute('list', list); } e[k] = i; f.appendChild(pnField(label, i)); return i; }
+  function box(k, label, cls, list, max) { var i = rlMk('input', cls); i.type = 'text'; i.autocomplete = 'off'; i.maxLength = max || 120; i.value = x[k] === undefined ? '' : k === 'u' ? fdUnit(x.u, x.q) : x[k]; if (list) { i.setAttribute('list', list); } e[k] = i; f.appendChild(pnField(label, i)); return i; }
   function day(k, label) { var i = rlMk('input'); i.type = 'date'; i.value = x[k] || ''; e[k] = i; f.appendChild(pnField(label, i)); }
   function gap() { f.appendChild(rlMk('div', 'fdg')); }
   function hint() { var v = pnF.limits[fdSame(rs(e.c.value), fdUsed('c', FD_CATS))]; if (v === undefined || v === '') { v = pnF.general; } e.lim.placeholder = v > 0 ? 'usual: ' + v : 'none'; }
   box('n', 'Food', 'fdw', 'fdNames'); box('c', 'Category', '', 'fdCatL', 40); gap();
-  box('q', 'Quantity', 'fdq', '', 20); box('u', 'Unit', 'fdu', 'fdUnits', 40); box('a', fdName('a'), '', 'fdAreas', 60); box('s', fdName('s'), 'fdu', 'fdShelves', 60); gap();
+  box('q', 'Quantity', 'fdq', '', 20); box('u', 'Unit', 'fdu fdun', 'fdUnits', 40); box('a', fdName('a'), '', 'fdAreas', 60); box('s', fdName('s'), 'fdu', 'fdShelves', 60); gap();
   day('fz', 'Date frozen'); box('lim', 'Limit in months', 'fdu', '', 5).inputMode = 'decimal'; day('by', 'Date on package');
   d = pnSelect([['', 'Kind of date...'], ['Best by', 'Best by'], ['Sell by', 'Sell by']], x.bt || '', function () {}); d.setAttribute('aria-label', 'Kind of date on the package'); e.bt = d; f.appendChild(d); gap();
   box('t', 'Note', 'fdw', '', 300); [['rte', 'Ready to eat'], ['chk', 'To check']].forEach(function (z) { d = rlMk('label', 'pnl'); b = rlMk('input'); b.type = 'checkbox'; b.checked = !!x[z[0]]; e[z[0]] = b; d.appendChild(b); d.appendChild(rlMk('span', '', z[1])); f.appendChild(d); }); gap();
   function bad(t, i) { pnTell(t, 'bad'); i.focus(); }
   function save() {
     var o = {}, l, k, was;
-    ['n', 'c', 'q', 'u', 'a', 's', 't'].forEach(function (z) { o[z] = rs(e[z].value, 300); });
+    ['n', 'c', 'q', 'u', 'a', 's', 't'].forEach(function (z) { o[z] = rs(e[z].value, 300); }); o.u = fdUnit(o.u, o.q);
     if (!o.n) { bad('Type the name of the food first.', e.n); return; } if (!o.c) { bad('Choose or type a category.', e.c); return; }
     if (e.fz.validity.badInput) { bad('The date frozen is not complete.', e.fz); return; } if (e.by.validity.badInput) { bad('The date on the package is not complete.', e.by); return; }
     l = rs(e.lim.value).replace(/\s*(months?|mo\.?)$/i, ''); if (l && !/^\d{1,3}(\.\d)?$/.test(l)) { bad('Type the limit as a number of months, such as 6. Use 0 for no limit.', e.lim); return; }
@@ -4428,7 +4479,7 @@ function fdForm(r, done) {
   f.onkeydown = function (z) { if (z.key === 'Enter' && z.target.type === 'text') { z.preventDefault(); save(); } else if (z.key === 'Escape') { done(); } };
   return f;
 }
-function fdLists() { pnData('fdNames', fdUsed('n')); pnData('fdCatL', fdUsed('c', FD_CATS)); pnData('fdUnits', fdUsed('u')); pnData('fdAreas', fdPlaces('a')); pnData('fdShelves', fdPlaces('s')); }
+function fdLists() { pnData('fdNames', fdUsed('n')); pnData('fdCatL', fdUsed('c', FD_CATS)); pnData('fdUnits', fdUsed('u').map(function (u) { return fdUnit(u, ''); }).filter(function (u, i, l) { return l.indexOf(u) === i; })); pnData('fdAreas', fdPlaces('a')); pnData('fdShelves', fdPlaces('s')); }
 // fdCut(r, word): takes a line off the list, with Undo.
 function fdCut(r, word) {
   var at = pnF.rows.indexOf(r); if (at < 0) { return; }
@@ -4436,16 +4487,17 @@ function fdCut(r, word) {
 }
 // fdLeftBox(r): the box on the line with how much there is. Whatever is typed there is kept. 0 takes the food off the list, with Undo.
 function fdLeftBox(r) {
-  var d = rlMk('div', 'fdn'), i = rlMk('input', 'fdq'), u = rs(r.u);
+  var d = rlMk('div', 'fdn'), i = rlMk('input', 'fdq'), t = rlMk('span');
+  function unit() { var u = fdUnit(r.u, r.q); t.textContent = u && (/^[.\d]/.test(u) ? '\u00d7 ' : '') + u; }
   i.type = 'text'; i.autocomplete = 'off'; i.maxLength = 20; i.value = rs(r.q); i.setAttribute('aria-label', 'Amount left: ' + r.n); i.title = 'Type how much is left';
   i.onfocus = function () { i.select(); }; i.onkeydown = function (e) { if (e.key === 'Enter') { i.blur(); } else if (e.key === 'Escape') { i.value = rs(r.q); i.blur(); } };
   i.onchange = function () {
     var v = rs(i.value, 20), was = r.q; i.value = v; if (v === rs(was)) { return; }
     if (v && pnNum(v) === 0) { setTimeout(function () { fdCut(r, 'taken off the list, because none is left'); }, 200); return; }
-    if (v) { r.q = v; } else { delete r.q; } pnSave('f');
+    if (v) { r.q = v; } else { delete r.q; } unit(); pnSave('f');
     setTimeout(function () { pnTell(r.n + ': ' + (v ? fdQty(r) + ' left.' : 'the amount is now empty.'), 'ok', 'Undo', function () { if (was === undefined) { delete r.q; } else { r.q = was; } pnSave('f'); fdDraw(); pnTell(r.n + ' is back to ' + (was ? fdQty(r) : 'no amount') + '.', 'ok'); }); }, 200);
   };
-  d.appendChild(i); if (u) { d.appendChild(rlMk('span', '', (/^[.\d]/.test(u) ? '\u00d7 ' : '') + u)); } return d;
+  d.appendChild(i); if (rs(r.u)) { unit(); d.appendChild(t); } return d;
 }
 // fdLine(r, by): one food. by = how the list is grouped: what the heading says already is not repeated.
 function fdLine(r, by) {
@@ -4533,6 +4585,196 @@ function fdLimDraw() {
     e.appendChild(rlMk('span', 'pnnm', k)); e.appendChild(box(pnF.limits[k], pnF.general > 0 ? pnF.general : 'none', 'Limit in months for ' + k, function (v) { if (v === '') { delete pnF.limits[k]; } else { pnF.limits[k] = v; } })); e.appendChild(rlMk('span', 'pnd', n.length + (n.length === 1 ? ' food' : ' foods') + (own ? ', ' + own + ' with a limit of its own' : ''))); c.appendChild(e);
   });
 }
+// ----- Meal Diary -----
+// Two tabs: '#diary' = what was served, by day, '#diaryfind' = Search the Diary: a table of the dates that match a dish or food, with the days between them. The diary is kept in the file 'meal diary.data' beside the menus (PN_DIR), not in this page.
+//   pnY.rows: { d: date YYYY-MM-DD, t: what was served }, newest day first, one dish in each. dyDays = how many days the diary shows, dyMonth = the month chosen ('' = the latest days), dyDate = the date in the Add line, dyFind = the search term, dyTips = the search tips are shown.
+var DY_TABS = [['diary', 'Diary'], ['diaryfind', 'Search the Diary']], DY_SOME = 60, dyOk = false, dyDays = DY_SOME, dyMonth = '', dyDate = '', dyFind = '', dyTips = false;
+async function dyNeed() {
+  var o;
+  if (dyOk) { return; }
+  o = await pnRead('y') || {};
+  if (dyOk) { return; }
+  o.format = 'recipe-timer-diary'; o.version = 1; o.rows = pnList(o.rows).filter(function (r) { return rs(r.t) && fdDay(r.d) !== null; }); pnY = o; dySort(); pnDirty.y = false; dyOk = true;
+}
+function dySort() { pnY.rows.sort(function (a, b) { return a.d < b.d ? 1 : a.d > b.d ? -1 : 0; }); }
+function dyKey(t) { return pnNorm(t).replace(/[\s.,;]+$/, ''); }
+function dyShow(d) { return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][new Date(d + 'T00:00:00Z').getUTCDay()] + ', ' + mnShowDate(d); }
+function dyMonthName(m) { return ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][m.slice(5) - 1] + ' ' + m.slice(0, 4); }
+function dyDays2(n) { return n + (n === 1 ? ' day' : ' days'); }
+function dyTimes(n) { return n === 1 ? 'once' : n + ' times'; }
+// dyWords(s): the words of a text without accents, and without the ending of a plural: tomatoes = tomato, berries = berry.
+function dyWords(s) { return pnNorm(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/'s\b/g, '').replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter(Boolean).map(function (w) { return w.length < 4 ? w : w.replace(/ies$/, 'y').replace(/(tomato|potato|mango|ch|sh|ss|x)es$/, '$1').replace(/([^su])s$/, '$1'); }); }
+// dySeq(s): a text cut in pieces (p), its words in order (w), and the piece each word comes from (o). A comma, semicolon or bracket counts as a word of its own, '|', so a phrase does not run across it.
+function dySeq(s) {
+  var p = String(s).split(/([^\s,;\/&()]+)/), w = [], o = [];
+  p.forEach(function (x, i) { if (i % 2) { dyWords(x).forEach(function (y) { w.push(y); o.push(i); }); } else if (/[,;()]/.test(x)) { w.push('|'); o.push(-1); } });
+  return { p: p, w: w, o: o };
+}
+// dyQuery(q): reads what is searched for, with the rules of the recipe search of the workbook: words next to each other must all be there (AND may be left out), OR = either, NOT = without, "..." = a phrase, = in front = the whole name, brackets group. NOT goes first, then AND, then OR.
+//   Gives back null when there is nothing to search for, { bad: message }, or { f }. f(s) looks at one dish s (from dySeq): the pieces that match as { piece: 1 }, or null when the dish does not match.
+//   Any single word is taken as the start of a word only when it is not in the diary as a whole word, so egg does not find eggplant. What is not finished yet (a last OR, an open bracket or quotation mark) is no mistake, because the table follows the typing.
+function dyQuery(q) {
+  var t = [], have = {}, at = 0, eq = false, f;
+  pnY.rows.forEach(function (r) { dyWords(r.t).forEach(function (x) { have['w' + x] = 1; }); });
+  rs(q).replace(/[\u201c\u201d\u201e\u201f\u00ab\u00bb]/g, '"').replace(/"([^"]*)("|$)|[()=]|[^\s,"()=]+/g, function (x, phrase, end) {
+    var w, up = x.toUpperCase();
+    if (x === '=') { eq = true; return ''; } if (x === '(' || x === ')') { t.push(x); return ''; }
+    if (phrase === undefined && !eq && /^(?:AND|OR|NOT)$/.test(up)) { t.push(up); return ''; }
+    w = dySeq(phrase === undefined ? x : phrase).w; while (w[0] === '|') { w.shift(); } while (w[w.length - 1] === '|') { w.pop(); }
+    if (w.length) { t.push({ w: w, all: eq, pre: phrase === undefined ? !eq && w.length === 1 && !have['w' + w[0]] : !end }); eq = false; } return '';
+  });
+  while (typeof t[t.length - 1] === 'string' && t[t.length - 1] !== ')') { t.pop(); }
+  if (!t.length) { return null; }
+  function term(x) {
+    return function (s) {
+      var got = null, k, last = x.w.length - 1;
+      function same(y, i) { var z = s.w[k + i]; return z !== undefined && (x.pre && i === last ? z.indexOf(y) === 0 : z === y); }
+      if (x.all && s.w.length !== x.w.length) { return null; }
+      for (k = 0; k + last < s.w.length; k++) { if (x.w.every(same)) { got = got || {}; x.w.forEach(function (y, i) { got[s.o[k + i]] = 1; }); } }
+      return got;
+    };
+  }
+  function one() {
+    var x = t[at++], g;
+    if (x === 'NOT') { g = one(); return function (s) { return g(s) ? null : {}; }; }
+    if (x === '(') { g = any(); if (t[at] === ')') { at++; } return g; }
+    if (x === ')' || x === undefined) { throw new Error(t[at - 2] === '(' ? 'There is nothing between the brackets.' : t[at - 2] === undefined ? 'There is a closing bracket without an opening one.' : 'A word is missing after ' + t[at - 2] + '.'); }
+    if (typeof x === 'string') { throw new Error('A word is missing before ' + x + '. To look for the word itself, put it in quotation marks.'); }
+    return term(x);
+  }
+  function all() { var l = [one()]; while (at < t.length && t[at] !== 'OR' && t[at] !== ')') { if (t[at] === 'AND') { at++; } l.push(one()); } return function (s) { var o = {}; return l.every(function (g) { var x = g(s); if (x) { Object.assign(o, x); } return x; }) ? o : null; }; }
+  function any() { var l = [all()]; while (t[at] === 'OR') { at++; l.push(all()); } return function (s) { var o = null; l.forEach(function (g) { var x = g(s); if (x) { o = Object.assign(o || {}, x); } }); return o; }; }
+  try { f = any(); if (at < t.length) { throw new Error('There is a closing bracket without an opening one.'); } } catch (e) { return { bad: e.message }; }
+  return { f: f };
+}
+// dyTipsDraw(host, use): the search tips. A click on an example puts it in the box.
+function dyTipsDraw(host, use) {
+  var d = rlMk('div', 'dyq'), t = rlMk('table');
+  [['chicken lemon', 'both words, in any order'], ['chicken OR beef', 'either word'], ['"lentil soup"', 'a phrase: these words together'], ['salmon NOT salad', 'leaves out a word'], ['=minestrone', 'the whole name only'], ['="easy lentil soup"', 'the whole name, several words'], ['(pork OR lamb) NOT stew', 'brackets keep words together']].forEach(function (x) {
+    var r = rlMk('tr'), c = rlMk('td'), b = rlBtn(x[0], function () { use(x[0]); }); b.className = 'cwu'; c.appendChild(b); r.appendChild(c); r.appendChild(rlMk('td', '', x[1])); t.appendChild(r);
+  });
+  d.appendChild(t); host.appendChild(d);
+}
+// dyDishes(rows): the different dishes in the lines: { k: key, t: name as written last, n: times, d: last date }.
+function dyDishes(rows) { var o = {}, l = []; rows.forEach(function (r) { var k = dyKey(r.t); if (!Object.prototype.hasOwnProperty.call(o, k)) { o[k] = { k: k, t: r.t, n: 0, d: r.d }; l.push(o[k]); } o[k].n++; }); return l; }
+function dyDraw() { var y = window.pageYOffset, m = pnSay; if (pnWanted() !== 'diary') { return; } pnPage.innerHTML = ''; pnTabs('diary'); pnSay = m; dyPageDraw(); window.scrollTo(0, y); }
+function dyDayBox(v) { var i = rlMk('input'); i.type = 'date'; i.value = v; return i; }
+// dyOffer(i): under the box i, the dishes of the diary and the titles of the recipes that match what is typed. Gives back the box with its list.
+function dyOffer(i, enter) {
+  var d = rlMk('div', 'pndd dwd'), hits = rlMk('div', 'pnhits'), wait = 0; hits.hidden = true; d.appendChild(i); d.appendChild(hits); hits.at = -1;
+  function drop() {
+    var q = pnNorm(i.value).split(' ').filter(Boolean), l = dyDishes(pnY.rows).sort(function (a, b) { return b.n - a.n; }).map(function (x) { return [x.t, dyTimes(x.n) + ', last ' + mnShowDate(x.d)]; }), seen = {}, b = rlMk('div', 'rldd');
+    hits.innerHTML = ''; hits.at = -1; hits.hidden = true; if (!q.length || q.join('').length < 2) { return; }
+    l.forEach(function (x) { seen[dyKey(x[0])] = 1; }); rfList.forEach(function (x) { if (!x.bad && x.ttl && !seen[dyKey(x.ttl)]) { l.push([x.ttl, 'recipe']); } });
+    l.filter(function (x) { var n = pnNorm(x[0]); return q.every(function (w) { return n.indexOf(w) >= 0; }); }).slice(0, 30).forEach(function (x) { var c = rlBtn('', function () { i.value = x[0]; hits.hidden = true; i.focus(); }); c.appendChild(rlMk('span', '', x[0])); c.appendChild(rlMk('span', 'cwr', x[1])); c.tabIndex = -1; b.appendChild(c); });
+    if (b.firstChild) { hits.appendChild(b); hits.hidden = false; }
+  }
+  hits.onmousedown = function (e) { e.preventDefault(); }; i.oninput = function () { clearTimeout(wait); wait = setTimeout(drop, 120); }; i.onblur = function () { clearTimeout(wait); hits.hidden = true; };
+  i.onkeydown = function (e) {
+    if (e.key === 'Escape' && !hits.hidden) { hits.hidden = true; e.stopPropagation(); return; }
+    if (!hits.hidden && (e.key === 'ArrowDown' || e.key === 'ArrowUp' || (e.key === 'Enter' && hits.at >= 0))) { if (e.key === 'ArrowDown' && hits.at < 0) { e.preventDefault(); recMark(hits, 0); } else { recKeys(hits, e); } return; }
+    if (e.key === 'Enter') { e.preventDefault(); clearTimeout(wait); hits.hidden = true; enter(); }
+  };
+  return d;
+}
+// dyParts(s): the dishes typed in one box. A * or the dot of the workbook goes between two dishes.
+function dyParts(s) { return String(s || '').split(/[*\u25cf]/).map(function (x) { return rs(x, 400); }).filter(Boolean); }
+function dyDayBad(v) { return fdDay(v) === null || v < '1950' || v > '2100'; }
+// dyLine(r): one line of a day.
+function dyLine(r) {
+  var e = rlMk('div', 'dyr'), b;
+  e.appendChild(rlMk('span', 'dyt', r.t));
+  b = rlBtn('Edit', edit); b.className = 'dye'; b.setAttribute('aria-label', 'Edit ' + r.t); e.appendChild(b); return e;
+  function edit() {
+    var f = rlMk('div', 'fdf dyf'), d = dyDayBox(r.d), i = rlMk('input', 'fdw'), s, x;
+    i.type = 'text'; i.maxLength = 400; i.value = r.t; f.appendChild(pnField('Date', d)); f.appendChild(pnField('Served', i));
+    function save() {
+      var t = rs(i.value, 400);
+      if (dyDayBad(d.value)) { pnTell('Choose a date.', 'bad'); d.focus(); return; } if (!t) { pnTell('Type what was served, or press Delete.', 'bad'); i.focus(); return; }
+      r.d = d.value; r.t = t; dySort(); pnSave('y'); dyDraw(); pnTell('Saved.', 'ok');
+    }
+    i.onkeydown = d.onkeydown = function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); save(); } else if (ev.key === 'Escape') { dyDraw(); } };
+    s = rlBtn('Save', save); s.className = 'go'; f.appendChild(s); f.appendChild(rlBtn('Cancel', dyDraw));
+    x = rlBtn('Delete', function () { var at = pnY.rows.indexOf(r); if (at < 0) { return; } pnY.rows.splice(at, 1); pnSave('y'); dyDraw(); pnTell('Deleted ' + r.t + ', ' + dyShow(r.d) + '.', '', 'Undo', function () { if (pnY.rows.indexOf(r) < 0) { pnY.rows.splice(at, 0, r); dySort(); pnSave('y'); } dyDraw(); pnTell('Put back ' + r.t + '.', 'ok'); }); }); f.appendChild(x);
+    e.replaceWith(f); i.focus();
+  }
+}
+function dyPageDraw() { if (location.hash === '#diaryfind') { dyFindDraw(); } else { dyDiaryDraw(); } }
+function dyDiaryDraw() {
+  var c = rlMk('section', 'vws cwc'), f = rlMk('div', 'fdf dya'), d = dyDayBox(dyDate || pnToday()), i = rlMk('input'), b, list, months, day = '', n = 0, box, sel, more;
+  i.type = 'text'; i.maxLength = 400; i.autocomplete = 'off'; i.placeholder = 'What was served'; i.setAttribute('aria-label', 'What was served'); d.onchange = function () { dyDate = d.value === pnToday() ? '' : d.value; };
+  f.appendChild(pnField('Date', d)); f.appendChild(pnField('Add a dish', dyOffer(i, add))); b = rlBtn('Add', add); b.className = 'go'; f.appendChild(b); c.appendChild(f); pnPage.appendChild(c); pnPage.appendChild(pnSay);
+  function add() {
+    var l = dyParts(i.value);
+    if (dyDayBad(d.value)) { pnTell('Choose a date.', 'bad'); d.focus(); return; } if (!l.length) { pnTell('Type what was served.', 'bad'); i.focus(); return; }
+    l.forEach(function (t) { pnY.rows.push({ d: d.value, t: t }); }); dySort(); pnSave('y'); if (dyMonth && dyMonth !== d.value.slice(0, 7)) { dyMonth = ''; } dyDraw(); pnTell('Added ' + l.join(' and ') + ', ' + dyShow(d.value) + '.', 'ok'); pnPage.querySelector('.dya .pndd input').focus();
+  }
+  if (!pnY.rows.length) {
+    b = rlMk('div', 'sbn', 'Your diary is empty. Add what was served above, or start with the Food Diary sheet of your own workbook. '); b.appendChild(rlBtn('Start from a workbook...', function () { var q = rlMk('input'); q.type = 'file'; q.accept = '.xlsx,.xlsm'; q.onchange = function () { dyLoad(q.files[0]); }; q.click(); })); pnPage.appendChild(b); return;
+  }
+  months = []; pnY.rows.forEach(function (r) { var m = r.d.slice(0, 7); if (months[months.length - 1] !== m) { months.push(m); } }); if (months.indexOf(dyMonth) < 0) { dyMonth = ''; }
+  sel = rlMk('div', 'vwa'); sel.appendChild(pnField('Show', pnSelect([['', 'Latest days']].concat(months.map(function (m) { return [m, dyMonthName(m)]; })), dyMonth, function (v) { dyMonth = v; dyDays = DY_SOME; dyDraw(); }))); pnPage.appendChild(sel);
+  list = pnY.rows.filter(function (r) { return !dyMonth || r.d.slice(0, 7) === dyMonth; }); c = null; more = false;
+  list.some(function (r) {
+    if (r.d !== day) {
+      if (!dyMonth && n >= dyDays) { more = true; return true; }
+      n++; if (day.slice(0, 7) !== r.d.slice(0, 7)) { c = pnSec(dyMonthName(r.d.slice(0, 7))); }
+      day = r.d; b = rlMk('div', 'dyg'); b.appendChild(rlMk('div', 'dyw', dyShow(r.d).replace(/, \d{4}$/, ''))); box = rlMk('div'); b.appendChild(box); c.appendChild(b);
+    }
+    box.appendChild(dyLine(r)); return false;
+  });
+  if (more) { pnPage.appendChild(rlBtn('Show older', function () { dyDays += DY_SOME; dyDraw(); })); }
+}
+// dyFindDraw(): the tab Search the Diary: one row for each date with a match, newest first, with everything served that day and the days since the date in the row below it.
+function dyFindDraw() {
+  var d = rlMk('div', 'cff'), f = rlMk('input'), host = rlMk('div'), wait = 0, tips = rlBtn('Search tips', function () { dyTips = !dyTips; draw(); });
+  f.type = 'text'; f.autocomplete = 'off'; f.spellcheck = false; f.className = 'dyi'; f.placeholder = 'Type a food or a dish'; f.value = dyFind; f.oninput = function () { dyFind = f.value; clearTimeout(wait); wait = setTimeout(draw, 150); };
+  d.appendChild(pnField('Search for', f)); d.appendChild(rlBtn('Clear', function () { dyFind = f.value = ''; draw(); f.focus(); })); d.appendChild(tips); pnPage.appendChild(d); pnPage.appendChild(pnSay); pnPage.appendChild(host); draw();
+  function use(s) { dyFind = f.value = s; draw(); f.focus(); }
+  // entry(td, l, m): the dishes of a day with a dot between them, as in the workbook, and the words that match marked.
+  function entry(td, l, m) {
+    l.forEach(function (r, i) {
+      var s = dySeq(r.t), got = m.f(s) || {}; if (i) { td.appendChild(rlMk('span', 'dyo', ' \u25cf ')); }
+      s.p.forEach(function (x, k) { if (x) { td.appendChild(got[k] ? rlMk('mark', '', x) : document.createTextNode(x)); } });
+    });
+  }
+  function draw() {
+    var q = rs(dyFind), m, days = [], o = {}, gaps, t, b, h, sum, last, n;
+    host.innerHTML = '';
+    if (!pnY.rows.length) { host.appendChild(rlMk('div', 'sbn', 'Your diary is empty. Add what was served on the Diary tab.')); return; }
+    m = dyQuery(q); if (dyTips || !m) { dyTipsDraw(host, use); } tips.textContent = dyTips ? 'Hide search tips' : 'Search tips'; tips.hidden = !m; if (!m) { return; }
+    if (m.bad) { host.appendChild(rlMk('div', 'sbn', m.bad)); return; }
+    pnY.rows.forEach(function (r) { (o[r.d] = o[r.d] || []).push(r); if (days[days.length - 1] !== r.d && m.f(dySeq(r.t))) { days.push(r.d); } });
+    if (!days.length) { host.appendChild(rlMk('div', 'sbn', 'Nothing in your diary matches ' + (/["\u201c\u201d]/.test(q) ? q : '\u201c' + q + '\u201d') + '.')); return; }
+    gaps = days.map(function (x, i) { return i + 1 < days.length ? fdDay(x) - fdDay(days[i + 1]) : null; });
+    // The days from the last date up to today. A date still to come does not count as served.
+    last = days.filter(function (x) { return x <= pnToday(); })[0]; sum = rlMk('div', 'dys');
+    if (last) { n = fdDay(pnToday()) - fdDay(last); sum.appendChild(document.createTextNode('Last served ')); sum.appendChild(rlMk('b', 'dyn', n ? dyDays2(n) + ' ago' : 'today')); sum.appendChild(document.createTextNode(n ? ', on ' + dyShow(last) + '.' : '.')); } else { sum.textContent = 'Not served yet.'; }
+    host.appendChild(sum);
+    host.appendChild(rlMk('div', 'dyv', days.length + (days.length === 1 ? ' date' : ' dates') + (days.length > 2 ? ', on average ' + dyDays2(Math.round((fdDay(days[0]) - fdDay(days[days.length - 1])) / (days.length - 1))) + ' between them' : '') + '.'));
+    t = rlMk('table', 'cwt dyx'); h = rlMk('tr'); ['Date', 'Day', 'Days between', 'Diary entry'].forEach(function (x) { var c = rlMk('th', '', x); c.scope = 'col'; h.appendChild(c); }); t.appendChild(rlMk('thead')).appendChild(h); b = t.appendChild(rlMk('tbody'));
+    days.forEach(function (x, i) {
+      var tr = rlMk('tr'), c = rlMk('td'), a = rlBtn(mnShowDate(x), function () { dyMonth = x.slice(0, 7); location.hash = '#diary'; }); a.className = 'cwu'; a.title = 'Open this month in the diary'; c.appendChild(a); tr.appendChild(c);
+      tr.appendChild(rlMk('td', '', dyShow(x).slice(0, 3))); c = rlMk('td', 'dyb'); c.textContent = gaps[i] === null ? '\u2014' : String(gaps[i]); if (gaps[i] === null) { c.title = 'The first time in your diary'; } tr.appendChild(c); c = rlMk('td'); entry(c, o[x], m); tr.appendChild(c); b.appendChild(tr);
+    });
+    host.appendChild(t);
+  }
+}
+// dyRows(rows): the lines of a sheet with the headings Date and Diary Entry. Dates are numbers of days. Rows with no entry are left out.
+function dyRows(rows) {
+  var h = -1, a = 0, b = 0, out = [];
+  rows.some(function (r, i) { var l = Array.from(r, function (x) { return rs(x).toLowerCase(); }); a = l.indexOf('date'); b = l.indexOf('diary entry'); if (a >= 0 && b >= 0) { h = i; } return h >= 0 || i > 40; });
+  if (h < 0) { throw new Error('no sheet with the headings Date and Diary Entry was found in it.'); }
+  rows.slice(h + 1).forEach(function (r) { var n = Math.floor(parseFloat(r[a])); if (n > 20000 && n < 80000) { dyParts(r[b]).forEach(function (t) { out.push({ d: new Date((n - 25569) * 864e5).toISOString().slice(0, 10), t: t }); }); } });
+  if (!out.length) { throw new Error('there are no diary entries in it.'); }
+  return out;
+}
+async function dyLoad(f) {
+  if (!f || !dyOk || pnY.rows.length) { return; }
+  pnTell('Reading ' + f.name + '...');
+  try { var l = dyRows(await xlRows(await f.arrayBuffer(), 'Food Diary')); if (pnY.rows.length) { return; } pnY.rows = l; dySort(); pnSave('y'); dyDraw(); pnTell('The diary now has ' + l.length + ' dishes from ' + f.name + '.', 'ok'); }
+  catch (e) { pnTell('Nothing was added: ' + ((e && e.message) || 'the file could not be opened.'), 'bad'); }
+}
 // ----- Conversion factors: the list -----
 // The list is kept in the file 'conversion factors.data' beside the menus (PN_DIR), not in this page. pnC.rows: { n: name, a: amount, u: unit (cup, Tbsp or tsp), g: grams }. pnC.pick = the lines you chose yourself in the Convert to weight window ('' = none).
 var cvOk = false, cvFind = '', cvNew = '', cvFile = document.getElementById('cvFile'), CV_UNITS = [['cup', 'cup'], ['Tbsp', 'Tbsp'], ['tsp', 'tsp']];
@@ -4543,16 +4785,15 @@ async function cvNeed() {
   o = await pnRead('c') || {};
   if (cvOk) { return; }
   o.format = 'recipe-timer-conversions'; o.version = 1; o.pick = o.pick && typeof o.pick === 'object' && !Array.isArray(o.pick) ? o.pick : {};
-  o.rows = pnList(o.rows).filter(function (r) { return rs(r.n) && r.a > 0 && r.g > 0 && cvCups(r.u); }); pnC = o; pnDirty.c = false; cvOk = true;
+  o.rows = pnList(o.rows).filter(function (r) { return rs(r.n) && r.a > 0 && r.g > 0 && cvCups(r.u); }); o.saved = pnList(o.saved).filter(function (x) { return rs(x.n) && x.p > 0 && cwAmt(x.t) && CW_BOX.some(function (b) { return b[0] === x.k; }); }); pnC = o; pnDirty.c = false; cvOk = true;
 }
 function cvSort() { pnC.rows.sort(function (a, b) { return natCmp(a.n.toLowerCase(), b.n.toLowerCase()); }); }
 function cvSame2(n, not) { return pnC.rows.filter(function (r) { return r !== not && pnNorm(r.n) === pnNorm(n); })[0] || null; }
 function cvShown(v) { return String(Math.round(v * 100) / 100); }
-// cvPageDraw(): the Conversion Factors page.
+// cvPageDraw(): the tab All Conversion Factors.
 function cvPageDraw() {
   var d, nm, am, un, gr, b, f, list, cnt;
-  pnPage.appendChild(rlMk('h2', '', 'Conversion factors'));
-  pnPage.appendChild(rlMk('div', 'rvl', 'Weight/volume or density values for ingredients. These values are used to convert volumes to weight in a recipe\u2019s ingredients section.')); pnPage.appendChild(pnSay);
+  pnPage.appendChild(rlMk('div', 'rvl', 'Weight/volume or density values for ingredients. These values are used by the Weight & Volume Converter, and to convert volumes to weight in a recipe\u2019s ingredients section.')); pnPage.appendChild(pnSay);
   d = rlMk('div', 'cfr cfa'); nm = rlMk('input'); nm.type = 'text'; nm.maxLength = 160; nm.placeholder = 'New ingredient, such as salt, table'; nm.setAttribute('aria-label', 'New ingredient'); nm.value = cvNew; cvNew = '';
   am = cvCell('1', 'Amount'); un = pnSelect(CV_UNITS, 'cup', function () {}); un.setAttribute('aria-label', 'Unit'); gr = cvCell('', 'Weight in grams'); b = rlBtn('Add', add); b.className = 'go';
   d.appendChild(nm); d.appendChild(am); d.appendChild(un); d.appendChild(cvGr(gr)); d.appendChild(b); pnPage.appendChild(d);
@@ -4585,7 +4826,7 @@ function cvPageDraw() {
       var v = rs(n.value, 160), was = r.n;
       if (!v) { n.value = was; pnTell('The name was put back. To remove the line, press its \u2715.', 'bad'); return; }
       if (cvSame2(v, r)) { n.value = was; pnTell('\u201c' + v + '\u201d is already in the list, so the name was put back.', 'bad'); return; }
-      Object.keys(pnC.pick).forEach(function (k) { if (pnC.pick[k] === was) { pnC.pick[k] = v; } }); r.n = v; n.value = v; n.title = v; cvSort(); pnTell('', ''); pnSave('c');
+      Object.keys(pnC.pick).forEach(function (k) { if (pnC.pick[k] === was) { pnC.pick[k] = v; } }); pnC.saved.forEach(function (x) { if (x.n === was) { x.n = v; } }); if (cwS.n === was) { cwS.n = v; cwKeep(); } r.n = v; n.value = v; n.title = v; cvSort(); pnTell('', ''); pnSave('c');
     };
     a.onchange = function () { num(a, 'a'); }; g.onchange = function () { num(g, 'g'); };
     function num(el, k) { var v = cvAmt(el.value); if (!v) { el.value = cvShown(r[k]); pnTell('That is not a number above 0, so it was put back to ' + el.value + '.', 'bad'); return; } r[k] = v; el.value = cvShown(v); pnTell('', ''); pnSave('c'); }
@@ -4593,6 +4834,111 @@ function cvPageDraw() {
     e.appendChild(n); e.appendChild(a); e.appendChild(u); e.appendChild(cvGr(g)); e.appendChild(x); return e;
   }
   draw(); if (nm.value) { gr.focus(); }
+}
+// ----- Weight & Volume Converter -----
+// The first tab of the page Conversion Factors. Pick an ingredient, type in any one box, and the others follow. Save puts the conversion in the list below it.
+//   pnC.saved: the saved conversions, newest first, in the file of the factors: { n: ingredient, k: the box typed in, t: what was typed, p: grams in a cup when it was saved }. p is only used when the ingredient is no longer in the list of factors.
+//   cwS = { n: the ingredient, k: the box typed in (a key of CW_BOX), t: what was typed }. It is kept until the browser tab is closed.
+//   CW_BOX: key, label, 'v' for volume or 'w' for weight, how many cups or grams one of it is, and the short label.
+var DW_OZ = 28.3495, CW_BOX = [['cup', 'Cups', 'v', 1, 'cups'], ['tbsp', 'Tablespoons', 'v', 1 / 16, 'Tbsp'], ['tsp', 'Teaspoons', 'v', 1 / 48, 'tsp'], ['ml', 'Milliliters', 'v', 1 / 236.588, 'ml'], ['g', 'Grams', 'w', 1, 'g'], ['oz', 'Ounces', 'w', DW_OZ, 'oz'], ['lb', 'Pounds', 'w', DW_OZ * 16, 'lb']], cwS = null;
+try { cwS = JSON.parse(sessionStorage.getItem('cupWeigh') || 'null'); } catch (e) { /* starts empty */ }
+if (!cwS || typeof cwS !== 'object' || !CW_BOX.some(function (x) { return x[0] === cwS.k; })) { cwS = { n: '', k: 'cup', t: '1' }; }
+function cwKeep() { try { sessionStorage.setItem('cupWeigh', JSON.stringify(cwS)); } catch (e) { /* kept until the page is reloaded */ } }
+// cwShow(v): a worked-out number, with more decimals when it is small.
+function cwShow(v) { return v < 0.0005 ? '0' : dwRound(v, v >= 10 ? 10 : v >= 1 ? 100 : 1000); }
+// cwAmt(s): the number typed: 1.5, 1 1/2 or 1½, with or without its unit. 0 when it is not a number above 0.
+function cwAmt(s) { return cvAmt(rs(s).replace(/\s*(?:cups?|tbsps?|tablespoons?|tsps?|teaspoons?|ml|milliliters?|grams?|g|oz|ounces?|lbs?|pounds?)\.?$/i, '')); }
+// cwSpoons(c): c cups as measuring cups and spoons, to the nearest quarter teaspoon (an eighth below 1 teaspoon). Counted in eighths of a teaspoon: a cup is 384.
+function cwSpoons(c) {
+  var e = c * 384, u = e < 8 ? Math.round(e) : Math.round(e / 2) * 2, exact = Math.abs(u - e) < 0.02, o = [], w, p;
+  if (u < 1) { return 'less than \u215b tsp'; }
+  w = Math.floor(u / 384); p = [[288, '\u00be'], [256, '\u2154'], [192, '\u00bd'], [128, '\u2153'], [96, '\u00bc']].filter(function (x) { return x[0] <= u - w * 384; })[0];
+  u -= w * 384 + (p ? p[0] : 0); if (w || p) { o.push((w || '') + (p ? p[1] : '') + (w > 1 || (w && p) ? ' cups' : ' cup')); }
+  w = Math.floor(u / 24); u -= w * 24; if (w) { o.push(w + ' Tbsp'); }
+  if (u) { o.push((Math.floor(u / 8) || '') + ['', '\u215b', '\u00bc', '\u215c', '\u00bd', '\u215d', '\u00be', '\u215e'][u % 8] + ' tsp'); }
+  return (exact ? '' : 'about ') + o.join(' + ');
+}
+function cwPageDraw() {
+  var c, d, e, find, hits, note, spoon, box = {}, say = pnSay, keep, list;
+  function row() { return cwS.n ? cvSame2(cwS.n) : null; }
+  function per(r) { return cwPer(r); }
+  pnPage.appendChild(say);
+  if (!pnC.rows.length) { d = rlMk('div', 'sbn', 'Your list of conversion factors is empty. '); d.appendChild(rlBtn('Start the list', function () { cvGo(''); })); pnPage.appendChild(d); cwList(null)(); return; }
+  if (cwS.n && !row()) { cwS.n = ''; cwKeep(); }
+  c = rlMk('section', 'vws cwc'); pnPage.appendChild(c);
+  d = rlMk('div', 'pndd dwd'); find = rlMk('input'); find.type = 'text'; find.autocomplete = 'off'; find.placeholder = 'Click to see your ingredients, or type to search'; find.setAttribute('aria-label', 'Ingredient'); hits = rlMk('div', 'pnhits'); hits.hidden = true; d.appendChild(find); d.appendChild(hits);
+  function shut() { hits.hidden = true; find.value = cwS.n; }
+  function take(n) { cwS.n = n; cwKeep(); pnTell('', ''); shut(); sums(''); if (n) { box[cwS.k].focus(); } else { find.focus(); } }
+  function drop(all) {
+    var v = all === true ? '' : pnNorm(find.value), q = v.split(' ').filter(Boolean), l = pnC.rows.filter(function (r) { var n = pnNorm(r.n); return q.every(function (x) { return n.indexOf(x) >= 0; }); }), b = rlMk('div', 'rldd'), typed = rs(find.value, 160);
+    hits.innerHTML = ''; hits.at = -1; hits.hidden = false;
+    if (!l.length) { b = rlMk('div', 'sbn', 'None of your ingredients match. '); b.appendChild(rlBtn('Add it to your list', function () { cvGo(typed); })); hits.appendChild(b); return; }
+    l.forEach(function (r) { var x = rlBtn('', function () { take(r.n); }); x.appendChild(rlMk('span', '', r.n)); x.appendChild(rlMk('span', 'cwr', cwShow(per(r)) + ' g a cup')); x.tabIndex = -1; b.appendChild(x); });
+    hits.appendChild(b); if (q.length) { recMark(hits, 0); }
+  }
+  hits.onmousedown = function (ev) { ev.preventDefault(); }; find.onfocus = function () { find.select(); drop(true); }; find.onclick = function () { if (hits.hidden) { drop(true); } }; find.oninput = drop; find.onblur = shut;
+  find.onkeydown = function (ev) { if (ev.key === 'Escape') { shut(); } else if (!hits.hidden) { recKeys(hits, ev); } };
+  e = rlMk('div', 'dwl'); e.appendChild(pnField('Ingredient', d)); e.appendChild(rlBtn('Clear', function () { cwS = { n: '', k: 'cup', t: '1' }; take(''); })); c.appendChild(e);
+  e = rlMk('div', 'cwg'); c.appendChild(e);
+  ['v', 'w'].forEach(function (s) {
+    var g = rlMk('div', 'cwb ' + s); g.setAttribute('role', 'group'); g.setAttribute('aria-label', s === 'v' ? 'Volume' : 'Weight'); e.appendChild(g);
+    CW_BOX.forEach(function (x) {
+      if (x[2] !== s) { return; }
+      var i = cvCell('', x[1]); box[x[0]] = i; g.appendChild(pnField(x[4], i)); i.title = x[1];
+      i.onkeydown = function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); save(); } };
+      i.oninput = function () { cwS.k = x[0]; cwS.t = i.value; cwKeep(); pnTell('', ''); sums(x[0]); };
+      i.onchange = function () { if (rs(i.value) && !cwAmt(i.value)) { pnTell('\u201c' + rs(i.value) + '\u201d is not a number above 0. Type a number such as 2, 1.5 or 1 1/2.', 'bad'); } };
+      i.onfocus = function () { i.select(); };
+    });
+  });
+  e = rlMk('div', 'cwf'); spoon = rlMk('span', 'cws'); note = rlMk('span', 'cwn'); keep = rlBtn('Save to list', save); keep.className = 'go'; e.appendChild(spoon); e.appendChild(note); e.appendChild(keep); c.appendChild(e); list = cwList(function (x) { cwS = { n: x.n, k: x.k, t: x.t }; take(x.n); window.scrollTo(0, 0); });
+  function save() {
+    var r = row(), x;
+    if (!r) { pnTell('Choose an ingredient first.', 'bad'); find.focus(); return; }
+    if (!cwAmt(cwS.t)) { pnTell('Type an amount above 0 first, such as 2, 1.5 or 1 1/2.', 'bad'); box[cwS.k].focus(); return; }
+    x = { n: r.n, k: cwS.k, t: rs(cwS.t, 20), p: per(r) };
+    if (pnC.saved.some(function (y) { return y.n === x.n && y.k === x.k && cwAmt(y.t) === cwAmt(x.t); })) { pnTell('That conversion is already in the list below.'); return; }
+    pnC.saved.unshift(x); pnSave('c'); list(); pnTell('Saved ' + r.n + ' to the list below.', 'ok');
+  }
+  // sums(typing): works out every box from the one typed in. The box being typed in is left alone.
+  function sums(typing) {
+    var r = row(), a = cwAmt(cwS.t), f = CW_BOX.filter(function (x) { return x[0] === cwS.k; })[0], p, cups, g;
+    CW_BOX.forEach(function (x) { box[x[0]].disabled = !r; box[x[0]].parentNode.classList.toggle('on', !!r && x[0] === cwS.k); });
+    note.textContent = ''; spoon.textContent = ''; keep.disabled = !r || !a;
+    if (!r) { CW_BOX.forEach(function (x) { box[x[0]].value = ''; }); return; }
+    p = per(r); note.appendChild(document.createTextNode('In your list: ' + pnFmt(r.a) + ' ' + r.u + (r.u === 'cup' && r.a > 1 ? 's' : '') + (r.a > 1 ? ' weigh ' : ' weighs ') + cvShown(r.g) + ' g. ')); note.appendChild(rlBtn('Change it', function () { cvFind = r.n; location.hash = '#factorlist'; }));
+    cups = a ? f[2] === 'v' ? a * f[3] : a * f[3] / p : 0; g = cups * p;
+    CW_BOX.forEach(function (x) { if (x[0] === cwS.k) { if (x[0] !== typing) { box[x[0]].value = cwS.t; } return; } box[x[0]].value = a ? cwShow((x[2] === 'v' ? cups : g) / x[3]) : ''; });
+    if (a) { spoon.appendChild(document.createTextNode('Measure: ')); spoon.appendChild(rlMk('b', '', cwSpoons(cups))); }
+  }
+  shut(); sums(''); list();
+}
+function cwPer(r) { return r.g / r.a / cvCups(r.u); }
+// cwBoth(x): a saved conversion as text: [volume, weight, the smaller line under each]. The side that was typed is shown as typed.
+function cwBoth(x) {
+  var r = cvSame2(x.n), p = r ? cwPer(r) : x.p, f = CW_BOX.filter(function (b) { return b[0] === x.k; })[0], a = cwAmt(x.t), vol = f[2] === 'v', cups = vol ? a * f[3] : a * f[3] / p, g = cups * p, t = rs(x.t).replace(/\s*[a-z]+\.?$/i, '') + ' ' + (x.k === 'cup' && a <= 1 ? 'cup' : f[4]), s = cwSpoons(cups), oz = cwShow(g / DW_OZ) + ' oz';
+  if (vol) { return [t, cwShow(g) + ' g', x.k === 'ml' ? s : '', oz]; }
+  return [s, t, '', x.k === 'g' ? oz : cwShow(g) + ' g'];
+}
+// cwList(use): the section Saved conversions. Gives back the function that draws its lines. use(x) puts a line back in the converter.
+function cwList(use) {
+  var c = pnSec('Saved conversions'), host = rlMk('div'), clr, foot = rlMk('div', 'cwe');
+  c.appendChild(host); c.appendChild(foot); clr = rlBtn('Clear the list', function () { var was = pnC.saved; pnC.saved = []; pnSave('c'); draw(); pnTell('The saved conversions were cleared.', '', 'Undo', function () { pnC.saved = pnC.saved.concat(was); pnSave('c'); draw(); pnTell('Put back the saved conversions.', 'ok'); }); }); foot.appendChild(clr);
+  function draw() {
+    var t, b, h;
+    host.innerHTML = ''; foot.hidden = !pnC.saved.length;
+    if (!pnC.saved.length) { host.appendChild(rlMk('div', 'sbn', 'Nothing saved yet. Press Save to list to keep a conversion here.')); return; }
+    t = rlMk('table', 'cwt'); h = rlMk('tr'); ['Ingredient', 'Volume', 'Weight', ''].forEach(function (x) { var q = rlMk('th', '', x); q.scope = 'col'; h.appendChild(q); }); t.appendChild(rlMk('thead')).appendChild(h); b = t.appendChild(rlMk('tbody'));
+    pnC.saved.forEach(function (x) {
+      var tr = rlMk('tr'), n = rlMk('td'), v = rlMk('td'), w = rlMk('td'), z = rlMk('td', 'cwx'), s = cwBoth(x), k;
+      if (use && cvSame2(x.n)) { k = rlBtn(x.n, function () { use(x); }); k.className = 'cwu'; k.title = 'Show this in the converter'; n.appendChild(k); } else { n.textContent = x.n; }
+      v.appendChild(rlMk('b', '', s[0])); if (s[2]) { v.appendChild(rlMk('small', '', s[2])); } w.appendChild(rlMk('b', '', s[1])); w.appendChild(rlMk('small', '', s[3]));
+      k = rlBtn('\u2715', function () { var i = pnC.saved.indexOf(x); if (i < 0) { return; } pnC.saved.splice(i, 1); pnSave('c'); draw(); pnTell('Removed ' + x.n + '.', '', 'Undo', function () { if (pnC.saved.indexOf(x) < 0) { pnC.saved.splice(i, 0, x); pnSave('c'); } draw(); pnTell('Put back ' + x.n + '.', 'ok'); }); }); k.className = 'pnx'; k.title = 'Remove ' + x.n; k.setAttribute('aria-label', k.title); z.appendChild(k);
+      tr.appendChild(n); tr.appendChild(v); tr.appendChild(w); tr.appendChild(z); b.appendChild(tr);
+    });
+    host.appendChild(t);
+  }
+  return draw;
 }
 function cvCell(v, label) { var i = rlMk('input'); i.type = 'text'; i.inputMode = 'decimal'; i.maxLength = 12; i.value = v; i.setAttribute('aria-label', label); return i; }
 function cvGr(i) { var s = rlMk('span', 'cfg'); s.appendChild(i); s.appendChild(rlMk('span', '', 'g')); return s; }
@@ -4611,7 +4957,7 @@ cvFile.onchange = function () { cvLoad(cvFile.files[0]); };
 // ----- Dish weights, portions and salting -----
 // The page '#dishes' does what the sheet Dish Weights Portions Salting of the workbook does: food weight = scale reading minus the dish, portions, and salt by weight of food. The dishes and the saved portions are kept in the file 'dish weights.data' beside the menus (PN_DIR), not in this page.
 //   pnD.rows: { n: dish, g: grams }. pnD.saved: { d: dish, n: food, u: unit, l: scale readings }. dwS = what is typed now, weights always in grams: dish, w = food and dish, p = number of portions, f = weight of one portion (only one of p and f), u = unit shown, salt = salting. It is kept until the browser tab is closed.
-var DW_OZ = 28.3495, DW_NONE = 'No dish', DW_MAX = 72, dwOk = false, dwFind = '', dwS = null, DW_SALT = [['', 'Choose...'], ['Full-Meat', 'Full salting, meat'], ['Half-Meat', 'Half salting, meat'], ['Full-Veggies', 'Full salting, vegetables'], ['Half-Veggies', 'Half salting, vegetables']], DW_PART = { 'Full-Meat': 1, 'Half-Meat': 0.5, 'Full-Veggies': 0.5, 'Half-Veggies': 0.25 };
+var DW_NONE = 'No dish', DW_MAX = 72, dwOk = false, dwFind = '', dwS = null, DW_SALT = [['', 'Choose...'], ['Full-Meat', 'Full salting, meat'], ['Half-Meat', 'Half salting, meat'], ['Full-Veggies', 'Full salting, vegetables'], ['Half-Veggies', 'Half salting, vegetables']], DW_PART = { 'Full-Meat': 1, 'Half-Meat': 0.5, 'Full-Veggies': 0.5, 'Half-Veggies': 0.25 };
 function dwFresh() { return { dish: '', w: 0, p: 0, f: 0, u: 'g', salt: '' }; }
 try { dwS = JSON.parse(sessionStorage.getItem('dishWeigh') || 'null'); } catch (e) { /* starts empty */ }
 if (!dwS || typeof dwS !== 'object') { dwS = dwFresh(); }
@@ -4805,7 +5151,7 @@ async function cvOpen() {
   cvDraw(); cvBody.scrollTop = 0;
 }
 function cvClose() { cvBox.hidden = true; }
-function cvGo(name) { cvNew = name || ''; cvFind = ''; cvClose(); location.hash = '#factors'; }
+function cvGo(name) { cvNew = name || ''; cvFind = ''; cvClose(); location.hash = '#factorlist'; }
 // cvDraw(): the list: one line for each ingredient measured by volume.
 function cvDraw() {
   var rows = [], tab, names, t, b, note;
@@ -4868,8 +5214,8 @@ function vwRoute() {
     vwClear(); vwAt = '';
   }
   if ((on || pg) && !was) { vwY = window.pageYOffset; }
-  document.body.classList.toggle('vw', on || !!pg); vwPage.hidden = !on; pnPage.hidden = !pg; navT.textContent = /^#edit=/.test(location.hash) ? 'Edit a Recipe' : document.getElementById(on ? 'navView' : pg === 'factors' ? 'navFac' : pg === 'dishes' ? 'navDish' : pg === 'food' ? 'navFood' : pg ? 'navMenus' : 'navTimers').textContent;
-  document.getElementById('navTimers').className = on || pg ? '' : 'on'; document.getElementById('navMenus').className = pg === 'menu' || pg === 'shop' || pg === 'items' || pg === 'stores' ? 'on' : ''; document.getElementById('navFood').className = pg === 'food' ? 'on' : ''; document.getElementById('navDish').className = pg === 'dishes' ? 'on' : ''; document.getElementById('navFac').className = pg === 'factors' ? 'on' : ''; document.getElementById('navView').className = on ? 'on' : '';
+  document.body.classList.toggle('vw', on || !!pg); vwPage.hidden = !on; pnPage.hidden = !pg; navT.textContent = /^#edit=/.test(location.hash) ? 'Edit a Recipe' : document.getElementById(on ? 'navView' : pg === 'factors' ? 'navFac' : pg === 'dishes' ? 'navDish' : pg === 'food' ? 'navFood' : pg === 'diary' ? 'navDiary' : pg ? 'navMenus' : 'navTimers').textContent;
+  document.getElementById('navTimers').className = on || pg ? '' : 'on'; document.getElementById('navMenus').className = pg === 'menu' || pg === 'shop' || pg === 'items' || pg === 'stores' ? 'on' : ''; document.getElementById('navFood').className = pg === 'food' ? 'on' : ''; document.getElementById('navDiary').className = pg === 'diary' ? 'on' : ''; document.getElementById('navDish').className = pg === 'dishes' ? 'on' : ''; document.getElementById('navFac').className = pg === 'factors' ? 'on' : ''; document.getElementById('navView').className = on ? 'on' : '';
   if (pg) { vwNav(); pnShow(true); return; }
   if (!on) { if (was) { window.scrollTo(0, vwY); } return; }
   vwNav(); vwShow(true);
@@ -5352,11 +5698,11 @@ document.addEventListener('drop', function (e) {
 // '#menu' in the web address = the Menu page: choose the recipes of a meal and how much of each to make. '#shop' = the shopping list, '#items' = All Items, '#stores' = All Stores. The four are drawn in #pnPage, with tabs above them.
 //   They are kept in two files in the folder PN_DIR inside the recipes folder: menus.data (pnM: the menus; cur = the one that is open) and shopping.data (pnS: items = your standing list of things to buy, stores, units, match = which item each recipe ingredient belongs to, list = the current shopping list, ask = ingredients the page could not place). The files are JSON; the ending .data keeps them out of the recipe list.
 //   An item: n = name, c = category, s = its usual store (kept, but no longer used: a store belongs to the list), p = you usually have it. Its key is name|category. A line of the list: k = the item's key, need = what the recipes need of it, q / u / s / t = quantity, unit, store and note, off = not to buy, man = added by hand, d = the dishes you named when you added it. A need: m = menu, d = dish, a = amount, u = unit, i = the ingredient's name in the recipe.
-var PN_DIR = 'menus and shopping', PN_FILE = { m: 'menus.data', s: 'shopping.data', c: 'conversion factors.data', d: 'dish weights.data', f: 'food to use.data' };
-var pnPage = document.getElementById('pnPage'), pnM = null, pnS = null, pnC = null, pnD = null, pnF = null, pnReady = false, pnBusy = false, pnMod = { m: 0, s: 0, c: 0, d: 0, f: 0 }, pnDirty = { m: false, s: false, c: false, d: false, f: false }, pnTimer = 0, pnRun = false, pnSay = null, pnBy = 'c', pnBy2 = '', PN_MANY = 'More than one dish', PN_NODISH = 'Not for a dish';
+var PN_DIR = 'menus and shopping', PN_FILE = { m: 'menus.data', s: 'shopping.data', c: 'conversion factors.data', d: 'dish weights.data', f: 'food to use.data', y: 'meal diary.data' };
+var pnPage = document.getElementById('pnPage'), pnM = null, pnS = null, pnC = null, pnD = null, pnF = null, pnY = null, pnReady = false, pnBusy = false, pnMod = { m: 0, s: 0, c: 0, d: 0, f: 0, y: 0 }, pnDirty = { m: false, s: false, c: false, d: false, f: false, y: false }, pnTimer = 0, pnRun = false, pnSay = null, pnBy = 'c', pnBy2 = '', PN_MANY = 'More than one dish', PN_NODISH = 'Not for a dish';
 try { if (/^[csd]$/.test(localStorage.getItem('recipeTimer.shopGroup') || '')) { pnBy = localStorage.getItem('recipeTimer.shopGroup'); } if (/^[csd]$/.test(localStorage.getItem('recipeTimer.shopGroup2') || '')) { pnBy2 = localStorage.getItem('recipeTimer.shopGroup2'); } if (pnBy2 === pnBy) { pnBy2 = ''; } } catch (e) { /* not remembered */ }
-// '#dishlist' is the second tab of the page dishes, '#allfood' and '#foodlimits' are tabs of the page food.
-function pnWanted() { var m = /^#(menu|shop|items|stores|factors|dishes|dishlist|food|allfood|foodlimits|foodplaces)$/.exec(location.hash); return m ? m[1] === 'dishlist' ? 'dishes' : /food/.test(m[1]) ? 'food' : m[1] : ''; }
+// '#dishlist' is the second tab of the page dishes, '#factorlist' of the page factors, '#allfood' and '#foodlimits' are tabs of the page food.
+function pnWanted() { var m = /^#(menu|shop|items|stores|factors|factorlist|dishes|dishlist|food|allfood|foodlimits|foodplaces|diary|diaryfind)$/.exec(location.hash); return m ? m[1] === 'dishlist' ? 'dishes' : m[1] === 'factorlist' ? 'factors' : /food/.test(m[1]) ? 'food' : /^diary/.test(m[1]) ? 'diary' : m[1] : ''; }
 function pnTell(text, cls, btn, f) { if (!pnSay) { return; } pnSay.textContent = text; pnSay.className = 'svs' + (cls ? ' ' + cls : ''); if (btn) { pnSay.appendChild(document.createTextNode(' ')); pnSay.appendChild(rlBtn(btn, f)); } }
 function pnKey(it) { return it.n + '|' + it.c; }
 function pnItem(k) { return pnS.items.filter(function (x) { return pnKey(x) === k; })[0] || null; }
@@ -5382,30 +5728,30 @@ async function pnLoad() {
 function pnSave(which) { if (which === 's') { pnFromShow(); } pnDirty[which] = true; clearTimeout(pnTimer); pnTimer = setTimeout(pnWrite, 400); }
 async function pnWrite() {
   var ok, d, h, w, f, k, which, txt;
-  if (pnRun || !(pnReady || cvOk || dwOk || fdOk)) { return; }
+  if (pnRun || !(pnReady || cvOk || dwOk || fdOk || dyOk)) { return; }
   pnRun = true;
   try {
     ok = await rfRoot.queryPermission({ mode: 'readwrite' }); if (ok !== 'granted') { ok = await rfRoot.requestPermission({ mode: 'readwrite' }); }
     if (ok !== 'granted') { throw new Error('the browser was not allowed to change your recipes folder.'); }
     d = await rfRoot.getDirectoryHandle(PN_DIR, { create: true });
-    for (k = 0; k < 5; k++) {
-      which = 'mscdf'.charAt(k); if (!pnDirty[which]) { continue; }
+    for (k = 0; k < 6; k++) {
+      which = 'mscdfy'.charAt(k); if (!pnDirty[which]) { continue; }
       h = await d.getFileHandle(PN_FILE[which], { create: true }); f = await h.getFile();
-      if (pnMod[which] ? f.lastModified !== pnMod[which] : f.size) { pnRun = false; if (which === 'f') { pnTell('Not saved: your food list was changed in another window.', 'bad', 'Show that version', function () { fdOk = false; pnDirty.f = false; pnShow(false); if (pnDirty.m || pnDirty.s || pnDirty.c || pnDirty.d) { pnWrite(); } }); return; } if (which === 'd') { pnTell('Not saved: your dishes were changed in another window.', 'bad', 'Show that version', function () { dwOk = false; pnDirty.d = false; pnShow(false); if (pnDirty.m || pnDirty.s || pnDirty.c || pnDirty.f) { pnWrite(); } }); return; } if (which === 'c') { pnTell('Not saved: your conversion factors were changed in another window.', 'bad', 'Show that version', function () { cvOk = false; pnDirty.c = false; if (cvBox.hidden) { pnShow(false); } else { cvOpen(); } if (pnDirty.m || pnDirty.s || pnDirty.d || pnDirty.f) { pnWrite(); } }); return; } pnTell('Not saved: your menus or shopping list were changed in another window.', 'bad', 'Show that version', function () { pnReady = false; pnShow(false); }); return; }
-      txt = JSON.stringify(which === 'm' ? pnM : which === 's' ? pnS : which === 'c' ? pnC : which === 'f' ? pnF : pnD, null, 1) + '\n'; pnDirty[which] = false;
+      if (pnMod[which] ? f.lastModified !== pnMod[which] : f.size) { pnRun = false; if (which === 'y') { pnTell('Not saved: your meal diary was changed in another window.', 'bad', 'Show that version', function () { dyOk = false; pnDirty.y = false; pnShow(false); if (pnDirty.m || pnDirty.s || pnDirty.c || pnDirty.d || pnDirty.f) { pnWrite(); } }); return; } if (which === 'f') { pnTell('Not saved: your food list was changed in another window.', 'bad', 'Show that version', function () { fdOk = false; pnDirty.f = false; pnShow(false); if (pnDirty.y || pnDirty.m || pnDirty.s || pnDirty.c || pnDirty.d) { pnWrite(); } }); return; } if (which === 'd') { pnTell('Not saved: your dishes were changed in another window.', 'bad', 'Show that version', function () { dwOk = false; pnDirty.d = false; pnShow(false); if (pnDirty.y || pnDirty.m || pnDirty.s || pnDirty.c || pnDirty.f) { pnWrite(); } }); return; } if (which === 'c') { pnTell('Not saved: your conversion factors were changed in another window.', 'bad', 'Show that version', function () { cvOk = false; pnDirty.c = false; if (cvBox.hidden) { pnShow(false); } else { cvOpen(); } if (pnDirty.y || pnDirty.m || pnDirty.s || pnDirty.d || pnDirty.f) { pnWrite(); } }); return; } pnTell('Not saved: your menus or shopping list were changed in another window.', 'bad', 'Show that version', function () { pnReady = false; pnShow(false); }); return; }
+      txt = JSON.stringify(which === 'm' ? pnM : which === 's' ? pnS : which === 'c' ? pnC : which === 'f' ? pnF : which === 'y' ? pnY : pnD, null, 1) + '\n'; pnDirty[which] = false;
       try { w = await h.createWritable(); await w.write(txt); await w.close(); f = await h.getFile(); if (await readTextFile(f) !== txt) { throw new Error('the file did not read back as expected.'); } pnMod[which] = f.lastModified; } catch (e) { pnDirty[which] = true; throw e; }
     }
-    pnRun = false; if (pnDirty.m || pnDirty.s || pnDirty.c || pnDirty.d || pnDirty.f) { pnWrite(); } else if (pnSay && /^Not saved/.test(pnSay.textContent)) { pnTell('Saved.', 'ok'); }
+    pnRun = false; if (pnDirty.y || pnDirty.m || pnDirty.s || pnDirty.c || pnDirty.d || pnDirty.f) { pnWrite(); } else if (pnSay && /^Not saved/.test(pnSay.textContent)) { pnTell('Saved.', 'ok'); }
   } catch (e2) { pnRun = false; pnTell('Not saved: ' + (e2 && e2.name === 'SecurityError' ? 'the browser needs your permission.' : (e2 && e2.message) || 'unknown error'), 'bad', 'Save now', pnWrite); }
 }
 // pnShow(top): draws the page asked for, or what has to be done first. Called again by rfUpdate() when the recipes folder has been read.
 // The tabs Shopping List, Menus, All Items and All Stores. The one used last is remembered, and Menus & Shopping in the hamburger menu opens it.
-var PN_TABS = [['shop', 'Shopping List'], ['menu', 'Menus'], ['items', 'All Items'], ['stores', 'All Stores']], DW_TABS = [['dishes', 'Portions & Salting'], ['dishlist', 'My Dish Weights']];
+var PN_TABS = [['shop', 'Shopping List'], ['menu', 'Menus'], ['items', 'All Items'], ['stores', 'All Stores']], DW_TABS = [['dishes', 'Portions & Salting'], ['dishlist', 'My Dish Weights']], CV_TABS = [['factors', 'Weight & Volume Converter'], ['factorlist', 'All Conversion Factors']];
 function pnTabLink(t) { document.getElementById('navMenus').setAttribute('href', '#' + t); }
 try { PN_TABS.forEach(function (x) { if (localStorage.getItem('recipeTimer.shopTab') === x[0]) { pnTabLink(x[0]); } }); } catch (e) { /* starts with Shopping List */ }
 document.getElementById('navMenus').addEventListener('click', function () { navMenuShow(false); });
 function pnTabs(pg) {
-  var n = rlMk('nav', 'pntabs'), dw = pg === 'dishes' ? DW_TABS : pg === 'food' ? FD_TABS : null, name = pg === 'food' ? 'Food inventory' : 'Dish weights'; if (!dw && !PN_TABS.some(function (x) { return x[0] === pg; })) { return; }
+  var n = rlMk('nav', 'pntabs'), dw = pg === 'dishes' ? DW_TABS : pg === 'food' ? FD_TABS : pg === 'factors' ? CV_TABS : pg === 'diary' ? DY_TABS : null, name = pg === 'food' ? 'Food inventory' : pg === 'factors' ? 'Conversion factors' : pg === 'diary' ? 'Meal diary' : 'Dish weights'; if (!dw && !PN_TABS.some(function (x) { return x[0] === pg; })) { return; }
   n.setAttribute('aria-label', dw ? name : 'Menus and shopping'); if (dw) { pg = location.hash.slice(1); }
   (dw || PN_TABS).forEach(function (x) { var a = rlMk('a', x[0] === pg ? 'on' : '', x[1]); a.href = '#' + x[0]; if (x[0] === pg) { a.setAttribute('aria-current', 'page'); } n.appendChild(a); });
   pnPage.appendChild(n); if (dw) { return; } pnTabLink(pg); try { localStorage.setItem('recipeTimer.shopTab', pg); } catch (e) { /* not remembered */ }
@@ -5421,25 +5767,29 @@ async function pnShow(top) {
     try { await dwNeed(); } catch (e) { pnPage.innerHTML = ''; pnSay = rlMk('div', 'svs bad'); pnPage.appendChild(pnSay); pnTell('Your dishes could not be read. Nothing was changed. They are in the file ' + PN_FILE.d + ', in the folder ' + PN_DIR + '.', 'bad', 'Try again', function () { pnShow(false); }); return; }
     if (pnWanted() !== pg) { return; }
   }
+  if (pg === 'diary' && rfReady && !dyOk) {
+    try { await dyNeed(); } catch (e) { pnPage.innerHTML = ''; pnSay = rlMk('div', 'svs bad'); pnPage.appendChild(pnSay); pnTell('Your meal diary could not be read. Nothing was changed. It is in the file ' + PN_FILE.y + ', in the folder ' + PN_DIR + '.', 'bad', 'Try again', function () { pnShow(false); }); return; }
+    if (pnWanted() !== pg) { return; }
+  }
   if (pg === 'food' && rfReady && !fdOk) {
     try { await fdNeed(); } catch (e) { pnPage.innerHTML = ''; pnSay = rlMk('div', 'svs bad'); pnPage.appendChild(pnSay); pnTell('Your food list could not be read. Nothing was changed. It is in the file ' + PN_FILE.f + ', in the folder ' + PN_DIR + '.', 'bad', 'Try again', function () { pnShow(false); }); return; }
     if (pnWanted() !== pg) { return; }
   }
-  if (pg !== 'factors' && pg !== 'dishes' && pg !== 'food' && rfReady && !pnReady) {
+  if (pg !== 'factors' && pg !== 'dishes' && pg !== 'food' && pg !== 'diary' && rfReady && !pnReady) {
     if (pnBusy) { return; }
     pnBusy = true; try { await pnLoad(); } catch (e) { pnBusy = false; pnPage.innerHTML = ''; pnSay = rlMk('div', 'svs bad'); pnPage.appendChild(pnSay); pnTell('Your menus and shopping list could not be read. Nothing was changed. The files are in the folder ' + PN_DIR + '.', 'bad', 'Try again', function () { pnShow(false); }); return; }
     pnBusy = false; pg = pnWanted(); if (!pg) { return; }
   }
   pnPage.innerHTML = ''; pnSay = rlMk('div', 'svs'); pnSay.setAttribute('role', 'status'); pnTabs(pg);
   if (!rfReady) {
-    if (pg === 'factors') { pnPage.appendChild(rlMk('h2', '', 'Conversion factors')); } pnPage.appendChild(pnSay);
+    pnPage.appendChild(pnSay);
     if (!CAN_DIR) { pnTell('This browser cannot open your recipes folder. Use Brave, Chrome or Edge on a computer.'); }
     else if (rfBusy) { pnTell('Reading your recipes folder...'); }
     else if (!rfRoot) { pnTell('Choose the folder that holds your recipes first.', '', 'Choose recipes folder...', function () { rfPick.click(); }); }
     else { pnTell('The browser needs your permission to read your recipes folder again.', '', 'Reconnect', function () { rfConnect(true); }); }
     return;
   }
-  if (pg === 'factors') { cvPageDraw(); } else if (pg === 'dishes') { dwPageDraw(); } else if (pg === 'food') { fdPageDraw(); } else if (pg === 'menu') { pnMenuDraw(); } else if (pg === 'items') { pnAllDraw(); } else if (pg === 'stores') { pnStoresDraw(); } else { pnShopDraw(); }
+  if (pg === 'factors') { if (location.hash === '#factorlist') { cvPageDraw(); } else { cwPageDraw(); } } else if (pg === 'dishes') { dwPageDraw(); } else if (pg === 'food') { fdPageDraw(); } else if (pg === 'diary') { dyPageDraw(); } else if (pg === 'menu') { pnMenuDraw(); } else if (pg === 'items') { pnAllDraw(); } else if (pg === 'stores') { pnStoresDraw(); } else { pnShopDraw(); }
   if (top) { window.scrollTo(0, 0); }
 }
 function pnField(label, el) { var l = rlMk('label', 'pnl'); l.appendChild(rlMk('span', '', label)); l.appendChild(el); return l; }
@@ -7244,10 +7594,10 @@ document.getElementById('popOut').onclick = function () { openPop(false); };
 var infoBox = document.getElementById('infoBox');
 // helpShow(id, title): shows one of the texts: the overview (#helpOver), the recipe page (#helpRecipe) or the timer page (#helpTimers).
 function helpShow(id, title) {
-  ['helpOver', 'helpRecipe', 'helpMenu', 'helpFac', 'helpDish', 'helpFood', 'helpTimers'].forEach(function (x) { document.getElementById(x).hidden = x !== id; });
+  ['helpOver', 'helpRecipe', 'helpMenu', 'helpFac', 'helpDish', 'helpFood', 'helpDiary', 'helpTimers'].forEach(function (x) { document.getElementById(x).hidden = x !== id; });
   document.getElementById('infoTitle').textContent = title; infoBox.hidden = false; document.getElementById(id).scrollTop = 0; document.getElementById('infoClose').focus({ preventScroll: true });
 }
-document.getElementById('infoBtn').onclick = function () { if (pnWanted() === 'factors') { helpShow('helpFac', 'How to use the conversion factors'); } else if (pnWanted() === 'food') { helpShow('helpFood', 'How to use the food inventory'); } else if (pnWanted() === 'dishes') { helpShow('helpDish', 'How to use dish weights, portions and salting'); } else if (!pnPage.hidden) { helpShow('helpMenu', 'How to use the menu and shopping list'); } else if (vwPage.hidden) { helpShow('helpTimers', 'How to use the timer page'); } else { helpShow('helpRecipe', 'How to use the recipe page'); } };
+document.getElementById('infoBtn').onclick = function () { if (pnWanted() === 'factors') { helpShow('helpFac', 'How to use the conversion factors'); } else if (pnWanted() === 'diary') { helpShow('helpDiary', 'How to use the meal diary'); } else if (pnWanted() === 'food') { helpShow('helpFood', 'How to use the food inventory'); } else if (pnWanted() === 'dishes') { helpShow('helpDish', 'How to use dish weights, portions and salting'); } else if (!pnPage.hidden) { helpShow('helpMenu', 'How to use the menu and shopping list'); } else if (vwPage.hidden) { helpShow('helpTimers', 'How to use the timer page'); } else { helpShow('helpRecipe', 'How to use the recipe page'); } };
 document.getElementById('overBtn').onclick = function () { helpShow('helpOver', 'What Cooking Companion does'); };
 document.getElementById('infoClose').onclick = function () { infoBox.hidden = true; };
 infoBox.onclick = function (e) { if (e.target === infoBox) { infoBox.hidden = true; } };
@@ -7279,6 +7629,7 @@ window.onbeforeunload = function () {
   if (pnDirty.m || pnDirty.s) { return 'Your menu or shopping list is not saved yet.'; }
   if (pnDirty.c) { return 'Your conversion factors are not saved yet.'; }
   if (pnDirty.f) { return 'Your food list is not saved yet.'; }
+  if (pnDirty.y) { return 'Your meal diary is not saved yet.'; }
   if (pnDirty.d) { return 'Your dishes are not saved yet.'; }
   var busy = timers.some(function (t) { return t.phase === 'running' || t.phase === 'paused' || t.ring; });
   return busy ? 'Timers are running. Leaving this page will stop them.' : undefined;

@@ -54,7 +54,7 @@ tr.ring { background:#fdecea; }
 #rows tr:nth-child(odd) td { background:#ffffff; }
 #rows tr:nth-child(even) td { background:#C4DFFA; }
 #rows tr.ring td { background:#fdecea !important; }
-/* .vwsc = the scaling box on the recipe page, .vwsn = the reminder under it, .scn = an amount left as written when the recipe is scaled. */ .vwsc { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin:10px 0; } .vwsc label { font-weight:600; } .vwsc input { font:inherit; width:86px; padding:6px 9px; box-sizing:border-box; margin-left:4px; } .vwsn { flex:1 1 100%; font-size:14px; line-height:1.45; padding:8px 12px; border:1px solid #e2c15c; border-radius:8px; background:#fff6d9; } .vwpan { flex:1 1 100%; font-size:17px; line-height:1.5; padding:12px 16px; border:2px solid #d9730d; border-left-width:10px; border-radius:8px; background:#ffe8cc; color:#3a1f00; } .vwpt { font-size:21px; font-weight:700; color:#a33c00; margin-bottom:2px; } .vwpan[hidden] { display:none; } .scp { background:#ffd8a8; border-radius:4px; padding:0 3px; font-weight:600; } .vweq { margin:4px 0; padding-left:24px; columns:2; column-gap:28px; } .vweq li { break-inside:avoid; margin:2px 0; } @media (max-width:560px) { .vweq { columns:1; } } textarea.edeq { font:inherit; width:100%; max-width:520px; box-sizing:border-box; border:1px solid #bbb; border-radius:4px; padding:6px 8px; background:var(--fill); color:#0000cc; line-height:1.4; } .vwpan .scp { background:none; padding:0; font-weight:700; } .vwsn.bad { color:#c0392b; } .vwsn[hidden], .vwsc button[hidden] { display:none; } .scn { border-bottom:2px dotted #777; }
+.vwsc .vwy { flex:0 1 auto; min-width:0; } .vwyw { color:#555; } /* .vwsc = the scaling box on the recipe page, .vwsn = the reminder under it, .scn = an amount left as written when the recipe is scaled. */ .vwsc { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin:10px 0; } .vwsc label { font-weight:600; } .vwsc input { font:inherit; width:86px; padding:6px 9px; box-sizing:border-box; margin-left:4px; } .vwsn { flex:1 1 100%; font-size:14px; line-height:1.45; padding:8px 12px; border:1px solid #e2c15c; border-radius:8px; background:#fff6d9; } .vwpan { flex:1 1 100%; font-size:17px; line-height:1.5; padding:12px 16px; border:2px solid #d9730d; border-left-width:10px; border-radius:8px; background:#ffe8cc; color:#3a1f00; } .vwpt { font-size:21px; font-weight:700; color:#a33c00; margin-bottom:2px; } .vwpan[hidden] { display:none; } .scp { background:#ffd8a8; border-radius:4px; padding:0 3px; font-weight:600; } .vweq { margin:4px 0; padding-left:24px; columns:2; column-gap:28px; } .vweq li { break-inside:avoid; margin:2px 0; } @media (max-width:560px) { .vweq { columns:1; } } textarea.edeq { font:inherit; width:100%; max-width:520px; box-sizing:border-box; border:1px solid #bbb; border-radius:4px; padding:6px 8px; background:var(--fill); color:#0000cc; line-height:1.4; } .vwpan .scp { background:none; padding:0; font-weight:700; } .vwsn.bad { color:#c0392b; } .vwsn[hidden], .vwsc button[hidden] { display:none; } .scn { border-bottom:2px dotted #777; }
 /* .pnfx = the scaling factor of a recipe on the menu. */ #pnPage input.pnfx { font:inherit; width:86px; padding:7px 9px; box-sizing:border-box; }
 /* .tdh = the dotted handle under a timer's number: drag it to move the timer. data-mv on a row: drag = the row being moved, b / a = the blue line above / below it, where the timer will land. (draw() rewrites the row's class every tick, so the marks are not classes.) */
 #rows td:first-child { text-align:center; } .tdh { display:block; width:34px; margin:4px auto 0; padding:6px 0; border-radius:6px; cursor:grab; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; touch-action:none; color:#2f6fb3; font-size:22px; line-height:1; } .tdh:hover { background:rgba(47,111,179,0.18); } body.tdg, body.tdg * { cursor:grabbing !important; } body.tdg { user-select:none; -webkit-user-select:none; }
@@ -206,7 +206,7 @@ td.nx { white-space:pre-line; }
 <body><script>if (location.hash !== '#timers') { document.body.classList.add('vw'); } /* the recipe page opens first: keeps the timer page from flashing by */</script>
 <!-- PAGE TITLE. The small grey 'prototype RTnn' is the version of this page; it goes up by one with every change. -->
 <!-- TOP LINE: the menu button (upper left) switches between the timer page and the recipe page; #navSt says what the timers are doing while you read a recipe. -->
-<div id="nav"><button type="button" id="navBtn" title="Menu" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">&#9776;</button><div id="navMenu" hidden><a href="#recipe" id="navView">View a Recipe</a><a href="#timers" id="navTimers">Recipe &amp; General Timers</a><a href="#shop" id="navMenus">Menus &amp; Shopping</a><a href="#factors" id="navFac">Conversion Factors</a><a href="#dishes" id="navDish">Dish Weights, Portions &amp; Salting</a><a href="#diary" id="navDiary">Meal Diary</a><a href="#food" id="navFood">Food Inventory</a></div><h1><span id="navT">View a Recipe</span> <small style="font-size:12px;color:#888;font-weight:400"><span id="navNm">Cooking Companion, </span>prototype CC134</small></h1><span id="navH"><button type="button" id="overBtn" title="What this app does">Overview</button> <button type="button" id="infoBtn" title="How to use this page">How to Use</button></span><span id="navW"><a href="#timers" id="navSt"></a> <button type="button" id="navHush" hidden>Silence</button></span></div>
+<div id="nav"><button type="button" id="navBtn" title="Menu" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">&#9776;</button><div id="navMenu" hidden><a href="#recipe" id="navView">View a Recipe</a><a href="#timers" id="navTimers">Recipe &amp; General Timers</a><a href="#shop" id="navMenus">Menus &amp; Shopping</a><a href="#factors" id="navFac">Conversion Factors</a><a href="#dishes" id="navDish">Dish Weights, Portions &amp; Salting</a><a href="#diary" id="navDiary">Meal Diary</a><a href="#food" id="navFood">Food Inventory</a></div><h1><span id="navT">View a Recipe</span> <small style="font-size:12px;color:#888;font-weight:400"><span id="navNm">Cooking Companion, </span>prototype CC136</small></h1><span id="navH"><button type="button" id="overBtn" title="What this app does">Overview</button> <button type="button" id="infoBtn" title="How to use this page">How to Use</button></span><span id="navW"><a href="#timers" id="navSt"></a> <button type="button" id="navHush" hidden>Silence</button></span></div>
 <!-- RECIPE PAGE (filled in by vwDraw): the recipe box with its drop-down list, then the recipe in sections that open and close. -->
 <!-- MENU AND SHOPPING LIST PAGE (#pnPage, drawn by pnShow). #pnPrint is the list on paper. -->
 <div id="pnPage" hidden></div><div id="pnPrint"></div>
@@ -300,15 +300,15 @@ td.nx { white-space:pre-line; }
 <li><b>Load into a timer</b> takes the scaling along. You can also scale a recipe that is already in a timer: use the <b>Scale recipe</b> box under its <b>View or edit steps</b> button, or the one in the steps window. The alarms and the ingredient list then use the scaled amounts. Cooking times do not change.</li>
 <li><b>Equipment</b> lists the pans and tools named in the steps, so you can get them out first. Everyday things such as knives, spoons and bowls are left out. To correct the list, press <b>Edit</b> and type one item on each line. Your list is then saved with the recipe.</li>
 <li><b>Convert to weight</b>, in the heading of the Ingredients section, opens a list of the ingredients measured by volume (cups, tablespoons, teaspoons) with their weight in grams, for the scaling you have set. The weights come from your list on the <b>Conversion Factors</b> page. Lines marked <b>please check</b> are the closest match, and you can pick another line. <b>Add it to your list</b> takes an ingredient that is missing to that page. The recipe file does not change.</li>
-<li><b>Scale recipe up or down</b> shows the ingredients and steps for a bigger or smaller batch: 0.5 is half, 2 is double, and any number above 0 works. Amounts for one piece, cooking times, temperatures, pan sizes, tips and notes stay as written. An orange box names the recipe's pans, which are also marked orange in the steps, so you can check their size. The recipe file does not change, and the scaling stays when you go to another page and come back. It goes back to 1 when you open a different recipe or close this one with the &#10005;. <b>Add to menu</b> and <b>Load into a timer</b> take the scaling along.</li>
+<li><b>Scale recipe up or down</b> shows the ingredients and steps for a bigger or smaller batch: 0.5 is half, 2 is double, and any number above 0 works. The <b>Yield</b> beside it changes too, with the written yield after it. Amounts for one piece, cooking times, temperatures, pan sizes, tips and notes stay as written. An orange box names the recipe's pans, which are also marked orange in the steps, so you can check their size. The recipe file does not change, and the scaling stays when you go to another page and come back. It goes back to 1 when you open a different recipe or close this one with the &#10005;. <b>Add to menu</b> and <b>Load into a timer</b> take the scaling along.</li>
 <li>The <b>&#10005;</b> in the Recipe box closes the recipe you are viewing and opens the full list. It does not delete anything, and a rating you have set stays set.</li>
 <li>To choose by rating, fill in <b>Rating from</b> and <b>to</b> above the list. Both numbers are included, so from 8 to 9 shows ratings of 8.0 up to 9.0. Leave one empty for no limit on that side: from 9 shows 9.0 and higher. <b>Not rated</b> shows only the recipes you have not rated. <b>Sort by</b> puts the highest rated first. The number in brackets is how many ratings the average is made of. The rating stays set until you press <b>Clear</b> or reload the page. The list on the Menu page works the same way.</li>
 <li>After you follow a link to another recipe, <b>Back to...</b> at the top returns to the one before. The browser's Back button works too.</li>
 </ul>
 <h3>Reading a recipe</h3>
 <ul>
-<li>Some recipes have a short introduction under the title and photo. Press its heading to close or open it, like the other sections. To add or change one, press <b>Edit</b> and use the <b>Introduction</b> box. It is not shown in the timers.</li>
-<li>Press a section's heading to close or open it. <b>Expand all</b> and <b>Collapse all</b> do every section at once. The page remembers which sections you closed.</li>
+<li>Some recipes have a short introduction under the buttons. Press its heading to close or open it, like the other sections. To add or change one, press <b>Edit</b> and use the <b>Introduction</b> box. It is not shown in the timers.</li>
+<li>Press a section's heading to close or open it. <b>Expand all</b> and <b>Collapse all</b> do every section at once. A recipe opens with every section closed. The ones you open stay open until you open another recipe. On the edit page they all start open.</li>
 <li>Amounts are shown in bold dark red. A time in square brackets after a step, such as [5 min], is how long its timer runs.</li>
 <li><b>Load into a timer</b> puts the recipe in the next empty timer. Then choose <b>Recipe &amp; General Timers</b> in the menu to start it.</li>
 <li>While a timer runs, the top line of this page says so. When one rings, a <b>Silence</b> button appears there. Click the message to go to the timers.</li>
@@ -5197,13 +5197,15 @@ cvBox.onclick = function (e) { if (e.target === cvBox) { cvClose(); } };
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !cvBox.hidden && cfBox.hidden) { e.stopImmediatePropagation(); e.preventDefault(); cvClose(); } }, true);
 // ----- Recipe page: reading one recipe, and the menu that switches pages -----
 // The menu button (#navBtn, upper left) switches between the timer page and the recipe page. Both are parts of this one page (body class 'vw' hides the timer part), so timers keep running and ringing while you read. The part after # in the web address says what is shown: '#recipe=file-name' = that recipe, '#edit=file-name' = the same recipe being edited, '#recipe' or nothing = the recipe page (so it is the page that opens first), anything else = the timers. So the browser's Back button works too.
-//   The recipe page has sections you can open and close (VW_SECS); which ones are closed is remembered. Links and My notes use the same windows as the steps window: vwT is a stand-in for a timer (it has recipe and q, like a timer row), so the same code changes the recipe file.
+//   The recipe page has sections you can open and close (VW_SECS). They are all closed when a recipe is opened. Links and My notes use the same windows as the steps window: vwT is a stand-in for a timer (it has recipe and q, like a timer row), so the same code changes the recipe file.
 var navBtn = document.getElementById('navBtn'), navMenu = document.getElementById('navMenu'), navT = document.getElementById('navT'), navSt = document.getElementById('navSt'), navHush = document.getElementById('navHush');
 var vwPage = document.getElementById('vwPage'), vwFind = document.getElementById('vwFind'), vwHits = document.getElementById('vwHits'), vwMsg = document.getElementById('vwMsg'), vwBody = document.getElementById('vwBody');
 // vwT = the recipe shown. vwObj = the contents of its file. vwAt = its file name. vwPath = the recipes looked at, for the Back link. vwNo = counts the requests, so a slow one never replaces a newer one. vwY = how far down the timer page was scrolled. vwShut = the closed sections.
 var vwXup = false, vwShut0 = false, vwT = null, vwObj = null, vwAt = '', vwPath = [], vwNo = 0, vwY = 0, vwShut = {}, vwSec = {};
 var VW_SECS = [['intro', 'Introduction'], ['src', 'Source'], ['eq', 'Equipment'], ['ing', 'Ingredients'], ['steps', 'Steps'], ['tips', 'Recipe notes'], ['links', 'Links'], ['mine', 'My notes']];
-try { vwShut = JSON.parse(localStorage.getItem('recipeTimer.viewShut') || '{}') || {}; } catch (eV) { vwShut = {}; }
+// A recipe opens with every section closed. vwShutV = the sections closed since then in the recipe vwShutW; they stay as you left them while you visit other pages or edit it. The edit page starts with every section open.
+var vwShutV = {}, vwShutW = '';
+try { localStorage.removeItem('recipeTimer.viewShut'); } catch (eV) { /* from an older version */ }
 function vwLink(base, text) { var a = rlMk('a', '', text); a.href = '#recipe=' + encodeURIComponent(base); return a; }
 // vwWanted(): the file name asked for in the web address: null = the timer page, '' = no recipe chosen yet.
 function vwWanted() {
@@ -5316,7 +5318,7 @@ async function vwShow(top) {
   if (rfBusy) { vwTell('Reading your recipes folder...'); return; }
   if (!rfRoot) { vwTell('Choose the folder that holds your recipes first.', 'Choose recipes folder...', function () { rfPick.click(); }); return; }
   if (!rfReady) { vwTell('The browser needs your permission to read your recipes folder again.', 'Reconnect', function () { rfConnect(true); }); return; }
-  if (!w) { vwTell('Choose a recipe above: click the box to see all ' + rfList.filter(function (x) { return !x.bad; }).length + ', or type part of a name.'); vwShut0 = true; if (vwXup) { vwList(); } return; }
+  if (!w) { vwTell('Choose a recipe above: click the box to see all ' + rfList.filter(function (x) { return !x.bad; }).length + ', or type part of a name.'); vwShut0 = true; vwShutW = ''; if (vwXup) { vwList(); } return; }
   vwXup = false; vwShut0 = false;
   it = rlItem(w);
   if (!it) { vwT = null; vwAt = ''; vwClear(); vwTell('There is no recipe called ' + w + ' in your recipes folder. It may have been renamed or removed.'); return; }
@@ -5350,7 +5352,7 @@ function vwScaleBox(o) {
   }
   n.type = 'number'; n.min = '0.5'; n.max = '100'; n.step = '0.5'; n.title = '1 is the recipe as written, 0.5 is half, 2 is double. Any number above 0 works.';
   n.onfocus = function () { n.select(); }; n.onchange = function () { set(parseFloat(n.value)); };
-  b = rlBtn('Back to 1', function () { set(1); n.focus(); }); l.appendChild(n); d.appendChild(l); d.appendChild(b); say.setAttribute('role', 'status'); pan.setAttribute('role', 'status'); d.appendChild(pan); d.appendChild(say); show(false); return d;
+  b = rlBtn('Back to 1', function () { set(1); n.focus(); }); l.appendChild(n); d.appendChild(l); if (vwYield) { d.appendChild(vwYield); } d.appendChild(b); say.setAttribute('role', 'status'); pan.setAttribute('role', 'status'); d.appendChild(pan); d.appendChild(say); show(false); return d;
 }
 // eqPans(o): the pans for the warning, as panList: from the saved equipment list when the recipe has one.
 function eqPans(o) {
@@ -5372,7 +5374,56 @@ function vwAmounts(o) {
   vwFill('ing', rcIngredients(o, vwX), vwT.recipe.ingredients.length, 'No ingredients are listed.');
   vwFill('steps', [rcSteps(o, vwX)], o.steps.length, '');
   ogMark();
-  if (vwYield) { vwYield.textContent = 'Yield: ' + vwT.recipe.yield + (vwX === 1 ? '' : ' as written, now ' + vwX + ' times that'); }
+  vwYieldShow();
+}
+// ylScale(s, x): the yield s with its numbers multiplied by x, in pieces { t, st } as scText. Sizes ('one 9-inch pie'), the size of one serving ('4 servings of 1 cup') and amounts with 'each' stay as written.
+// Portions of a recipe for more than two are rounded to the nearest half (from 10, the nearest whole number) with 'about' in front. ylNoun(w, one): the word w for one, or for more than one.
+var YL_W = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+var YL_N = '(?:' + SC_NUM + '|(?:' + YL_W.slice(1).join('|') + ')\\b)';
+var YL_RE = new RegExp('(^|[^\\w.\\/\\u00bc-\\u00be\\u2153-\\u215e-])(' + YL_N + ')(?:(\\s*(?:to|or|-|\\u2013)\\s*)(' + YL_N + '))?(?![\\d\\/\\u00bc-\\u00be\\u2153-\\u215e])', 'gi');
+var YL_MEAS = /^\s*(?:cups?|tablespoons?|tbsp|teaspoons?|tsp|ounces?|oz|grams?|g|kg|ml|l|liters?|pounds?|lbs?|pints?|quarts?|gallons?)\b/i;
+var YL_ODD = { loaf: 'loaves', half: 'halves', person: 'people', patty: 'patties', pastry: 'pastries', potato: 'potatoes', tomato: 'tomatoes', quiche: 'quiches' };
+function ylNoun(w, one) {
+  var k, l = w.toLowerCase();
+  if (/^(?:tbsp|tsp|oz|lbs?|g|kg|ml|l|more|people's)$/.test(l)) { return w; }
+  for (k in YL_ODD) { if (l === k || l === YL_ODD[k]) { return one ? k : YL_ODD[k]; } }
+  if (one) { return /(?:ch|sh|x|ss)es$/.test(l) ? w.slice(0, -2) : /[^s]s$/.test(l) ? w.slice(0, -1) : w; }
+  return /s$/.test(l) && !/ss$/.test(l) ? w : w + (/(?:ch|sh|x|ss)$/.test(l) ? 'es' : 's');
+}
+function ylScale(s, x) {
+  var out = [], last = 0, m, at, all, rest, pre, clause, a, b, top, was, meas, near, word, t, n;
+  function put(t, st) { if (t) { out.push({ t: t, st: st }); } }
+  function val(q) { var i = YL_W.indexOf(q.toLowerCase()); return i > 0 ? i : scVal(q); }
+  function num(v, q) {
+    var r = v, w;
+    if (meas) { if (pnFmt(v).indexOf('.') >= 0 && v > 0.1) { w = v >= 10 ? 1 : v >= 1 ? 4 : 8; r = Math.round(v * w) / w; near = true; } }
+    else if (was > 2) { r = v >= 10 ? Math.round(v) : v < 0.5 ? v : Math.round(v * 2) / 2; if (Math.abs(r - v) > 0.02) { near = true; } }
+    w = YL_W.indexOf(q.toLowerCase()) > 0 && YL_W[r]; return w ? (/^[A-Z]/.test(q) ? w.charAt(0).toUpperCase() + w.slice(1) : w) : pnFmt(r);
+  }
+  YL_RE.lastIndex = 0;
+  while ((m = YL_RE.exec(s)) !== null) {
+    at = m.index + m[1].length; all = m[0].slice(m[1].length); rest = s.slice(at + all.length); pre = s.slice(0, at);
+    clause = pre.split(/[,;(]/).pop() + s.slice(at).split(/[,;()]/)[0];
+    if ((SC_NOT.test(rest) && !/^\s*mini\b/i.test(rest)) || /^(?:rds?|ths?|nds?|st)\b/i.test(rest) || /\bof (?:about |approx\.? )?$/i.test(pre) || SC_EACH.test(clause) || /\b(?:half|single|double|triple) recipe\b/i.test(clause)) { continue; }
+    put(s.slice(last, at), ''); last = at + all.length; meas = YL_MEAS.test(rest); near = false;
+    a = val(m[2]); b = m[4] ? val(m[4]) : 0; was = b || a; word = num(a * x, m[2]); if (b) { t = num(b * x, m[4]); if (t !== word) { word += m[3] + t; } }
+    if (near && !/(?:about|approx\.?|approximately|scant)\s*$/i.test(pre)) { word = 'about ' + word; }
+    top = was * x; n = '';
+    if ((was > 1.01) !== (top > 1.01)) { // the word for the thing: the last one before a bracket, a comma or a word such as 'of'
+      t = meas ? YL_MEAS.exec(rest)[0] : rest.split(/[,;()]|\.(?:\s|$)|\s(?:of|or|as|over|for|with|and|each|on|in|to|plus)\b/i)[0]; pre = /^([\s\S]*\s)([a-z]+)\s*$/i.exec(t);
+      if (pre) { n = pre[1] + ylNoun(pre[2], top <= 1.01); last += pre[1].length + pre[2].length; YL_RE.lastIndex = last; }
+    }
+    put(word + n, 'x');
+  }
+  put(s.slice(last), ''); return out;
+}
+// vwYieldShow(): the yield beside the scaling box: as written, or for the scaled recipe with the written one after it.
+function vwYieldShow() {
+  var y, p, d = vwYield; if (!d) { return; }
+  y = vwT.recipe.yield; d.innerHTML = ''; d.appendChild(rlMk('b', '', 'Yield: ')); if (vwX === 1) { d.appendChild(document.createTextNode(y)); return; }
+  p = ylScale(y, vwX);
+  p.forEach(function (q) { d.appendChild(q.st ? rlMk('span', 'stepamt', q.t) : document.createTextNode(q.t)); });
+  p = p.some(function (q) { return q.st; }) ? ' (as written: ' + y + ')' : ' (as written)'; d.appendChild(rlMk('span', 'vwyw', p));
 }
 var vwYield = null;
 // ----- The original of a recipe -----
@@ -5457,10 +5508,11 @@ function vwDraw(it, o, w) {
   r.path = it.name; vwT = { recipe: r, i: -1, q: function () { return { value: title }; } }; vwObj = o; vwAt = w; vwFind.value = title;
   vwClear(); vwSec = {}; if (vwXw !== w) { vwXset(w, 1); } vwYield = null;
   if (vwEditing()) { no = edOpen(it, o, w); ed = !no; if (ed) { vwT = vwE; } } vwPage.classList.toggle('vwed', ed);
+  if (vwShutW !== w) { vwShutW = w; vwShutV = {}; VW_SECS.forEach(function (s) { vwShutV[s[0]] = 1; }); } vwShut = ed ? {} : vwShutV;
   if (prev && prev !== w) { pi = rlItem(prev); d = rlMk('div', 'vwb'); d.appendChild(vwLink(prev, '\u2190 Back to ' + (pi ? rlName(pi) : prev))); vwBody.appendChild(d); }
   vwRateEl = rlMk('span', 'vwr'); vwBody.appendChild(rlMk('h2', '', (og ? rs(o.title, 200) || title : title) + ' ')).appendChild(vwRateEl); fig = rlMk('div', 'phf'); fig.hidden = true; if (!ed) { vwBody.appendChild(fig); }
-  if (r.yield && !ed) { vwYield = rlMk('div', 'rvl', 'Yield: ' + r.yield); vwBody.appendChild(vwYield); }
-  h = rlMk('div', 'vwa'); vwBody.appendChild(h); var top = vwYield || h; d = rlMk('div', 'svs'); say = d; d.setAttribute('role', 'status');
+  if (r.yield && !ed) { vwYield = rlMk('div', 'rvl vwy'); vwYield.setAttribute('role', 'status'); }
+  h = rlMk('div', 'vwa'); vwBody.appendChild(h); var top = null; d = rlMk('div', 'svs'); say = d; d.setAttribute('role', 'status');
   pi = rlMk('span', 'vwm'); pi.setAttribute('role', 'group'); pi.setAttribute('aria-label', 'View or edit'); if (!og) { h.appendChild(pi); }
   [['View', '#recipe=' + me, !ed], ['Edit', '#edit=' + me, ed]].forEach(function (x) { var b = rlBtn(x[0], function () { if (location.hash !== x[1]) { location.hash = x[1]; } }); b.className = x[2] ? 'on' : ''; b.setAttribute('aria-pressed', x[2] ? 'true' : 'false'); pi.appendChild(b); });
   if (ed) {
@@ -5470,16 +5522,16 @@ function vwDraw(it, o, w) {
   }
   h.appendChild(rlBtn('Expand all', function () { vwAll(true); })); h.appendChild(rlBtn('Collapse all', function () { vwAll(false); }));
   if (!ed) { h.appendChild(rlBtn('Add to menu', function () { pnFromRecipe(it, say, vwX); })); pb = rlBtn('Add a photo'); h.appendChild(pb); pan = rlMk('div', 'php'); pan.hidden = true; vwBody.appendChild(pan); if (og) { h.removeChild(pb); h.removeChild(h.lastChild); } if (ogHas(cur)) { vwBody.insertBefore(ogBox(cur, og), pan); } }
-  if (ed) { h.appendChild(d); h = rlMk('div', 'vwh'); vwBody.appendChild(h); } else { vwBody.appendChild(d); if (no) { d.textContent = 'This recipe cannot be edited here: ' + no; d.className = 'svs bad'; } else if (edSaid) { d.textContent = edSaid; d.className = 'svs ok'; } edSaid = ''; phStart(w, title, fig, pb, pan, say); if (r.ingredients.length || o.steps.length) { vwBody.appendChild(vwScaleBox(o)); } }
+  if (ed) { h.appendChild(d); h = rlMk('div', 'vwh'); vwBody.appendChild(h); } else { vwBody.appendChild(d); if (no) { d.textContent = 'This recipe cannot be edited here: ' + no; d.className = 'svs bad'; } else if (edSaid) { d.textContent = edSaid; d.className = 'svs ok'; } edSaid = ''; phStart(w, title, fig, pb, pan, say); top = r.ingredients.length || o.steps.length ? vwScaleBox(o) : vwYield; if (top) { vwBody.appendChild(top); } }
   VW_SECS.forEach(function (s) {
     var sec = rlMk('section', 'vws'), hd = rlMk('h3'), b = rlBtn('', function () { vwToggle(s[0], !!vwShut[s[0]]); }), c = rlMk('div', 'vwc');
     c.id = 'vwc_' + s[0]; b.className = 'vwt'; b.setAttribute('aria-controls', c.id); hd.appendChild(b); sec.appendChild(hd); sec.appendChild(c); vwBody.appendChild(sec);
     if (s[0] === 'ing' && !ed && r.ingredients.length) { b = rlMk('div', 'vwhd'); sec.insertBefore(b, hd); b.appendChild(hd); b.appendChild(rlBtn('Convert to weight', cvOpen)); b = hd.firstChild; }
     vwSec[s[0]] = { name: s[1], sec: sec, b: b, c: c, n: 0 };
   });
-  // The introduction stands under the title and photo, above the yield. On the edit page it is a box at the top instead.
+  // The introduction stands under the buttons, above the scaling box and the yield. On the edit page it is a box at the top instead.
   vwSec.intro.sec.hidden = ed || !r.intro; if (ed) { edFill(h); return; }
-  if (r.intro) { d = rlMk('div', 'vwin'); r.intro.split('\n').forEach(function (x) { d.appendChild(rlMk('p', '', x)); }); vwBody.insertBefore(vwSec.intro.sec, top); vwFill('intro', [d], 0, ''); }
+  if (r.intro) { d = rlMk('div', 'vwin'); r.intro.split('\n').forEach(function (x) { d.appendChild(rlMk('p', '', x)); }); if (top) { vwBody.insertBefore(vwSec.intro.sec, top); } vwFill('intro', [d], 0, ''); }
   d = rcSource(o); vwFill('src', d.length ? d : [rlMk('div', 'sbn', 'No source is recorded.')], 0, '');
   vwEquip(o); vwAmounts(o);
   vwFill('tips', rcTips(o), r.notes.length, ''); vwSec.tips.sec.hidden = !r.notes.length;
@@ -5492,7 +5544,7 @@ function vwFill(k, list, n, none) {
   vwPaint(k);
 }
 function vwPaint(k) { var s = vwSec[k], shut = !!vwShut[k]; s.b.textContent = (shut ? '\u25b8 ' : '\u25be ') + s.name + (s.n ? ' (' + s.n + ')' : ''); s.b.setAttribute('aria-expanded', shut ? 'false' : 'true'); s.c.hidden = shut; }
-function vwToggle(k, open) { if (open) { delete vwShut[k]; } else { vwShut[k] = 1; } vwPaint(k); if (vwE && k === 'steps' && open) { stepGrowAll(); } try { localStorage.setItem('recipeTimer.viewShut', JSON.stringify(vwShut)); } catch (e) {} }
+function vwToggle(k, open) { if (open) { delete vwShut[k]; } else { vwShut[k] = 1; } vwPaint(k); if (vwE && k === 'steps' && open) { stepGrowAll(); } }
 function vwAll(open) { VW_SECS.forEach(function (s) { vwToggle(s[0], open); }); }
 // vwLists(): fills the Links and My notes sections. Called again after a link or note is changed (rlSet, mnSet).
 // mnAverage(list): the average of the ratings in your notes, to one decimal place, { v, n: how many }, or null when there are none. A rating counts when it is a number above 0, such as 9, 8.5 or 9/10.

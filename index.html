@@ -132,7 +132,7 @@ input.ev[hidden], select.evu[hidden], textarea.act[hidden], .stb[hidden], .stsum
 #nav { display:flex; align-items:center; gap:12px; position:relative; } #nav h1 { margin:0; } #navBtn { font-size:22px; line-height:1; padding:6px 11px; } #navMenu { position:absolute; left:0; top:44px; z-index:32; min-width:200px; background:#fff; border:1px solid #9aa5b1; border-radius:8px; box-shadow:0 4px 14px rgba(0,0,0,0.25); overflow:hidden; } #navMenu[hidden] { display:none; } #navMenu a { display:block; padding:12px 16px; font-size:16px; color:#222; text-decoration:none; } #navMenu a:hover, #navMenu a:focus { background:#eef3f8; } #navMenu a.on { font-weight:700; color:#242CA8; } #navW { display:none; margin-left:auto; font-weight:600; } #nav #navSt.bad { color:#fff; background:#c0392b; padding:4px 10px; border-radius:6px; }
 body.vw > .bar, body.vw > table, body.vw > .note { display:none !important; } body.vw #navW { display:block; } #navMenu { left:20px; top:62px; } /* The top line is a pale blue bar (--hd) with a bold blue page title, on every page. It stays in place on all pages but the timers page. */ #nav { background:var(--hd); margin:-20px -20px 14px; padding:12px 20px; border-bottom:1px solid #b4bfe2; } #nav h1 { color:var(--ac); font-weight:700; } #nav h1 small { color:#4b5170 !important; } #navSt { color:var(--ac); } body:not(.vw) #nav { box-shadow:100vw 0 0 var(--hd), 200vw 0 0 var(--hd); } body.vw #nav { position:sticky; top:0; z-index:31; margin-bottom:0; }
 /* .pnau = a quantity or unit filled in from the recipes, not yet changed by you. */ .pni input.pnau { color:#666; font-style:italic; }
-/* RECIPE SEARCH ON THE TIMER PAGE: #rfDd = the box in the recipes folder bar with its list #rfHits; #imBox = the window of the Import buttons, with its list #imHits. */
+/* RECIPE SEARCH ON THE TIMER PAGE: #rfDd = the box in the recipes folder bar with its list #rfHits; #imBox = the window of the steps window's Import button, with its list #imHits. */
 #rfDd { position:relative; width:380px; max-width:100%; } #rfDd[hidden], #rfHits[hidden], #imBox[hidden], #imBox [hidden] { display:none; } #rfFind, #imFind { width:100%; box-sizing:border-box; font:inherit; font-size:16px; padding:7px 10px; } #rfHits { position:absolute; left:0; right:0; top:100%; z-index:30; background:#fff; border:1px solid #9aa5b1; border-radius:6px; box-shadow:0 4px 14px rgba(0,0,0,0.25); padding:0 8px; } #rfHits .rldd { max-height:50vh; }
 #imBox { position:fixed; inset:0; background:rgba(0,0,0,0.45); display:flex; align-items:flex-start; justify-content:center; padding-top:8vh; box-sizing:border-box; z-index:48; } #imBox .ib { max-height:84vh; box-sizing:border-box; } #imHits { min-height:0; } #imHits .rldd { max-height:46vh; } #imBox .abtn { display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; } #imMsg button { margin-left:8px; }
 /* #vwX = the x in the recipe box; it shows only when there is something in the box. */ #vwDd #vwFind { padding-right:46px; } #vwDd #vwX { position:absolute; right:6px; top:0; bottom:0; margin:auto 0; width:34px; min-width:0; height:34px; padding:0; border:0; border-radius:6px; background:none; box-shadow:none; color:#555; font-size:17px; line-height:1; cursor:pointer; } #vwDd #vwX:hover, #vwDd #vwX:focus-visible { background:#e6dfc4; color:#000; } #vwFind:placeholder-shown ~ #vwX, #vwFind:disabled ~ #vwX { display:none; }
@@ -160,8 +160,9 @@ body.vw > .bar, body.vw > table, body.vw > .note { display:none !important; } bo
 /* .cwg = the boxes of the Weight & Volume Converter, .on = the box typed in, .cwn = the line used from the list, .cwr = the weight beside an ingredient. */ .cwc { padding:8px 14px; } .cwc .dwl { margin:0; } .cwg { display:flex; flex-wrap:wrap; gap:8px 26px; margin:8px 0; } .cwb { display:grid; gap:8px; min-width:0; } .cwb.v { grid-template-columns:repeat(4,minmax(0,1fr)); flex:4 1 300px; max-width:460px; } .cwb.w { grid-template-columns:repeat(3,minmax(0,1fr)); flex:3 1 225px; max-width:343px; } #pnPage .cwb .pnl { display:block; margin:0; min-width:0; max-width:none; } #pnPage .cwb .pnl > span { display:block; min-width:0; font-size:14px; color:#242CA8; } #pnPage .cwb input { width:100%; min-width:0; box-sizing:border-box; border-width:2px; padding:5px 7px; } #pnPage .cwb input:disabled { background:#eee; } #pnPage .cwb .on input { border:2px solid var(--ac); background:var(--hd); font-weight:700; } .cwf { display:flex; flex-wrap:wrap; align-items:center; gap:4px 18px; min-height:36px; } .cwf > button { margin:0 0 0 auto; } .cws b { color:#B02A1C; } .cwn { font-size:14px; color:#444; } .cwn button { margin:0 0 0 4px; font-size:14px; padding:3px 8px; } .cwt { width:100%; border-collapse:collapse; } #pnPage .cwt th { background:var(--hd); color:var(--ac); font-size:14px; text-align:left; padding:5px 8px; } #pnPage .cwt td { padding:5px 8px; border-bottom:1px solid #e3e7ec; overflow-wrap:anywhere; vertical-align:middle; } .cwt b { color:#8b0000; } .cwt small { color:#555; margin-left:10px; } .cwx { width:44px; text-align:right; } #pnPage .cwt button.cwu { font:inherit; color:#0000cc; background:none; border:0; box-shadow:none; padding:2px 0; margin:0; text-align:left; text-decoration:underline; transform:none; white-space:normal; } .cwe { margin-top:8px; text-align:right; } .cwe[hidden] { display:none; } @media (max-width:600px) { .cwt small { display:block; margin:0; } #pnPage .cwt td, #pnPage .cwt th { padding:5px 4px; font-size:14px; } } .cwr { flex:none; float:right; margin-left:12px; color:#8b0000; font-weight:600; }
 /* .cfr = a line of the Conversion Factors page, .cfh = its headings, .cfa = the line to add one. */ .cfr { display:grid; grid-template-columns:minmax(0,1fr) 76px 128px 132px 64px; gap:8px; align-items:center; padding:6px 10px; border-bottom:1px solid #eceff3; } .unr { display:grid; grid-template-columns:minmax(0,1fr) 64px; gap:8px; align-items:center; padding:6px 10px; border-bottom:1px solid #eceff3; } .unr input { width:100%; min-width:0; } .cfr input { width:100%; min-width:0; } .cfr select { width:100%; } .cfg { display:flex; align-items:center; gap:6px; } .cwb:has(> :only-child) { grid-template-columns:minmax(0,1fr); flex:0 1 170px; } .cfo { display:grid; gap:4px; } #pnPage .cff > button { margin:0; } .cfa { background:#eef3f8; border:1px solid #d0d5dd; border-radius:8px; margin:12px 0; padding:10px; } .cfa button { margin:0; } .cfh { position:sticky; top:var(--navh, 72px); z-index:6; background:var(--hd); color:var(--ac); font-weight:700; } .cfl { background:#fff; } .cfl button.pnx { justify-self:center; } .cff { display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; margin:14px 0 8px; } .cfn { background:#e3f4e3; } @media (max-width:600px) { .cfh { display:none; } .cfr { grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.5fr) 54px; } .cfr > :first-child { grid-column:1 / 4; } .cfr > :last-child { grid-column:4; grid-row:1; } .cfr > :nth-child(2) { grid-column:1; } }
 /* .dw = the Dish Weights page: .dwl = a line of boxes, .dwf = a result, .dwt = a small table, .dw2 = Portions and Salting side by side, .dwr = a line of My dishes. */ .dwl { display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; margin:8px 0; } #pnPage .dwl input { width:110px; } #pnPage .dwl input[aria-label='Name of the food'] { width:auto; flex:1 1 150px; min-width:0; } .dwl .pnl:has(.dwd) { flex:1 1 320px; } .dwd { flex:1; font-weight:400; } #pnPage .dwd input { width:100%; } .dwf { font-size:18px; margin:8px 0; } .dwf b { color:#B02A1C; font-size:22px; } .dwf.bad { color:#c0392b; font-weight:600; font-size:16px; } .dw2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr)); gap:0 14px; align-items:start; } .dwt { border-collapse:collapse; width:100%; margin:6px 0 12px; } #pnPage .dwt th { background:var(--hd); color:var(--ac); font-size:14px; text-align:left; vertical-align:top; padding:6px 8px; white-space:normal; } #pnPage .dwt td { padding:6px 8px; border-bottom:1px solid #e3e7ec; } .dwt th button.pnx { float:right; width:28px; padding:1px 0; margin:0 0 0 6px; } .dw2 > .vws { min-width:0; } @media (max-width:600px) { #pnPage .dwt th, #pnPage .dwt td { padding:5px 4px; font-size:13px; } #pnPage .dwn td { font-size:16px; } } .dwh { font-weight:400; font-size:13px; } .dws { overflow-x:auto; } .dwn td:first-child { width:80px; font-weight:600; } .cfr.dwr { grid-template-columns:minmax(0,1fr) 116px 116px 118px; } .dwb { display:flex; gap:8px; align-items:center; justify-content:flex-end; } .dwb button { margin:0; } @media (max-width:600px) { .cfr.dwr { grid-template-columns:1fr 1fr auto; } .cfr.dwr > :first-child { grid-column:1 / 4; grid-row:1; } .cfr.dwr > :nth-child(2) { grid-column:1; grid-row:2; } .cfr.dwr > :nth-child(3) { grid-column:2; grid-row:2; } .cfr.dwr > :last-child { grid-column:3; grid-row:2; } }
-/* MENU AND SHOPPING LIST (#pnPage). .pnrec = a recipe or menu line, .pni = a line of the shopping list (.off = ticked: you have it), .pnd = the small line under a name. The Unit column (clamp) holds words as long as tablespoons on a small window and medium to large on a wide one; .pni and .pnhd must have the same columns. */
+/* MENU AND SHOPPING LIST (#pnPage). .pnfr = the box to add a recipe with the button Refresh recipes, .pnrec = a recipe or menu line, .pni = a line of the shopping list (.off = ticked: you have it), .pnd = the small line under a name. The Unit column (clamp) holds words as long as tablespoons on a small window and medium to large on a wide one; .pni and .pnhd must have the same columns. */
 #pnPage { max-width:980px; margin:16px auto 60px; font-size:16px; line-height:1.45; } #pnPage[hidden], #pnPrint, .pnhits[hidden] { display:none; } #pnPage h2 { margin:6px 0 8px; font-size:26px; color:#242CA8; } #pnPage .stepamt { font-weight:700; color:#B02A1C; } #pnPage input[type=text], #pnPage input[type=date], #pnPage select { font:inherit; padding:7px 9px; box-sizing:border-box; } .pnh { padding:9px 14px; font-size:17px; color:#0E3F22; background:#eef3f8; border-radius:8px 8px 0 0; } .pnr { display:flex; flex-wrap:wrap; gap:14px; align-items:center; } .pnr .pnl:first-child { flex:1 1 260px; } .pnr .pnl:first-child input { flex:1; } .pnl { display:flex; align-items:center; gap:8px; } .pnl > span { font-weight:600; }
+.pnfr { display:flex; flex-wrap:wrap; gap:10px; align-items:center; } .pnfr .pndd { flex:1 1 260px; }
 .pndd { position:relative; margin:6px 0; } .pndd input { width:100%; } .pnhits { position:absolute; left:0; right:0; top:100%; z-index:20; background:#fff; border:1px solid #9aa5b1; border-radius:6px; box-shadow:0 4px 14px rgba(0,0,0,0.25); padding:0 8px; } .pnhits .rldd { max-height:46vh; } .pnrec { display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid #eceff3; } .pnn { flex:1 1 240px; overflow-wrap:anywhere; } .pnd { font-size:14px; color:#555; } button.pnx { min-width:0; width:34px; padding:4px 0; }
 .pni { display:grid; grid-template-columns:56px minmax(0,1fr) 64px clamp(134px,16vw,168px) 130px 150px 34px; gap:8px; align-items:center; padding:7px 0; border-bottom:1px solid #eceff3; } .pni input[type=text] { width:100%; min-width:0; } .pni input[type=checkbox] { width:19px; height:19px; } .pnnm { font-weight:600; } .pni.off .pnnm, .pni.off .pnd, .pni.off .stepamt, .pni.off input[type=text]:not(:placeholder-shown), .pnv.off > div, .pnv.off .pnd, .pnv.off .stepamt { color:#8a8f98 !important; text-decoration:line-through; } .pni.off, .pnv.off { background:#f0f0f0; } .pnhow { margin:6px 0 0; } .pnrmi { display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; box-sizing:border-box; vertical-align:middle; font-size:13px; line-height:1; color:#b02a1c; background:#fff; border:1px solid #9aa3b2; border-radius:5px; box-shadow:0 2px 2px rgba(0,0,0,0.3); margin:0 2px; } .pnck { display:flex; align-items:center; gap:8px; } .pnck input { margin:0; } #pnPage button.pnrm { width:24px; height:24px; padding:0; font-size:13px; line-height:1; color:#b02a1c; } .pngo, .pngh { display:grid; grid-template-columns:72px minmax(0,1fr) minmax(0,1fr); gap:8px; align-items:center; padding:6px 0; border-bottom:1px solid #eceff3; } .pngo input { width:19px; height:19px; margin:0 0 0 18px; } .pngo span { color:#666; overflow-wrap:anywhere; } .pngh { font-weight:700; color:#242CA8; } .pngt { font-size:14px; } #pnUnt { margin-left:12px; padding:3px 12px; font-size:14px; } #pnUnt[hidden] { display:none; } .pnhd { position:sticky; top:var(--navh, 72px); z-index:6; display:grid; grid-template-columns:56px minmax(0,1fr) 64px clamp(134px,16vw,168px) 130px 150px 34px; gap:8px; margin:10px 0 0; padding:8px 15px; background:var(--hd); color:var(--ac); font-weight:700; border-radius:0 0 6px 6px; } .pni .pnn { scroll-margin-top:130px; } .pnh2 { grid-column:2 / -1; } .pnh2:empty { display:none; } .pnb { display:flex; flex-wrap:wrap; gap:8px; margin:6px 0; } .pnq { padding:8px 0; border-bottom:1px solid #eceff3; } .pnask { border-color:#d9a400; } .pnask .pnh { background:#fff4cc; } .pnpick { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 2px; } .pnpick small { color:#777; font-weight:400; } .pnnew { flex-basis:100%; } #pnAdd, .pnh2 input[type=text], .pnq input[type=text] { width:100%; } .pncnt { margin:12px 0 0; } .pnxl { margin:8px 0; } .pnxl summary { font-weight:600; cursor:pointer; } .pnxl ul { margin:4px 0; padding-left:24px; } #pnPage h4 { margin:14px 0 4px; font-size:16px; } .pnmine { display:block; padding:3px 0; }
 @media (min-width:761px) { .pni > input[type=text]::placeholder { color:transparent; } }
@@ -207,7 +208,7 @@ td.nx { white-space:pre-line; }
 <body><script>if (location.hash !== '#timers') { document.body.classList.add('vw'); } /* the recipe page opens first: keeps the timer page from flashing by */</script>
 <!-- PAGE TITLE. The small grey 'prototype RTnn' is the version of this page; it goes up by one with every change. -->
 <!-- TOP LINE: the menu button (upper left) switches between the timer page and the recipe page; #navSt says what the timers are doing while you read a recipe. -->
-<div id="nav"><button type="button" id="navBtn" title="Menu" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">&#9776;</button><div id="navMenu" hidden><a href="#recipe" id="navView">View a Recipe</a><a href="#timers" id="navTimers">Recipe &amp; General Timers</a><a href="#shop" id="navMenus">Menus &amp; Shopping</a><a href="#factors" id="navFac">Conversion Factors</a><a href="#dishes" id="navDish">Dish Weights, Portions &amp; Salting</a><a href="#diary" id="navDiary">Meal Diary</a><a href="#food" id="navFood">Food Inventory</a></div><h1><span id="navT">View a Recipe</span> <small style="font-size:12px;color:#888;font-weight:400"><span id="navNm">Cooking Companion, </span>prototype CC158</small></h1><span id="navH"><button type="button" id="overBtn" title="What this app does">Overview</button> <button type="button" id="infoBtn" title="How to use this page">How to Use</button></span><span id="navW"><a href="#timers" id="navSt"></a> <button type="button" id="navHush" hidden>Silence</button></span></div>
+<div id="nav"><button type="button" id="navBtn" title="Menu" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">&#9776;</button><div id="navMenu" hidden><a href="#recipe" id="navView">View a Recipe</a><a href="#timers" id="navTimers">Recipe &amp; General Timers</a><a href="#shop" id="navMenus">Shopping &amp; Menus</a><a href="#factors" id="navFac">Conversion Factors</a><a href="#dishes" id="navDish">Dish Weights, Portions &amp; Salting</a><a href="#diary" id="navDiary">Meal Diary</a><a href="#food" id="navFood">Food Inventory</a></div><h1><span id="navT">View a Recipe</span> <small style="font-size:12px;color:#888;font-weight:400"><span id="navNm">Cooking Companion, </span>prototype CC161</small></h1><span id="navH"><button type="button" id="overBtn" title="What this app does">Overview</button> <button type="button" id="infoBtn" title="How to use this page">How to Use</button></span><span id="navW"><a href="#timers" id="navSt"></a> <button type="button" id="navHush" hidden>Silence</button></span></div>
 <!-- RECIPE PAGE (filled in by vwDraw): the recipe box with its drop-down list, then the recipe in sections that open and close. -->
 <!-- MENU AND SHOPPING LIST PAGE (#pnPage, drawn by pnShow). #pnPrint is the list on paper. -->
 <div id="pnPage" hidden></div><div id="pnPrint"></div>
@@ -219,12 +220,11 @@ td.nx { white-space:pre-line; }
 
 
 
-<!-- TOOLBAR (first row). Every button and box has an id the script finds with document.getElementById. How to Use opens the help window; Start all / Stop all / Silence all / Import recipes / Reset all act on all ten timers; Show floating window opens the always-on-top window; the rest are sound, speech and notification settings (volume, speak the label, voice, speech speed, gap between repeats, preview sound, open floating window on Start, big alert, pop-up notification, keep screen awake). -->
+<!-- TOOLBAR (first row). Every button and box has an id the script finds with document.getElementById. How to Use opens the help window; Start all / Stop all / Silence all / Reset all act on all ten timers; Show floating window opens the always-on-top window; the rest are sound, speech and notification settings (volume, speak the label, voice, speech speed, gap between repeats, preview sound, open floating window on Start, big alert, pop-up notification, keep screen awake). -->
 <div class="bar">
   <button type="button" class="go" id="startAll">Start all</button>
   <button type="button" class="stop" id="stopAll">Stop all</button>
   <button type="button" id="silenceAll">Silence all</button>
-  <button type="button" id="importAll" title="Find one of your recipes and load it into the next empty timer row">Import recipes...</button><input type="file" id="importFiles" accept=".json,application/json" multiple hidden>
   <span class="rsg"><button type="button" class="rs" id="resetAll">Reset all</button><button type="button" class="rsm" id="resetAllMenu" title="More reset options">&#9662;</button></span>
   <button type="button" id="popOut">Show floating window</button>
   <label>Volume <input type="range" id="vol" min="0" max="1" step="0.05" value="0.8"></label>
@@ -252,8 +252,10 @@ td.nx { white-space:pre-line; }
   <button type="button" id="rfPick">Choose recipes folder...</button>
   <button type="button" id="rfRe" hidden>Reconnect</button>
   <span id="rfName" class="file">No folder chosen</span>
-  <span id="rfDd" hidden><input type="text" id="rfFind" autocomplete="off" aria-label="Find a recipe to load into the next empty timer" title="Pick a recipe to load it into the next empty timer row"><span id="rfHits" hidden></span></span>
+  <span id="rfDd" hidden><input type="text" id="rfFind" autocomplete="off" aria-label="Find a recipe to load into the next empty timer" title="Find a recipe, then press Load into a timer"><span id="rfHits" hidden></span></span>
+  <button type="button" id="rfLoad" disabled title="Pick a recipe in the box first">Load into a timer</button>
   <button type="button" id="rfRefresh" hidden title="Read the folder again to see new or changed recipe files">Refresh list</button>
+  <button type="button" id="importAll" title="Choose recipe files on this device. Each one goes into the next empty timer row">Load from a file...</button><input type="file" id="importFiles" accept=".json,application/json" multiple hidden>
   <span id="rfNote" class="file"></span>
 </div>
 <!-- HOW TO USE WINDOW (hidden until the yellow button is pressed). It is plain HTML text in sections: Setting up a timer, Step table, Starting, stopping and resetting, The columns on the right, Choosing a sound, Picking a song from your music, When an alarm rings, Good to know. Edit the wording here when a feature changes. -->
@@ -262,7 +264,7 @@ td.nx { white-space:pre-line; }
 <p>Cooking Companion keeps your recipes in one place and times them while you cook. It has pages for your recipes, menus, shopping list and timers. Switch between them with the <b>menu button</b> (three lines, upper left).</p>
 <h3>View a Recipe</h3>
 <p>This is the page that opens first. Find any of your recipes by typing part of its name, then read it in sections: source, ingredients, steps, recipe notes, links and your own notes. Press <b>Edit</b> to change it. <b>Keep handy</b> puts a recipe in a row at the top, so you can switch between several.</p>
-<h3>Menus &amp; Shopping</h3>
+<h3>Shopping &amp; Menus</h3>
 <p>Four tabs. <b>Shopping List</b>: what you will buy, from a menu or filled in by yourself. <b>Menus</b>: choose the recipes for a meal and press one button to get a shopping list. <b>All Items</b>: everything you could buy, by category. <b>All Stores</b>: the stores you can choose from.</p>
 <h3>Conversion Factors</h3>
 <p>Three tabs. <b>Weight &amp; Volume Converter</b>: turn cups or spoons of an ingredient into grams or ounces, and back. <b>All Conversion Factors</b>: your own list of what each ingredient weighs. The recipe page uses it too. <b>Units</b>: the units that turn an amount in a step bold red.</p>
@@ -393,6 +395,7 @@ td.nx { white-space:pre-line; }
 <ul>
 <li>Click <b>Add a recipe</b> and choose one, or type part of its name. <b>Add to menu</b> on a recipe's own page does the same.</li>
 <li><b>Scale recipe up or down</b> is a number the amounts are multiplied by: 1 is the recipe as written, 0.5 is half, 2 is double. Type any number above 0, such as 0.75 or 1.25, or use the small arrows to go up or down by a half. The amounts on the shopping list follow it. The recipe itself does not change.</li>
+<li><b>Refresh recipes</b>, beside the box, reads your recipes folder again. Press it when you have just added a recipe file and it is not in the list yet.</li>
 <li>Give the menu a name and a date if you like. Menus are saved as you go. <b>New menu</b> starts another one, and <b>Your other menus</b> lets you open, copy or delete the ones you have.</li>
 </ul>
 <h3>Making the shopping list</h3>
@@ -543,7 +546,7 @@ td.nx { white-space:pre-line; }
 <p>Up to 10 timers can run at the same time. Each one sounds an alarm for you, either at regular intervals to inform you as to when to take actions for a dish (e.g. stirring) or once when its total time is up.</p>
 <h3>Putting a recipe in a timer</h3>
 <ul>
-<li>On the recipe page, press <b>Load into a timer</b>. Or choose the recipe in the <b>Recipes folder</b> list on this page. It goes into the next empty timer, with its steps and ingredients.</li>
+<li>On the recipe page, press <b>Load into a timer</b>. Or type part of its name in the box beside <b>Recipes folder</b> on this page, pick it, and press <b>Load into a timer</b> there. It goes into the next empty timer, with its steps and ingredients.</li>
 <li>Choose a <b>Ring Sound</b> if the timer has none, then press <b>Start</b>.</li>
 <li>To read or change the recipe itself, choose <b>View a Recipe</b> in the menu (three lines, upper left). Your timers keep running. Changes you make in this page's steps window belong to the timer only, until you press <b>Save changes</b> there.</li>
 <li><b>Save changes</b>, at the top of the steps window, saves a recipe that came from your recipes folder straight into its own file. Only what you changed is replaced, and the original is kept. The page asks first when there is something to check, such as a skipped step, or a file that was changed after you loaded it. <b>Save as another file...</b> makes a new file and leaves the first one as it is. A recipe that has no file yet has the button <b>Save recipe file...</b> instead.</li>
@@ -626,8 +629,9 @@ td.nx { white-space:pre-line; }
 <h3>Related</h3>
 <p>Press <b>Related</b> in the steps window to see the recipes and web pages that go with this one, under five labels: Part of this dish, Serve with, Uses leftovers from, Another version and How-to. <b>Add a link</b> lists all your recipes: type part of a name to narrow the list, then pick one. Or paste a web address. <b>Read</b> shows a recipe without loading it; <b>Load into a timer</b> puts it in the next empty timer. Recipes that link to this one are listed by themselves under <b>From your other recipes</b>. Links are saved in the recipe's file, like My notes.</p>
 <h3>Importing a recipe</h3>
-<ul><li><b>Import recipes...</b> (toolbar) and <b>Import recipe...</b> (steps window) open a search box. Type part of a name to narrow the list, then click the recipe, or use the arrow keys and Enter. The toolbar button puts it in the next empty timer; the steps window button puts it in the timer you have open. The box beside <b>Recipes folder</b> works like the toolbar button.</li>
-<li>For a recipe file kept somewhere else, press <b>Choose a file instead...</b> in that window. The file chooser opens in your <b>Recipes folder</b> every time, not in the folder you used last. You can still pick a file from another folder; the next time the chooser opens in the Recipes folder again. This works in Chrome and Edge once a recipes folder has been chosen. Safari and Firefox have no way to be told which folder to open and always use the folder they remember.</li></ul>
+<ul><li>Click the box beside <b>Recipes folder</b> to see your recipes. Type part of a name to narrow the list, then click the recipe, or use the arrow keys and Enter. Nothing is loaded yet, so you can keep searching. Press <b>Load into a timer</b> to put the recipe in the next empty timer. If your folder is not connected, clicking the box asks for it.</li>
+<li><b>Import recipe...</b> in the steps window opens the same kind of box, but puts the recipe in the timer you have open. If that timer already has steps, you can replace them or add the recipe at the end.</li>
+<li>For a recipe file kept somewhere else, press <b>Load from a file...</b> in the same row. You can choose several files; each goes into the next empty timer. In a browser that cannot open a recipes folder, such as Safari or Firefox, this is the way to load a recipe. In the steps window, press <b>Import recipe...</b>, then <b>Choose a file instead...</b>. The file chooser opens in your <b>Recipes folder</b> every time, not in the folder you used last. You can still pick a file from another folder; the next time the chooser opens in the Recipes folder again. This works in Chrome and Edge once a recipes folder has been chosen. Safari and Firefox have no way to be told which folder to open and always use the folder they remember.</li></ul>
 <h3>Marking ingredients in the steps</h3>
 <ul><li>An amount in brackets after its ingredient is shown in bold dark red automatically when it has a number and a unit. The units are on the page Conversion Factors, on the tab <b>Units</b>; units in the recipe&#8217;s ingredient list count too. When the recipe is scaled, the amounts that were scaled are <b>purple</b> instead of red. To mark any other text, click in the step's text box, select the words, and press <b>Mark ingredient</b> (or <b>Ctrl+Shift+M</b>; Control, not Command, on a Mac). Press it again on marked text to take the mark off. With nothing selected it marks the bracketed amount or the word at the cursor.</li>
 <li>While you edit, a mark appears as asterisks round the text (<i>*butter*</i>); when you leave the box they disappear and the text turns bold dark red. The asterisks are saved in the recipe file but are never shown or spoken in alerts. To type a real asterisk, write <i>\*</i>.</li></ul>
@@ -641,7 +645,7 @@ td.nx { white-space:pre-line; }
 </div><div class="abtn"><button type="button" class="go" id="infoClose">Close</button></div></div></div>
 <!-- CONFIRMATION BOX. Empty frame; the script fills in the title, message and buttons each time cfAsk() is called. -->
 <div id="cfBox" hidden><div class="cf"><h2 id="cfTitle"></h2><p id="cfMsg"></p><div class="cfb" id="cfBtns"></div></div></div>
-<!-- IMPORT WINDOW: opened by Import recipes... (toolbar) and Import recipe... (steps window). A search box over the recipes in the recipes folder; Choose a file instead... opens the ordinary file chooser. -->
+<!-- IMPORT WINDOW: opened by Import recipe... (steps window). A search box over the recipes in the recipes folder; Choose a file instead... opens the ordinary file chooser. -->
 <div id="imBox" hidden><div class="ib" role="dialog" aria-modal="true" aria-labelledby="imTitle"><h2 id="imTitle"></h2><input type="text" id="imFind" autocomplete="off" aria-labelledby="imTitle" placeholder="Type to search your recipes"><div id="imMsg" class="sbn" hidden></div><div id="imHits"></div><div class="abtn"><button type="button" id="imFile">Choose a file instead...</button><button type="button" id="imClose">Cancel</button></div></div></div>
 <!-- STEPS WINDOW. Header buttons (close, Start/Restart, Pause/Resume, Tick, Dismiss, Mute, Stop, Reset, Import recipe), then the 'next alarm' line, the Time unit and Times are menus with the Ingredients and Source buttons, the steps table (its body #sbBody is filled by the script), a notes line and the Clear all and Undo delete buttons. -->
 <div id="stepBox" hidden><div class="sb"><div class="sbh"><button type="button" class="sbx" id="sbClose" title="Close this window (your steps are saved)" aria-label="Close">&#10005;</button><h2 id="sbTitle">Steps</h2><button type="button" class="st" id="sbStart" title="Start this timer">Start</button><button type="button" class="pz" id="sbPause" title="Pause this timer">Pause</button><button type="button" class="st" id="sbTick" hidden>Tick</button><button type="button" id="sbDismiss" title="Silence the sound and close the big alert. The timer keeps waiting for you." hidden>Dismiss</button><button type="button" id="sbMute" title="Stop this Check from repeating its sound" hidden>Mute</button><button type="button" class="sp" id="sbStop" title="Stop this timer">Stop</button><button type="button" id="sbReset" title="Stop this timer and clear its steps and label">Reset</button><button type="button" id="sbImport" title="Find one of your recipes and fill this table with it">Import recipe...</button><button type="button" id="sbSave" title="Save this recipe (the steps, ingredients, source and notes) as a recipe file">Save recipe file...</button><button type="button" id="sbCopy" title="Save this recipe as a new file, and leave the file it came from as it is" hidden>Save as another file...</button><input type="file" id="sbFile" accept=".json,application/json" hidden></div>
@@ -1956,7 +1960,7 @@ sbReset.onclick = function () {
       stepRender(); save(); tick(); stepClockRefresh();
     } }]);
 };
-// Importing recipe files. 'Import recipes...' in the toolbar loads each chosen file into the next empty timer row (isEmptyTimer). 'Import recipe...' in the steps window loads one file into THIS timer: if the timer already has steps it asks whether to replace them or add the recipe at the end. Reading and checking the file is done by readTextFile() and parseRecipeText(); problems are shown by importInfo().
+// Importing recipe files. 'Load from a file...' in the recipes folder bar loads each chosen file into the next empty timer row (isEmptyTimer). 'Import recipe...' in the steps window loads one file into THIS timer: if the timer already has steps it asks whether to replace them or add the recipe at the end. Reading and checking the file is done by readTextFile() and parseRecipeText(); problems are shown by importInfo().
 var sbImport = document.getElementById('sbImport'), sbFile = document.getElementById('sbFile');
 // recipePick(multiple, handle, fallback): the Import buttons' file chooser. In Chrome and Edge it uses the browser's file picker and, when a recipes folder has been chosen (rfRoot), always opens it in THAT folder, whatever folder you chose files from last time (the picker is given no id, so the browser does not substitute the folder it remembers). With no recipes folder chosen it opens in Documents and remembers the last folder (id recipeOpen). handle(files) gets an array of File objects. Cancelling does nothing; if the picker cannot be used, or the browser has none (Safari, Firefox), fallback() clicks the ordinary hidden file input instead.
 function recipePick(multiple, handle, fallback) {
@@ -1966,7 +1970,7 @@ function recipePick(multiple, handle, fallback) {
     window.showOpenFilePicker(o).then(function (hs) { return Promise.all(hs.map(function (h) { return h.getFile(); })); }).then(handle).catch(function (e) { if (!e || e.name !== 'AbortError') { fallback(); } });
   } else { fallback(); }
 }
-// importRecipeFiles(files, done): the toolbar's Import recipes...: reads each file, and loads each good recipe into the next empty timer row; the message box lists what happened to every file. done() runs at the end.
+// importRecipeFiles(files, done): the button Load from a file...: reads each file, and loads each good recipe into the next empty timer row; the message box lists what happened to every file. done() runs at the end.
 function importRecipeFiles(files, done) {
   if (!files.length) { if (done) { done(); } return; }
   Promise.all(files.map(function (f) {
@@ -1979,7 +1983,7 @@ function importRecipeFiles(files, done) {
       else { applyRecipe(free[k], r.rec); lines.push(r.name + ': loaded into timer ' + (free[k].i + 1) + ' (' + r.rec.w.rows.length + ' steps).'); k++; }
     });
     if (done) { done(); }
-    importInfo('Import recipes', lines.join('\n'));
+    importInfo('Load from a file', lines.join('\n'));
   });
 }
 // importRecipeFile(f, done): the steps window's Import recipe...: reads one file into THIS timer. When the timer already has steps a message box asks whether to replace them or add the recipe at the end. done() runs once the file has been read.
@@ -2000,21 +2004,19 @@ function importRecipeText(name, txt, path) {
     cfAsk('Import recipe', 'This timer already has ' + n + (n === 1 ? ' step' : ' steps') + '. Replace them with the recipe, or add the recipe at the end?',
       [{ t: 'Cancel' }, { t: 'Replace the ' + n + (n === 1 ? ' step' : ' steps'), c: 'n', f: function () { stepReplace(rec); } }, { t: 'Add to the end', c: 'y', f: function () { stepAddEnd(rec); } }]);
 }
-// The Import window. imOpen(steps): opens it; steps = true loads the chosen recipe into the timer of the steps window, false into the next empty timer. imDraw(): lists the recipes that match, or says what is needed before they can be listed. imChoose(it): loads the chosen recipe. Where the browser cannot open folders the file chooser opens at once, as before.
-var imBox = document.getElementById('imBox'), imFind = document.getElementById('imFind'), imHits = document.getElementById('imHits'), imMsg = document.getElementById('imMsg'), imSteps = false;
+// The Import window (steps window). imOpen(): opens it; the chosen recipe goes into the timer of the steps window. imDraw(): lists the recipes that match, or says what is needed before they can be listed. imChoose(it): loads the chosen recipe. Where the browser cannot open folders the file chooser opens at once, as before.
+var imBox = document.getElementById('imBox'), imFind = document.getElementById('imFind'), imHits = document.getElementById('imHits'), imMsg = document.getElementById('imMsg');
 function imFiles() {
-  if (imSteps) { if (stepW) { recipePick(false, function (fs) { importRecipeFile(fs[0]); }, function () { sbFile.click(); }); } }
-  else { importAllFiles(); }
+  if (stepW) { recipePick(false, function (fs) { importRecipeFile(fs[0]); }, function () { sbFile.click(); }); }
 }
-function imOpen(steps) {
-  imSteps = steps;
+function imOpen() {
   if (!CAN_DIR) { imFiles(); return; }
-  document.getElementById('imTitle').textContent = steps ? 'Import a recipe into this timer' : 'Import a recipe into the next empty timer';
-  document.getElementById('imFile').textContent = steps ? 'Choose a file instead...' : 'Choose files instead...';
+  document.getElementById('imTitle').textContent = 'Import a recipe into this timer';
+  document.getElementById('imFile').textContent = 'Choose a file instead...';
   imFind.value = ''; imBox.hidden = false; imDraw();
   if (rfReady) { imFind.focus(); } else { (imMsg.querySelector('button') || document.getElementById('imClose')).focus(); }
 }
-function imShut() { imBox.hidden = true; imHits.innerHTML = ''; (imSteps ? sbImport : document.getElementById('importAll')).focus(); }
+function imShut() { imBox.hidden = true; imHits.innerHTML = ''; sbImport.focus(); }
 function imDraw() {
   var was = imFind.disabled;
   imFind.disabled = !rfReady; imMsg.hidden = rfReady; imMsg.textContent = '';
@@ -2025,9 +2027,8 @@ function imDraw() {
   else { imMsg.textContent = 'Choose the folder that holds your recipes first.'; imMsg.appendChild(rlBtn('Choose recipes folder...', function () { rfPick.click(); })); }
 }
 async function imChoose(it) {
-  var steps = imSteps, txt;
+  var txt;
   imShut();
-  if (!steps) { await rfLoadItem(it); return; }
   try { txt = await readTextFile(await it.h.getFile()); } catch (e) { importInfo('Import recipe', it.name + ': the file could not be read. Press Refresh list, or Reconnect.'); return; }
   importRecipeText(it.name, txt, it.name);
 }
@@ -2037,7 +2038,7 @@ document.getElementById('imFile').onclick = function () { imShut(); imFiles(); }
 document.getElementById('imClose').onclick = imShut;
 imBox.onclick = function (e) { if (e.target === imBox) { imShut(); } };
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !imBox.hidden && cfBox.hidden) { e.stopImmediatePropagation(); e.preventDefault(); imShut(); } }, true);
-document.getElementById('importAll').onclick = function () { imOpen(false); };
+document.getElementById('importAll').onclick = importAllFiles;
 function importAllFiles() {
   recipePick(true, function (fs) { importRecipeFiles(fs); }, function () { document.getElementById('importFiles').click(); });
 }
@@ -2047,7 +2048,7 @@ document.getElementById('importFiles').onchange = function () {
   importRecipeFiles(files, function () { inp.value = ''; });
 };
 sbImport.onclick = function () {
-  if (stepW) { imOpen(true); }
+  if (stepW) { imOpen(); }
 };
 sbFile.onchange = function () {
   var f = sbFile.files && sbFile.files[0];
@@ -3336,7 +3337,8 @@ updateMf();
 /* ---------- recipes folder ---------- */
 /* Choose your recipes folder once (for example OneDrive > RecipeJSONs). The page remembers it, lists the .json files in a drop-down, and loads the one you pick into the next empty timer row. The browser may ask again for permission to read the folder at the start of each session: press Reconnect. */
 // rfRoot = the chosen recipes folder. rfList = the recipe files found ({ name, h: file handle, label }). rfReady = the list is read; rfBusy = it is being read.
-var rfRoot = null, rfList = [], rfReady = false, rfBusy = false;
+// rfSel = the recipe picked in the search box, waiting for the button Load into a timer (rfLoad1).
+var rfRoot = null, rfList = [], rfReady = false, rfBusy = false, rfSel = null, rfLoad1 = document.getElementById('rfLoad');
 var rfPick = document.getElementById('rfPick'), rfRe = document.getElementById('rfRe'), rfDd = document.getElementById('rfDd'), rfFind = document.getElementById('rfFind'), rfHits = document.getElementById('rfHits'), rfRefresh = document.getElementById('rfRefresh');
 var rfName = document.getElementById('rfName'), rfNote = document.getElementById('rfNote');
 // rfSetNote(s): the small status text beside the recipes folder controls.
@@ -3345,14 +3347,15 @@ function rfSetNote(s, here) { rfNote.textContent = s; document.getElementById('v
 // rfFill(): sets the grey text in the recipe search box: reading, how many recipes there are, or none found.
 function rfFill() {
   var n = rfList.filter(function (x) { return !x.bad; }).length;
-  rfFind.disabled = !rfReady || !n;
-  rfFind.placeholder = rfReady ? (n ? 'Load a recipe: type to search (' + n + ' found)' : 'No recipe files found') : 'Reading recipes...';
+  rfFind.disabled = rfReady ? !n : rfBusy; rfFind.readOnly = !rfReady;
+  rfFind.placeholder = rfReady ? (n ? 'Find a recipe: type to search (' + n + ' found)' : 'No recipe files found') : rfBusy ? 'Reading recipes...' : rfRoot ? 'Click here to reconnect your recipes' : 'Click here to choose your recipes folder';
+  rfLoad1.disabled = !(rfReady && rfSel); rfLoad1.title = rfSel ? 'Put this recipe in the next empty timer' : 'Pick a recipe in the box first';
 }
-// rfUpdate(): shows the folder name, and shows or hides the Reconnect button, the search box and the Refresh list button to match what is possible now.
+// rfUpdate(): shows the folder name, and shows or hides the Reconnect button and the Refresh list button (and the search box, in a browser that can open folders) to match what is possible now.
 function rfUpdate() {
   rfName.textContent = rfRoot ? 'Folder: ' + rfRoot.name : 'No folder chosen';
   rfRe.hidden = !(rfRoot && !rfReady && !rfBusy);
-  rfDd.hidden = !(rfRoot && (rfReady || rfBusy)); if (rfDd.hidden || rfBusy) { rfDropShut(); }
+  rfDd.hidden = rfLoad1.hidden = !CAN_DIR; if (!rfReady || rfBusy) { rfDropShut(); } rfFill();
   if (!imBox.hidden) { imDraw(); }
   rfRefresh.hidden = !(rfRoot && rfReady);
   if (!rfReady && !unDirty) { unWait = null; } else if (rfReady) { unNeed(); }
@@ -3426,13 +3429,21 @@ rfPick.onclick = async function () {
 };
 rfRe.onclick = function () { rfConnect(true); };
 rfRefresh.onclick = function () { if (rfRoot) { rfConnect(true); } };
-// Recipe search box: a click lists every recipe, typing narrows the list (recDrop), and the one picked goes into the first empty timer row. Problems (unreadable file, not a valid recipe, no empty row) are shown in a message box.
-function rfDrop() { if (rfReady) { rfHits.hidden = false; recDrop(rfHits, rfFind.value, null, function (it) { rfFind.blur(); rfLoadItem(it); }); } }
+// Recipe search box: a click lists every recipe, typing narrows the list (recDrop), and the one picked stays in the box (rfSel) until Load into a timer puts it in the first empty timer row. When the folder is not connected, a click on the box connects it (rfAsk). Problems (unreadable file, not a valid recipe, no empty row) are shown in a message box.
+function rfDrop() { if (rfReady) { rfHits.hidden = false; recDrop(rfHits, rfSel ? '' : rfFind.value, null, function (it) { rfSel = it; rfFind.value = rlName(it); rfFill(); rfDropShut(); rfLoad1.focus(); }); } }
+async function rfAsk() { if (rfReady || rfBusy) { return; } if (!rfRoot) { rfPick.click(); return; } await rfConnect(true); if (rfReady) { rfFind.focus(); } }
+rfLoad1.onclick = async function () {
+  var s = rfSel, it = s && rfList.filter(function (x) { return x.name === s.name && !x.bad; })[0];
+  if (!s) { return; }
+  if (!it) { importInfo('Recipes folder', s.name + ' is no longer in your recipes folder. Pick another recipe.'); }
+  else { rfLoad1.disabled = true; if (!(await rfLoadItem(it))) { rfFill(); return; } }
+  if (rfSel === s) { rfSel = null; rfFind.value = ''; } rfFill();
+};
 function rfDropShut() { rfHits.hidden = true; rfHits.innerHTML = ''; }
-rfFind.onfocus = rfDrop; rfFind.oninput = rfDrop;
-rfFind.onclick = function () { if (rfHits.hidden) { rfDrop(); } };
-rfFind.onblur = function () { rfDropShut(); rfFind.value = ''; };
-rfFind.onkeydown = function (e) { if (e.key === 'Escape') { rfFind.blur(); } else { recKeys(rfHits, e); } };
+rfFind.onfocus = rfDrop; rfFind.oninput = function () { rfSel = null; rfFill(); rfDrop(); };
+rfFind.onclick = function () { if (!rfReady) { rfAsk(); return; } if (rfHits.hidden) { rfDrop(); } if (rfSel) { rfFind.select(); } };
+rfFind.onblur = rfDropShut;
+rfFind.onkeydown = function (e) { if (e.key === 'Escape') { rfFind.blur(); } else if (!rfReady && e.key === 'Enter') { rfAsk(); } else { recKeys(rfHits, e); } };
 rfHits.onmousedown = function (e) { e.preventDefault(); };
 // rfLoadItem(it): does the loading for the search boxes and for the Related window. Returns the message saying which timer got the recipe, or '' when it was not loaded.
 async function rfLoadItem(it, x) {
@@ -3448,7 +3459,7 @@ async function rfLoadItem(it, x) {
   m = it.name + ' loaded into timer ' + (free[0].i + 1) + ' (' + rec.w.rows.length + ' steps' + (tmX(free[0]) !== 1 ? ', scaled: ' + tmX(free[0]) + ' times' : '') + ').';
   rfSetNote(m, true); return m;
 }
-if (!CAN_DIR) { rfPick.hidden = true; rfSetNote('This browser cannot browse a folder. Use Import recipes... instead.'); }
+if (!CAN_DIR) { rfPick.hidden = true; rfName.hidden = true; rfSetNote('This browser cannot open a recipes folder. Load recipe files one by one, or use Brave, Chrome or Edge on a computer.'); }
 rfUpdate();
 // ----- Save a recipe file -----
 // The Save a recipe file window ('Paste a recipe file...' under Add recipes, and 'Save recipe file...' in the steps window): paste the text of a recipe (JSON), or pick a .json or .txt file whose text is read in (svLoadFile). The page checks it as you type (svCheck), and 'Save to a file...' writes it through the browser's Save window (showSaveFilePicker). The Save window is the permission: the page can write only the one file you pick there. 'Download' is the fallback that saves to the Downloads folder.
@@ -6225,14 +6236,14 @@ async function pnWrite() {
   } catch (e2) { pnRun = false; pnTell('Not saved: ' + (e2 && e2.name === 'SecurityError' ? 'the browser needs your permission.' : (e2 && e2.message) || 'unknown error'), 'bad', 'Save now', pnWrite); }
 }
 // pnShow(top): draws the page asked for, or what has to be done first. Called again by rfUpdate() when the recipes folder has been read.
-// The tabs Shopping List, Menus, All Items and All Stores. The one used last is remembered, and Menus & Shopping in the hamburger menu opens it.
+// The tabs Shopping List, Menus, All Items and All Stores. The one used last is remembered, and Shopping & Menus in the hamburger menu opens it. (The folder with the files keeps its name, menus and shopping.)
 var PN_TABS = [['shop', 'Shopping List'], ['menu', 'Menus'], ['items', 'All Items'], ['stores', 'All Stores']], DW_TABS = [['dishes', 'Portions & Salting'], ['dishlist', 'My Dish Weights']], CV_TABS = [['factors', 'Weight & Volume Converter'], ['factorlist', 'All Conversion Factors'], ['units', 'Units']];
 function pnTabLink(t) { document.getElementById('navMenus').setAttribute('href', '#' + t); }
 try { PN_TABS.forEach(function (x) { if (localStorage.getItem('recipeTimer.shopTab') === x[0]) { pnTabLink(x[0]); } }); } catch (e) { /* starts with Shopping List */ }
 document.getElementById('navMenus').addEventListener('click', function () { navMenuShow(false); });
 function pnTabs(pg) {
   var n = rlMk('nav', 'pntabs'), dw = pg === 'dishes' ? DW_TABS : pg === 'food' ? FD_TABS : pg === 'factors' ? CV_TABS : pg === 'diary' ? DY_TABS : null, name = pg === 'food' ? 'Food inventory' : pg === 'factors' ? 'Conversion factors' : pg === 'diary' ? 'Meal diary' : 'Dish weights'; if (!dw && !PN_TABS.some(function (x) { return x[0] === pg; })) { return; }
-  n.setAttribute('aria-label', dw ? name : 'Menus and shopping'); if (dw) { pg = location.hash.slice(1); }
+  n.setAttribute('aria-label', dw ? name : 'Shopping and menus'); if (dw) { pg = location.hash.slice(1); }
   (dw || PN_TABS).forEach(function (x) { var a = rlMk('a', x[0] === pg ? 'on' : '', x[1]); a.href = '#' + x[0]; if (x[0] === pg) { a.setAttribute('aria-current', 'page'); } n.appendChild(a); });
   pnPage.appendChild(n); if (dw) { return; } pnTabLink(pg); try { localStorage.setItem('recipeTimer.shopTab', pg); } catch (e) { /* not remembered */ }
 }
@@ -6308,6 +6319,20 @@ function pnFactor(r) {
   };
   return n;
 }
+// pnRefresh(m): the button Refresh recipes: reads the recipes folder again, then shows menu m again and says what was found. Reading the folder also reads the menus again (rfUpdate), so a new menu that has nothing in it yet, and so is not in the file, is put back.
+async function pnRefresh(m) {
+  var had = {}, n, add, gone;
+  rfList.forEach(function (x) { had[x.name] = true; });
+  await rfConnect(true);
+  while (rfReady && pnBusy) { await new Promise(function (f) { setTimeout(f, 50); }); }
+  if (!rfReady || pnWanted() !== 'menu') { return; }
+  if (!pnReady) { await pnShow(false); if (!pnReady || pnWanted() !== 'menu') { return; } }
+  if (!pnM.menus.some(function (x) { return x.id === m.id; }) && !m.recipes.length) { pnM.menus.unshift(m); pnM.cur = m.id; }
+  await pnShow(false);
+  n = rfList.filter(function (x) { return !x.bad; }).length; add = rfList.filter(function (x) { var h = had[x.name]; delete had[x.name]; return !h; }).length; gone = Object.keys(had).length;
+  pnTell('Recipes refreshed: ' + n + ' found' + (add ? ', ' + add + ' new' : '') + (gone ? ', ' + gone + ' no longer there' : '') + (add || gone ? '.' : ', none added or removed.'), 'ok');
+  document.getElementById('pnRef').focus();
+}
 function pnMenuDraw() {
   var m = pnCur(), c, d, nm, dt, find, hits, row, list, go;
   if (!m) { m = pnNew(); }
@@ -6316,7 +6341,7 @@ function pnMenuDraw() {
   d.appendChild(pnField('Name', nm)); d.appendChild(pnField('Date', dt)); d.appendChild(rlBtn('New menu', function () { pnNew(); pnShow(true); })); pnPage.appendChild(d);
   c = pnSec('Recipes' + (m.recipes.length ? ' (' + m.recipes.length + ')' : ''));
   d = rlMk('div', 'pndd'); find = rlMk('input'); find.type = 'text'; find.autocomplete = 'off'; find.id = 'pnFind'; find.placeholder = 'Add a recipe: click to see them all, or type part of its name'; find.setAttribute('aria-label', 'Add a recipe'); hits = rlMk('div', 'pnhits'); hits.hidden = true;
-  d.appendChild(find); d.appendChild(hits); c.appendChild(d);
+  d.appendChild(find); d.appendChild(hits); row = rlMk('div', 'pnfr'); row.appendChild(d); go = rlBtn('Refresh recipes', function () { pnRefresh(m); }); go.id = 'pnRef'; go.title = 'Read the recipes folder again to see new or changed recipes'; row.appendChild(go); c.appendChild(row);
   function drop() { hits.hidden = false; recDrop(hits, find.value, null, function (it) { var ok = pnAddRecipe(it); pnShow(false).then(function () { document.getElementById('pnFind').focus(); pnTell(ok ? rlName(it) + ' added.' : rlName(it) + ' is already in this menu.', ok ? 'ok' : ''); }); }); }
   function shut() { hits.hidden = true; hits.innerHTML = ''; }
   find.onclick = drop; find.oninput = drop; recHold(d, hits, find, drop, shut); find.onkeydown = function (e) { if (e.key === 'Escape') { shut(); } else { if (hits.hidden) { return; } recKeys(hits, e); } };
@@ -8132,7 +8157,7 @@ function helpShow(id, title) {
   ['helpOver', 'helpRecipe', 'helpMenu', 'helpFac', 'helpDish', 'helpFood', 'helpDiary', 'helpTimers'].forEach(function (x) { document.getElementById(x).hidden = x !== id; });
   document.getElementById('infoTitle').textContent = title; infoBox.hidden = false; document.getElementById(id).scrollTop = 0; document.getElementById('infoClose').focus({ preventScroll: true });
 }
-document.getElementById('infoBtn').onclick = function () { if (pnWanted() === 'factors') { helpShow('helpFac', 'How to use the conversion factors'); } else if (pnWanted() === 'diary') { helpShow('helpDiary', 'How to use the meal diary'); } else if (pnWanted() === 'food') { helpShow('helpFood', 'How to use the food inventory'); } else if (pnWanted() === 'dishes') { helpShow('helpDish', 'How to use dish weights, portions and salting'); } else if (!pnPage.hidden) { helpShow('helpMenu', 'How to use the menu and shopping list'); } else if (vwPage.hidden) { helpShow('helpTimers', 'How to use the timer page'); } else { helpShow('helpRecipe', 'How to use the recipe page'); } };
+document.getElementById('infoBtn').onclick = function () { if (pnWanted() === 'factors') { helpShow('helpFac', 'How to use the conversion factors'); } else if (pnWanted() === 'diary') { helpShow('helpDiary', 'How to use the meal diary'); } else if (pnWanted() === 'food') { helpShow('helpFood', 'How to use the food inventory'); } else if (pnWanted() === 'dishes') { helpShow('helpDish', 'How to use dish weights, portions and salting'); } else if (!pnPage.hidden) { helpShow('helpMenu', 'How to use shopping and menus'); } else if (vwPage.hidden) { helpShow('helpTimers', 'How to use the timer page'); } else { helpShow('helpRecipe', 'How to use the recipe page'); } };
 document.getElementById('overBtn').onclick = function () { helpShow('helpOver', 'What Cooking Companion does'); };
 document.getElementById('infoClose').onclick = function () { infoBox.hidden = true; };
 infoBox.onclick = function (e) { if (e.target === infoBox) { infoBox.hidden = true; } };

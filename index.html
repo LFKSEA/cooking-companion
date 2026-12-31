@@ -207,7 +207,7 @@ td.nx { white-space:pre-line; }
 <body><script>if (location.hash !== '#timers') { document.body.classList.add('vw'); } /* the recipe page opens first: keeps the timer page from flashing by */</script>
 <!-- PAGE TITLE. The small grey 'prototype RTnn' is the version of this page; it goes up by one with every change. -->
 <!-- TOP LINE: the menu button (upper left) switches between the timer page and the recipe page; #navSt says what the timers are doing while you read a recipe. -->
-<div id="nav"><button type="button" id="navBtn" title="Menu" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">&#9776;</button><div id="navMenu" hidden><a href="#recipe" id="navView">View a Recipe</a><a href="#timers" id="navTimers">Recipe &amp; General Timers</a><a href="#shop" id="navMenus">Menus &amp; Shopping</a><a href="#factors" id="navFac">Conversion Factors</a><a href="#dishes" id="navDish">Dish Weights, Portions &amp; Salting</a><a href="#diary" id="navDiary">Meal Diary</a><a href="#food" id="navFood">Food Inventory</a></div><h1><span id="navT">View a Recipe</span> <small style="font-size:12px;color:#888;font-weight:400"><span id="navNm">Cooking Companion, </span>prototype CC157</small></h1><span id="navH"><button type="button" id="overBtn" title="What this app does">Overview</button> <button type="button" id="infoBtn" title="How to use this page">How to Use</button></span><span id="navW"><a href="#timers" id="navSt"></a> <button type="button" id="navHush" hidden>Silence</button></span></div>
+<div id="nav"><button type="button" id="navBtn" title="Menu" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">&#9776;</button><div id="navMenu" hidden><a href="#recipe" id="navView">View a Recipe</a><a href="#timers" id="navTimers">Recipe &amp; General Timers</a><a href="#shop" id="navMenus">Menus &amp; Shopping</a><a href="#factors" id="navFac">Conversion Factors</a><a href="#dishes" id="navDish">Dish Weights, Portions &amp; Salting</a><a href="#diary" id="navDiary">Meal Diary</a><a href="#food" id="navFood">Food Inventory</a></div><h1><span id="navT">View a Recipe</span> <small style="font-size:12px;color:#888;font-weight:400"><span id="navNm">Cooking Companion, </span>prototype CC158</small></h1><span id="navH"><button type="button" id="overBtn" title="What this app does">Overview</button> <button type="button" id="infoBtn" title="How to use this page">How to Use</button></span><span id="navW"><a href="#timers" id="navSt"></a> <button type="button" id="navHush" hidden>Silence</button></span></div>
 <!-- RECIPE PAGE (filled in by vwDraw): the recipe box with its drop-down list, then the recipe in sections that open and close. -->
 <!-- MENU AND SHOPPING LIST PAGE (#pnPage, drawn by pnShow). #pnPrint is the list on paper. -->
 <div id="pnPage" hidden></div><div id="pnPrint"></div>
@@ -545,7 +545,8 @@ td.nx { white-space:pre-line; }
 <ul>
 <li>On the recipe page, press <b>Load into a timer</b>. Or choose the recipe in the <b>Recipes folder</b> list on this page. It goes into the next empty timer, with its steps and ingredients.</li>
 <li>Choose a <b>Ring Sound</b> if the timer has none, then press <b>Start</b>.</li>
-<li>To read or change the recipe itself, choose <b>View a Recipe</b> in the menu (three lines, upper left). Your timers keep running. Changes you make in this page's steps window belong to the timer only, until you press <b>Save recipe file...</b> there.</li>
+<li>To read or change the recipe itself, choose <b>View a Recipe</b> in the menu (three lines, upper left). Your timers keep running. Changes you make in this page's steps window belong to the timer only, until you press <b>Save changes</b> there.</li>
+<li><b>Save changes</b>, at the top of the steps window, saves a recipe that came from your recipes folder straight into its own file. Only what you changed is replaced, and the original is kept. The page asks first when there is something to check, such as a skipped step, or a file that was changed after you loaded it. <b>Save as another file...</b> makes a new file and leaves the first one as it is. A recipe that has no file yet has the button <b>Save recipe file...</b> instead.</li>
 </ul>
 <h3>Setting up a timer</h3>
 <ul>
@@ -643,7 +644,7 @@ td.nx { white-space:pre-line; }
 <!-- IMPORT WINDOW: opened by Import recipes... (toolbar) and Import recipe... (steps window). A search box over the recipes in the recipes folder; Choose a file instead... opens the ordinary file chooser. -->
 <div id="imBox" hidden><div class="ib" role="dialog" aria-modal="true" aria-labelledby="imTitle"><h2 id="imTitle"></h2><input type="text" id="imFind" autocomplete="off" aria-labelledby="imTitle" placeholder="Type to search your recipes"><div id="imMsg" class="sbn" hidden></div><div id="imHits"></div><div class="abtn"><button type="button" id="imFile">Choose a file instead...</button><button type="button" id="imClose">Cancel</button></div></div></div>
 <!-- STEPS WINDOW. Header buttons (close, Start/Restart, Pause/Resume, Tick, Dismiss, Mute, Stop, Reset, Import recipe), then the 'next alarm' line, the Time unit and Times are menus with the Ingredients and Source buttons, the steps table (its body #sbBody is filled by the script), a notes line and the Clear all and Undo delete buttons. -->
-<div id="stepBox" hidden><div class="sb"><div class="sbh"><button type="button" class="sbx" id="sbClose" title="Close this window (your steps are saved)" aria-label="Close">&#10005;</button><h2 id="sbTitle">Steps</h2><button type="button" class="st" id="sbStart" title="Start this timer">Start</button><button type="button" class="pz" id="sbPause" title="Pause this timer">Pause</button><button type="button" class="st" id="sbTick" hidden>Tick</button><button type="button" id="sbDismiss" title="Silence the sound and close the big alert. The timer keeps waiting for you." hidden>Dismiss</button><button type="button" id="sbMute" title="Stop this Check from repeating its sound" hidden>Mute</button><button type="button" class="sp" id="sbStop" title="Stop this timer">Stop</button><button type="button" id="sbReset" title="Stop this timer and clear its steps and label">Reset</button><button type="button" id="sbImport" title="Find one of your recipes and fill this table with it">Import recipe...</button><button type="button" id="sbSave" title="Save this recipe (the steps, ingredients, source and notes) as a recipe file">Save recipe file...</button><input type="file" id="sbFile" accept=".json,application/json" hidden></div>
+<div id="stepBox" hidden><div class="sb"><div class="sbh"><button type="button" class="sbx" id="sbClose" title="Close this window (your steps are saved)" aria-label="Close">&#10005;</button><h2 id="sbTitle">Steps</h2><button type="button" class="st" id="sbStart" title="Start this timer">Start</button><button type="button" class="pz" id="sbPause" title="Pause this timer">Pause</button><button type="button" class="st" id="sbTick" hidden>Tick</button><button type="button" id="sbDismiss" title="Silence the sound and close the big alert. The timer keeps waiting for you." hidden>Dismiss</button><button type="button" id="sbMute" title="Stop this Check from repeating its sound" hidden>Mute</button><button type="button" class="sp" id="sbStop" title="Stop this timer">Stop</button><button type="button" id="sbReset" title="Stop this timer and clear its steps and label">Reset</button><button type="button" id="sbImport" title="Find one of your recipes and fill this table with it">Import recipe...</button><button type="button" id="sbSave" title="Save this recipe (the steps, ingredients, source and notes) as a recipe file">Save recipe file...</button><button type="button" id="sbCopy" title="Save this recipe as a new file, and leave the file it came from as it is" hidden>Save as another file...</button><input type="file" id="sbFile" accept=".json,application/json" hidden></div>
 <div class="sbnx" id="sbNext"></div>
 <div class="sbo"><label>Time unit <select id="sbUnit"><option value="seconds">seconds</option><option value="minutes">minutes</option><option value="hours">hours</option></select></label> <label>Times are <select id="sbBasis"><option value="gap">the wait after the previous step</option><option value="start">counted from the start</option></select></label><span class="sbi"><button type="button" id="sbIng" title="Show the ingredients, with a tick box for each one you have prepared, or edit the list">Ingredients</button><button type="button" id="sbSrc" title="Recipe title, yield, notes and where the recipe comes from (you can edit them)">Source and notes</button><button type="button" id="sbMine" title="Your own dated notes and ratings from the times you made this recipe">My notes</button><button type="button" id="sbRel" title="Your other recipes and web pages that go with this recipe">Related</button></span></div>
 <div class="vwsc" id="sbScale" hidden></div>
@@ -1994,7 +1995,7 @@ function importRecipeText(name, txt, path) {
     var rec = parseRecipeText(txt), n = stepW ? stepClean(stepW).length : 0;
     if (!stepT || !stepW) { return; }
     if (typeof rec === 'string') { importInfo('Import recipe', name + ': ' + rec); return; }
-    if (path && rec.rcp) { rec.rcp.path = path; }
+    if (path && rec.rcp) { rcpFrom(rec.rcp, path, txt); }
     if (!n) { stepReplace(rec); return; }
     cfAsk('Import recipe', 'This timer already has ' + n + (n === 1 ? ' step' : ' steps') + '. Replace them with the recipe, or add the recipe at the end?',
       [{ t: 'Cancel' }, { t: 'Replace the ' + n + (n === 1 ? ' step' : ' steps'), c: 'n', f: function () { stepReplace(rec); } }, { t: 'Add to the end', c: 'y', f: function () { stepAddEnd(rec); } }]);
@@ -2384,13 +2385,14 @@ function rcpSanitize(x) {
   if (Array.isArray(x.notes)) { for (i = 0; i < x.notes.length && i < 50; i++) { r = rs(x.notes[i], 600); if (r) { nts.push(r); } } }
   yld = rs(x.yield, 120);
   mine = mnClean(x.mine); rel = rlClean(x.related);
-  return (ing.length || srcs.length || yld || nts.length || mine.length || rel.length || inText(x.intro) || Array.isArray(x.equip)) ? { title: rs(x.title, 200), ingredients: ing, sources: srcs, yield: yld, intro: inText(x.intro), notes: nts, mine: mine, related: rel, equip: eqClean(x.equip), scale: x.scale > 0 && x.scale <= 100 ? Number(x.scale) : 1, path: (x.path === null || (x.path === undefined && x.title)) ? null : String(x.path || '') } : null;
+  return (ing.length || srcs.length || yld || nts.length || mine.length || rel.length || inText(x.intro) || Array.isArray(x.equip)) ? { title: rs(x.title, 200), ingredients: ing, sources: srcs, yield: yld, intro: inText(x.intro), notes: nts, mine: mine, related: rel, equip: eqClean(x.equip), scale: x.scale > 0 && x.scale <= 100 ? Number(x.scale) : 1, sig: rs(x.sig, 40), mix: !!x.mix, path: (x.path === null || (x.path === undefined && x.title)) ? null : String(x.path || '') } : null;
 }
 // rcpMerge(t, add): adds a second recipe's ingredients, sources and notes to the one already on timer t (used by 'Add to the end'). Ingredients without a group are filed under their recipe's title so the two lists stay apart. The yield of the first recipe is kept (the second's is used only if the first has none).
 function rcpMerge(t, add) {
   var old = t.recipe;
   if (!add) { return; }
-  if (!old) { t.recipe = add; return; }
+  if (!old) { t.recipe = add; add.mix = true; return; }
+  old.mix = true; // two recipes: it is not saved in the file of the first one
   old.ingredients.forEach(function (it) { if (!it.group && old.title) { it.group = old.title; } });
   add.ingredients.forEach(function (it) { if (!it.group && add.title) { it.group = add.title; } });
   old.ingredients = old.ingredients.concat(add.ingredients); old.sources = old.sources.concat(add.sources);
@@ -2416,7 +2418,7 @@ function stepInfoButtons(t) {
   var r = t.recipe, n = r ? r.ingredients.length : 0, d = 0, i;
   for (i = 0; i < n; i++) { if (r.ingredients[i].done) { d++; } }
   sbIng.disabled = false; sbIng.textContent = n ? 'Ingredients (' + d + '/' + n + ')' : 'Ingredients';
-  sbSrc.disabled = false;
+  sbSrc.disabled = false; mnAdopt(t); n = sbOwn(t); document.getElementById('sbSave').textContent = n ? 'Save changes' : 'Save recipe file...'; document.getElementById('sbSave').title = n ? 'Save this recipe (the steps, ingredients, source and notes) in its own file: ' + t.recipe.path : 'Save this recipe (the steps, ingredients, source and notes) as a recipe file'; document.getElementById('sbCopy').hidden = !n;
   n = r && r.mine ? r.mine.length : 0; document.getElementById('sbMine').textContent = n ? 'My notes (' + n + ')' : 'My notes';
   rlPull(t); n = (r && r.related ? r.related.length : 0) + rlBack(t).length; document.getElementById('sbRel').textContent = n ? 'Related (' + n + ')' : 'Related';
 }
@@ -3441,7 +3443,7 @@ async function rfLoadItem(it, x) {
   if (typeof rec === 'string') { importInfo('Recipes folder', it.name + ': ' + rec); return ''; }
   free = timers.filter(isEmptyTimer);
   if (!free.length) { importInfo('Recipes folder', 'No empty timer row is left, so ' + it.name + ' was not loaded. Reset a timer row first.'); return ''; }
-  if (rec.rcp) { rec.rcp.path = it.name; if (x > 0) { rec.rcp.scale = x; } }
+  if (rec.rcp) { rcpFrom(rec.rcp, it.name, txt); if (x > 0) { rec.rcp.scale = x; } }
   applyRecipe(free[0], rec);
   m = it.name + ' loaded into timer ' + (free[0].i + 1) + ' (' + rec.w.rows.length + ' steps' + (tmX(free[0]) !== 1 ? ', scaled: ' + tmX(free[0]) + ' times' : '') + ').';
   rfSetNote(m, true); return m;
@@ -3647,7 +3649,59 @@ function listText(items) {
   return s + (items.length > 8 ? '\n...and ' + (items.length - 8) + ' more.' : '');
 }
 // Save recipe file... (in the steps window): exports what is on screen with rcpExport(). Errors stop it and are listed; warnings are listed with a choice to go back or save anyway; otherwise the JSON goes straight into the Save recipe window, which checks it again, suggests a file name from the title and saves or downloads the .json file.
-document.getElementById('sbSave').onclick = async function () {
+//   That is for a recipe that has no file of its own, and for the button Save as another file.... A recipe that was picked from the recipes folder has a file (sbOwn): then the button is called Save changes, and sbPut() saves in that file, as Save changes on the recipe page does: only the parts that differ from the file are changed (edPut), and the original is kept (ogKeep).
+// rcpSig(o): a short fingerprint of a recipe file's contents, without My notes and Links. rcpFrom(r, path, txt): notes on a timer's recipe r which file it came from and the fingerprint of that file, so that saving can tell whether the file was changed since.
+function rcpSig(o) { var s = ogKey(o) + '|' + inText(o.intro), h = 5381, k = 52711, i; for (i = 0; i < s.length; i++) { h = (h * 33 ^ s.charCodeAt(i)) >>> 0; k = (k * 31 + s.charCodeAt(i)) >>> 0; } return h.toString(36) + '-' + k.toString(36) + '-' + s.length; }
+function rcpFrom(r, path, txt) { r.path = path; r.sig = ''; try { r.sig = rcpSig(JSON.parse(txt)); } catch (e) { /* unknown: saving asks first */ } }
+// sbOwn(t): the recipe of timer t has a file of its own. mix = a second recipe was added to it.
+function sbOwn(t) { var r = t && t.recipe; return !!(r && r.path && !r.mix && !(r.sources && r.sources.length > 1)); }
+var SB_PARTS = [['title', 'title'], ['yield', 'yield'], ['intro', 'introduction'], ['source', 'source'], ['ingredients', 'ingredients'], ['steps', 'steps'], ['notes', 'recipe notes']], sbBusy = false;
+function sbNot(msg) { cfAsk('The recipe was not saved', msg, [{ t: 'OK', c: 'y' }, { t: 'Save as another file...', f: sbAs }]); }
+// sbPut(t): saves the recipe of timer t in its own file.
+async function sbPut(t) {
+  var it, f, rec, base, was, x, now, old, parts, ask = [], ttl, num = function (s) { return s.replace(/^Step \d+/, 'Step'); }, path = t.recipe.path;
+  it = await mnItem(t, true);
+  if (!it) { sbNot('The page cannot reach ' + path + '. It may have been moved or renamed, or the browser may need your permission: press Reconnect beside Recipes folder on the timer page, then try again.'); return; }
+  path = it.name;
+  try { f = (await mnRead(t, it)).o; } catch (e) { sbNot(e.message); return; }
+  mnSet(t, f.my_notes); rlSet(t, f.related);
+  if (stepT !== t || !stepW) { return; }
+  x = rcpExport(t, stepW);
+  if (x.errors.length) { cfAsk('The recipe cannot be saved yet', listText(x.errors), [{ t: 'OK', c: 'y' }]); return; }
+  rec = recipeToSteps(f); if (typeof rec === 'string') { sbNot(rec); return; }
+  ttl = rs(f.title, 200); base = rcpExport({ recipe: rec.rcp, q: function () { return { value: ttl }; } }, rec.w); was = base.json ? JSON.parse(base.json) : {};
+  now = JSON.parse(x.json); old = t.recipe.sig !== rcpSig(f);
+  if (was.equipment) { now.equipment = was.equipment; } else { delete now.equipment; } // the equipment is edited on the recipe page only
+  if (old && !now.intro && was.intro) { now.intro = was.intro; } // a timer loaded before the introduction was added does not know it
+  parts = SB_PARTS.filter(function (p) { return JSON.stringify(now[p[0]]) !== JSON.stringify(was[p[0]]); }).map(function (p) { return p[1]; });
+  if (!parts.length) { t.recipe.sig = rcpSig(f); save(); cfAsk('Nothing to save', 'The recipe in this timer is the same as in its file, ' + path + '.', [{ t: 'OK', c: 'y' }]); return; }
+  parts = parts.length > 1 ? parts.slice(0, -1).join(', ') + ' and ' + parts[parts.length - 1] : parts[0];
+  if (old) { ask.push(t.recipe.sig ? 'The recipe file was changed after you loaded it into this timer. Saving puts back what this timer has.' : 'This recipe was loaded with an older version of this page, which cannot tell whether the file was changed since. Saving replaces what is different in the file.'); }
+  if (now.title !== was.title) { ask.push('The label of this timer is the title of the recipe. The title in the file changes from "' + ttl + '" to "' + now.title + '".'); }
+  num = base.warnings.map(num); ask = ask.concat(x.warnings.filter(function (s) { return num.indexOf(s.replace(/^Step \d+/, 'Step')) < 0; }).map(function (s) { return s.replace(/skipped step was left out of the file/, 'skipped step will be removed from the recipe file').replace(/skipped steps were left out of the file/, 'skipped steps will be removed from the recipe file'); }));
+  if (ask.length) { cfAsk('Save the changes?', 'This changes the ' + parts + ' in ' + path + '.\nThings to check first:\n' + listText(ask), [{ t: 'Go back', c: 'y' }, { t: 'Save anyway', c: 'n', f: function () { sbWrite(t, now, was, rcpSig(f), parts); } }]); return; }
+  await sbWrite(t, now, was, rcpSig(f), parts);
+}
+// sbWrite(t, now, was, sig, parts): writes the parts where now differs from was. sig = the fingerprint of the file as it was read.
+async function sbWrite(t, now, was, sig, parts) {
+  var kept = '', path, title = t.recipe.title, it, used;
+  if (sbBusy) { return; } sbBusy = true;
+  try {
+    await rcpFileEdit(t, function (o) {
+      if (rcpSig(o) !== sig) { throw new Error('Not saved: the recipe file was changed a moment ago. Press Save changes again.'); }
+      kept = ogCopy(o); edPut(o, now, was); kept = ogKeep(o, kept); sig = rcpSig(o);
+    });
+    path = t.recipe.path; t.recipe.sig = sig;
+    it = rfList.filter(function (y) { return y.name === path; })[0];
+    if (it) { it.ttl = rs(now.title, 200); it.url = now.source ? rs(now.source.url, 1000) : ''; it.label = path.replace(/\.(json|txt)$/i, '').replace(/\.json$/i, '') + ' - ' + now.title; rfFill(); }
+    used = timers.filter(function (y) { return y !== t && y.recipe && y.recipe.path === path && y.recipe.title === title; }); used.concat([t]).forEach(function (y) { y.recipe.title = rs(now.title, 200); }); save();
+    cfAsk('Changes saved', 'The ' + parts + ' ' + (/ and |s$/.test(parts) ? 'were' : 'was') + ' changed in ' + path + '.' + (kept === 'new' ? ' The original is kept too.' : kept === 'same' ? ' The recipe is the same as its original again.' : '') + (used.length ? (used.length > 1 ? ' Timers ' : ' Timer ') + used.map(function (y) { return y.i + 1; }).join(', ') + (used.length > 1 ? ' still have' : ' still has') + ' the recipe as it was.' : ''), [{ t: 'OK', c: 'y' }]);
+  } catch (e) { sbNot(e.message); }
+  sbBusy = false;
+}
+document.getElementById('sbSave').onclick = function () { var t = stepT; if (!t || !stepW || sbBusy) { return; } mnAdopt(t); if (sbOwn(t)) { sbPut(t); } else { sbAs(); } };
+document.getElementById('sbCopy').onclick = function () { sbAs(); };
+async function sbAs() {
   var t = stepT, r, go, nw;
   if (!t || !stepW) { return; }
   nw = await mnSync(t); if (stepT !== t || !stepW) { return; }
@@ -3655,7 +3709,7 @@ document.getElementById('sbSave').onclick = async function () {
   if (r.errors.length) { cfAsk('The recipe cannot be saved yet', listText(r.errors), [{ t: 'OK', c: 'y' }]); return; }
   go = function () { svText.value = r.json; svName.value = ''; svNameEdited = false; svOpenBox(); };
   if (r.warnings.length) { cfAsk('Save the recipe file?', 'Things to check first:\n' + listText(r.warnings), [{ t: 'Go back and fix', c: 'y' }, { t: 'Save anyway', c: 'n', f: go }]); } else { go(); }
-};
+}
 
 // ----- My notes: dated notes about the times you made the recipe -----
 // The My notes window (button in the steps window) lists t.recipe.mine, newest first: { date: 'YYYY-MM-DD', rating: text, text }. In a recipe file they are the list "my_notes", kept apart from "notes" (the cooking tips).

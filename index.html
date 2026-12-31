@@ -140,6 +140,7 @@ body.vw > .bar, body.vw > table, body.vw > .note { display:none !important; } bo
 #vwBody .stepamt, #rvBody .stepamt { font-weight:700; color:#B02A1C; } #vwBody .svs:empty { display:none; } #vwBody h2 { margin:14px 0 2px; font-size:26px; color:#2f6fb3; overflow-wrap:anywhere; } .vwa { display:flex; flex-wrap:wrap; gap:10px; margin:12px 0 0; } .vwb { margin-top:12px; } .vws { background:#fff; border:1px solid #d0d5dd; border-radius:8px; margin:12px 0; } .vws[hidden], .vwc[hidden] { display:none; } .vws h3 { margin:0; } button.vwt, button.vwt:hover { display:block; width:100%; text-align:left; font-size:18px; font-weight:700; color:#0E3F22; padding:11px 14px; border:0; border-radius:8px; box-shadow:none; background:#eef3f8; } .vwc { padding:6px 16px 14px; } .vwe { margin:10px 0 4px; } .vwn { color:#666; font-size:15px; } #vwBody .rvt { font-size:16px; } #vwBody .rvs li { padding:6px 0; }
 .vwm { display:inline-flex; } button.vwt { margin:0; } #vwBody .vwm button { border-radius:0; margin:0; min-width:70px; } #vwBody .vwm button:first-child { border-radius:6px 0 0 6px; } #vwBody .vwm button:last-child { border-radius:0 6px 6px 0; border-left:0; } #vwBody .vwm button.on { background:#2f6fb3; color:#fff; font-weight:700; }
 /* The recipe page while editing (.vwed). The Skip and Clock time columns belong to a running timer, so they are not shown here. */
+/* #ql = the row of handy recipes. It stays under the top line while you scroll. .qlc = one recipe in it, .qll = the name of the list, .qlt = the buttons. */ #ql { position:sticky; top:var(--navh, 72px); z-index:7; background:#fafafa; margin:10px 0 0; padding:8px 0; border-bottom:1px solid #d0d5dd; } #ql[hidden], .vwed #ql { display:none; } #qlRow { display:flex; flex-wrap:wrap; align-items:center; gap:7px 8px; max-height:30vh; overflow:auto; } .qll { color:#2f6fb3; } .qlc { display:inline-flex; max-width:100%; border:1px solid #9aa5b1; border-radius:18px; background:#fff; overflow:hidden; } #qlRow .qlc button { border:0; box-shadow:none; background:none; margin:0; border-radius:0; min-width:0; font-size:15px; } #qlRow .qlc button:first-child { padding:6px 4px 6px 13px; max-width:260px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } #qlRow .qlc button:last-child { padding:6px 11px 6px 6px; color:#666; font-size:13px; } #qlRow .qlc button:hover { background:#e6eef7; } .qlc.on { background:#2f6fb3; border-color:#2f6fb3; } #qlRow .qlc.on button { color:#fff; } #qlRow .qlc.on button:first-child { font-weight:700; } #qlRow .qlc.on button:hover { background:#285f99; } #qlRow .qlc button:disabled { color:#888; text-decoration:line-through; } #qlRow button.qlk { margin:0; padding:6px 12px; font-size:15px; font-weight:700; } #qlRow button.qlk:disabled { background:#e4e4e4; border-color:#bbb; color:#777; box-shadow:none; cursor:default; } .qlt { display:inline-flex; flex-wrap:wrap; gap:6px; } #qlRow .qlt button { margin:0; padding:5px 10px; font-size:14px; } #qlPane { max-height:46vh; overflow:auto; background:#fff; border:1px solid #d0d5dd; border-radius:8px; margin-top:8px; padding:6px 14px 12px; } #qlPane[hidden] { display:none; } #qlPane button { margin:0; } #qlPane input { flex:1 1 200px; min-width:0; max-width:100%; box-sizing:border-box; font:inherit; padding:7px 9px; } @media (max-width:600px) { #qlRow { flex-wrap:nowrap; } #qlRow > * { flex:none; } #qlRow button.qlk { position:sticky; left:0; z-index:1; } #qlRow .qlc button:first-child { max-width:190px; } .qlt { flex-wrap:nowrap; } }
 #vwPage.vwed { max-width:1240px; } .vwed .vwa { position:sticky; top:var(--navh, 72px); z-index:6; background:#fafafa; padding:8px 0; margin:6px 0; align-items:center; } .vwed .vwa .svs { flex:1 1 200px; margin:0; } .vwa button.go:disabled { background:#d2d2d2; border-color:#a8a8a8; color:#777; box-shadow:none; cursor:not-allowed; } .vwh { margin:4px 0; } .vwed .sbi { display:none; } .vwed #vwc_steps, .vwed #ingList { font-size:14px; } .vwed .sbt, .vwed #ingList { overflow-x:auto; } .vwed .ie { min-width:900px; } .vwed .sbb span { display:flex; flex-wrap:wrap; gap:8px; align-items:center; } .vwed .srcl textarea, .vwed .sf textarea { min-height:140px; } .vwed #sbTab th:nth-child(3), .vwed #sbTab td:nth-child(3), .vwed #sbTab th:nth-child(7), .vwed #sbTab td:nth-child(7) { display:none; } @media (max-width:600px) { .vwed .vwa { position:static; } #nav h1 { flex:1 1 0; min-width:0; } .vwed .sbo label { max-width:100%; } .vwed .sbo select { max-width:100%; } .vwed .sbfmt { white-space:normal; } .vwed .sf { flex-direction:column; gap:2px; } .vwed .sf input, .vwed .sf textarea { width:100%; flex:none; } }
 /* Editing the ingredient list (.ie rows: seven boxes and the buttons, laid out on a grid; .ih is the heading row) and the Source and notes form (.sf rows: a label and a box). */
 .ie { display:grid; grid-template-columns:28px 70px 100px 1.6fr 1.2fr 1fr 1.3fr 100px 112px; gap:4px; align-items:center; margin:3px 0; } .ie input { font:inherit; border:1px solid #bbb; border-radius:4px; padding:3px 4px; background:var(--fill); color:#0000cc; min-width:0; box-sizing:border-box; width:100%; } .ie.ih { font-weight:700; color:#2f6fb3; font-size:13px; } .ieb { display:flex; gap:3px; align-items:center; } .ieb button { width:30px; height:30px; min-width:0; padding:0; box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center; font-size:18px; line-height:1; } .ieb .ihd { font-size:14px; } .ieb .sin { font-weight:700; } .ie .sdh { text-align:center; border-radius:6px; cursor:grab; user-select:none; -webkit-user-select:none; color:#2f6fb3; font-size:22px; line-height:1; padding:4px 0; } .ie .sdh:active { cursor:grabbing; } .ie.sdrag { opacity:0.45; } .ie.sdropb { box-shadow:0 -3px 0 #1a56c4; } .ie.sdropa, .ieh.sdropa { box-shadow:0 3px 0 #1a56c4; }
@@ -153,19 +154,19 @@ body.vw > .bar, body.vw > table, body.vw > .note { display:none !important; } bo
 /* .pnm = a line of All Items: category, item and its button. */ .pnm { display:grid; grid-template-columns:190px minmax(0,1fr) auto; gap:4px 14px; align-items:center; padding:3px 18px; border-bottom:1px solid #eceff3; background:#fff; } .pnm > span { overflow-wrap:anywhere; } .pnm button { margin:0; } .pnm.cfh { background:#2f6fb3; padding:10px 18px; border-radius:6px 6px 0 0; } .pnm .pnmc { color:#555; } @media (max-width:600px) { .pnm .pnmc { font-size:14px; } } .pnme { display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; padding:10px 18px; background:#eef3f8; border-bottom:1px solid #d0d5dd; } .pnme .pnl:first-child { flex:1 1 280px; } #pnPage .pnme .pnl:first-child input { flex:1; min-width:0; } .pnme button { margin:0; } @media (max-width:600px) { .pnm, .pnm.cfh { grid-template-columns:100px minmax(0,1fr) auto; padding-left:10px; padding-right:10px; gap:4px 10px; } }
 /* .pnsub = a heading of the second level. */ h4.pnsub { margin:12px 0 2px; padding:5px 10px; font-size:15px; color:#2f5f98; background:#f3f6fa; border-left:4px solid #2f6fb3; } h4.pnsub:first-child { margin-top:2px; } .pnby { display:inline-flex; flex-wrap:wrap; gap:8px 12px; } #pnPrint h4 { margin:6px 0 2px; font-size:12pt; font-style:italic; } #pnPrint h3, #pnPrint h4 { break-after:avoid; }
 /* .pnmv = a line that has just moved to another group. */ @keyframes pnmv { from { background:#ffe9a8; } to { background:transparent; } } .pni.pnmv { animation:pnmv 2.5s ease-out; }
-/* .pnv = a line of the shopping list to read. */ .pnv { display:grid; grid-template-columns:minmax(0,1fr) 150px 230px; gap:4px 14px; padding:8px 0; border-bottom:1px solid #eceff3; } .pnv:last-child { border-bottom:0; } .pnv > div { overflow-wrap:anywhere; } #pnPage .vwm button { border-radius:0; margin:0; min-width:70px; } #pnPage .vwm button:first-child { border-radius:6px 0 0 6px; } #pnPage .vwm button:last-child { border-radius:0 6px 6px 0; border-left:0; } #pnPage .vwm button.on { background:#2f6fb3; color:#fff; font-weight:700; } @media (max-width:600px) { .pnv { grid-template-columns:minmax(0,1fr) auto; } .pnvq { max-width:130px; text-align:right; } .pnvt { grid-column:1 / 3; font-size:14px; } .pnvt:empty { display:none; } }
+/* .pnv = a line of the shopping list to read. */ .pnv input { width:20px; height:20px; margin:2px 0 0; } .pnv { cursor:pointer; align-items:start; display:grid; grid-template-columns:26px minmax(0,1fr) 150px 230px; gap:4px 14px; padding:8px 0; border-bottom:1px solid #eceff3; } .pnv:last-child { border-bottom:0; } .pnv > div { overflow-wrap:anywhere; } #pnPage .vwm button { border-radius:0; margin:0; min-width:70px; } #pnPage .vwm button:first-child { border-radius:6px 0 0 6px; } #pnPage .vwm button:last-child { border-radius:0 6px 6px 0; border-left:0; } #pnPage .vwm button.on { background:#2f6fb3; color:#fff; font-weight:700; } @media (max-width:600px) { .pnv { grid-template-columns:26px minmax(0,1fr) auto; } .pnvq { max-width:130px; text-align:right; } .pnvt { grid-column:2 / 4; font-size:14px; } .pnvt:empty { display:none; } }
 /* .pnaf = the boxes for an item that is being added to the shopping list. */ .pnaf { display:flex; flex-wrap:wrap; gap:10px 16px; margin:10px 0; } .pnaw { font-size:18px; font-weight:700; } .pnaw small { font-weight:400; color:#666; } #pnPage .pnaf input.pnafu { width:130px; } .pnaf .pnl:has(.pnafd) { flex:1 1 320px; } #pnPage .pnaf input.pnafd { flex:1; min-width:0; }
-/* .dyg = a day of the Meal Diary, .dyr = a line of it, .dyx = the table of Search the Diary. */ .dya { padding:4px 0; } #pnPage .dya .pnl:has(.dwd) { flex:1 1 320px; max-width:none; } .dyg { display:grid; grid-template-columns:110px minmax(0,1fr); gap:0 12px; padding:5px 0; border-bottom:1px solid #eceff3; } .dyg:last-child { border-bottom:0; } .dyw { font-weight:600; color:#2f5f98; padding-top:4px; } .dyr { display:flex; align-items:flex-start; gap:10px; padding:2px 0; } .dyt { flex:1; min-width:0; overflow-wrap:anywhere; padding-top:4px; } #pnPage button.dye { flex:none; margin:0; padding:3px 10px; font-size:14px; } .dyf { padding:10px; margin:4px 0; background:#eef3f8; border:1px solid #d0d5dd; border-radius:6px; } .dys b { color:#8b0000; } .dys { font-size:18px; margin:4px 0; } #pnPage input.dyi { width:380px; max-width:100%; min-width:0; flex:1 1 0; } .cff .pnl:has(.dyi) { flex:0 1 480px; min-width:0; max-width:100%; } .dyq { margin:4px 0 12px; padding:8px 14px; background:#eef3f8; border:1px solid #d0d5dd; border-radius:8px; max-width:620px; } #pnPage .dyq table, #pnPage .dyq tr, #pnPage .dyq td { background:none; } #pnPage .dyq td { padding:4px 18px 4px 0; border:0; vertical-align:top; } #pnPage .dyq button.cwu { font:inherit; color:#0000cc; background:none; border:0; box-shadow:none; padding:0; margin:0; text-align:left; text-decoration:underline; transform:none; } .dys b.dyn { font-size:22px; } .dyv { margin:0 0 8px; color:#444; } @media (max-width:600px) { .dyg { grid-template-columns:1fr; } #pnPage .dyx td:first-child { width:78px; } } .dyx td:nth-child(-n+3) { white-space:nowrap; width:1%; } #pnPage .dyx thead th { position:sticky; top:var(--navh, 72px); z-index:5; } #pnPage .dyx tbody tr:nth-child(odd) td { background:#e9eef8; } #pnPage .dyx td { vertical-align:top; } #pnPage table.dyx button.cwu { white-space:nowrap; } #pnPage .dyx td.dyb { text-align:center; font-weight:700; color:#8b0000; } .dyo { color:#c00000; } .dyx mark { background:#ffee80; color:inherit; } @media (max-width:600px) { #pnPage table.dyx button.cwu { white-space:normal; overflow-wrap:normal; } #pnPage .dyx th { white-space:normal; overflow-wrap:normal; } }
+/* .dyg = a day of the Meal Diary, .dyr = a line of it, .dyx = the table of Search the Diary. */ .dya { padding:4px 0; } #pnPage .dya .pnl:has(.dwd) { flex:1 1 320px; max-width:none; } .dyg { display:grid; grid-template-columns:110px minmax(0,1fr); gap:0 12px; padding:5px 0; border-bottom:1px solid #eceff3; } .dyg:last-child { border-bottom:0; } .dyw { font-weight:600; color:#2f5f98; padding-top:4px; } .dyr { display:flex; align-items:flex-start; gap:10px; padding:2px 0; } .dyt { flex:1; min-width:0; overflow-wrap:anywhere; padding-top:4px; } #pnPage button.dye { flex:none; margin:0; padding:3px 10px; font-size:14px; } .dyf { padding:10px; margin:4px 0; background:#eef3f8; border:1px solid #d0d5dd; border-radius:6px; } .dys b { color:#8b0000; } .dys { font-size:18px; margin:4px 0; } #pnPage input.dyi { width:380px; max-width:100%; min-width:0; flex:1 1 0; } .cff .pnl:has(.dyi) { flex:0 1 480px; min-width:0; max-width:100%; } .dyq { margin:4px 0 12px; padding:8px 14px; background:#eef3f8; border:1px solid #d0d5dd; border-radius:8px; max-width:620px; } #pnPage .dyq table, #pnPage .dyq tr, #pnPage .dyq td { background:none; } #pnPage .dyq td { padding:4px 18px 4px 0; border:0; vertical-align:top; } #pnPage .dyq button.cwu { font:inherit; color:#0000cc; background:none; border:0; box-shadow:none; padding:0; margin:0; text-align:left; text-decoration:underline; transform:none; } .dys b.dyn { font-size:22px; } .dyv { margin:0 0 8px; color:#444; } @media (max-width:600px) { .dyg { grid-template-columns:1fr; } #pnPage .dyx td:first-child { width:78px; } } .dyx td:nth-child(-n+3) { white-space:nowrap; width:1%; } #pnPage .dyx thead th { position:sticky; top:var(--navh, 72px); z-index:5; } #pnPage .dyx tbody tr:nth-child(odd) td { background:#e9eef8; } #pnPage .dyx tbody tr.dyz td { background:#fff6d9; border-bottom:2px solid #e2c15c; } #pnPage .dyx td { vertical-align:top; } #pnPage table.dyx button.cwu { white-space:nowrap; } #pnPage .dyx td.dyb { text-align:center; font-weight:700; color:#8b0000; } .dyo { color:#c00000; } .dyx mark { background:#ffee80; color:inherit; } @media (max-width:600px) { #pnPage table.dyx button.cwu { white-space:normal; overflow-wrap:normal; } #pnPage .dyx th { white-space:normal; overflow-wrap:normal; } }
 /* .cwg = the boxes of the Weight & Volume Converter, .on = the box typed in, .cwn = the line used from the list, .cwr = the weight beside an ingredient. */ .cwc { padding:8px 14px; } .cwc .dwl { margin:0; } .cwg { display:flex; flex-wrap:wrap; gap:8px 26px; margin:8px 0; } .cwb { display:grid; gap:8px; min-width:0; } .cwb.v { grid-template-columns:repeat(4,minmax(0,1fr)); flex:4 1 300px; max-width:460px; } .cwb.w { grid-template-columns:repeat(3,minmax(0,1fr)); flex:3 1 225px; max-width:343px; } #pnPage .cwb .pnl { display:block; margin:0; min-width:0; max-width:none; } #pnPage .cwb .pnl > span { display:block; min-width:0; font-size:14px; color:#2f5f98; } #pnPage .cwb input { width:100%; min-width:0; box-sizing:border-box; border-width:2px; padding:5px 7px; } #pnPage .cwb input:disabled { background:#eee; } #pnPage .cwb .on input { border:2px solid #2f6fb3; font-weight:700; } .cwf { display:flex; flex-wrap:wrap; align-items:center; gap:4px 18px; min-height:36px; } .cwf > button { margin:0 0 0 auto; } .cws b { color:#B02A1C; } .cwn { font-size:14px; color:#444; } .cwn button { margin:0 0 0 4px; font-size:14px; padding:3px 8px; } .cwt { width:100%; border-collapse:collapse; } #pnPage .cwt th { background:#2f6fb3; color:#fff; font-size:14px; text-align:left; padding:5px 8px; } #pnPage .cwt td { padding:5px 8px; border-bottom:1px solid #e3e7ec; overflow-wrap:anywhere; vertical-align:middle; } .cwt b { color:#8b0000; } .cwt small { color:#555; margin-left:10px; } .cwx { width:44px; text-align:right; } #pnPage .cwt button.cwu { font:inherit; color:#0000cc; background:none; border:0; box-shadow:none; padding:2px 0; margin:0; text-align:left; text-decoration:underline; transform:none; white-space:normal; } .cwe { margin-top:8px; text-align:right; } .cwe[hidden] { display:none; } @media (max-width:600px) { .cwt small { display:block; margin:0; } #pnPage .cwt td, #pnPage .cwt th { padding:5px 4px; font-size:14px; } } .cwr { flex:none; float:right; margin-left:12px; color:#8b0000; font-weight:600; }
-/* .cfr = a line of the Conversion Factors page, .cfh = its headings, .cfa = the line to add one. */ .cfr { display:grid; grid-template-columns:minmax(0,1fr) 76px 92px 116px 64px; gap:8px; align-items:center; padding:6px 10px; border-bottom:1px solid #eceff3; } .cfr input { width:100%; min-width:0; } .cfr select { width:100%; } .cfg { display:flex; align-items:center; gap:6px; } .cfa { background:#eef3f8; border:1px solid #d0d5dd; border-radius:8px; margin:12px 0; padding:10px; } .cfa button { margin:0; } .cfh { position:sticky; top:var(--navh, 72px); z-index:6; background:#2f6fb3; color:#fff; font-weight:700; } .cfl { background:#fff; } .cfl button.pnx { justify-self:center; } .cff { display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; margin:14px 0 8px; } .cfn { background:#e3f4e3; } @media (max-width:600px) { .cfh { display:none; } .cfr { grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.5fr) 54px; } .cfr > :first-child { grid-column:1 / 4; } .cfr > :last-child { grid-column:4; grid-row:1; } .cfr > :nth-child(2) { grid-column:1; } }
+/* .cfr = a line of the Conversion Factors page, .cfh = its headings, .cfa = the line to add one. */ .cfr { display:grid; grid-template-columns:minmax(0,1fr) 76px 128px 132px 64px; gap:8px; align-items:center; padding:6px 10px; border-bottom:1px solid #eceff3; } .cfr input { width:100%; min-width:0; } .cfr select { width:100%; } .cfg { display:flex; align-items:center; gap:6px; } .cwb:has(> :only-child) { grid-template-columns:minmax(0,1fr); flex:0 1 170px; } .cfo { display:grid; gap:4px; } #pnPage .cff > button { margin:0; } .cfa { background:#eef3f8; border:1px solid #d0d5dd; border-radius:8px; margin:12px 0; padding:10px; } .cfa button { margin:0; } .cfh { position:sticky; top:var(--navh, 72px); z-index:6; background:#2f6fb3; color:#fff; font-weight:700; } .cfl { background:#fff; } .cfl button.pnx { justify-self:center; } .cff { display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; margin:14px 0 8px; } .cfn { background:#e3f4e3; } @media (max-width:600px) { .cfh { display:none; } .cfr { grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.5fr) 54px; } .cfr > :first-child { grid-column:1 / 4; } .cfr > :last-child { grid-column:4; grid-row:1; } .cfr > :nth-child(2) { grid-column:1; } }
 /* .dw = the Dish Weights page: .dwl = a line of boxes, .dwf = a result, .dwt = a small table, .dw2 = Portions and Salting side by side, .dwr = a line of My dishes. */ .dwl { display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; margin:8px 0; } #pnPage .dwl input { width:110px; } #pnPage .dwl input[aria-label='Name of the food'] { width:auto; flex:1 1 150px; min-width:0; } .dwl .pnl:has(.dwd) { flex:1 1 320px; } .dwd { flex:1; font-weight:400; } #pnPage .dwd input { width:100%; } .dwf { font-size:18px; margin:8px 0; } .dwf b { color:#B02A1C; font-size:22px; } .dwf.bad { color:#c0392b; font-weight:600; font-size:16px; } .dw2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr)); gap:0 14px; align-items:start; } .dwt { border-collapse:collapse; width:100%; margin:6px 0 12px; } #pnPage .dwt th { background:#2f6fb3; color:#fff; font-size:14px; text-align:left; vertical-align:top; padding:6px 8px; white-space:normal; } #pnPage .dwt td { padding:6px 8px; border-bottom:1px solid #e3e7ec; } .dwt th button.pnx { float:right; width:28px; padding:1px 0; margin:0 0 0 6px; } .dw2 > .vws { min-width:0; } @media (max-width:600px) { #pnPage .dwt th, #pnPage .dwt td { padding:5px 4px; font-size:13px; } #pnPage .dwn td { font-size:16px; } } .dwh { font-weight:400; font-size:13px; } .dws { overflow-x:auto; } .dwn td:first-child { width:80px; font-weight:600; } .cfr.dwr { grid-template-columns:minmax(0,1fr) 116px 116px 118px; } .dwb { display:flex; gap:8px; align-items:center; justify-content:flex-end; } .dwb button { margin:0; } @media (max-width:600px) { .cfr.dwr { grid-template-columns:1fr 1fr auto; } .cfr.dwr > :first-child { grid-column:1 / 4; grid-row:1; } .cfr.dwr > :nth-child(2) { grid-column:1; grid-row:2; } .cfr.dwr > :nth-child(3) { grid-column:2; grid-row:2; } .cfr.dwr > :last-child { grid-column:3; grid-row:2; } }
-/* MENU AND SHOPPING LIST (#pnPage). .pnrec = a recipe or menu line, .pni = a line of the shopping list (.off = not to buy), .pnd = the small line under a name. The Unit column (clamp) holds words as long as tablespoons on a small window and medium to large on a wide one; .pni and .pnhd must have the same columns. */
+/* MENU AND SHOPPING LIST (#pnPage). .pnrec = a recipe or menu line, .pni = a line of the shopping list (.off = ticked: you have it), .pnd = the small line under a name. The Unit column (clamp) holds words as long as tablespoons on a small window and medium to large on a wide one; .pni and .pnhd must have the same columns. */
 #pnPage { max-width:980px; margin:16px auto 60px; font-size:16px; line-height:1.45; } #pnPage[hidden], #pnPrint, .pnhits[hidden] { display:none; } #pnPage h2 { margin:6px 0 8px; font-size:26px; color:#2f6fb3; } #pnPage .stepamt { font-weight:700; color:#B02A1C; } #pnPage input[type=text], #pnPage input[type=date], #pnPage select { font:inherit; padding:7px 9px; box-sizing:border-box; } .pnh { padding:9px 14px; font-size:17px; color:#0E3F22; background:#eef3f8; border-radius:8px 8px 0 0; } .pnr { display:flex; flex-wrap:wrap; gap:14px; align-items:center; } .pnr .pnl:first-child { flex:1 1 260px; } .pnr .pnl:first-child input { flex:1; } .pnl { display:flex; align-items:center; gap:8px; } .pnl > span { font-weight:600; }
 .pndd { position:relative; margin:6px 0; } .pndd input { width:100%; } .pnhits { position:absolute; left:0; right:0; top:100%; z-index:20; background:#fff; border:1px solid #9aa5b1; border-radius:6px; box-shadow:0 4px 14px rgba(0,0,0,0.25); padding:0 8px; } .pnhits .rldd { max-height:46vh; } .pnrec { display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid #eceff3; } .pnn { flex:1 1 240px; overflow-wrap:anywhere; } .pnd { font-size:14px; color:#555; } button.pnx { min-width:0; width:34px; padding:4px 0; }
-.pni { display:grid; grid-template-columns:32px minmax(0,1fr) 64px clamp(134px,16vw,168px) 130px 150px 34px; gap:8px; align-items:center; padding:7px 0; border-bottom:1px solid #eceff3; } .pni input[type=text] { width:100%; min-width:0; } .pni input[type=checkbox] { width:19px; height:19px; } .pnnm { font-weight:600; } .pni.off .pnnm, .pni.off .pnd, .pni.off .stepamt { color:#8a8f98 !important; } .pnhd { position:sticky; top:var(--navh, 72px); z-index:6; display:grid; grid-template-columns:32px minmax(0,1fr) 64px clamp(134px,16vw,168px) 130px 150px 34px; gap:8px; margin:10px 0 0; padding:8px 15px; background:#2f6fb3; color:#fff; font-weight:700; border-radius:0 0 6px 6px; } .pni .pnn { scroll-margin-top:130px; } .pnh2 { grid-column:2 / -1; } .pnh2:empty { display:none; } .pnb { display:flex; flex-wrap:wrap; gap:8px; margin:6px 0; } .pnq { padding:8px 0; border-bottom:1px solid #eceff3; } .pnask { border-color:#d9a400; } .pnask .pnh { background:#fff4cc; } .pnpick { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 2px; } .pnpick small { color:#777; font-weight:400; } .pnnew { flex-basis:100%; } #pnAdd, .pnh2 input[type=text], .pnq input[type=text] { width:100%; } .pncnt { margin:12px 0 0; } .pnxl { margin:8px 0; } .pnxl summary { font-weight:600; cursor:pointer; } .pnxl ul { margin:4px 0; padding-left:24px; } #pnPage h4 { margin:14px 0 4px; font-size:16px; } .pnmine { display:block; padding:3px 0; }
+.pni { display:grid; grid-template-columns:56px minmax(0,1fr) 64px clamp(134px,16vw,168px) 130px 150px 34px; gap:8px; align-items:center; padding:7px 0; border-bottom:1px solid #eceff3; } .pni input[type=text] { width:100%; min-width:0; } .pni input[type=checkbox] { width:19px; height:19px; } .pnnm { font-weight:600; } .pni.off .pnnm, .pni.off .pnd, .pni.off .stepamt, .pni.off input[type=text]:not(:placeholder-shown), .pnv.off > div, .pnv.off .pnd, .pnv.off .stepamt { color:#8a8f98 !important; text-decoration:line-through; } .pni.off, .pnv.off { background:#f0f0f0; } .pnhow { margin:6px 0 0; } .pnrmi { display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; box-sizing:border-box; vertical-align:middle; font-size:13px; line-height:1; color:#b02a1c; background:#fff; border:1px solid #9aa3b2; border-radius:5px; box-shadow:0 2px 2px rgba(0,0,0,0.3); margin:0 2px; } .pnck { display:flex; align-items:center; gap:8px; } .pnck input { margin:0; } #pnPage button.pnrm { width:24px; height:24px; padding:0; font-size:13px; line-height:1; color:#b02a1c; } .pngo, .pngh { display:grid; grid-template-columns:72px minmax(0,1fr) minmax(0,1fr); gap:8px; align-items:center; padding:6px 0; border-bottom:1px solid #eceff3; } .pngo input { width:19px; height:19px; margin:0 0 0 18px; } .pngo span { color:#666; overflow-wrap:anywhere; } .pngh { font-weight:700; color:#2f6fb3; } .pngt { font-size:14px; } #pnUnt { margin-left:12px; padding:3px 12px; font-size:14px; } #pnUnt[hidden] { display:none; } .pnhd { position:sticky; top:var(--navh, 72px); z-index:6; display:grid; grid-template-columns:56px minmax(0,1fr) 64px clamp(134px,16vw,168px) 130px 150px 34px; gap:8px; margin:10px 0 0; padding:8px 15px; background:#2f6fb3; color:#fff; font-weight:700; border-radius:0 0 6px 6px; } .pni .pnn { scroll-margin-top:130px; } .pnh2 { grid-column:2 / -1; } .pnh2:empty { display:none; } .pnb { display:flex; flex-wrap:wrap; gap:8px; margin:6px 0; } .pnq { padding:8px 0; border-bottom:1px solid #eceff3; } .pnask { border-color:#d9a400; } .pnask .pnh { background:#fff4cc; } .pnpick { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 2px; } .pnpick small { color:#777; font-weight:400; } .pnnew { flex-basis:100%; } #pnAdd, .pnh2 input[type=text], .pnq input[type=text] { width:100%; } .pncnt { margin:12px 0 0; } .pnxl { margin:8px 0; } .pnxl summary { font-weight:600; cursor:pointer; } .pnxl ul { margin:4px 0; padding-left:24px; } #pnPage h4 { margin:14px 0 4px; font-size:16px; } .pnmine { display:block; padding:3px 0; }
 @media (min-width:761px) { .pni > input[type=text]::placeholder { color:transparent; } }
 @media (max-width:560px) { .pnrec:has(> .pnl) { display:grid; grid-template-columns:1fr auto; } .pnrec > .pnl { grid-column:1 / 3; grid-row:2; } .pnrec > .pnl select { flex:none; } }
-@media (max-width:760px) { .pnhd { display:none; } .pni { grid-template-columns:24px 1fr 1fr 34px; } .pni .pnn { grid-column:2 / 4; } .pni button.pnx { grid-column:4; grid-row:1; } .pni .pnqy, .pni .pns { grid-column:2; } .pni .pnu, .pni .pnt { grid-column:3 / 5; } }
+@media (max-width:760px) { .pnhd { display:none; } .pni { grid-template-columns:52px 1fr 1fr 34px; } .pni .pnn { grid-column:2 / 4; } .pni button.pnx { grid-column:4; grid-row:1; } .pni .pnqy, .pni .pns { grid-column:2; } .pni .pnu, .pni .pnt { grid-column:3 / 5; } }
 @media print { body.pnp > * { display:none !important; } body.pnp > #pnPrint { display:block !important; font-size:12pt; color:#000; columns:2; column-gap:28px; } #pnPrint h2 { margin:0 0 4px; column-span:all; } #pnPrint h3 { margin:10px 0 3px; font-size:12pt; border-bottom:1px solid #999; } .pnpl { break-inside:avoid; margin:3px 0; padding-left:20px; text-indent:-20px; } }
 /* .rdf = the rating filter above a list of recipes, .rdr = the rating beside a recipe in the list. */ .rdf { display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; padding:8px 2px; border-bottom:1px solid #e3e7ec; font-size:14px; } .rdf label { display:inline-flex; align-items:center; gap:6px; font-weight:400; } .rdf input.rdn { width:64px; box-sizing:border-box; font-size:14px; padding:4px 6px; } .rdf input[type=checkbox] { width:auto; margin:0; } .rdf select { font-size:14px; padding:4px 6px; } .rdf button { font-size:13px; padding:3px 9px; } .rdf button[hidden] { display:none; } #pnPage .rldd button[data-r], #vwHits .rldd button[data-r] { display:flex; justify-content:space-between; align-items:baseline; gap:14px; } .rdr { flex:none; font-weight:600; color:#9a6700; } .rdr small { font-weight:400; color:#666; }
 /* .ogb = the line about the original of a recipe, .ogd = a line that is different in your version. */ .ogb { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin:12px 0 0; padding:9px 14px; font-size:15px; background:#eef3f8; border:1px solid #c3d0df; border-radius:8px; } .ogb button { margin:0; } .ogt { flex-basis:100%; } #vwBody .ogd { background:#fff0b8; box-shadow:0 0 0 3px #fff0b8; border-radius:2px; }
@@ -206,11 +207,11 @@ td.nx { white-space:pre-line; }
 <body><script>if (location.hash !== '#timers') { document.body.classList.add('vw'); } /* the recipe page opens first: keeps the timer page from flashing by */</script>
 <!-- PAGE TITLE. The small grey 'prototype RTnn' is the version of this page; it goes up by one with every change. -->
 <!-- TOP LINE: the menu button (upper left) switches between the timer page and the recipe page; #navSt says what the timers are doing while you read a recipe. -->
-<div id="nav"><button type="button" id="navBtn" title="Menu" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">&#9776;</button><div id="navMenu" hidden><a href="#recipe" id="navView">View a Recipe</a><a href="#timers" id="navTimers">Recipe &amp; General Timers</a><a href="#shop" id="navMenus">Menus &amp; Shopping</a><a href="#factors" id="navFac">Conversion Factors</a><a href="#dishes" id="navDish">Dish Weights, Portions &amp; Salting</a><a href="#diary" id="navDiary">Meal Diary</a><a href="#food" id="navFood">Food Inventory</a></div><h1><span id="navT">View a Recipe</span> <small style="font-size:12px;color:#888;font-weight:400"><span id="navNm">Cooking Companion, </span>prototype CC137</small></h1><span id="navH"><button type="button" id="overBtn" title="What this app does">Overview</button> <button type="button" id="infoBtn" title="How to use this page">How to Use</button></span><span id="navW"><a href="#timers" id="navSt"></a> <button type="button" id="navHush" hidden>Silence</button></span></div>
+<div id="nav"><button type="button" id="navBtn" title="Menu" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">&#9776;</button><div id="navMenu" hidden><a href="#recipe" id="navView">View a Recipe</a><a href="#timers" id="navTimers">Recipe &amp; General Timers</a><a href="#shop" id="navMenus">Menus &amp; Shopping</a><a href="#factors" id="navFac">Conversion Factors</a><a href="#dishes" id="navDish">Dish Weights, Portions &amp; Salting</a><a href="#diary" id="navDiary">Meal Diary</a><a href="#food" id="navFood">Food Inventory</a></div><h1><span id="navT">View a Recipe</span> <small style="font-size:12px;color:#888;font-weight:400"><span id="navNm">Cooking Companion, </span>prototype CC148</small></h1><span id="navH"><button type="button" id="overBtn" title="What this app does">Overview</button> <button type="button" id="infoBtn" title="How to use this page">How to Use</button></span><span id="navW"><a href="#timers" id="navSt"></a> <button type="button" id="navHush" hidden>Silence</button></span></div>
 <!-- RECIPE PAGE (filled in by vwDraw): the recipe box with its drop-down list, then the recipe in sections that open and close. -->
 <!-- MENU AND SHOPPING LIST PAGE (#pnPage, drawn by pnShow). #pnPrint is the list on paper. -->
 <div id="pnPage" hidden></div><div id="pnPrint"></div>
-<div id="vwPage" hidden><div id="vwPick"><label for="vwFind">Recipe</label><div id="vwDd"><input type="text" id="vwFind" autocomplete="off" placeholder="Click to see all your recipes, or type to search"><button type="button" id="vwX" title="Close this recipe" aria-label="Close this recipe and see the list">&#10005;</button><div id="vwHits" hidden></div></div><div id="vwAddW"><button type="button" id="vwAdd" aria-expanded="false" aria-controls="vwAddMenu">Add recipes &#9662;</button><div id="vwAddMenu" hidden><button type="button" id="drOpen"><b>Draft recipe...</b><span>From text you paste, or one text, Word or PDF file</span></button><button type="button" id="bcOpen"><b>Convert a folder...</b><span>Every PDF, Word and text recipe in a folder</span></button><button type="button" id="svOpen"><b>Paste a recipe file...</b><span>Text that is already in the recipe file format</span></button></div></div></div><div id="vwFold" hidden><span id="vwFoldN"></span> <button type="button" id="vwPickF">Choose recipes folder...</button> <button type="button" id="vwRef">Refresh list</button> <button type="button" id="oeOpen" title="The recipes you have changed from their originals" hidden>Edited recipes...</button> <span id="vwFoldT"></span></div><div id="vwMsg" role="status"></div><div id="vwBody"></div></div>
+<div id="vwPage" hidden><div id="vwPick"><label for="vwFind">Recipe</label><div id="vwDd"><input type="text" id="vwFind" autocomplete="off" placeholder="Click to see all your recipes, or type to search"><button type="button" id="vwX" title="Close this recipe" aria-label="Close this recipe and see the list">&#10005;</button><div id="vwHits" hidden></div></div><div id="vwAddW"><button type="button" id="vwAdd" aria-expanded="false" aria-controls="vwAddMenu">Add recipes &#9662;</button><div id="vwAddMenu" hidden><button type="button" id="drOpen"><b>Draft recipe...</b><span>From text you paste, or one text, Word or PDF file</span></button><button type="button" id="bcOpen"><b>Convert a folder...</b><span>Every PDF, Word and text recipe in a folder</span></button><button type="button" id="svOpen"><b>Paste a recipe file...</b><span>Text that is already in the recipe file format</span></button></div></div></div><div id="vwFold" hidden><span id="vwFoldN"></span> <button type="button" id="vwPickF">Choose recipes folder...</button> <button type="button" id="vwRef">Refresh list</button> <button type="button" id="oeOpen" title="The recipes you have changed from their originals" hidden>Edited recipes...</button> <span id="vwFoldT"></span></div><div id="ql" hidden><div id="qlRow" role="group" aria-label="Handy recipes"></div><div id="qlPane" hidden></div><div class="svs" id="qlSay" role="status" hidden></div></div><div id="vwMsg" role="status"></div><div id="vwBody"></div></div>
 
 
 
@@ -260,7 +261,7 @@ td.nx { white-space:pre-line; }
 <div class="itxt" id="helpOver" hidden>
 <p>Cooking Companion keeps your recipes in one place and times them while you cook. It has pages for your recipes, menus, shopping list and timers. Switch between them with the <b>menu button</b> (three lines, upper left).</p>
 <h3>View a Recipe</h3>
-<p>This is the page that opens first. Find any of your recipes by typing part of its name, then read it in sections: source, ingredients, steps, recipe notes, links and your own notes. Press <b>Edit</b> to change it.</p>
+<p>This is the page that opens first. Find any of your recipes by typing part of its name, then read it in sections: source, ingredients, steps, recipe notes, links and your own notes. Press <b>Edit</b> to change it. <b>Keep handy</b> puts a recipe in a row at the top, so you can switch between several.</p>
 <h3>Menus &amp; Shopping</h3>
 <p>Four tabs. <b>Shopping List</b>: what you will buy, from a menu or filled in by yourself. <b>Menus</b>: choose the recipes for a meal and press one button to get a shopping list. <b>All Items</b>: everything you could buy, by category. <b>All Stores</b>: the stores you can choose from.</p>
 <h3>Conversion Factors</h3>
@@ -299,11 +300,19 @@ td.nx { white-space:pre-line; }
 <li>Click the <b>Recipe</b> box to see all your recipes, or type part of a name to narrow the list. Click a recipe, or use the arrow keys and press Enter.</li>
 <li><b>Load into a timer</b> takes the scaling along. You can also scale a recipe that is already in a timer: use the <b>Scale recipe</b> box under its <b>View or edit steps</b> button, or the one in the steps window. The alarms and the ingredient list then use the scaled amounts. Cooking times do not change.</li>
 <li><b>Equipment</b> lists the pans and tools named in the steps, so you can get them out first. Everyday things such as knives, spoons and bowls are left out. To correct the list, press <b>Edit</b> and type one item on each line. Your list is then saved with the recipe.</li>
-<li><b>Convert to weight</b>, in the heading of the Ingredients section, opens a list of the ingredients measured by volume (cups, tablespoons, teaspoons) with their weight in grams, for the scaling you have set. The weights come from your list on the <b>Conversion Factors</b> page. Lines marked <b>please check</b> are the closest match, and you can pick another line. <b>Add it to your list</b> takes an ingredient that is missing to that page. The recipe file does not change.</li>
+<li><b>Convert to weight</b>, in the heading of the Ingredients section, opens a list of the ingredients measured by volume (cups, tablespoons, teaspoons) with their weight in grams, for the scaling you have set. Counted ingredients, such as 2 medium onions, are there too when your list says what one weighs. The weights come from your list on the <b>Conversion Factors</b> page. Lines marked <b>please check</b> are the closest match, and you can pick another line. <b>Add it to your list</b> takes an ingredient that is missing to that page. The recipe file does not change.</li>
 <li><b>Scale recipe up or down</b> shows the ingredients and steps for a bigger or smaller batch: 0.5 is half, 2 is double, and any number above 0 works. The <b>Yield</b> beside it changes too, with the written yield after it. Amounts for one piece, cooking times, temperatures, pan sizes, tips and notes stay as written. An orange box names the recipe's pans, which are also marked orange in the steps, so you can check their size. The recipe file does not change, and the scaling stays when you go to another page and come back. It goes back to 1 when you open a different recipe or close this one with the &#10005;. <b>Add to menu</b> and <b>Load into a timer</b> take the scaling along.</li>
 <li>The <b>&#10005;</b> in the Recipe box closes the recipe you are viewing and opens the full list. It does not delete anything, and a rating you have set stays set.</li>
 <li>To choose by rating, fill in <b>Rating from</b> and <b>to</b> above the list. Both numbers are included, so from 8 to 9 shows ratings of 8.0 up to 9.0. Leave one empty for no limit on that side: from 9 shows 9.0 and higher. <b>Not rated</b> shows only the recipes you have not rated. <b>Sort by</b> puts the highest rated first. The number in brackets is how many ratings the average is made of. The rating stays set until you press <b>Clear</b> or reload the page. The list on the Menu page works the same way.</li>
 <li>After you follow a link to another recipe, <b>Back to...</b> at the top returns to the one before. The browser's Back button works too.</li>
+</ul>
+<h3>Switching between recipes</h3>
+<ul>
+<li><b>Keep handy</b>, under the Recipe box, puts the recipe you are viewing in the row beside it. The button is gray when the recipe is in the row already. Click a name there to switch to that recipe. The row stays in sight while you scroll, and it is still there the next time you open the app. The <b>&#10005;</b> beside a name takes it off the row. It does not delete the recipe.</li>
+<li>Each recipe in the row keeps its scaling, its open sections and the place you had scrolled to, until you close the browser tab.</li>
+<li><b>Save list...</b> gives the row a name, such as <i>Soups to try</i>. <b>Open list...</b> brings a saved list back, and is also where you rename or delete one. After you add or remove a recipe, the name says <i>(changed)</i>: press <b>Save list...</b> to bring the list up to date.</li>
+<li><b>Clear</b> empties the row. Saved lists stay.</li>
+<li>These lists are only for finding recipes quickly. They have nothing to do with your menus, shopping list or meal diary. They are kept in the folder <b>menus and shopping</b>, in the file <i>recipe lists.data</i>.</li>
 </ul>
 <h3>Reading a recipe</h3>
 <ul>
@@ -398,18 +407,19 @@ td.nx { white-space:pre-line; }
 </ul>
 <h3>Working on the list</h3>
 <ul>
-<li><b>View</b> shows only what you will buy, as plain text without boxes. <b>Edit</b> has the boxes and buttons for the items on your list. The page remembers which one you used last.</li>
+<li><b>View</b> shows the list as plain text, to read and to tick off while you shop. <b>Edit</b> has the boxes and buttons to change the items on your list. The page remembers which one you used last.</li>
 <li><b>All Items</b> is your standing list of everything you could buy: only category and item. Add an item at the top, or press <b>Edit</b> beside one to rename it, move it to another category or delete it. It says nothing about what you are buying now.</li>
-<li><b>All Stores</b> is the list the <b>Store</b> boxes choose from. Add a store at the top, or press <b>Edit</b> beside one to rename or delete it. Your shopping list follows. A new store that you type on the shopping list is added here too.</li>
-<li>Untick what you already have. Unticked items are not printed or copied.</li>
-<li>Press the <b>three dots</b> beside an item to say that you usually have it, to choose another item when it is the wrong one, or to take it off the list. Items you usually have wait at the bottom of the page.</li>
+<li><b>All Stores</b> is the list the <b>Store</b> boxes choose from. Add a store at the top, or press <b>Edit</b> beside one to rename or delete it. Your shopping list follows. When you type a new store on the shopping list, the page asks whether to add it here, so a typing mistake does not get in.</li>
+<li><b>Tick</b> an item when you have it, in View or in Edit. It turns grey and is struck out, and is no longer printed, copied or exported. Untick it to buy it after all. <b>Untick all</b> starts over.</li>
+<li>In Edit, press the <b>&#10005;</b> beside the tick box to delete an item from the list. It moves to <b>Deleted</b>, at the bottom of Edit. Tick it there under <b>Restore</b> to put it back. Starting a new list, opening a saved one or pressing <b>Empty this section</b> clears that part.</li>
+<li>Press the <b>three dots</b> beside an item to say that you usually have it, to choose another item when it is the wrong one, or to change its dish. Items you usually have wait at the bottom of the Edit page, already ticked. Untick any that have run out.</li>
 <li><b>Add items</b> fills the list from All Items. Type part of a name, or choose a category to see what is in it (✓ = already on the list). Then fill in <b>Qty</b>, <b>Unit</b>, <b>Store</b> and <b>Dish</b> if you like, and press <b>Add to the list</b>. Nothing is added until you do. To change the dish later, press the <b>three dots</b> beside the item and <b>Dish...</b>.</li>
 <li>Quantity, unit and store belong to this list only. A new list starts without them, apart from the amounts your recipes need. <b>Group by</b> sorts the list by category, store or dish. <b>then by</b> divides each group again, such as by store and then by category. Printing and copying follow both. When the list is grouped by store and you give an item another store, it moves to that store at once. An item for several dishes appears once, under More than one dish.</li>
-<li><b>Print</b> makes a paper list. <b>Copy as text</b> copies it, so you can paste it into Notes or a message. <b>Export to Excel</b> saves it as a spreadsheet: <b>Shopping List.xlsx</b>, in the folder <i>menus and shopping</i> inside your recipes folder. It is one table, sorted by category and item, with the columns Order, Ctgry, Qty, Unit, C (coupon), Item, Store, Dish and Notes. When an item has no Qty, Notes says what the recipes need. Use the arrows in its headings to sort it or to show one store. Each export replaces the one before. Close the spreadsheet in Excel first. If you changed it since the last export, the page asks before replacing it. All three leave out the items you unticked. The spreadsheet is a copy: changing it does not change the list here.</li>
+<li><b>Print</b> makes a paper list. <b>Copy as text</b> copies it, so you can paste it into Notes or a message. <b>Export to Excel</b> saves it as a spreadsheet: <b>Shopping List.xlsx</b>, in the folder <i>menus and shopping</i> inside your recipes folder. It is one table, sorted by category and item, with the columns Order, Ctgry, Qty, Unit, C (coupon), Item, Store, Dish and Notes. When an item has no Qty, Notes says what the recipes need. Use the arrows in its headings to sort it or to show one store. Each export replaces the one before. Close the spreadsheet in Excel first. If you changed it since the last export, the page asks before replacing it. All three leave out the items you ticked. The spreadsheet is a copy: changing it does not change the list here.</li>
 </ul>
 <h3>Saving a list</h3>
 <ul>
-<li>Press <b>Save list...</b> and give it a name, such as Weekly staples. It is saved with its quantities, units, stores, dishes and notes.</li>
+<li>Press <b>Save list...</b> and give it a name, such as Weekly staples. It is saved with its quantities, units, stores, dishes and notes, but without your ticks.</li>
 <li><b>Saved lists</b> shows the ones you have. <b>Open</b> puts a copy on the page in place of the list you have now, and asks first when that one is not saved. You can also rename or delete them there.</li>
 <li>What you change after opening a list is not saved to it until you press <b>Save list...</b> again. Keep the name to bring it up to date, or type another name to make a new one.</li>
 <li>To shop for a saved list and a menu together, open the saved list first. Then press <b>Create shopping list</b> on the Menus tab and choose <b>Add to my list</b>.</li>
@@ -431,6 +441,7 @@ td.nx { white-space:pre-line; }
 <li>Click the <b>Ingredient</b> box and choose one, or type part of its name.</li>
 <li>Type an amount in any box: cups, tablespoons, teaspoons, milliliters (ml), grams, ounces or pounds. The other boxes follow. You can type 1.5 or 1 1/2. The box you typed in has a blue border.</li>
 <li><b>Measure</b>, under the boxes, gives the amount in measuring cups and spoons, to the nearest quarter teaspoon.</li>
+<li>For a single item, such as a medium onion, the first box is the number of items. Other conversions, such as uncooked to cooked, show the two units they have.</li>
 <li>When you choose another ingredient, the amount you typed stays.</li>
 <li><b>Save to list</b>, or the Enter key in an amount box, keeps the conversion under <b>Saved conversions</b>. The list is still there the next time you open the app. Click an ingredient in it to put that conversion back in the converter. The <b>&#10005;</b> removes a line, and <b>Clear the list</b> removes them all.</li>
 <li><b>Change it</b> opens that ingredient on the other tab. When you correct its weight there, its saved conversions follow.</li>
@@ -439,6 +450,10 @@ td.nx { white-space:pre-line; }
 <p>Press the tab <b>All Conversion Factors</b>.</p>
 <ul>
 <li>To add an ingredient, fill in the line at the top and press <b>Add</b>. For small amounts, weigh a tablespoon or teaspoon and choose that unit.</li>
+<li>For a single item, choose the unit <b>each</b>, <b>slice</b> or <b>can</b>, and put its size in the name: <i>onion, medium</i>. <b>Convert to weight</b> uses these lines for ingredients such as 2 medium onions. When a recipe gives no size, the medium one is used and marked <b>please check</b>.</li>
+<li><b>Add missing lines from a workbook...</b> compares the Conversion Factors sheet of your workbook with this list, adds the lines that are not here yet, and names them. Lines with the same name are left as they are, even when the numbers differ.</li>
+<li>Other conversions, such as <i>quinoa, uncooked to cooked</i>, have two units of their own. They come from your workbook. The converter can use them, but <b>Convert to weight</b> does not.</li>
+<li><b>Show</b> narrows the list to cups and spoons, to single items, or to other conversions.</li>
 <li>To change a line, type over it. Changes are saved as you go. The <b>&#10005;</b> removes a line, and <b>Undo</b> puts it back.</li>
 <li>Put the food first and the details after it, such as <i>onion, finely chopped</i> or <i>salt, table</i>. The page compares these words with the words in the recipe.</li>
 <li><b>Find</b> shows only the lines with the words you type.</li>
@@ -457,7 +472,7 @@ td.nx { white-space:pre-line; }
 <h3>Search the Diary</h3>
 <ul>
 <li>Type a food, such as <i>salmon</i>, or part of a dish. The table shows every date it was served, newest first, with everything served that day. The matching words are marked in yellow.</li>
-<li><b>Last served</b>, above the table, is the number of days from the last date up to today.</li>
+<li>The <b>Today</b> row at the top of the table shows today's date and the number of days since the last date it was served. If it was served today, the top row is marked <b>Today</b> instead.</li>
 <li><b>Days between</b> is the number of days from the date in the row below to this one. The oldest date has a dash.</li>
 <li><b>Search tips</b> shows what you can type: <i>chicken lemon</i> for both words, <i>chicken OR beef</i> for either, <i>"lentil soup"</i> for a phrase, <i>salmon NOT salad</i> to leave out a word, <i>=minestrone</i> for the whole name only, and brackets, as in <i>(pork OR lamb) NOT stew</i>. Capitals do not matter.</li>
 <li>These rules look at one dish at a time, not at everything served that day.</li>
@@ -630,7 +645,7 @@ td.nx { white-space:pre-line; }
 <div class="sbn" id="sbNote"></div><div class="sbn" id="sbLive" hidden></div><div class="sbn" id="sbMarkNote">To mark text related to an ingredient, select the text and hit Ctrl+Shift+M (the Control key, also on a Mac). To move a step, drag the dotted handle beside its number to a new place. The + at the right end of a row inserts a blank step below it (Shift+click: above it).</div>
 <div class="sbb"><span><button type="button" id="sbClear">Clear all</button> <button type="button" id="sbUndo" disabled>Undo delete</button> <label class="sbfmt" title="When you leave a step, an amount written as quantity, unit, ingredient (for example 3/4 tsp salt) is rewritten as ingredient (quantity unit), shown in bold dark red"><input type="checkbox" id="sbFmt" checked> Format quantity unit ingredient as ingredient (quantity unit)</label> <button type="button" id="sbMark" title="Select text in a step, then press this to show it in bold dark red as an ingredient (Ctrl+Shift+M). Press again on marked text to take the mark off.">Mark ingredient (Ctrl+Shift+M)</button></span></div></div></div>
 <!-- INGREDIENTS WINDOW. Title and count, the list (#ingList, built by ingBuild), Tick all / Clear all and Close. -->
-<div id="ingBox" hidden><div class="ing"><div class="ingh"><button type="button" class="ibx" id="ingClose" title="Close" aria-label="Close">&#10005;</button><h2 id="ingTitle">Ingredients</h2><button type="button" id="ingCv" title="The weight in grams of the ingredients measured by volume (cups, tablespoons, teaspoons)">Convert to weight</button><span class="ic" id="ingCount"></span></div><div class="ingl" id="ingList"></div><div class="ingb"><span><button type="button" id="ingEdit" title="Edit the ingredient list: quantity, unit, ingredient, preparation, alternate measure, note and group">Edit list</button> <button type="button" id="ingAdd" hidden>Add ingredient</button> <button type="button" id="ingAll">Tick all</button> <button type="button" id="ingNone">Clear all</button></span><button type="button" class="go" id="ingDone">Close</button></div></div></div>
+<div id="ingBox" hidden><div class="ing"><div class="ingh"><button type="button" class="ibx" id="ingClose" title="Close" aria-label="Close">&#10005;</button><h2 id="ingTitle">Ingredients</h2><button type="button" id="ingCv" title="The weight in grams of the ingredients measured by volume (cups, tablespoons, teaspoons) or counted, such as 1 medium onion">Convert to weight</button><span class="ic" id="ingCount"></span></div><div class="ingl" id="ingList"></div><div class="ingb"><span><button type="button" id="ingEdit" title="Edit the ingredient list: quantity, unit, ingredient, preparation, alternate measure, note and group">Edit list</button> <button type="button" id="ingAdd" hidden>Add ingredient</button> <button type="button" id="ingAll">Tick all</button> <button type="button" id="ingNone">Clear all</button></span><button type="button" class="go" id="ingDone">Close</button></div></div></div>
 <!-- SOURCE WINDOW. Where the recipe came from (#srcBody is built by openSrc). -->
 <div id="srcBox" hidden><div class="srcp"><div class="ingh"><button type="button" class="ibx" id="srcClose" title="Close" aria-label="Close">&#10005;</button><h2 id="srcTitle">Source</h2></div><div class="srcl" id="srcBody"></div><div class="ingb"><span></span><button type="button" class="go" id="srcDone">Close</button></div></div></div>
 <!-- MY NOTES WINDOW. Your dated notes about making the recipe (#mnList is built by mnDraw) and the form to add or edit one. -->
@@ -4287,18 +4302,21 @@ rlBox.onclick = function (e) { if (e.target === rlBox) { closeRelated(); } };
 // Escape closes only the top window. When a question box is on top, Escape is left to that box.
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && cfBox.hidden && (!rvBox.hidden || !rlBox.hidden)) { e.stopImmediatePropagation(); e.preventDefault(); if (!rvBox.hidden) { rvClose(); } else { closeRelated(); } } }, true);
 // ----- Converting volumes to weights -----
-// The Convert to weight window uses your list of conversion factors, which you edit on the Conversion Factors page. An empty list can be started from a workbook: a sheet Conversion Factors with the headings Item, Unit 1, Amount 1, Unit 2 and Amount 2. Its rows that go from cups to grams are used.
-// cvRows(rows): the usable lines of the sheet: [{ n: name, g: grams in one cup }].
+// The Convert to weight window uses your list of conversion factors, which you edit on the Conversion Factors page. An empty list can be started from a workbook: a sheet Conversion Factors with the headings Item, Unit 1, Amount 1, Unit 2 and Amount 2. All its rows are used; those that do not go from cups or single items to a weight keep both their units.
+// cvRows(rows): the usable lines of the sheet: [{ n: name, u: 'cup', or 'each', 'slice' or 'can', g: grams in one }], or { n, u, v, a, g } for the other kinds.
+// cvUnit(s): a unit of the sheet in plain words.
+function cvUnit(s) { var u = rs(s, 24); return { gram_tot: 'grams in all', grams_lvs: 'grams leaves', grams_raw: 'grams with pits', grams_edbl: 'grams pitted', cup_r: 'cups uncooked', cup_c: 'cups cooked' }[u.toLowerCase()] || u; }
 function cvRows(rows) {
   var h = -1, c = {}, out = [];
   rows.some(function (r, i) { var l = Array.from(r, function (x) { return rs(x === undefined ? '' : x).toLowerCase(); }), k = l.indexOf('item'); if (k < 0 || l.indexOf('amount 2') < 0) { return i > 30; } h = i; c = { n: k, u: l.indexOf('unit 1', k), a: l.indexOf('amount 1', k), v: l.indexOf('unit 2', k), b: l.indexOf('amount 2', k) }; return true; });
   if (h < 0 || c.u < 0 || c.a < 0 || c.v < 0) { throw new Error('no sheet with the headings Item, Unit 1, Amount 1, Unit 2 and Amount 2 was found in it.'); }
   rows.slice(h + 1).forEach(function (r) {
-    var n = rs(r[c.n], 160), a = parseFloat(r[c.a]), b = parseFloat(r[c.b]);
-    if (!n || !/^cups?$/i.test(rs(r[c.u])) || !/^(?:g|grams?)$/i.test(rs(r[c.v])) || !(a > 0) || !(b > 0) || /^units\b|\bto grams cooked\b|\bper \d/i.test(n)) { return; }
-    out.push({ n: n, g: b / a });
+    var n = rs(r[c.n], 160), a = parseFloat(r[c.a]), b = parseFloat(r[c.b]), p = /^(each|slice|can)s?$/i.exec(rs(r[c.u])), u = cvUnit(r[c.u]), v = cvUnit(r[c.v]), z = /^(?:oz|ounces?)$/i.test(rs(r[c.v])) ? 28.3495 : /^(?:g|grams?)$/i.test(rs(r[c.v])) ? 1 : 0;
+    if (n && p && z && a > 0 && b > 0) { out.push({ n: n, u: p[1].toLowerCase(), g: b * z / a }); return; }
+    if (!n || !/^cups?$/i.test(rs(r[c.u])) || !/^(?:g|grams?)$/i.test(rs(r[c.v])) || !(a > 0) || !(b > 0) || /^units\b|\bto grams cooked\b|\bper \d/i.test(n)) { if (n && u && v && a > 0 && b > 0) { out.push({ n: n, u: u, v: v, a: a, g: b }); } return; }
+    out.push({ n: n, u: 'cup', g: b / a });
   });
-  if (!out.length) { throw new Error('there are no lines from cups to grams in it.'); }
+  if (!out.length) { throw new Error('there are no conversion factors in it.'); }
   return out;
 }
 // CV_FORM: words about how something is cut or measured: they choose between lines for the same food. CV_LOOSE: words in a recipe that do not change which food it is. CV_USUAL: words in the table that go without saying in a recipe.
@@ -4750,7 +4768,7 @@ function dyFindDraw() {
     });
   }
   function draw() {
-    var q = rs(dyFind), m, days = [], o = {}, gaps, t, b, h, sum, last, n;
+    var q = rs(dyFind), m, days = [], o = {}, gaps, t, b, h, last, n, now, at;
     host.innerHTML = '';
     if (!pnY.rows.length) { host.appendChild(rlMk('div', 'sbn', 'Your diary is empty. Add what was served on the Diary tab.')); return; }
     m = dyQuery(q); if (dyTips || !m) { dyTipsDraw(host, use); } tips.textContent = dyTips ? 'Hide search tips' : 'Search tips'; tips.hidden = !m; if (!m) { return; }
@@ -4758,16 +4776,20 @@ function dyFindDraw() {
     pnY.rows.forEach(function (r) { (o[r.d] = o[r.d] || []).push(r); if (days[days.length - 1] !== r.d && m.f(dySeq(r.t))) { days.push(r.d); } });
     if (!days.length) { host.appendChild(rlMk('div', 'sbn', 'Nothing in your diary matches ' + (/["\u201c\u201d]/.test(q) ? q : '\u201c' + q + '\u201d') + '.')); return; }
     gaps = days.map(function (x, i) { return i + 1 < days.length ? fdDay(x) - fdDay(days[i + 1]) : null; });
-    // The days from the last date up to today. A date still to come does not count as served.
-    last = days.filter(function (x) { return x <= pnToday(); })[0]; sum = rlMk('div', 'dys');
-    if (last) { n = fdDay(pnToday()) - fdDay(last); sum.appendChild(document.createTextNode('Last served ')); sum.appendChild(rlMk('b', 'dyn', n ? dyDays2(n) + ' ago' : 'today')); sum.appendChild(document.createTextNode(n ? ', on ' + dyShow(last) + '.' : '.')); } else { sum.textContent = 'Not served yet.'; }
-    host.appendChild(sum);
+    // Today has a row of its own at the top of the table (below any date still to come), with the days since the date under it. When something that matches was served today, that row is today's.
+    last = days.filter(function (x) { return x <= pnToday(); })[0]; now = pnToday(); at = last === now ? -1 : last ? days.indexOf(last) : days.length; n = last ? fdDay(now) - fdDay(last) : 0; if (at > 0) { gaps[at - 1] = fdDay(days[at - 1]) - fdDay(now); }
     host.appendChild(rlMk('div', 'dyv', days.length + (days.length === 1 ? ' date' : ' dates') + (days.length > 2 ? ', on average ' + dyDays2(Math.round((fdDay(days[0]) - fdDay(days[days.length - 1])) / (days.length - 1))) + ' between them' : '') + '.'));
     t = rlMk('table', 'cwt dyx'); h = rlMk('tr'); ['Date', 'Day', 'Days between', 'Diary entry'].forEach(function (x) { var c = rlMk('th', '', x); c.scope = 'col'; h.appendChild(c); }); t.appendChild(rlMk('thead')).appendChild(h); b = t.appendChild(rlMk('tbody'));
+    function today() {
+      var tr = rlMk('tr', 'dyz'), c; tr.appendChild(rlMk('td', '', mnShowDate(now))); tr.appendChild(rlMk('td', '', dyShow(now).slice(0, 3))); tr.appendChild(rlMk('td', 'dyb', last ? String(n) : '\u2014'));
+      c = rlMk('td'); c.appendChild(rlMk('b', '', 'Today')); c.appendChild(document.createTextNode(last ? ': last served ' + dyDays2(n) + ' ago' : ': not served yet')); tr.appendChild(c); b.appendChild(tr);
+    }
     days.forEach(function (x, i) {
+      if (i === at) { today(); }
       var tr = rlMk('tr'), c = rlMk('td'), a = rlBtn(mnShowDate(x), function () { dyMonth = x.slice(0, 7); location.hash = '#diary'; }); a.className = 'cwu'; a.title = 'Open this month in the diary'; c.appendChild(a); tr.appendChild(c);
-      tr.appendChild(rlMk('td', '', dyShow(x).slice(0, 3))); c = rlMk('td', 'dyb'); c.textContent = gaps[i] === null ? '\u2014' : String(gaps[i]); if (gaps[i] === null) { c.title = 'The first time in your diary'; } tr.appendChild(c); c = rlMk('td'); entry(c, o[x], m); tr.appendChild(c); b.appendChild(tr);
+      tr.appendChild(rlMk('td', '', dyShow(x).slice(0, 3))); c = rlMk('td', 'dyb'); c.textContent = gaps[i] === null ? '\u2014' : String(gaps[i]); if (gaps[i] === null) { c.title = 'The first time in your diary'; } tr.appendChild(c); c = rlMk('td'); if (x === now) { c.appendChild(rlMk('b', '', 'Today: ')); } entry(c, o[x], m); tr.appendChild(c); b.appendChild(tr);
     });
+    if (at === days.length) { today(); }
     host.appendChild(t);
   }
 }
@@ -4787,8 +4809,8 @@ async function dyLoad(f) {
   catch (e) { pnTell('Nothing was added: ' + ((e && e.message) || 'the file could not be opened.'), 'bad'); }
 }
 // ----- Conversion factors: the list -----
-// The list is kept in the file 'conversion factors.data' beside the menus (PN_DIR), not in this page. pnC.rows: { n: name, a: amount, u: unit (cup, Tbsp or tsp), g: grams }. pnC.pick = the lines you chose yourself in the Convert to weight window ('' = none).
-var cvOk = false, cvFind = '', cvNew = '', cvFile = document.getElementById('cvFile'), CV_UNITS = [['cup', 'cup'], ['Tbsp', 'Tbsp'], ['tsp', 'tsp']];
+// The list is kept in the file 'conversion factors.data' beside the menus (PN_DIR), not in this page. pnC.rows: { n: name, a: amount, u: unit (cup, Tbsp or tsp, or each, slice or can), g: grams }. pnC.pick = the lines you chose yourself in the Convert to weight window ('' = none).
+var cvOk = false, cvOnly = '', cvFind = '', cvNew = '', cvFile = document.getElementById('cvFile'), CV_UNITS = [['cup', 'cup'], ['Tbsp', 'Tbsp'], ['tsp', 'tsp'], ['each', 'each'], ['slice', 'slice'], ['can', 'can']];
 // cvNeed(): reads the list when that has not been done yet. Throws when the file cannot be read, so it is never replaced by an empty one.
 async function cvNeed() {
   var o;
@@ -4796,15 +4818,21 @@ async function cvNeed() {
   o = await pnRead('c') || {};
   if (cvOk) { return; }
   o.format = 'recipe-timer-conversions'; o.version = 1; o.pick = o.pick && typeof o.pick === 'object' && !Array.isArray(o.pick) ? o.pick : {};
-  o.rows = pnList(o.rows).filter(function (r) { return rs(r.n) && r.a > 0 && r.g > 0 && cvCups(r.u); }); o.saved = pnList(o.saved).filter(function (x) { return rs(x.n) && x.p > 0 && cwAmt(x.t) && CW_BOX.some(function (b) { return b[0] === x.k; }); }); pnC = o; pnDirty.c = false; cvOk = true;
+  o.rows = pnList(o.rows).concat(pnList(o.each), pnList(o.other).filter(function (r) { return rs(r.u) && rs(r.v); })).filter(function (r) { return rs(r.n) && r.a > 0 && r.g > 0 && (r.v || cvCups(r.u) || cvPiece(r)); }); delete o.each; delete o.other; o.saved = pnList(o.saved).concat(pnList(o.saved2)).filter(function (x) { return rs(x.n) && x.p > 0 && cwAmt(x.t) && /^(?:cup|tbsp|tsp|ml|g|oz|lb|n|o)$/.test(x.k); }); delete o.saved2; pnC = o; pnDirty.c = false; cvOk = true; cvSort();
 }
+// There are three kinds of lines. cvIsVol(r): from cups or spoons to grams. cvPiece(r): the weight of a single item. Any other line has a second unit of its own, r.v, and r.g is the amount in that unit: 1 pounds = 3 cups.
+function cvPiece(r) { return !r.v && /^(?:each|slice|can)$/.test(r.u); }
+function cvIsVol(r) { return !r.v && cvCups(r.u) > 0; }
+function cvKind(r) { return r.v ? 'o' : cvPiece(r) ? 'e' : 'v'; }
+// cvOut(): the contents of the file. Weights of single items are kept apart in it, as 'each', because versions before CC145 drop lines in 'rows' that are not a volume. The other kinds are in 'other', and saved conversions that are not a volume in 'saved2'.
+function cvOut() { var o = {}, k; for (k in pnC) { o[k] = pnC[k]; } o.rows = pnC.rows.filter(cvIsVol); o.each = pnC.rows.filter(cvPiece); o.other = pnC.rows.filter(function (r) { return !!r.v; }); o.saved = pnC.saved.filter(function (x) { return !x.m; }); o.saved2 = pnC.saved.filter(function (x) { return x.m; }); return o; }
 function cvSort() { pnC.rows.sort(function (a, b) { return natCmp(a.n.toLowerCase(), b.n.toLowerCase()); }); }
 function cvSame2(n, not) { return pnC.rows.filter(function (r) { return r !== not && pnNorm(r.n) === pnNorm(n); })[0] || null; }
 function cvShown(v) { return String(Math.round(v * 100) / 100); }
 // cvPageDraw(): the tab All Conversion Factors.
 function cvPageDraw() {
   var d, nm, am, un, gr, b, f, list, cnt;
-  pnPage.appendChild(rlMk('div', 'rvl', 'Weight/volume or density values for ingredients. These values are used by the Weight & Volume Converter, and to convert volumes to weight in a recipe\u2019s ingredients section.')); pnPage.appendChild(pnSay);
+  pnPage.appendChild(rlMk('div', 'rvl', 'Weight/volume or density values for ingredients. These values are used by the Weight & Volume Converter, and to convert volumes to weight in a recipe\u2019s ingredients section. Lines with the unit each, slice or can say what one item weighs, such as a medium onion. Other conversions, such as uncooked to cooked, have two units of their own.')); pnPage.appendChild(pnSay);
   d = rlMk('div', 'cfr cfa'); nm = rlMk('input'); nm.type = 'text'; nm.maxLength = 160; nm.placeholder = 'New ingredient, such as salt, table'; nm.setAttribute('aria-label', 'New ingredient'); nm.value = cvNew; cvNew = '';
   am = cvCell('1', 'Amount'); un = pnSelect(CV_UNITS, 'cup', function () {}); un.setAttribute('aria-label', 'Unit'); gr = cvCell('', 'Weight in grams'); b = rlBtn('Add', add); b.className = 'go';
   d.appendChild(nm); d.appendChild(am); d.appendChild(un); d.appendChild(cvGr(gr)); d.appendChild(b); pnPage.appendChild(d);
@@ -4814,25 +4842,27 @@ function cvPageDraw() {
     if (cvSame2(n)) { pnTell('\u201c' + n + '\u201d is already in the list. Change it there, or use another name.', 'bad'); nm.focus(); return; }
     if (!a) { pnTell('The amount must be a number above 0, such as 1 or 1/4.', 'bad'); am.focus(); return; }
     if (!g) { pnTell('Type the weight in grams, a number above 0.', 'bad'); gr.focus(); return; }
-    r = { n: n, a: a, u: un.value, g: g }; pnC.rows.push(r); cvSort(); pnSave('c'); cvFind = ''; f.value = ''; nm.value = ''; am.value = '1'; gr.value = ''; draw(); pnTell('Added ' + n + '.', 'ok'); nm.focus();
+    r = { n: n, a: a, u: un.value, g: g }; pnC.rows.push(r); cvSort(); pnSave('c'); cvFind = ''; f.value = ''; if (cvOnly && cvOnly !== cvKind(r)) { cvOnly = ''; pnPage.querySelector('.cff select').value = ''; } nm.value = ''; am.value = '1'; gr.value = ''; draw(); pnTell('Added ' + n + '.', 'ok'); nm.focus();
     b = [].filter.call(list.children, function (x) { return x.row === r; })[0]; if (b) { b.classList.add('cfn'); }
   }
   [nm, am, gr].forEach(function (x) { x.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); add(); } }; });
   if (!pnC.rows.length) {
     d = rlMk('div', 'sbn', 'The list is empty. Add ingredients above, or start with the Conversion Factors sheet of your own workbook. '); d.appendChild(rlBtn('Start from a workbook...', function () { cvFile.value = ''; cvFile.click(); })); pnPage.appendChild(d);
   }
-  d = rlMk('div', 'cff'); f = rlMk('input'); f.type = 'text'; f.placeholder = 'Type to search'; f.value = cvFind; f.oninput = function () { cvFind = f.value; draw(); }; d.appendChild(pnField('Find', f)); cnt = rlMk('span', 'pnd'); d.appendChild(cnt); pnPage.appendChild(d);
-  d = rlMk('div', 'cfr cfh'); ['Ingredient', 'Amount', 'Unit', 'Weighs', ''].forEach(function (x) { d.appendChild(rlMk('span', '', x)); }); pnPage.appendChild(d);
+  d = rlMk('div', 'cff'); f = rlMk('input'); f.type = 'text'; f.placeholder = 'Type to search'; f.value = cvFind; f.oninput = function () { cvFind = f.value; draw(); }; d.appendChild(pnField('Find', f)); d.appendChild(pnField('Show', pnSelect([['', 'All lines'], ['v', 'Cups and spoons'], ['e', 'Single items'], ['o', 'Other conversions']], cvOnly, function (v) { cvOnly = v; draw(); }))); cnt = rlMk('span', 'pnd'); d.appendChild(cnt); pnPage.appendChild(d);
+  if (pnC.rows.length) { d.appendChild(rlBtn('Add missing lines from a workbook...', function () { cvFile.value = ''; cvFile.click(); })); d.lastChild.title = 'Compares the Conversion Factors sheet of your workbook with this list and adds what is not here yet. Your lines stay as they are.'; }
+  d = rlMk('div', 'cfr cfh'); ['Ingredient', 'Amount', 'Unit', 'Equals', ''].forEach(function (x) { d.appendChild(rlMk('span', '', x)); }); pnPage.appendChild(d);
   list = rlMk('div', 'cfl'); pnPage.appendChild(list);
   function draw() {
-    var w = pnNorm(cvFind).split(' ').filter(Boolean), l = pnC.rows.filter(function (r) { var n = pnNorm(r.n); return w.every(function (q) { return n.indexOf(q) >= 0; }); });
+    var w = pnNorm(cvFind).split(' ').filter(Boolean), l = pnC.rows.filter(function (r) { var n = pnNorm(r.n); return (!cvOnly || cvOnly === cvKind(r)) && w.every(function (q) { return n.indexOf(q) >= 0; }); });
     list.innerHTML = ''; l.forEach(function (r) { list.appendChild(line(r)); });
-    cnt.textContent = w.length ? l.length + ' of ' + pnC.rows.length + ' ingredients' : pnC.rows.length + ' ingredients';
-    if (w.length && !l.length) { list.appendChild(rlMk('div', 'sbn', 'None of your ingredients match.')); }
+    cnt.textContent = w.length || cvOnly ? l.length + ' of ' + pnC.rows.length + ' ingredients' : pnC.rows.length + ' ingredients';
+    if ((w.length || cvOnly) && !l.length) { list.appendChild(rlMk('div', 'sbn', 'None of your ingredients match.')); }
   }
   function line(r) {
-    var e = rlMk('div', 'cfr'), n = rlMk('input'), a = cvCell(cvShown(r.a), 'Amount for ' + r.n), u = pnSelect(CV_UNITS, r.u, function (v) { r.u = v; pnSave('c'); }), g = cvCell(cvShown(r.g), 'Grams for ' + r.n), x;
-    e.row = r; n.type = 'text'; n.maxLength = 160; n.value = r.n; n.title = r.n; n.setAttribute('aria-label', 'Ingredient'); u.setAttribute('aria-label', 'Unit for ' + r.n);
+    var e = rlMk('div', 'cfr'), n = rlMk('input'), a = cvCell(cvShown(r.a), 'Amount for ' + r.n), u = pnSelect(CV_UNITS, r.u, function (v) { r.u = v; pnSave('c'); }), g = cvCell(r.v ? String(+(+r.g).toPrecision(8)) : cvShown(r.g), (r.v ? 'Second amount for ' : 'Grams for ') + r.n), x, two = null;
+    e.row = r; n.type = 'text'; n.maxLength = 160; n.value = r.n; n.title = r.n; n.setAttribute('aria-label', 'Ingredient'); if (r.v) { u = unit('u', 'First unit for '); two = rlMk('span', 'cfo'); two.appendChild(g); two.appendChild(unit('v', 'Second unit for ')); } u.setAttribute('aria-label', 'Unit for ' + r.n);
+    function unit(k, lab) { var i = rlMk('input'); i.type = 'text'; i.maxLength = 24; i.value = r[k]; i.title = r[k]; i.setAttribute('aria-label', lab + r.n); i.onchange = function () { var v = rs(i.value, 24); if (!v) { i.value = r[k]; pnTell('A unit cannot be empty, so it was put back.', 'bad'); return; } r[k] = v; i.value = v; i.title = v; pnTell('', ''); pnSave('c'); }; return i; }
     n.onchange = function () {
       var v = rs(n.value, 160), was = r.n;
       if (!v) { n.value = was; pnTell('The name was put back. To remove the line, press its \u2715.', 'bad'); return; }
@@ -4842,7 +4872,7 @@ function cvPageDraw() {
     a.onchange = function () { num(a, 'a'); }; g.onchange = function () { num(g, 'g'); };
     function num(el, k) { var v = cvAmt(el.value); if (!v) { el.value = cvShown(r[k]); pnTell('That is not a number above 0, so it was put back to ' + el.value + '.', 'bad'); return; } r[k] = v; el.value = cvShown(v); pnTell('', ''); pnSave('c'); }
     x = rlBtn('\u2715', function () { var i = pnC.rows.indexOf(r); if (i < 0) { return; } pnC.rows.splice(i, 1); pnSave('c'); draw(); pnTell('Removed ' + r.n + '.', '', 'Undo', function () { if (pnC.rows.indexOf(r) < 0 && !cvSame2(r.n)) { pnC.rows.push(r); cvSort(); pnSave('c'); } draw(); pnTell('Put back ' + r.n + '.', 'ok'); }); }); x.className = 'pnx'; x.title = 'Remove ' + r.n; x.setAttribute('aria-label', x.title);
-    e.appendChild(n); e.appendChild(a); e.appendChild(u); e.appendChild(cvGr(g)); e.appendChild(x); return e;
+    e.appendChild(n); e.appendChild(a); e.appendChild(u); e.appendChild(two || cvGr(g)); e.appendChild(x); return e;
   }
   draw(); if (nm.value) { gr.focus(); }
 }
@@ -4853,7 +4883,7 @@ function cvPageDraw() {
 //   CW_BOX: key, label, 'v' for volume or 'w' for weight, how many cups or grams one of it is, and the short label.
 var DW_OZ = 28.3495, CW_BOX = [['cup', 'Cups', 'v', 1, 'cups'], ['tbsp', 'Tablespoons', 'v', 1 / 16, 'Tbsp'], ['tsp', 'Teaspoons', 'v', 1 / 48, 'tsp'], ['ml', 'Milliliters', 'v', 1 / 236.588, 'ml'], ['g', 'Grams', 'w', 1, 'g'], ['oz', 'Ounces', 'w', DW_OZ, 'oz'], ['lb', 'Pounds', 'w', DW_OZ * 16, 'lb']], cwS = null;
 try { cwS = JSON.parse(sessionStorage.getItem('cupWeigh') || 'null'); } catch (e) { /* starts empty */ }
-if (!cwS || typeof cwS !== 'object' || !CW_BOX.some(function (x) { return x[0] === cwS.k; })) { cwS = { n: '', k: 'cup', t: '1' }; }
+if (!cwS || typeof cwS !== 'object' || !/^(?:cup|tbsp|tsp|ml|g|oz|lb|n|o)$/.test(cwS.k)) { cwS = { n: '', k: 'cup', t: '1' }; }
 function cwKeep() { try { sessionStorage.setItem('cupWeigh', JSON.stringify(cwS)); } catch (e) { /* kept until the page is reloaded */ } }
 // cwShow(v): a worked-out number, with more decimals when it is small.
 function cwShow(v) { return v < 0.0005 ? '0' : dwRound(v, v >= 10 ? 10 : v >= 1 ? 100 : 1000); }
@@ -4879,21 +4909,24 @@ function cwPageDraw() {
   c = rlMk('section', 'vws cwc'); pnPage.appendChild(c);
   d = rlMk('div', 'pndd dwd'); find = rlMk('input'); find.type = 'text'; find.autocomplete = 'off'; find.placeholder = 'Click to see your ingredients, or type to search'; find.setAttribute('aria-label', 'Ingredient'); hits = rlMk('div', 'pnhits'); hits.hidden = true; d.appendChild(find); d.appendChild(hits);
   function shut() { hits.hidden = true; find.value = cwS.n; }
-  function take(n) { cwS.n = n; cwKeep(); pnTell('', ''); shut(); sums(''); if (n) { box[cwS.k].focus(); } else { find.focus(); } }
+  function take(n) { cwS.n = n; boxes(); cwKeep(); pnTell('', ''); shut(); sums(''); if (n) { box[cwS.k].focus(); } else { find.focus(); } }
   function drop(all) {
     var v = all === true ? '' : pnNorm(find.value), q = v.split(' ').filter(Boolean), l = pnC.rows.filter(function (r) { var n = pnNorm(r.n); return q.every(function (x) { return n.indexOf(x) >= 0; }); }), b = rlMk('div', 'rldd'), typed = rs(find.value, 160);
     hits.innerHTML = ''; hits.at = -1; hits.hidden = false;
     if (!l.length) { b = rlMk('div', 'sbn', 'None of your ingredients match. '); b.appendChild(rlBtn('Add it to your list', function () { cvGo(typed); })); hits.appendChild(b); return; }
-    l.forEach(function (r) { var x = rlBtn('', function () { take(r.n); }); x.appendChild(rlMk('span', '', r.n)); x.appendChild(rlMk('span', 'cwr', cwShow(per(r)) + ' g a cup')); x.tabIndex = -1; b.appendChild(x); });
+    l.forEach(function (r) { var x = rlBtn('', function () { take(r.n); }); x.appendChild(rlMk('span', '', r.n)); x.appendChild(rlMk('span', 'cwr', r.v ? 'to ' + r.v : cwShow(per(r)) + (cvPiece(r) ? ' g each' : ' g a cup'))); x.tabIndex = -1; b.appendChild(x); });
     hits.appendChild(b); if (q.length) { recMark(hits, 0); }
   }
   hits.onmousedown = function (ev) { ev.preventDefault(); }; find.onfocus = function () { find.select(); drop(true); }; find.onclick = function () { if (hits.hidden) { drop(true); } }; find.oninput = drop; find.onblur = shut;
   find.onkeydown = function (ev) { if (ev.key === 'Escape') { shut(); } else if (!hits.hidden) { recKeys(hits, ev); } };
   e = rlMk('div', 'dwl'); e.appendChild(pnField('Ingredient', d)); e.appendChild(rlBtn('Clear', function () { cwS = { n: '', k: 'cup', t: '1' }; take(''); })); c.appendChild(e);
-  e = rlMk('div', 'cwg'); c.appendChild(e);
+  e = rlMk('div', 'cwg'); c.appendChild(e); var grid = e;
+  // boxes(): the boxes that fit the ingredient: volume and weight, or a number of items and their weight, or the two units of its own.
+  function boxes() {
+  var r = row(), l = cwBoxes(r); grid.innerHTML = ''; box = {}; if (!l.some(function (x) { return x[0] === cwS.k; })) { cwS.k = l[0][0]; }
   ['v', 'w'].forEach(function (s) {
-    var g = rlMk('div', 'cwb ' + s); g.setAttribute('role', 'group'); g.setAttribute('aria-label', s === 'v' ? 'Volume' : 'Weight'); e.appendChild(g);
-    CW_BOX.forEach(function (x) {
+    var g = rlMk('div', 'cwb ' + s); g.setAttribute('role', 'group'); g.setAttribute('aria-label', r && !cvIsVol(r) ? (s === 'v' ? 'From' : 'To') : s === 'v' ? 'Volume' : 'Weight'); grid.appendChild(g);
+    l.forEach(function (x) {
       if (x[2] !== s) { return; }
       var i = cvCell('', x[1]); box[x[0]] = i; g.appendChild(pnField(x[4], i)); i.title = x[1];
       i.onkeydown = function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); save(); } };
@@ -4902,32 +4935,47 @@ function cwPageDraw() {
       i.onfocus = function () { i.select(); };
     });
   });
+  }
   e = rlMk('div', 'cwf'); spoon = rlMk('span', 'cws'); note = rlMk('span', 'cwn'); keep = rlBtn('Save to list', save); keep.className = 'go'; e.appendChild(spoon); e.appendChild(note); e.appendChild(keep); c.appendChild(e); list = cwList(function (x) { cwS = { n: x.n, k: x.k, t: x.t }; take(x.n); window.scrollTo(0, 0); });
   function save() {
     var r = row(), x;
     if (!r) { pnTell('Choose an ingredient first.', 'bad'); find.focus(); return; }
     if (!cwAmt(cwS.t)) { pnTell('Type an amount above 0 first, such as 2, 1.5 or 1 1/2.', 'bad'); box[cwS.k].focus(); return; }
-    x = { n: r.n, k: cwS.k, t: rs(cwS.t, 20), p: per(r) };
+    x = { n: r.n, k: cwS.k, t: rs(cwS.t, 20), p: per(r) }; if (!cvIsVol(r)) { x.m = r.v ? [r.u, r.v] : [r.u]; }
     if (pnC.saved.some(function (y) { return y.n === x.n && y.k === x.k && cwAmt(y.t) === cwAmt(x.t); })) { pnTell('That conversion is already in the list below.'); return; }
     pnC.saved.unshift(x); pnSave('c'); list(); pnTell('Saved ' + r.n + ' to the list below.', 'ok');
   }
   // sums(typing): works out every box from the one typed in. The box being typed in is left alone.
   function sums(typing) {
-    var r = row(), a = cwAmt(cwS.t), f = CW_BOX.filter(function (x) { return x[0] === cwS.k; })[0], p, cups, g;
-    CW_BOX.forEach(function (x) { box[x[0]].disabled = !r; box[x[0]].parentNode.classList.toggle('on', !!r && x[0] === cwS.k); });
+    var r = row(), a = cwAmt(cwS.t), l = cwBoxes(r), f = l.filter(function (x) { return x[0] === cwS.k; })[0], p, cups, g;
+    l.forEach(function (x) { box[x[0]].disabled = !r; box[x[0]].parentNode.classList.toggle('on', !!r && x[0] === cwS.k); });
     note.textContent = ''; spoon.textContent = ''; keep.disabled = !r || !a;
-    if (!r) { CW_BOX.forEach(function (x) { box[x[0]].value = ''; }); return; }
-    p = per(r); note.appendChild(document.createTextNode('In your list: ' + pnFmt(r.a) + ' ' + r.u + (r.u === 'cup' && r.a > 1 ? 's' : '') + (r.a > 1 ? ' weigh ' : ' weighs ') + cvShown(r.g) + ' g. ')); note.appendChild(rlBtn('Change it', function () { cvFind = r.n; location.hash = '#factorlist'; }));
+    if (!r) { l.forEach(function (x) { box[x[0]].value = ''; }); return; }
+    p = per(r); note.appendChild(document.createTextNode('In your list: ' + (r.v ? cwShow(r.a) + ' ' + r.u + ' = ' + cwShow(r.g) + ' ' + r.v : cvPiece(r) ? pnFmt(r.a) + (r.u === 'each' ? '' : ' ' + r.u + (r.a > 1 ? 's' : '')) + (r.a > 1 ? ' weigh ' : ' weighs ') + cvShown(r.g) + ' g' : pnFmt(r.a) + ' ' + r.u + (r.u === 'cup' && r.a > 1 ? 's' : '') + (r.a > 1 ? ' weigh ' : ' weighs ') + cvShown(r.g) + ' g') + '. ')); note.appendChild(rlBtn('Change it', function () { cvFind = r.n; cvOnly = ''; location.hash = '#factorlist'; }));
     cups = a ? f[2] === 'v' ? a * f[3] : a * f[3] / p : 0; g = cups * p;
-    CW_BOX.forEach(function (x) { if (x[0] === cwS.k) { if (x[0] !== typing) { box[x[0]].value = cwS.t; } return; } box[x[0]].value = a ? cwShow((x[2] === 'v' ? cups : g) / x[3]) : ''; });
-    if (a) { spoon.appendChild(document.createTextNode('Measure: ')); spoon.appendChild(rlMk('b', '', cwSpoons(cups))); }
+    l.forEach(function (x) { if (x[0] === cwS.k) { if (x[0] !== typing) { box[x[0]].value = cwS.t; } return; } box[x[0]].value = a ? cwShow((x[2] === 'v' ? cups : g) / x[3]) : ''; });
+    if (a && cvIsVol(r)) { spoon.appendChild(document.createTextNode('Measure: ')); spoon.appendChild(rlMk('b', '', cwSpoons(cups))); }
   }
-  shut(); sums(''); list();
+  boxes(); shut(); sums(''); list();
 }
-function cwPer(r) { return r.g / r.a / cvCups(r.u); }
+// cwPer(r): how much of the second side (grams, or the unit r.v) goes with one of the first (a cup, one item, or the unit r.u).
+function cwPer(r) { return r.g / r.a / (cvIsVol(r) ? cvCups(r.u) : 1); }
+// cwBoxes(r): the boxes for a line, like CW_BOX.
+function cwBoxes(r) {
+  var w = CW_BOX.filter(function (x) { return x[2] === 'w'; }), one;
+  if (!r || cvIsVol(r)) { return CW_BOX; }
+  one = r.v ? r.u : { each: 'number', slice: 'slices', can: 'cans' }[r.u];
+  return [['n', one, 'v', 1, one]].concat(r.v && !/^(?:g|grams?)$/i.test(r.v) ? [['o', r.v, 'w', 1, r.v]] : w);
+}
+// cwBoth2(x): the same as cwBoth for a conversion that is not a volume. x.m = its unit or units when it was saved.
+function cwBoth2(x) {
+  var r = cvSame2(x.n), l, f, a = cwAmt(x.t), p, n, g; if (r && cvIsVol(r)) { r = null; } r = r || { u: x.m[0], v: x.m[1], a: 1, g: x.p }; l = cwBoxes(r); p = cwPer(r); f = l.filter(function (b) { return b[0] === x.k; })[0] || l[0];
+  n = f[2] === 'v' ? a : a * f[3] / p; g = n * p; return [cwShow(n) + ' ' + (r.v ? r.u : r.u === 'each' ? '' : n > 1 ? l[0][4] : r.u), l[1][0] === 'o' ? cwShow(g) + ' ' + r.v : cwShow(g) + ' g', '', l[1][0] === 'o' ? '' : cwShow(g / DW_OZ) + ' oz'];
+}
 // cwBoth(x): a saved conversion as text: [volume, weight, the smaller line under each]. The side that was typed is shown as typed.
 function cwBoth(x) {
-  var r = cvSame2(x.n), p = r ? cwPer(r) : x.p, f = CW_BOX.filter(function (b) { return b[0] === x.k; })[0], a = cwAmt(x.t), vol = f[2] === 'v', cups = vol ? a * f[3] : a * f[3] / p, g = cups * p, t = rs(x.t).replace(/\s*[a-z]+\.?$/i, '') + ' ' + (x.k === 'cup' && a <= 1 ? 'cup' : f[4]), s = cwSpoons(cups), oz = cwShow(g / DW_OZ) + ' oz';
+  if (x.m) { return cwBoth2(x); }
+  var r = cvSame2(x.n); if (r && !cvIsVol(r)) { r = null; } var p = r ? cwPer(r) : x.p, f = CW_BOX.filter(function (b) { return b[0] === x.k; })[0], a = cwAmt(x.t), vol = f[2] === 'v', cups = vol ? a * f[3] : a * f[3] / p, g = cups * p, t = rs(x.t).replace(/\s*[a-z]+\.?$/i, '') + ' ' + (x.k === 'cup' && a <= 1 ? 'cup' : f[4]), s = cwSpoons(cups), oz = cwShow(g / DW_OZ) + ' oz';
   if (vol) { return [t, cwShow(g) + ' g', x.k === 'ml' ? s : '', oz]; }
   return [s, t, '', x.k === 'g' ? oz : cwShow(g) + ' g'];
 }
@@ -4939,7 +4987,7 @@ function cwList(use) {
     var t, b, h;
     host.innerHTML = ''; foot.hidden = !pnC.saved.length;
     if (!pnC.saved.length) { host.appendChild(rlMk('div', 'sbn', 'Nothing saved yet. Press Save to list to keep a conversion here.')); return; }
-    t = rlMk('table', 'cwt'); h = rlMk('tr'); ['Ingredient', 'Volume', 'Weight', ''].forEach(function (x) { var q = rlMk('th', '', x); q.scope = 'col'; h.appendChild(q); }); t.appendChild(rlMk('thead')).appendChild(h); b = t.appendChild(rlMk('tbody'));
+    t = rlMk('table', 'cwt'); h = rlMk('tr'); ['Ingredient', pnC.saved.some(function (x) { return x.m; }) ? 'Amount' : 'Volume', pnC.saved.some(function (x) { return x.m && x.m[1]; }) ? 'Equals' : 'Weight', ''].forEach(function (x) { var q = rlMk('th', '', x); q.scope = 'col'; h.appendChild(q); }); t.appendChild(rlMk('thead')).appendChild(h); b = t.appendChild(rlMk('tbody'));
     pnC.saved.forEach(function (x) {
       var tr = rlMk('tr'), n = rlMk('td'), v = rlMk('td'), w = rlMk('td'), z = rlMk('td', 'cwx'), s = cwBoth(x), k;
       if (use && cvSame2(x.n)) { k = rlBtn(x.n, function () { use(x); }); k.className = 'cwu'; k.title = 'Show this in the converter'; n.appendChild(k); } else { n.textContent = x.n; }
@@ -4954,14 +5002,15 @@ function cwList(use) {
 function cvCell(v, label) { var i = rlMk('input'); i.type = 'text'; i.inputMode = 'decimal'; i.maxLength = 12; i.value = v; i.setAttribute('aria-label', label); return i; }
 function cvGr(i) { var s = rlMk('span', 'cfg'); s.appendChild(i); s.appendChild(rlMk('span', '', 'g')); return s; }
 function cvAmt(s) { var v = pnNum(rs(s).replace(/\s*g(?:rams?)?$/i, '').replace(/,(?=\d{3}\b)/g, '').replace(/^\./, '0.')); return v > 0 && v < 1e5 ? v : 0; }
-// cvLoad(f): starts an empty list with the sheet Conversion Factors of a workbook.
+// cvLoad(f): starts an empty list with the sheet Conversion Factors of a workbook. A list that has lines gets the ones it does not have yet; lines with the same name are left alone.
 async function cvLoad(f) {
-  if (!f || !cvOk || pnC.rows.length) { return; }
+  if (!f || !cvOk) { return; }
   pnTell('Reading ' + f.name + '...');
   try {
     var l = cvRows(await xlRows(await f.arrayBuffer(), 'Conversion Factors'));
-    if (pnC.rows.length) { return; }
-    l.forEach(function (r) { if (!cvSame2(r.n)) { pnC.rows.push({ n: r.n, a: 1, u: 'cup', g: Math.round(r.g * 100) / 100 }); } }); cvSort(); pnSave('c'); await pnShow(true); pnTell('The list now has ' + pnC.rows.length + ' ingredients from ' + f.name + '.', 'ok');
+    var had = pnC.rows.length, add = l.filter(function (r) { return !cvSame2(r.n); }), many = function (n) { return n + (n === 1 ? ' line' : ' lines'); };
+    if (!add.length) { pnTell('Nothing is missing: all ' + l.length + ' lines of ' + f.name + ' are in your list.', 'ok'); return; }
+    add.forEach(function (r) { if (!cvSame2(r.n)) { pnC.rows.push(r.v ? { n: r.n, a: r.a, u: r.u, g: r.g, v: r.v } : { n: r.n, a: 1, u: r.u, g: Math.round(r.g * 100) / 100 }); } }); cvSort(); pnSave('c'); cvOnly = ''; await pnShow(true); pnTell(had ? 'Added ' + many(pnC.rows.length - had) + ' from ' + f.name + ': ' + add.slice(0, 30).map(function (r) { return r.n; }).join('; ') + (add.length > 30 ? ' and more' : '') + '. Your other lines did not change.' : 'The list now has ' + pnC.rows.length + ' ingredients from ' + f.name + '.', 'ok');
   } catch (e) { pnTell('Nothing was added: ' + ((e && e.message) || 'the file could not be opened.'), 'bad'); }
 }
 cvFile.onchange = function () { cvLoad(cvFile.files[0]); };
@@ -5147,10 +5196,51 @@ async function dwLoad(f) {
   try { var l = dwRows(await xlRows(await f.arrayBuffer(), 'Dish Weights Portions Salting')); if (pnD.rows.length) { return; } pnD.rows = l; dwSort(); pnSave('d'); await pnShow(true); pnTell('The list now has ' + l.length + ' dishes from ' + f.name + '.', 'ok'); }
   catch (e) { pnTell('Nothing was added: ' + ((e && e.message) || 'the file could not be opened.'), 'bad'); }
 }
+// ----- Weights of single items -----
+// CV_KIN: words that may be added to a food without making it another one. [1] = harmless, [2] = another kind, which needs a look.
+var CV_KIN = { onion: [/^(?:yellow|white|red|sweet|spanish|brown)$/], bell: [/^(?:red|green|yellow|orange|sweet)$/], jalapeno: [/^(?:chile|chili|chilli|pepper|green|red)$/], celery: [/^(?:rib|stalk|stick)$/], scallion: [/^(?:stalk)$/], apple: [/^(?:crisp)$/, /^(?:granny|smith|fuji|gala|honeycrisp|pink|lady|golden|delicious|red|green|tart|sweet|firm|baking|cooking|braeburn|jonagold)$/], bread: [/^(?:sandwich|white|hearty)$/, /^(?:wheat|wholewheat|multigrain|rye|sourdough|country|rustic|brown|grain|crusty|thick)$/], bean: [/^(?:black|white|cannellini|pinto|kidney|navy|great|northern|red|pink|canned)$/] };
+var CV_SIZES = /\b(small|medium|large)\b/gi, CV_PLAIN = /^(?:a|an|and|or|the|of|fresh|ripe|very|good|quality|organic|firm|whole|peeled|trimmed|about|raw|average|total|each)$/;
+// cvCount(it): an ingredient that is counted, such as 2 medium onions or 1 can beans: { v: numbers, c: 1, p: 'each', 'slice' or 'can', z: its size, t: ingredient words, u: other words of the unit }; null when it is not.
+function cvCount(it) {
+  var u = rs(it.unit).toLowerCase(), t = rs(it.item), v = cvNum(it.amount), all = u + ' ' + t.toLowerCase(), can = /\bcans?\b/.test(u) || /^[\d\s\u00bd.\-]*(?:oz|ounces?)\.?[- ]cans?\b/i.test(t), z, oz, w;
+  if (!v || cvCups(it.unit) || /^(?:g|grams?|kg|oz|ounces?|lbs?|pounds?)\.?$/.test(u)) { return null; }
+  if (can) {
+    oz = /(\d+(?:\.\d+)?)\s*-?\s*(?:oz|ounces?)/i.exec(all + ' ' + rs(it.alt)); if ((oz && (oz[1] < 14 || oz[1] > 16)) || /\b(?:un|not )(?:drained|rinsed)|with (?:their |its )?liquid/i.test(t + ' ' + rs(it.prep))) { return null; }
+    return { v: v, c: 1, p: 'can', z: '', t: t.replace(/^.*?\bcans?\b\s*(?:of\s+)?/i, ''), k: u, big: !oz };
+  }
+  z = (all.match(CV_SIZES) || []).filter(function (x, i, l) { return l.indexOf(x) === i; }); w = u.replace(CV_SIZES, ' ').replace(/\b(?:each|whole|extra|to|or)\b/g, ' ').trim();
+  if (!w && /\b(?:slices|wedges|rings|pieces|chunks|strips|cubes|sticks|halves|quarters|leaves|tops|skins|peels?)\b/i.test(t)) { return null; }
+  if (/^slices?$/.test(w)) { return { v: v, c: 1, p: 'slice', z: '', t: t, k: u }; }
+  if (/^(?:ribs?|stalks?|sticks?)$/.test(w) ? !/celery|scallion|green onion/i.test(t) : w) { return null; }
+  return { v: v, c: 1, p: 'each', z: z.length === 1 && !/\bextra\b/.test(all) ? z[0] : z.length ? '?' : '', t: t, k: u };
+}
+// cvItem(q, prep, tab): the line for a counted ingredient: { r: line, sure } or null. tab = the lines with the unit each, slice or can. The size decides first, then how it is cut.
+function cvItem(q, prep, tab) {
+  var bare = function (s) { return cvWords(s.replace(CV_SIZES, ' '), false); }, cut = function (l) { return l.some(function (x) { return /^(?:chop|dice|mince|cube)/.test(x); }) ? 'c' : l.some(function (x) { return /^slice/.test(x); }) ? 's' : ''; }, a = bare(q.t), f = cut(a.form.concat(cvWords(prep || '', false).form)), ids = a.id.filter(function (x) { return !CV_PLAIN.test(x); }), l = [], best;
+  if (!ids.length || a.cooked || a.frozen) { return null; }
+  tab.forEach(function (r) {
+    var w, key, kin, more, miss, z, s;
+    if (r.u !== q.p) { return; }
+    w = bare(r.u === 'can' ? r.n.replace(/,.*\bin (?:a )?\d+.*$/i, '') : r.n); key = w.id.filter(function (x) { return !CV_PLAIN.test(x); }); if (cvHas(key, 'celery')) { key = ['celery']; }
+    kin = CV_KIN[key.filter(function (x) { return CV_KIN[x]; })[0]] || [];
+    miss = key.filter(function (x) { return !cvHas(ids, x) && !(x === 'pepper' && cvHas(ids, 'jalapeno')) && !(x === 'canned' && q.p === 'can'); });
+    more = ids.filter(function (x) { return !cvHas(key, x); });
+    if (!key.length || miss.length > 1 || !more.every(function (x) { return kin.some(function (k) { return k.test(x); }); }) || !ids.some(function (x) { return cvHas(key, x); })) { return; }
+    // A word that is missing may only be the kind of something, such as honeycrisp or sandwich: a plain cucumber is not a Persian one.
+    if (miss.length && !kin.some(function (k) { return k.test(miss[0]); })) { return; }
+    z = (r.n.toLowerCase().match(CV_SIZES) || [])[0] || (/\baverage\b/i.test(r.n) ? 'medium' : '');
+    s = (q.z && q.z !== '?' ? z === q.z ? 6 : !z ? 3 : z === 'medium' ? 2 : 0 : z === 'medium' ? 4 : !z ? 3 : 0) + (cut(w.form) === f ? 0.5 : cut(w.form) ? -0.5 : 0);
+    l.push({ r: r, z: z, s: s, id: key.join(), kin: miss.length > 0 && miss[0] !== 'sandwich' || more.some(function (x) { return kin[1] && kin[1].test(x); }) });
+  });
+  if (!l.length) { return null; }
+  best = l.reduce(function (x, y) { return y.s > x.s ? y : x; });
+  if (l.some(function (x) { return x.id !== best.id && x.s === best.s; })) { return null; }
+  return { r: best.r, sure: !best.kin && !q.big && q.z !== '?' && (q.z ? best.z === q.z || (!best.z && q.z === 'medium') : l.length === 1) };
+}
 // ----- The Convert to weight window -----
 // cvC = the recipe in the window: title, ings = its ingredients, x = the scaling factor, t = its timer when it was opened from the Ingredients window of a timer (else null).
 var cvC = null, cvBox = document.getElementById('cvBox'), cvBody = document.getElementById('cvBody'), cvSay = document.getElementById('cvSay');
-function cvKey(it) { return rs(it.item).toLowerCase() + '|' + rs(it.prep).toLowerCase(); }
+function cvKey(it, q) { return (q ? 'each|' + q.k + '|' : '') + rs(it.item).toLowerCase() + '|' + rs(it.prep).toLowerCase(); }
 // cvGrams(l, g): the weight of the volume l (from cvLine) when a cup weighs g grams, for the scaling in use.
 function cvGrams(l, g) { return l.v.map(function (n) { return scFmt(n * l.c * g * cvC.x, 'g')[0]; }).join(' to ') + ' g'; }
 // cvFromRecipe(), cvFromTimer(): the Convert to weight buttons in the Ingredients section of a recipe and in the Ingredients window of a timer.
@@ -5167,23 +5257,30 @@ async function cvOpen(c) {
 }
 function cvClose() { cvBox.hidden = true; if (cvC && cvC.t && !ingBox.hidden) { document.getElementById('ingCv').focus(); } }
 // cvGo(name): goes to the list on the Conversion Factors page. The windows of a timer are closed first, which saves its steps; the timer keeps running.
-function cvGo(name) { cvNew = name || ''; cvFind = ''; cvClose(); if (cvC && cvC.t) { if (!ingBox.hidden) { closeIng(); } if (!sbBox.hidden) { closeSteps('the conversion factors'); } } location.hash = '#factorlist'; }
-// cvDraw(): the list: one line for each ingredient measured by volume.
+function cvGo(name) { cvNew = name || ''; cvFind = ''; cvOnly = ''; cvClose(); if (cvC && cvC.t) { if (!ingBox.hidden) { closeIng(); } if (!sbBox.hidden) { closeSteps('the conversion factors'); } } location.hash = '#factorlist'; }
+// cvElse(alt): true when the alternative names another food, such as '1 cup grape tomatoes' for a pepper.
+function cvElse(s) { var w = rs(s).replace(/^[^a-z]*(?:about\s+)?[^a-z]*[a-z]+\.?/i, ''); return cvWords(w, false).id.some(function (x) { return !CV_LOOSE.test(x) && !/^(?:or|to|each|total|if|you|like|small|mashed|when|loosely)$/.test(x); }); }
+// cvDraw(): the list: one line for each ingredient measured by volume, and for the counted ones with a weight in your list.
 function cvDraw() {
-  var rows = [], tab, names, t, b, note;
+  var rows = [], tab, tabs, t, b, note;
   cvBody.innerHTML = ''; document.getElementById('cvTitle').textContent = 'Weights for ' + (cvC.title || 'this recipe');
-  cvC.ings.forEach(function (it) { var l = it && it.item && cvLine(it); if (l) { rows.push({ it: it, l: l }); } });
-  if (!rows.length) { cvBody.appendChild(rlMk('p', '', 'No ingredient in this recipe is measured by volume (cups, tablespoons, teaspoons and so on).')); return; }
+  tabs = [pnC.rows.filter(cvIsVol).map(function (r) { return { n: r.n, g: r.g / r.a / cvCups(r.u) }; }), pnC.rows.filter(cvPiece).map(function (r) { return { n: r.n, u: r.u, g: r.g / r.a }; })];
+  cvC.ings.forEach(function (it) {
+    var l = it && it.item ? cvLine(it) : null, q, k;
+    // A counted ingredient is listed when your list has a line for it, or you chose one. A volume in brackets, such as 1 onion (1 cup), is used instead, unless it is another food.
+    if (it && it.item && (!l || (!cvCups(it.unit) && cvElse(it.alt)))) { q = cvCount(it); k = q && cvKey(it, q); if (q && (Object.prototype.hasOwnProperty.call(pnC.pick, k) || cvItem(q, it.prep, tabs[1]))) { l = q; } else { q = null; } }
+    if (l) { rows.push({ it: it, l: l, q: q }); }
+  });
+  if (!rows.length) { cvBody.appendChild(rlMk('p', '', 'No ingredient in this recipe is measured by volume (cups, tablespoons, teaspoons and so on), and none is counted with a weight in your list, such as 1 medium onion.')); return; }
   if (!pnC.rows.length) { cvBody.appendChild(rlMk('p', '', 'Your list of conversion factors is empty. Press Conversion factors below to start it.')); return; }
-  tab = pnC.rows.map(function (r) { return { n: r.n, g: r.g / r.a / cvCups(r.u) }; }); names = tab.map(function (r) { return r.n; }).sort(natCmp);
   if (cvC.x !== 1) { cvBody.appendChild(rlMk('p', 'cvx', 'For ' + cvC.x + ' times the recipe.')); }
   t = rlMk('table', 'cvt'); b = rlMk('tr'); ['Ingredient', 'Weight', 'Line used from your list'].forEach(function (h) { var c = rlMk('th', '', h); c.scope = 'col'; b.appendChild(c); }); t.appendChild(rlMk('thead')).appendChild(b); b = t.appendChild(rlMk('tbody'));
   rows.forEach(function (r) {
-    var tr = rlMk('tr'), a = rlMk('td'), w = rlMk('td', 'cvw'), c = rlMk('td'), s = rlMk('select'), k = cvKey(r.it), alt = rs(r.it.alt);
+    var tr = rlMk('tr'), a = rlMk('td'), w = rlMk('td', 'cvw'), c = rlMk('td'), s = rlMk('select'), k = cvKey(r.it, r.q), alt = rs(r.it.alt), tab = tabs[r.q ? 1 : 0], names = tab.map(function (x) { return x.n; }).sort(natCmp);
     a.appendChild(rlMk('b', '', r.it.item)); if (r.it.prep) { a.appendChild(document.createTextNode(', ' + r.it.prep)); } a.appendChild(rlMk('div', 'cva', scAmount(r.it, cvC.x).t));
     [''].concat(names).forEach(function (n) { var o = rlMk('option', '', n || 'Not in your list'); o.value = n; s.appendChild(o); }); s.setAttribute('aria-label', 'Line used for ' + r.it.item);
     function show() {
-      var p = pnC.pick, mine = Object.prototype.hasOwnProperty.call(p, k) && (p[k] === '' || names.indexOf(p[k]) >= 0), m = mine ? null : cvMatch(r.it.item, r.it.prep, tab), line = mine ? tab.filter(function (x) { return x.n === p[k]; })[0] : m && m.r;
+      var p = pnC.pick, mine = Object.prototype.hasOwnProperty.call(p, k) && (p[k] === '' || names.indexOf(p[k]) >= 0), m = mine ? null : r.q ? cvItem(r.q, r.it.prep, tab) : cvMatch(r.it.item, r.it.prep, tab), line = mine ? tab.filter(function (x) { return x.n === p[k]; })[0] : m && m.r;
       s.value = line ? line.n : ''; w.textContent = ''; note = c.querySelector('.cvc'); if (note) { c.removeChild(note); }
       tr.className = line ? (m && !m.sure ? 'chk' : '') : 'non';
       w.appendChild(line ? rlMk('b', '', cvGrams(r.l, line.g)) : document.createTextNode('\u2014'));
@@ -5236,7 +5333,7 @@ function vwRoute() {
   document.getElementById('navTimers').className = on || pg ? '' : 'on'; document.getElementById('navMenus').className = pg === 'menu' || pg === 'shop' || pg === 'items' || pg === 'stores' ? 'on' : ''; document.getElementById('navFood').className = pg === 'food' ? 'on' : ''; document.getElementById('navDiary').className = pg === 'diary' ? 'on' : ''; document.getElementById('navDish').className = pg === 'dishes' ? 'on' : ''; document.getElementById('navFac').className = pg === 'factors' ? 'on' : ''; document.getElementById('navView').className = on ? 'on' : '';
   if (pg) { vwNav(); pnShow(true); return; }
   if (!on) { if (was) { window.scrollTo(0, vwY); } return; }
-  vwNav(); vwShow(true);
+  vwNav(); qlGo = true; qlTell(''); vwShow(true);
 }
 // vwNav(): on the recipe page, says beside the title what the timers are doing (tick() keeps it up to date), with a button to silence a ringing one.
 function vwNav() {
@@ -5246,6 +5343,124 @@ function vwNav() {
   if (gate && !ring) { s = 'Waiting for your tick: ' + label(gate); }
   if (navSt.textContent !== s) { navSt.textContent = s; }
   navSt.className = ring ? 'bad' : ''; navHush.hidden = !ring;
+}
+// ----- Recipe page: handy recipes and saved lists -----
+// The row #ql under the recipe box holds the recipes you want to switch between. Kept in the file 'recipe lists.data' beside the menus (PN_DIR), not in this page: qlD = { now: [the row], from: the saved list it came from, lists: [{ id, n: name, t: day saved, r: [recipes] }] }. A recipe is { b: file name without folder and .json, n: its title }.
+//   qlAt[b] = where you were in a recipe: x = scaling, shut = the closed sections, k and d = the section at the top of the window and how far it was from the top (or y = how far down the page). It is noted for every recipe and used only for those in the row. It is kept until the browser tab is closed.
+var QL_FILE = 'recipe lists.data', qlBox = document.getElementById('ql'), qlD = null, qlRoot = null, qlMod = 0, qlBusy = false, qlRun = false, qlDirty = false, qlPane = '', qlAt = {}, qlGo = false;
+try { qlAt = JSON.parse(sessionStorage.getItem('recipePlaces') || '{}') || {}; } catch (e) { qlAt = {}; }
+function qlPlace(w) { return qlAt[w] || (qlAt[w] = {}); }
+function qlKeepAt() { try { sessionStorage.setItem('recipePlaces', JSON.stringify(qlAt)); } catch (e) { /* kept until the page is reloaded */ } }
+function qlIn(w) { return !!qlD && qlD.now.some(function (x) { return x.b === w; }); }
+function qlTop() { return document.getElementById('nav').offsetHeight + (qlBox.hidden ? 0 : qlBox.offsetHeight); }
+// qlNote(): remembers how far down the recipe you are. The section is noted rather than the distance, because the photo comes in later than the text.
+function qlNote() {
+  var p, t, k = '';
+  if (vwPage.hidden || !vwAt || vwEditing() || vwOg || vwWanted() !== vwAt || !vwSec.ing) { return; }
+  p = qlPlace(vwAt); t = qlTop() + 40;
+  VW_SECS.forEach(function (s) { var r = vwSec[s[0]].sec.getBoundingClientRect(); if (r.height && r.top <= t) { k = s[0]; p.d = r.top; } }); p.k = k; p.y = window.pageYOffset; qlKeepAt();
+}
+window.addEventListener('scroll', qlNote, { passive: true });
+// qlBack(w): goes to where you were in recipe w. false when that is not known.
+function qlBack(w) {
+  var p = qlIn(w) && qlAt[w], im;
+  if (!p || p.y === undefined) { return false; }
+  function go() { if (k && vwSec[k]) { window.scrollBy(0, vwSec[k].sec.getBoundingClientRect().top - d); } else { window.scrollTo(0, y); } }
+  var d = p.d, y = p.y, k = p.k, at = { moved: false }; go();
+  // When the photo has come in, once more, unless you have scrolled since.
+  im = vwBody.querySelector('.phf'); if (im) { im.addEventListener('load', function () { if (vwAt === w && !vwPage.hidden && !at.moved) { go(); } }, { capture: true, once: true }); }
+  ['wheel', 'touchmove', 'keydown', 'mousedown'].forEach(function (ev) { window.addEventListener(ev, function () { at.moved = true; }, { once: true, passive: true }); });
+  return true;
+}
+function qlList(l) { return pnList(l).filter(function (x) { return rs(x.b); }).map(function (x) { return { b: String(x.b), n: rs(x.n, 200) || String(x.b) }; }); }
+// qlNeed(): reads the file, once for each folder. A file that cannot be read is never replaced.
+async function qlNeed(again) {
+  var d, h, f, o = {}, root = rfRoot;
+  if (qlBusy || (!again && qlRoot === root) || qlDirty) { qlDraw(); return; }
+  qlBusy = true; qlD = null; qlRoot = root; qlMod = 0; qlDraw();
+  try {
+    try { d = await root.getDirectoryHandle(PN_DIR); h = await d.getFileHandle(QL_FILE); } catch (e) { if (!e || e.name !== 'NotFoundError') { throw e; } }
+    if (h) { f = await h.getFile(); o = JSON.parse(await readTextFile(f)); if (!o || typeof o !== 'object' || Array.isArray(o)) { throw new Error('not readable'); } qlMod = f.lastModified; }
+    qlBusy = false; if (root !== rfRoot) { qlNeed(); return; }
+    o.format = 'recipe-timer-lists'; o.version = 1; o.now = qlList(o.now); o.lists = pnList(o.lists).filter(function (v) { return v.id && rs(v.n); }); o.lists.forEach(function (v) { v.r = qlList(v.r); }); qlD = o; qlDraw();
+  } catch (e2) { qlBusy = false; qlDraw(); qlTell('Your handy recipes could not be read. Nothing was changed. They are in the file ' + QL_FILE + ', in the folder ' + PN_DIR + '.', 'bad', 'Try again', function () { qlNeed(true); }); }
+}
+function qlTell(text, cls, btn, f) { var s = document.getElementById('qlSay'); s.textContent = text; s.className = 'svs' + (cls ? ' ' + cls : ''); s.hidden = !text; if (text) { qlBox.hidden = false; } if (btn) { s.appendChild(document.createTextNode(' ')); s.appendChild(rlBtn(btn, f)); } }
+// qlSave(): the row or the lists changed: draws them and writes the file.
+function qlSave() { qlDirty = true; qlDraw(); qlWrite(); }
+async function qlWrite() {
+  var ok, d, h, f, w, txt;
+  if (qlRun || !qlD) { return; } qlRun = true;
+  try {
+    ok = await rfRoot.queryPermission({ mode: 'readwrite' }); if (ok !== 'granted') { ok = await rfRoot.requestPermission({ mode: 'readwrite' }); }
+    if (ok !== 'granted') { throw new Error('the browser was not allowed to change your recipes folder.'); }
+    d = await rfRoot.getDirectoryHandle(PN_DIR, { create: true }); h = await d.getFileHandle(QL_FILE, { create: true }); f = await h.getFile();
+    if (qlMod ? f.lastModified !== qlMod : f.size) { qlRun = false; qlTell('Not saved: your handy recipes were changed in another window.', 'bad', 'Show that version', function () { qlDirty = false; qlTell(''); qlNeed(true); }); return; }
+    while (qlDirty) {
+      txt = JSON.stringify(qlD, null, 1) + '\n'; qlDirty = false;
+      try { w = await h.createWritable(); await w.write(txt); await w.close(); f = await h.getFile(); if (await readTextFile(f) !== txt) { throw new Error('the file did not read back as expected.'); } qlMod = f.lastModified; } catch (e) { qlDirty = true; throw e; }
+    }
+    qlRun = false; if (/^Not saved/.test(document.getElementById('qlSay').textContent)) { qlTell('Saved.', 'ok'); }
+  } catch (e2) { qlRun = false; qlTell('Not saved: ' + (e2 && e2.name === 'SecurityError' ? 'the browser needs your permission.' : (e2 && e2.message) || 'unknown error'), 'bad', 'Save now', qlWrite); }
+}
+function qlName(x) { var it = rlItem(x.b); return it ? rlName(it) : x.n; }
+function qlSame(v) { var k = function (l) { return l.map(function (x) { return x.b; }).join('|'); }; return k(v.r) === k(qlD.now); }
+function qlCur() { return qlD.lists.filter(function (v) { return v.id === qlD.from; })[0] || null; }
+function qlCopy(l) { return l.map(function (x) { return { b: x.b, n: qlName(x) }; }); }
+function qlAdd() { if (qlD && vwAt && !qlIn(vwAt)) { qlD.now.push({ b: vwAt, n: vwName() }); qlTell(''); qlSave(); } }
+// qlDraw(): the row, and under it the box to save (qlPane = 's') or open (qlPane = 'l') a list.
+function qlDraw() {
+  var row = document.getElementById('qlRow'), pane = document.getElementById('qlPane'), cur, c, i, d, on;
+  row.innerHTML = ''; pane.innerHTML = ''; pane.hidden = true; if (!qlD || !rfReady) { qlPane = ''; qlBox.hidden = !(rfReady && document.getElementById('qlSay').textContent); return; }
+  if ((qlPane === 's' && !qlD.now.length) || (qlPane === 'l' && !qlD.lists.length)) { qlPane = ''; }
+  cur = qlCur(); qlBox.hidden = !(vwAt || qlD.now.length || qlD.lists.length || document.getElementById('qlSay').textContent);
+  // Keep handy stands at the left end. It is gray when the recipe is in the row already, or none is open, so the names do not jump.
+  d = rlBtn('Keep handy', qlAdd); d.className = 'qlk'; d.disabled = !vwAt || qlIn(vwAt); d.title = !vwAt ? 'Open a recipe first' : d.disabled ? 'This recipe is in the row already' : 'Put this recipe in the row, to switch to it quickly'; row.appendChild(d);
+  if (qlD.now.length) { row.appendChild(rlMk('b', 'qll', cur ? cur.n + (qlSame(cur) ? ':' : ' (changed):') : 'Handy recipes:')); }
+  qlD.now.forEach(function (x) {
+    var n = qlName(x), has = rlItem(x.b), e = rlMk('span', 'qlc' + (x.b === vwAt ? ' on' : '')), b = rlBtn(n, function () { qlNote(); qlPane = ''; if (x.b === vwWanted()) { qlDraw(); } else { location.hash = 'recipe=' + encodeURIComponent(x.b); } }), k = rlBtn('\u2715', function () { qlD.now = qlD.now.filter(function (y) { return y !== x; }); if (!qlD.now.length) { qlD.from = ''; } qlTell(''); qlSave(); });
+    b.title = has ? n : n + ' is not in your recipes folder'; b.disabled = !has; if (x.b === vwAt) { b.setAttribute('aria-current', 'page'); on = e; } k.title = 'Take ' + n + ' off this row'; k.setAttribute('aria-label', k.title); e.appendChild(b); e.appendChild(k); row.appendChild(e);
+  });
+  d = rlMk('span', 'qlt'); row.appendChild(d);
+  function pick(p) { return function () { qlPane = qlPane === p ? '' : p; qlTell(''); qlDraw(); if (p === 's' && qlPane) { i = pane.querySelector('input'); i.focus(); i.select(); } }; }
+  if (qlD.now.length) { d.appendChild(rlBtn('Save list...', pick('s'))); }
+  if (qlD.lists.length) { d.appendChild(rlBtn('Open list (' + qlD.lists.length + ')...', pick('l'))); }
+  if (qlD.now.length) { d.appendChild(rlBtn('Clear', function () { var was = qlD.now, f = qlD.from; qlD.now = []; qlD.from = ''; qlPane = ''; qlSave(); qlTell('The row is empty. Your recipes and saved lists are not changed.', 'ok', 'Undo', function () { if (!qlD.now.length) { qlD.now = was; qlD.from = f; } qlTell(''); qlSave(); }); })); }
+  if (on && row.scrollWidth > row.clientWidth) { row.scrollLeft = on.offsetLeft - row.offsetLeft - row.firstChild.offsetWidth - 16; }
+  if (!qlPane) { return; }
+  pane.hidden = false;
+  if (qlPane === 's') {
+    d = rlMk('div', 'pnrec'); i = rlMk('input'); i.type = 'text'; i.maxLength = 80; i.autocomplete = 'off'; i.placeholder = 'Such as Soups to try'; i.value = cur ? cur.n : ''; i.setAttribute('aria-label', 'Name of the list');
+    var ok = function () { var n = rs(i.value, 80); if (!n) { qlTell('Type a name for the list first.', 'bad'); i.focus(); return; } qlKeep(n); };
+    i.onkeydown = function (e) { if (e.key === 'Enter') { ok(); } else if (e.key === 'Escape') { qlPane = ''; qlDraw(); } };
+    d.appendChild(rlMk('b', '', 'Name')); d.appendChild(i); d.appendChild(rlBtn('Save', ok)).className = 'go'; d.appendChild(rlBtn('Cancel', function () { qlPane = ''; qlTell(''); qlDraw(); })); pane.appendChild(d);
+    if (cur) { pane.appendChild(rlMk('div', 'sbn', 'Keep the name to bring ' + cur.n + ' up to date, or type another name to save a new list.')); }
+    return;
+  }
+  qlD.lists.slice().sort(function (a, b) { return natCmp(a.n.toLowerCase(), b.n.toLowerCase()); }).forEach(function (v) {
+    var e = rlMk('div', 'pnrec'), b = rlMk('div', 'pnn'), x;
+    b.appendChild(rlMk('b', '', v.n)); b.appendChild(rlMk('div', 'pnd', oeNum(v.r.length) + (v.id === qlD.from ? ', open now' : '') + ': ' + v.r.map(qlName).join(', '))); e.appendChild(b);
+    e.appendChild(rlBtn('Open', function () { qlOpen(v); }));
+    e.appendChild(rlBtn('Rename', function () {
+      var w = rlMk('input'), t = this; w.type = 'text'; w.maxLength = 80; w.value = v.n; w.setAttribute('aria-label', 'New name'); b.innerHTML = ''; b.appendChild(w); t.textContent = 'OK';
+      t.onclick = function () { var q = rs(w.value, 80); if (!q || qlD.lists.some(function (y) { return y !== v && pnNorm(y.n) === pnNorm(q); })) { qlTell(q ? 'You already have a list called ' + q + '.' : 'Type a name first.', 'bad'); w.focus(); return; } qlTell(''); if (q !== v.n) { v.n = q; qlSave(); } else { qlDraw(); } };
+      w.onkeydown = function (y) { if (y.key === 'Enter') { t.onclick(); } else if (y.key === 'Escape') { qlTell(''); qlDraw(); } }; w.focus(); w.select();
+    }));
+    x = rlBtn('\u2715', function () { var at = qlD.lists.indexOf(v), f = qlD.from; qlD.lists.splice(at, 1); if (f === v.id) { qlD.from = ''; } qlSave(); qlTell('The list ' + v.n + ' is deleted. Its recipes are not.', 'ok', 'Undo', function () { if (qlD.lists.indexOf(v) < 0) { qlD.lists.splice(at, 0, v); if (f === v.id && !qlD.from) { qlD.from = f; } } qlPane = 'l'; qlTell(''); qlSave(); }); }); x.className = 'pnx'; x.title = 'Delete this list'; x.setAttribute('aria-label', 'Delete the list ' + v.n); e.appendChild(x); pane.appendChild(e);
+  });
+  d = rlMk('div', 'vwa'); d.appendChild(rlBtn('Close', function () { qlPane = ''; qlTell(''); qlDraw(); })); pane.appendChild(d);
+}
+function qlKeep(n) {
+  var v = qlD.lists.filter(function (x) { return pnNorm(x.n) === pnNorm(n); })[0], cur = qlCur();
+  function put() { var is = !!v; if (!v) { v = { id: 'r' + Date.now().toString(36) }; qlD.lists.push(v); } v.n = n; v.t = pnToday(); v.r = qlCopy(qlD.now); qlD.from = v.id; qlPane = ''; qlSave(); qlTell(n + (is ? ' is up to date.' : ' is saved.'), 'ok'); }
+  if (v && v !== cur) { cfAsk('Replace ' + v.n + '?', 'You already have a list with that name. Its recipes will be replaced by the ones in the row now.', [{ t: 'Cancel', c: 'y' }, { t: 'Replace it', c: 'n', f: put }]); return; }
+  put();
+}
+function qlOpen(v) {
+  var cur = qlCur();
+  function go() { qlD.now = qlCopy(v.r); qlD.from = v.id; qlPane = ''; qlTell(''); qlSave(); }
+  if (qlD.now.length && !qlD.lists.some(qlSame)) { cfAsk('Open ' + v.n + '?', 'It replaces the recipes in the row now, which ' + (cur ? 'have changes you have not saved.' : 'are not saved as a list.'), [{ t: 'Cancel', c: 'y' }, { t: 'Save mine first', f: function () { qlPane = 's'; qlDraw(); var i = document.querySelector('#qlPane input'); if (i) { i.focus(); } } }, { t: 'Open without saving', c: 'n', f: go }]); return; }
+  go();
 }
 // ----- Edited recipes: the list of recipes that have an original -----
 // it.og (in rfList) = the day of the first change of a recipe that has an original, or ''. It is read with the folder and kept up to date by rcpFileEdit. The button under the recipe box opens the window #oeBox: tick recipes and put their originals back in one go. oeLast = what the last restore changed, [{ path, back: the contents before, now: the contents after }], for Undo; it lasts until the next restore or until the page is closed.
@@ -5324,6 +5539,7 @@ async function vwShow(top) {
   if (rfBusy) { vwTell('Reading your recipes folder...'); return; }
   if (!rfRoot) { vwTell('Choose the folder that holds your recipes first.', 'Choose recipes folder...', function () { rfPick.click(); }); return; }
   if (!rfReady) { vwTell('The browser needs your permission to read your recipes folder again.', 'Reconnect', function () { rfConnect(true); }); return; }
+  qlNeed();
   if (!w) { vwTell('Choose a recipe above: click the box to see all ' + rfList.filter(function (x) { return !x.bad; }).length + ', or type part of a name.'); vwShut0 = true; vwShutW = ''; if (vwXup) { vwList(); } return; }
   vwXup = false; vwShut0 = false;
   it = rlItem(w);
@@ -5331,12 +5547,12 @@ async function vwShow(top) {
   try { o = await rcRead(it); } catch (e) { if (no === vwNo) { vwClear(); vwTell(e.message); } return; }
   if (no !== vwNo) { return; }
   if (vwPath[vwPath.length - 1] !== w) { if (vwPath[vwPath.length - 2] === w) { vwPath.pop(); } else { vwPath.push(w); } }
-  vwTell(''); vwDraw(it, o, w); if (top) { window.scrollTo(0, 0); }
+  no = !!edSaid; vwTell(''); vwDraw(it, o, w); qlDraw(); if (top && (!qlGo || no || vwEditing() || !qlBack(w))) { window.scrollTo(0, 0); } qlGo = false;
 }
 // vwScaleBox(o): the scaling box above the ingredients. vwX = the factor in use, vwXw = the recipe it belongs to. It stays while you visit other pages or edit the recipe (and when the page is reloaded), and goes back to 1 when a different recipe is opened or this one is closed with the x. It is never written in the recipe file.
 var vwX = 1, vwXw = '';
 try { (function () { var k = JSON.parse(sessionStorage.getItem('recipeScale') || 'null'); if (k && k.x > 0 && k.x <= 100) { vwX = k.x; vwXw = String(k.w); } })(); } catch (e) { /* starts at 1 */ }
-function vwXset(w, x) { vwXw = w; vwX = x; try { sessionStorage.setItem('recipeScale', JSON.stringify({ w: w, x: x })); } catch (e) { /* kept until the page is reloaded */ } }
+function vwXset(w, x) { vwXw = w; vwX = x; if (w) { qlPlace(w).x = x; qlKeepAt(); } try { sessionStorage.setItem('recipeScale', JSON.stringify({ w: w, x: x })); } catch (e) { /* kept until the page is reloaded */ } }
 
 function vwScaleBox(o) {
   var d = rlMk('div', 'vwsc'), l = rlMk('label', '', 'Scale recipe up or down '), n = rlMk('input'), b, say = rlMk('div', 'vwsn'), pan = rlMk('div', 'vwpan'), pl = eqPans(o);
@@ -5512,9 +5728,9 @@ function vwDraw(it, o, w) {
   title = rs(cur.title, 200) || rlBase(it.name); r = rcpFromObj(o, rs(cur.title, 200));
   if (!r || typeof r === 'string') { r = { title: rs(o.title, 200), ingredients: [], sources: [], yield: '', notes: [], mine: mnClean(o.my_notes), related: rlClean(o.related) }; }
   r.path = it.name; vwT = { recipe: r, i: -1, q: function () { return { value: title }; } }; vwObj = o; vwAt = w; vwFind.value = title;
-  vwClear(); vwSec = {}; if (vwXw !== w) { vwXset(w, 1); } vwYield = null;
+  vwClear(); vwSec = {}; if (vwXw !== w) { vwXset(w, (qlIn(w) && qlPlace(w).x) || 1); } vwYield = null;
   if (vwEditing()) { no = edOpen(it, o, w); ed = !no; if (ed) { vwT = vwE; } } vwPage.classList.toggle('vwed', ed);
-  if (vwShutW !== w) { vwShutW = w; vwShutV = {}; VW_SECS.forEach(function (s) { vwShutV[s[0]] = 1; }); } vwShut = ed ? {} : vwShutV;
+  if (vwShutW !== w) { vwShutW = w; vwShutV = {}; if (qlIn(w) && qlPlace(w).shut) { vwShutV = Object.assign({}, qlPlace(w).shut); } else { VW_SECS.forEach(function (s) { vwShutV[s[0]] = 1; }); } } vwShut = ed ? {} : vwShutV;
   if (prev && prev !== w) { pi = rlItem(prev); d = rlMk('div', 'vwb'); d.appendChild(vwLink(prev, '\u2190 Back to ' + (pi ? rlName(pi) : prev))); vwBody.appendChild(d); }
   vwRateEl = rlMk('span', 'vwr'); vwBody.appendChild(rlMk('h2', '', (og ? rs(o.title, 200) || title : title) + ' ')).appendChild(vwRateEl); fig = rlMk('div', 'phf'); fig.hidden = true; if (!ed) { vwBody.appendChild(fig); }
   if (r.yield && !ed) { vwYield = rlMk('div', 'rvl vwy'); vwYield.setAttribute('role', 'status'); }
@@ -5550,7 +5766,7 @@ function vwFill(k, list, n, none) {
   vwPaint(k);
 }
 function vwPaint(k) { var s = vwSec[k], shut = !!vwShut[k]; s.b.textContent = (shut ? '\u25b8 ' : '\u25be ') + s.name + (s.n ? ' (' + s.n + ')' : ''); s.b.setAttribute('aria-expanded', shut ? 'false' : 'true'); s.c.hidden = shut; }
-function vwToggle(k, open) { if (open) { delete vwShut[k]; } else { vwShut[k] = 1; } vwPaint(k); if (vwE && k === 'steps' && open) { stepGrowAll(); } }
+function vwToggle(k, open) { if (open) { delete vwShut[k]; } else { vwShut[k] = 1; } vwPaint(k); if (vwShut === vwShutV && vwAt) { qlPlace(vwAt).shut = Object.assign({}, vwShutV); qlNote(); qlKeepAt(); } if (vwE && k === 'steps' && open) { stepGrowAll(); } }
 function vwAll(open) { VW_SECS.forEach(function (s) { vwToggle(s[0], open); }); }
 // vwLists(): fills the Links and My notes sections. Called again after a link or note is changed (rlSet, mnSet).
 // mnAverage(list): the average of the ratings in your notes, to one decimal place, { v, n: how many }, or null when there are none. A rating counts when it is a number above 0, such as 9, 8.5 or 9/10.
@@ -5792,11 +6008,12 @@ async function pnLoad() {
   m.format = 'recipe-timer-menus'; m.version = 1; m.menus = pnList(m.menus); m.menus.forEach(function (x) { x.recipes = pnList(x.recipes); });
   s.format = 'recipe-timer-shopping'; s.version = 1; s.items = pnList(s.items).filter(function (x) { return x.n && x.c; }); s.stores = Array.isArray(s.stores) ? s.stores : []; s.units = Array.isArray(s.units) && s.units.length ? s.units : ['bag', 'bottle', 'box', 'bunch', 'can', 'each', 'head', 'jar', 'lb', 'oz', 'package'];
   s.match = s.match && typeof s.match === 'object' && !Array.isArray(s.match) ? s.match : {}; s.list = pnList(s.list); s.ask = pnList(s.ask); s.list.concat(s.ask).forEach(function (x) { x.need = pnList(x.need); });
+  s.gone = pnList(s.gone); s.gone.forEach(function (x) { x.need = pnList(x.need); });
   s.saved = pnList(s.saved).filter(function (v) { return v.id; }); s.saved.forEach(function (v) { v.list = pnList(v.list); v.ask = pnList(v.ask); v.list.concat(v.ask).forEach(function (x) { x.need = pnList(x.need); }); });
   pnX = null; pnM = m; pnS = s; pnDirty.m = pnDirty.s = false; pnReady = true;
 }
 // pnSave(which): the menus ('m') or the shopping list ('s') changed: they are written a moment later.
-function pnSave(which) { if (which === 's') { pnFromShow(); } pnDirty[which] = true; clearTimeout(pnTimer); pnTimer = setTimeout(pnWrite, 400); }
+function pnSave(which) { if (which === 's') { pnS.gone = pnList(pnS.gone).filter(function (g) { return !pnS.list.some(function (r) { return r.k === g.k; }); }); pnFromShow(); } pnDirty[which] = true; clearTimeout(pnTimer); pnTimer = setTimeout(pnWrite, 400); }
 async function pnWrite() {
   var ok, d, h, w, f, k, which, txt;
   if (pnRun || !(pnReady || cvOk || dwOk || fdOk || dyOk)) { return; }
@@ -5809,7 +6026,7 @@ async function pnWrite() {
       which = 'mscdfy'.charAt(k); if (!pnDirty[which]) { continue; }
       h = await d.getFileHandle(PN_FILE[which], { create: true }); f = await h.getFile();
       if (pnMod[which] ? f.lastModified !== pnMod[which] : f.size) { pnRun = false; if (which === 'y') { pnTell('Not saved: your meal diary was changed in another window.', 'bad', 'Show that version', function () { dyOk = false; pnDirty.y = false; pnShow(false); if (pnDirty.m || pnDirty.s || pnDirty.c || pnDirty.d || pnDirty.f) { pnWrite(); } }); return; } if (which === 'f') { pnTell('Not saved: your food list was changed in another window.', 'bad', 'Show that version', function () { fdOk = false; pnDirty.f = false; pnShow(false); if (pnDirty.y || pnDirty.m || pnDirty.s || pnDirty.c || pnDirty.d) { pnWrite(); } }); return; } if (which === 'd') { pnTell('Not saved: your dishes were changed in another window.', 'bad', 'Show that version', function () { dwOk = false; pnDirty.d = false; pnShow(false); if (pnDirty.y || pnDirty.m || pnDirty.s || pnDirty.c || pnDirty.f) { pnWrite(); } }); return; } if (which === 'c') { pnTell('Not saved: your conversion factors were changed in another window.', 'bad', 'Show that version', function () { cvOk = false; pnDirty.c = false; if (cvBox.hidden) { pnShow(false); } else { cvOpen(); } if (pnDirty.y || pnDirty.m || pnDirty.s || pnDirty.d || pnDirty.f) { pnWrite(); } }); return; } pnTell('Not saved: your menus or shopping list were changed in another window.', 'bad', 'Show that version', function () { pnReady = false; pnShow(false); }); return; }
-      txt = JSON.stringify(which === 'm' ? pnM : which === 's' ? pnS : which === 'c' ? pnC : which === 'f' ? pnF : which === 'y' ? pnY : pnD, null, 1) + '\n'; pnDirty[which] = false;
+      txt = JSON.stringify(which === 'm' ? pnM : which === 's' ? pnS : which === 'c' ? cvOut() : which === 'f' ? pnF : which === 'y' ? pnY : pnD, null, 1) + '\n'; pnDirty[which] = false;
       try { w = await h.createWritable(); await w.write(txt); await w.close(); f = await h.getFile(); if (await readTextFile(f) !== txt) { throw new Error('the file did not read back as expected.'); } pnMod[which] = f.lastModified; } catch (e) { pnDirty[which] = true; throw e; }
     }
     pnRun = false; if (pnDirty.y || pnDirty.m || pnDirty.s || pnDirty.c || pnDirty.d || pnDirty.f) { pnWrite(); } else if (pnSay && /^Not saved/.test(pnSay.textContent)) { pnTell('Saved.', 'ok'); }
@@ -5975,10 +6192,12 @@ function pnRow(k) {
 function pnPlace(name, need) { var l = pnMatch(name); (l || pnLive(name)).forEach(function (k) { pnRow(k).need.push(need); }); if (!l) { pnAskFor(name, need); } }
 function pnAskFor(name, need) { var a = pnS.ask.filter(function (x) { return x.i === pnNorm(name); })[0]; if (!a) { a = { i: pnNorm(name), need: [] }; pnS.ask.push(a); } a.need.push(need); }
 async function pnMake(m, fresh) {
-  var i, j, r, it, o, ing, miss = [], read = [];
+  var i, j, r, it, o, ing, miss = [], read = [], had = {}, gone;
+  pnS.list.forEach(function (x) { if (!fresh && x.need.some(function (n) { return n.m === m.id; })) { had[x.k] = x.got ? 2 : 1; } });
   pnTell('Reading the recipes...');
   for (i = 0; i < m.recipes.length; i++) { r = m.recipes[i]; it = rlItem(r.r); try { if (!it) { throw new Error(); } o = await rcRead(it); read.push([r, rlName(it), o]); } catch (e) { miss.push(r.t); } }
-  if (fresh) { pnS.list = []; pnS.ask = []; pnS.from = ''; }
+  gone = fresh ? [] : pnList(pnS.gone).filter(function (g) { return g.need.some(function (n) { return n.m === m.id; }); });
+  if (fresh) { pnS.list = []; pnS.ask = []; pnS.gone = []; pnS.from = ''; }
   else {
     [pnS.list, pnS.ask].forEach(function (l) { l.forEach(function (x) { x.need = x.need.filter(function (n) { return n.m !== m.id; }); }); });
     pnS.list = pnS.list.filter(function (x) { return x.need.length || x.man || x.q || x.t; }); pnS.ask = pnS.ask.filter(function (x) { return x.need.length; });
@@ -5987,6 +6206,13 @@ async function pnMake(m, fresh) {
     r = read[i][0]; ing = Array.isArray(read[i][2].ingredients) ? read[i][2].ingredients : [];
     for (j = 0; j < ing.length; j++) { o = rcpIngredient(ing[j], j); if (typeof o === 'string' || !rs(o.item)) { continue; } pnPlace(o.item, { m: m.id, d: read[i][1], a: pnScale(rs(o.amount), r.x), u: rs(o.unit), i: pnNorm(o.item) }); }
   }
+  // Ticks stay when a menu is brought up to date. An item that you ticked before is to be bought again when this menu was not on the list yet.
+  pnS.list.forEach(function (x) { if (!x.need.some(function (n) { return n.m === m.id; })) { return; } if (had[x.k] === 2) { x.off = x.got = true; } else if (x.got && !had[x.k]) { delete x.got; delete x.off; } });
+  // What you deleted from this menu stays under Deleted, with its new amounts, unless something else needs it too.
+  gone.forEach(function (g) {
+    var x = pnS.list.filter(function (y) { return y.k === g.k; })[0]; if (!x || x.man || !x.need.every(function (n) { return n.m === m.id; })) { return; }
+    g.need = g.need.filter(function (n) { return n.m !== m.id; }).concat(x.need); pnS.list = pnS.list.filter(function (y) { return y !== x; });
+  });
   pnSave('s'); location.hash = 'shop'; await pnShow(true);
   if (miss.length) { pnTell('These recipes could not be read, so their ingredients are not on the list: ' + miss.join(', ') + '.', 'bad'); }
 }
@@ -6177,7 +6403,7 @@ async function pnXlApply() {
   // The current list: lines follow their item. What recipes need of an item that is gone goes back to 'Which item is this?'.
   pnS.list = pnS.list.filter(function (r) {
     var o; r.k = to(r.k); o = seen[r.k];
-    if (o) { o.need = o.need.concat(r.need); ['q', 'u', 's', 't', 'e'].forEach(function (z) { if (r[z]) { o[z] = o[z] || r[z]; } }); pnDishAdd(o, r.d); if (!r.off) { delete o.off; } if (r.man) { o.man = true; } return false; }
+    if (o) { o.need = o.need.concat(r.need); ['q', 'u', 's', 't', 'e'].forEach(function (z) { if (r[z]) { o[z] = o[z] || r[z]; } }); pnDishAdd(o, r.d); if (!r.off) { delete o.off; delete o.got; } if (r.man) { o.man = true; } return false; }
     seen[r.k] = r; if (pnItem(r.k)) { return true; }
     r.need.forEach(function (n) { pnAskFor(n.i, n); }); r.need = []; return !!(r.man || r.q || r.t);
   });
@@ -6248,21 +6474,45 @@ function pnResort(r) {
     if (find(r)) { find(r).classList.add('pnmv'); }
   }, 120);
 }
+// pnMoved(row, f): does f, which moves the line row to another part of the page, and draws the page again. The line after it keeps its place on the screen.
+function pnMoved(row, f) {
+  var l = Array.from(pnPage.querySelectorAll('.pni, .pngo')), i = l.indexOf(row), k = l[i + 1] || l[i - 1], top = l[i + 1] ? row.getBoundingClientRect().top : k ? k.getBoundingClientRect().top : 0, y = window.pageYOffset;
+  f(); pnSave('s');
+  pnShow(false).then(function () { var e = k && Array.from(pnPage.querySelectorAll('.pni, .pngo')).filter(function (x) { return x.pnR === k.pnR; })[0]; if (e) { e.querySelector('input').focus({ preventScroll: true }); window.scrollBy(0, e.getBoundingClientRect().top - top); } else { window.scrollTo(0, y); } });
+}
+// pnTakeOff(r, row): the x beside the tick box: moves line r to the part Deleted at the bottom of the list (pnS.gone). It is emptied when a new list is started or a saved one is opened.
+function pnTakeOff(r, row) { pnMoved(row, function () { pnS.list = pnS.list.filter(function (x) { return x !== r; }); pnS.gone = pnS.gone.filter(function (x) { return x.k !== r.k; }).concat([r]); }); }
+// pnGoneDraw(): the part Deleted: a tick under Restore puts the item back on the list as it was.
+function pnGoneDraw() {
+  var l = pnS.gone.filter(function (r) { return pnItem(r.k); }).sort(function (a, b) { return natCmp(a.k.toLowerCase(), b.k.toLowerCase()); }), c, d;
+  if (!l.length) { return; }
+  c = pnSec('Deleted (' + l.length + ')'); c.parentNode.id = 'pnGone';
+  d = rlMk('div', 'pngh'); ['Restore', 'Item', ''].forEach(function (x) { d.appendChild(rlMk('span', '', x)); }); c.appendChild(d);
+  l.forEach(function (r) {
+    var e = rlMk('div', 'pngo'), k = rlMk('input'), n = pnItem(r.k).n, a = pnMine(r) ? r : pnAuto(r), s = pnDishes(r); e.pnR = r;
+    k.type = 'checkbox'; k.title = 'Tick to put it back on the list'; k.setAttribute('aria-label', 'Restore ' + n); k.onchange = function () { pnMoved(e, function () { pnS.gone = pnS.gone.filter(function (x) { return x !== r; }); pnS.list.push(r); }); };
+    e.appendChild(k); e.appendChild(rlMk('span', 'pnnm', n)); e.appendChild(rlMk('span', 'pngt', [rs((a.q || '') + ' ' + (a.u || '')), r.s, s.join(', ')].filter(Boolean).join(' \u00b7 '))); c.appendChild(e);
+  });
+  d = rlMk('div', 'vwa'); d.appendChild(rlBtn('Empty this section', function () { pnS.gone = []; pnSave('s'); pnShow(false); })); c.appendChild(d);
+}
 // pnRowEl(r): a line of the list with its boxes.
 function pnRowEl(r) {
-  var it = pnItem(r.k) || { n: r.k.replace(/\|[^|]*$/, ''), c: 'OTHER' }, row = pnRowMk(r), ck = rlMk('input'), n = rlMk('div', 'pnn'), h = rlMk('div', 'pnh2'), l, b, au = pnMine(r) ? null : pnAuto(r), qu = {};
-  function box(cls, k, ph, list, f) { var i = rlMk('input', cls); i.type = 'text'; i.maxLength = 120; i.value = i.pnWas = (au && au[k]) || r[k] || ''; i.placeholder = ph; if (au && au[k]) { i.classList.add('pnau'); } i.setAttribute('aria-label', ph + ' of ' + it.n); if (list) { i.setAttribute('list', list); } if (k === 'q' || k === 'u') { qu[k] = i; i.onfocus = function () { i.select(); }; } i.onchange = function () { i.pnWas = i.value; r[k] = rs(i.value, 120); if (qu[k]) { r.q = rs(qu.q.value, 120); r.u = rs(qu.u.value, 120); r.e = 1; qu.q.classList.remove('pnau'); qu.u.classList.remove('pnau'); } if (f) { f(r[k]); } pnSave('s'); }; row.appendChild(i); }
-  ck.type = 'checkbox'; ck.checked = !r.off; ck.title = 'Ticked = to buy'; ck.setAttribute('aria-label', 'Buy ' + it.n); ck.onchange = function () { if (ck.checked) { delete r.off; } else { r.off = true; } row.classList.toggle('off', !!r.off); pnCount(); pnSave('s'); }; row.appendChild(ck);
+  var it = pnItem(r.k) || { n: r.k.replace(/\|[^|]*$/, ''), c: 'OTHER' }, row = pnRowMk(r), ck = rlMk('input'), n = rlMk('div', 'pnn'), h = rlMk('div', 'pnh2'), l, b, us = pnUsual(r), au = pnMine(r) ? null : pnAuto(r), qu = {};
+  function box(cls, k, ph, list, f) { var i = rlMk('input', cls); i.type = 'text'; i.maxLength = 120; i.value = i.pnWas = (au && au[k]) || r[k] || ''; i.placeholder = ph; if (au && au[k]) { i.classList.add('pnau'); } i.setAttribute('aria-label', ph + ' of ' + it.n); if (list) { i.setAttribute('list', list); } if (k === 'q' || k === 'u') { qu[k] = i; i.onfocus = function () { i.select(); }; } i.onchange = function () { var was = r[k] || ''; i.pnWas = i.value; r[k] = rs(i.value, 120); if (qu[k]) { r.q = rs(qu.q.value, 120); r.u = rs(qu.u.value, 120); r.e = 1; qu.q.classList.remove('pnau'); qu.u.classList.remove('pnau'); } if (f) { f(r[k], was); } pnSave('s'); }; row.appendChild(i); }
+  ck.type = 'checkbox'; ck.checked = !!r.off; ck.title = 'Tick when you have it'; ck.setAttribute('aria-label', 'Have ' + it.n); ck.onchange = function () { pnTick(r, ck.checked, us); row.classList.toggle('off', !!r.off); };
+  l = rlMk('div', 'pnck'); l.appendChild(ck); b = rlBtn('\u2715', function () { pnTakeOff(r, row); }); b.className = 'pnrm'; b.title = 'Take this item off the list'; b.setAttribute('aria-label', 'Take ' + it.n + ' off the list'); l.appendChild(b); row.appendChild(l);
   n.appendChild(rlMk('span', 'pnnm', it.n)); if (r.need.length || pnDishes(r).length) { n.appendChild(pnNeedEl(r)); } row.appendChild(n);
   box('pnqy', 'q', 'Qty'); box('pnu', 'u', 'Unit', 'pnUnits', function (v) { if (v && pnS.units.indexOf(v) < 0) { pnS.units.push(v); } });
-  box('pns', 's', 'Store', 'pnStores', function (v) { var o, l = document.getElementById('pnStores'); v = r.s = pnStore(v); row.querySelector('.pns').value = row.querySelector('.pns').pnWas = v; if (v && pnS.stores.indexOf(v) < 0) { pnS.stores.push(v); if (l) { o = rlMk('option'); o.value = v; l.appendChild(o); } } if (pnHas('s')) { pnResort(r); } }); box('pnt', 't', 'Notes');
+  box('pns', 's', 'Store', 'pnStores', function (v, was) {
+    var i = row.querySelector('.pns'); function put(x) { i.value = i.pnWas = r.s = x; } put(was); // the old store stays until a new one is agreed
+    pnStoreAsk(v, function (x) { put(x); pnSave('s'); if (pnHas('s')) { pnResort(r); } }, function () { i.focus(); i.select(); });
+  }); box('pnt', 't', 'Notes');
   b = rlBtn('\u22ef', function () {
     if (h.firstChild) { h.innerHTML = ''; return; }
     l = rlMk('div', 'pnb'); h.appendChild(l);
-    l.appendChild(rlBtn(it.p ? 'I do not usually have this' : 'I usually have this', function () { if (it.p) { delete it.p; delete r.off; } else { it.p = 1; r.off = true; } pnSave('s'); pnShow(false); }));
+    l.appendChild(rlBtn(it.p ? 'I do not usually have this' : 'I usually have this', function () { delete r.got; if (it.p) { delete it.p; delete r.off; } else { it.p = 1; r.off = true; } pnSave('s'); pnShow(false); }));
     if (r.need.length) { l.appendChild(rlBtn('Wrong item...', function () { h.innerHTML = ''; h.appendChild(rlMk('div', 'sbn', 'Choose the right item. The page remembers it for: ' + r.need.map(function (x) { return x.i; }).filter(function (x, i, a) { return a.indexOf(x) === i; }).join(', ') + '.')); pnPicker(h, '', function (k) { var to; if (k === r.k) { pnShow(false); return; } r.need.forEach(function (x) { pnRemember(x.i, (pnMatch(x.i) || []).filter(function (y) { return y !== r.k && y !== k; }).concat([k])); }); to = pnRow(k); to.need = to.need.concat(r.need); ['q', 'u', 't', 'e'].forEach(function (f) { if (r[f]) { to[f] = to[f] || r[f]; } }); pnDishAdd(to, r.d); if (r.man) { to.man = true; } pnS.list = pnS.list.filter(function (x) { return x !== r; }); pnSave('s'); pnShow(false); }).focus(); })); }
     l.appendChild(rlBtn('Dish...', function () { var i = rlMk('input', 'pnafd'), w = rlMk('div', 'pnaf'), names = pnDishNames(); h.innerHTML = ''; i.type = 'text'; i.maxLength = 120; i.autocomplete = 'off'; i.placeholder = 'A recipe, or anything else'; i.value = (r.d || []).join(', '); i.setAttribute('list', 'pnDishL'); i.onchange = function () { pnDishSet(r, i.value, names); pnSave('s'); pnShow(false); }; w.appendChild(pnField('Dish', i)); w.appendChild(rlBtn('OK', function () { h.innerHTML = ''; })); pnDishList(w, names); h.appendChild(w); i.focus(); }));
-    l.appendChild(rlBtn('Take off this list', function () { pnS.list = pnS.list.filter(function (x) { return x !== r; }); pnSave('s'); pnShow(false); }));
   }); b.className = 'pnx'; b.title = 'More'; b.setAttribute('aria-label', 'More for ' + it.n); row.appendChild(b); row.appendChild(h); return row;
 }
 // pnHas(b): true when the list is grouped by b (c, s or d), at the first or the second level.
@@ -6286,8 +6536,19 @@ function pnGroups(rows, by) {
   o = Object.keys(g).sort(function (a, b) { return by === 'd' ? dish.indexOf(a) - dish.indexOf(b) : (a === 'No store chosen' ? 1 : 0) - (b === 'No store chosen' ? 1 : 0) || natCmp(a, b); });
   return o.map(function (k) { return [k, g[k].sort(function (a, b) { return natCmp(a.k.toLowerCase(), b.k.toLowerCase()); })]; });
 }
+// A tick means that you have the item: it is grey and struck out, and is not printed, copied or exported. r.off = not to buy. r.got = you ticked it yourself. An item you usually have starts with off and without got, and waits under 'You usually have these' (pnUsual).
+function pnUsual(r) { var it = pnItem(r.k); return !!(it && it.p && r.off && !r.got); }
+function pnTick(r, on, us) { if (on) { r.off = true; if (!us) { r.got = true; } } else { delete r.off; delete r.got; } pnCount(); pnSave('s'); }
+// pnFresh(list): a copy of a list without your ticks, for saved lists: a list that you open again starts with nothing ticked.
+function pnFresh(list) { return pnCopyOf(list).map(function (r) { if (!pnUsual(r)) { delete r.got; delete r.off; } return r; }); }
+// pnCntEl(text): the line with the number of items and the button Untick all.
+function pnCntEl(text) {
+  var d = rlMk('div', 'pncnt'), b = rlMk('b'), u; b.id = 'pnCnt'; d.appendChild(b); d.appendChild(document.createTextNode(text));
+  u = rlBtn('Untick all', function () { var l = pnS.list.filter(function (r) { return r.off && !pnUsual(r); }).map(function (r) { return [r, r.got]; }); l.forEach(function (x) { delete x[0].off; delete x[0].got; }); pnSave('s'); pnShow(false).then(function () { pnTell('Nothing is ticked now.', 'ok', 'Undo', function () { l.forEach(function (x) { x[0].off = true; if (x[1]) { x[0].got = true; } }); pnSave('s'); pnShow(false).then(function () { pnTell('The ticks are back.', 'ok'); }); }); }); });
+  u.id = 'pnUnt'; d.appendChild(u); return d;
+}
 function pnBuy() { return pnS.list.filter(function (r) { return !r.off; }); }
-function pnCount() { var e = document.getElementById('pnCnt'), n = pnBuy().length; if (e) { e.textContent = n + (n === 1 ? ' item to buy' : ' items to buy'); } }
+function pnCount() { var e = document.getElementById('pnCnt'), n = pnBuy().length, t = pnS.list.filter(function (r) { return r.off && !pnUsual(r); }).length; if (e) { e.textContent = n + (n === 1 ? ' item to buy' : ' items to buy') + (t ? ', ' + t + ' ticked' : ''); document.getElementById('pnUnt').hidden = !t; } }
 function pnTitles() { var o = []; pnS.list.concat(pnS.ask).forEach(function (r) { pnDishes(r).forEach(function (d) { if (o.indexOf(d) < 0) { o.push(d); } }); }); return o; }
 function pnData(id, list) { var d = rlMk('datalist'); d.id = id; list.forEach(function (x) { var o = rlMk('option'); o.value = x; d.appendChild(o); }); pnPage.appendChild(d); }
 // pnDishAdd(r, list): adds dishes to a line's own dishes (r.d).
@@ -6357,10 +6618,17 @@ function pnAllDraw() {
 }
 // pnStore(v): a store as it is spelled in your list of stores, whatever its capitals. Otherwise v itself.
 function pnStore(v) { return pnS.stores.filter(function (x) { return pnNorm(x) === pnNorm(v); })[0] || v; }
+// pnStoreAsk(v, yes, no): calls yes(store) when v is empty or in your list of stores. A new name is asked about first, so that a typing mistake does not get into the list. no = what to do on Cancel.
+function pnStoreAsk(v, yes, no) {
+  var x = pnStore(v); if (!x || pnS.stores.indexOf(x) >= 0) { yes(x); return; }
+  setTimeout(function () {
+    cfAsk('Add a new store?', '\u201c' + x + '\u201d is not in your list of all stores. Do you want to add it?\n\nIf it is a typing mistake, press Cancel and choose the store again.', [{ t: 'Cancel', c: 'y', f: no }, { t: 'Add the store', f: function () { var l = document.getElementById('pnStores'), o; if (pnS.stores.indexOf(x) < 0) { pnS.stores.push(x); if (l) { o = rlMk('option'); o.value = x; l.appendChild(o); } } pnSave('s'); yes(x); } }]);
+  }, 0);
+}
 // pnStoresDraw(): All Stores: the stores that the Store boxes of the shopping list suggest.
 function pnStoresDraw() {
   var d, f, host, cnt, name, wait = 0, find = '';
-  pnPage.appendChild(pnSay); pnPage.appendChild(rlMk('div', 'sbn', 'The stores you can choose from on the Shopping List tab. A new store that you type there is added here too.'));
+  pnPage.appendChild(pnSay); pnPage.appendChild(rlMk('div', 'sbn', 'The stores you can choose from on the Shopping List tab. When you type a new store there, the page asks whether to add it here.'));
   d = rlMk('div', 'pnme'); name = rlMk('input'); name.type = 'text'; name.maxLength = 120; name.autocomplete = 'off'; name.onkeydown = function (e) { if (e.key === 'Enter') { add(); } }; d.appendChild(pnField('New store', name)); d.appendChild(rlBtn('Add', add)).className = 'go'; pnPage.appendChild(d);
   d = rlMk('div', 'cff'); f = rlMk('input'); f.type = 'text'; f.placeholder = 'Type to search'; f.oninput = function () { find = f.value; clearTimeout(wait); wait = setTimeout(draw, 150); }; d.appendChild(pnField('Find', f)); pnPage.appendChild(d);
   cnt = rlMk('div', 'pncnt'); pnPage.appendChild(cnt); d = rlMk('div', 'pnm pnst cfh'); d.appendChild(rlMk('span', '', 'Store')); d.appendChild(rlMk('span')); pnPage.appendChild(d); host = rlMk('div'); pnPage.appendChild(host);
@@ -6405,13 +6673,14 @@ function pnAddForm(c, k, fresh) {
   var it = pnItem(k), had = pnS.list.filter(function (x) { return x.k === k; })[0], au = had ? pnMine(had) ? had : pnAuto(had) : { q: '', u: '' }, own = had && had.d ? had.d.join(', ') : '', d = rlMk('div', 'pnaf'), b = rlMk('div', 'pnb'), q, u, s, f, names = pnDishNames();
   function box(label, v, list, cls) { var i = rlMk('input', cls); i.type = 'text'; i.maxLength = 120; i.value = v || ''; i.autocomplete = 'off'; if (list) { i.setAttribute('list', list); } i.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); add(); } else if (e.key === 'Escape') { stop(); } }; d.appendChild(pnField(label, i)); return i; }
   function stop() { if (fresh) { pnS.items = pnS.items.filter(function (x) { return x !== it; }); } pnTell('', ''); pnAddPick(c, true); }
-  function add() {
+  function add() { pnStoreAsk(rs(s.value, 120), put, function () { s.focus(); s.select(); }); }
+  function put(shop) {
     var r = pnRow(k), v = [q, u, s, f].map(function (x) { return rs(x.value, 120); });
     if (!had || v[0] !== rs(au.q) || v[1] !== rs(au.u)) { r.q = v[0]; r.u = v[1]; if (v[0] || v[1] || had) { r.e = 1; } }
     if (v[1] && pnS.units.indexOf(v[1]) < 0) { pnS.units.push(v[1]); }
-    v[2] = pnStore(v[2]); r.s = v[2]; if (v[2] && pnS.stores.indexOf(v[2]) < 0) { pnS.stores.push(v[2]); }
+    r.s = shop;
     if (v[3] !== own) { pnDishSet(r, v[3], names); }
-    r.man = true; delete r.off; pnSave('s');
+    r.man = true; delete r.off; delete r.got; pnSave('s');
     pnShow(false).then(function () { var e = document.getElementById('pnAdd'); if (e) { e.focus(); } pnTell(it.n + (had ? ' is changed on the list.' : ' added.'), 'ok'); });
   }
   c.innerHTML = ''; c.appendChild(rlMk('div', 'pnaw', it.n)).appendChild(rlMk('small', '', ' ' + pnCat(it.c)));
@@ -6430,16 +6699,17 @@ function pnLookBtns() {
   return g;
 }
 function pnAskNote() { if (pnS.ask.length) { pnPage.appendChild(rlMk('div', 'sbn', pnS.ask.length + (pnS.ask.length === 1 ? ' ingredient is' : ' ingredients are') + ' not on this list yet, because the page does not know which item to buy. Press Edit to choose.')); } }
-// pnLookDraw(): the list to read: only what is to buy, with the amount, store, dish and notes as plain text.
+// pnLookDraw(): the list to read and to tick off while you shop, with the amount, store, dish and notes as plain text. A ticked line stays in its place, grey and struck out.
 function pnLookDraw() {
-  var l = pnBuy(), c, d;
+  var l = pnS.list.filter(function (r) { return !pnUsual(r); }), c;
   pnAskNote();
-  if (!l.length) { pnPage.appendChild(rlMk('div', 'sbn', pnS.list.length ? 'Nothing on the list is ticked to buy.' : 'The list is empty. Press Edit to add items, or choose recipes on the Menus tab and press Create shopping list.')); return; }
-  d = rlMk('div', 'pncnt'); c = rlMk('b'); c.id = 'pnCnt'; d.appendChild(c); pnPage.appendChild(d);
+  if (!l.length) { pnPage.appendChild(rlMk('div', 'sbn', pnS.list.length ? 'There is nothing to buy: you usually have everything on the list.' : 'The list is empty. Press Edit to add items, or choose recipes on the Menus tab and press Create shopping list.')); return; }
+  pnPage.appendChild(pnCntEl('.'));
   pnGroups(l).forEach(function (g) {
     c = pnSec(g[0] + ' (' + g[1].length + ')');
     pnSubs(g[1]).forEach(function (u) { if (u[0]) { c.appendChild(rlMk('h4', 'pnsub', u[0])); } u[1].forEach(function (r) {
-      var a = pnMine(r) ? r : pnAuto(r), q = rs((a.q || '') + ' ' + (a.u || '')), e = rlMk('div', 'pnv'), n = rlMk('div'), s = pnDishes(r), t = [pnHas('s') ? '' : r.s, r.t].filter(Boolean).join(' \u00b7 ');
+      var a = pnMine(r) ? r : pnAuto(r), q = rs((a.q || '') + ' ' + (a.u || '')), e = rlMk('label', 'pnv' + (r.off ? ' off' : '')), k = rlMk('input'), n = rlMk('div'), s = pnDishes(r), t = [pnHas('s') ? '' : r.s, r.t].filter(Boolean).join(' \u00b7 ');
+      k.type = 'checkbox'; k.checked = !!r.off; k.title = 'Tick when you have it'; k.onchange = function () { pnTick(r, k.checked); e.classList.toggle('off', !!r.off); }; e.appendChild(k);
       n.appendChild(rlMk('span', 'pnnm', r.k.replace(/\|[^|]*$/, '')));
       if (!q && r.need.length) { n.appendChild(pnNeedEl(r)); } else if (s.length && (!pnHas('d') || s.length > 1)) { n.appendChild(rlMk('div', 'pnd', 'For ' + s.join(', '))); }
       e.appendChild(n); e.appendChild(rlMk('div', 'pnvq stepamt', q)); e.appendChild(rlMk('div', 'pnvt', t)); c.appendChild(e);
@@ -6450,21 +6720,21 @@ function pnLookDraw() {
 // ----- Saved shopping lists -----
 // pnS.saved = your saved lists: { id, n: name, t: the day it was saved, list, ask }. pnS.from = the id of the one that the current list was opened from or saved as. The current list is always a copy: a saved one changes only when you press Save.
 var pnSv = '';
-function pnSvLines() { var o = []; pnS.saved.forEach(function (v) { o = o.concat(v.list); }); return o; }
+function pnSvLines() { var o = []; pnS.saved.forEach(function (v) { o = o.concat(v.list); }); return o.concat(pnList(pnS.gone)); }
 function pnSvCur() { return pnS.saved.filter(function (v) { return v.id === pnS.from; })[0] || null; }
-function pnSvSame(v) { return JSON.stringify([v.list, v.ask]) === JSON.stringify([pnS.list, pnS.ask]); }
+function pnSvSame(v) { return JSON.stringify([pnFresh(v.list), v.ask]) === JSON.stringify([pnFresh(pnS.list), pnS.ask]); }
 function pnCopyOf(x) { return JSON.parse(JSON.stringify(x)); }
 // pnFromShow(): the line that says which saved list this is, and whether it was changed since.
 function pnFromShow() { var e = document.getElementById('pnFrom'), v = e && pnSvCur(); if (e) { e.hidden = !v; e.textContent = v ? 'Saved list: ' + v.n + (pnSvSame(v) ? '' : ' (changed since you saved it)') : ''; } }
 function pnSvSave(n) {
   var v = pnS.saved.filter(function (x) { return pnNorm(x.n) === pnNorm(n); })[0], cur = pnSvCur();
-  function put() { var is = !!v; if (!v) { v = { id: 's' + Date.now().toString(36) }; pnS.saved.push(v); } v.n = n; v.t = pnToday(); v.list = pnCopyOf(pnS.list); v.ask = pnCopyOf(pnS.ask); pnS.from = v.id; pnSv = ''; pnSave('s'); pnShow(false).then(function () { pnTell(n + (is ? ' is up to date.' : ' is saved.'), 'ok'); }); }
+  function put() { var is = !!v; if (!v) { v = { id: 's' + Date.now().toString(36) }; pnS.saved.push(v); } v.n = n; v.t = pnToday(); v.list = pnFresh(pnS.list); v.ask = pnCopyOf(pnS.ask); pnS.from = v.id; pnSv = ''; pnSave('s'); pnShow(false).then(function () { pnTell(n + (is ? ' is up to date.' : ' is saved.'), 'ok'); }); }
   if (v && v !== cur) { cfAsk('Replace ' + v.n + '?', 'You already have a saved list with that name. It will be replaced by the list you have now.', [{ t: 'Cancel', c: 'y' }, { t: 'Replace it', c: 'n', f: put }]); return; }
   put();
 }
 function pnSvOpen(v) {
   var cur = pnSvCur();
-  function go() { pnS.list = pnCopyOf(v.list); pnS.ask = pnCopyOf(v.ask); pnS.from = v.id; pnSv = ''; pnSave('s'); pnShow(true).then(function () { pnTell(v.n + ' is open.', 'ok'); }); }
+  function go() { pnS.list = pnFresh(v.list); pnS.ask = pnCopyOf(v.ask); pnS.gone = []; pnS.from = v.id; pnSv = ''; pnSave('s'); pnShow(true).then(function () { pnTell(v.n + ' is open.', 'ok'); }); }
   if ((pnS.list.length || pnS.ask.length) && !(cur && pnSvSame(cur))) { cfAsk('Open ' + v.n + '?', 'It replaces the list you have now, which has ' + (cur ? 'changes you have not saved.' : 'not been saved.'), [{ t: 'Cancel', c: 'y' }, { t: 'Save mine first', f: function () { pnSv = 's'; pnShow(true).then(function () { var i = pnPage.querySelector('.pnsv input'); if (i) { i.focus(); } }); } }, { t: 'Open without saving', c: 'n', f: go }]); return; }
   go();
 }
@@ -6498,7 +6768,7 @@ function pnShopDraw() {
   if (pnS.list.length) { b = rlBtn('Print', pnPrint); b.className = 'go'; d.appendChild(b); d.appendChild(rlBtn('Copy as text', pnCopy)); d.appendChild(rlBtn('Export to Excel', function () { pnExport(); })); d.appendChild(pnByBox()); }
   if (pnS.list.length || pnS.ask.length) { d.appendChild(rlBtn('Save list...', function () { pnSv = pnSv === 's' ? '' : 's'; pnShow(false).then(function () { var i = pnPage.querySelector('.pnsv input'); if (i) { i.focus(); i.select(); } }); })); }
   if (pnS.saved.length) { d.appendChild(rlBtn('Saved lists (' + pnS.saved.length + ')', function () { pnSv = pnSv === 'l' ? '' : 'l'; pnShow(false); })); }
-  if (pnHow === 'e' && (pnS.list.length || pnS.ask.length)) { d.appendChild(rlBtn('Clear list', function () { cfAsk('Clear the shopping list?', 'Every line is taken off. Your items, stores, menus and saved lists are kept.', [{ t: 'Keep it', c: 'y' }, { t: 'Clear list', c: 'n', f: function () { pnS.list = []; pnS.ask = []; pnS.from = ''; pnSave('s'); pnShow(true); } }]); })); }
+  if (pnHow === 'e' && (pnS.list.length || pnS.ask.length)) { d.appendChild(rlBtn('Clear list', function () { cfAsk('Clear the shopping list?', 'Every line is taken off. Your items, stores, menus and saved lists are kept.', [{ t: 'Keep it', c: 'y' }, { t: 'Clear list', c: 'n', f: function () { pnS.list = []; pnS.ask = []; pnS.gone = []; pnS.from = ''; pnSave('s'); pnShow(true); } }]); })); }
   pnPage.appendChild(d); pnPage.appendChild(pnSay); pnSvDraw(); if (pnHow === 'v') { pnLookDraw(); return; } pnAskDraw();
   pnAddPick(pnSec('Add items'), false);
   pnData('pnUnits', pnS.units); pnData('pnStores', pnS.stores); pnListDraw();
@@ -6506,13 +6776,13 @@ function pnShopDraw() {
 // pnListDraw(): the lines of the list with their headings: the last part of the page.
 function pnListDraw() {
   var d, c, b, usual, rest;
-  usual = pnS.list.filter(function (r) { var it = pnItem(r.k); return it && it.p && r.off; }); rest = pnS.list.filter(function (r) { return usual.indexOf(r) < 0; });
-  if (!pnS.list.length) { pnPage.appendChild(rlMk('div', 'sbn', 'The list is empty. Add items above, or choose recipes on the Menus tab and press Create shopping list.')); return; }
-  d = rlMk('div', 'pncnt'); b = rlMk('b'); b.id = 'pnCnt'; d.appendChild(b); d.appendChild(document.createTextNode('. Untick what you already have.')); pnPage.appendChild(d);
-  d = rlMk('div', 'pnhd'); ['Buy', 'Item', 'Qty', 'Unit', 'Store', 'Notes', ''].forEach(function (x) { d.appendChild(rlMk('span', '', x)); }); pnPage.appendChild(d);
+  usual = pnS.list.filter(pnUsual); rest = pnS.list.filter(function (r) { return usual.indexOf(r) < 0; });
+  if (!pnS.list.length) { pnPage.appendChild(rlMk('div', 'sbn', 'The list is empty. Add items above, or choose recipes on the Menus tab and press Create shopping list.')); pnGoneDraw(); return; }
+  c = pnCntEl('.'); d = rlMk('div', 'pnhow', 'Check the leftmost box when you have purchased the item. If you don\u2019t want the item on the list, click on the '); b = rlMk('span', 'pnrmi', '\u2715'); b.setAttribute('role', 'img'); b.setAttribute('aria-label', 'red X'); d.appendChild(b); d.appendChild(document.createTextNode('.')); c.appendChild(d); pnPage.appendChild(c);
+  d = rlMk('div', 'pnhd'); ['Got', 'Item', 'Qty', 'Unit', 'Store', 'Notes', ''].forEach(function (x) { d.appendChild(rlMk('span', '', x)); }); pnPage.appendChild(d);
   pnGroups(rest).forEach(function (g) { c = pnSec(g[0] + ' (' + g[1].length + ')'); pnSubs(g[1]).forEach(function (u) { if (u[0]) { c.appendChild(rlMk('h4', 'pnsub', u[0])); } u[1].forEach(function (r) { c.appendChild(pnRowEl(r)); }); }); });
-  if (usual.length) { c = pnSec('You usually have these (' + usual.length + ')'); c.appendChild(rlMk('div', 'sbn', 'Tick any that have run out.')); usual.sort(function (a, b2) { return natCmp(a.k, b2.k); }).forEach(function (r) { c.appendChild(pnRowEl(r)); }); }
-  pnCount();
+  if (usual.length) { c = pnSec('You usually have these (' + usual.length + ')'); c.appendChild(rlMk('div', 'sbn', 'Untick any that have run out.')); usual.sort(function (a, b2) { return natCmp(a.k, b2.k); }).forEach(function (r) { c.appendChild(pnRowEl(r)); }); }
+  pnGoneDraw(); pnCount();
 }
 // pnLine(r): one line for paper: the quantity to buy when you have entered one, and what the recipes need.
 function pnLine(r) { var q = rs((r.q || '') + ' ' + (r.u || '')), n = r.need.length ? pnNeedText(r) : ''; return { n: r.k.replace(/\|[^|]*$/, ''), a: [q ? 'buy ' + q : '', n ? 'need ' + n : ''].filter(Boolean).join(', '), t: [pnHas('d') && pnDishes(r).length > 1 ? 'for ' + pnDishes(r).join(' and ') : '', pnHas('s') ? '' : r.s, r.t].filter(Boolean).join(', ') }; }
@@ -6539,7 +6809,7 @@ function xlZip(files) {
   dir.forEach(function (x) { size += x.length; });
   return new Blob(out.concat(dir, [rec([[4, 0x06054b50], [2, 0], [2, 0], [2, files.length], [2, files.length], [4, size], [4, pos], [2, 0]])]), { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
 }
-// pnXlFile(): the spreadsheet of the items to buy (the ticked ones). It looks like the Shopping List sheet of the Food workbook: one Excel table (XL_COLS: heading, width, cell style), sorted by category and item. Order and C are left empty for you. A quantity that is a number is written as a number, so Excel can calculate with it. When there is no quantity, the notes say what the recipes need.
+// pnXlFile(): the spreadsheet of the items to buy (the ones without a tick). It looks like the Shopping List sheet of the Food workbook: one Excel table (XL_COLS: heading, width, cell style), sorted by category and item. Order and C are left empty for you. A quantity that is a number is written as a number, so Excel can calculate with it. When there is no quantity, the notes say what the recipes need.
 var XL_COLS = [['Order', 7.14, 2], ['Ctgry', 8.43, 3], ['Qty', 8.14, 4], ['Unit', 10, 4], ['C', 3.71, 6], ['Item', 37, 7], ['Store', 20.71, 8], ['Dish', 22.86, 8], ['Notes', 47.57, 9]];
 // XL_THEME: the standard colors and fonts of Office, which the table's stripes are made from.
 var XL_THEME = '<a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="Office Theme"><a:themeElements><a:clrScheme name="Office"><a:dk1><a:sysClr val="windowText" lastClr="000000"/></a:dk1><a:lt1><a:sysClr val="window" lastClr="FFFFFF"/></a:lt1><a:dk2><a:srgbClr val="44546A"/></a:dk2><a:lt2><a:srgbClr val="E7E6E6"/></a:lt2><a:accent1><a:srgbClr val="4472C4"/></a:accent1><a:accent2><a:srgbClr val="ED7D31"/></a:accent2><a:accent3><a:srgbClr val="A5A5A5"/></a:accent3><a:accent4><a:srgbClr val="FFC000"/></a:accent4><a:accent5><a:srgbClr val="5B9BD5"/></a:accent5><a:accent6><a:srgbClr val="70AD47"/></a:accent6><a:hlink><a:srgbClr val="0563C1"/></a:hlink><a:folHlink><a:srgbClr val="954F72"/></a:folHlink></a:clrScheme><a:fontScheme name="Office"><a:majorFont><a:latin typeface="Cambria"/><a:ea typeface=""/><a:cs typeface=""/></a:majorFont><a:minorFont><a:latin typeface="Calibri"/><a:ea typeface=""/><a:cs typeface=""/></a:minorFont></a:fontScheme><a:fmtScheme name="Office"><a:fillStyleLst><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:gradFill rotWithShape="1"><a:gsLst><a:gs pos="0"><a:schemeClr val="phClr"><a:tint val="50000"/><a:satMod val="300000"/></a:schemeClr></a:gs><a:gs pos="35000"><a:schemeClr val="phClr"><a:tint val="37000"/><a:satMod val="300000"/></a:schemeClr></a:gs><a:gs pos="100000"><a:schemeClr val="phClr"><a:tint val="15000"/><a:satMod val="350000"/></a:schemeClr></a:gs></a:gsLst><a:lin ang="16200000" scaled="1"/></a:gradFill><a:gradFill rotWithShape="1"><a:gsLst><a:gs pos="0"><a:schemeClr val="phClr"><a:tint val="100000"/><a:shade val="100000"/><a:satMod val="130000"/></a:schemeClr></a:gs><a:gs pos="100000"><a:schemeClr val="phClr"><a:tint val="50000"/><a:shade val="100000"/><a:satMod val="350000"/></a:schemeClr></a:gs></a:gsLst><a:lin ang="16200000" scaled="0"/></a:gradFill></a:fillStyleLst><a:lnStyleLst><a:ln w="9525" cap="flat" cmpd="sng" algn="ctr"><a:solidFill><a:schemeClr val="phClr"><a:shade val="95000"/><a:satMod val="105000"/></a:schemeClr></a:solidFill><a:prstDash val="solid"/></a:ln><a:ln w="25400" cap="flat" cmpd="sng" algn="ctr"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:prstDash val="solid"/></a:ln><a:ln w="38100" cap="flat" cmpd="sng" algn="ctr"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:prstDash val="solid"/></a:ln></a:lnStyleLst><a:effectStyleLst><a:effectStyle><a:effectLst><a:outerShdw blurRad="40000" dist="20000" dir="5400000" rotWithShape="0"><a:srgbClr val="000000"><a:alpha val="38000"/></a:srgbClr></a:outerShdw></a:effectLst></a:effectStyle><a:effectStyle><a:effectLst><a:outerShdw blurRad="40000" dist="23000" dir="5400000" rotWithShape="0"><a:srgbClr val="000000"><a:alpha val="35000"/></a:srgbClr></a:outerShdw></a:effectLst></a:effectStyle><a:effectStyle><a:effectLst><a:outerShdw blurRad="40000" dist="23000" dir="5400000" rotWithShape="0"><a:srgbClr val="000000"><a:alpha val="35000"/></a:srgbClr></a:outerShdw></a:effectLst><a:scene3d><a:camera prst="orthographicFront"><a:rot lat="0" lon="0" rev="0"/></a:camera><a:lightRig rig="threePt" dir="t"><a:rot lat="0" lon="0" rev="1200000"/></a:lightRig></a:scene3d><a:sp3d><a:bevelT w="63500" h="25400"/></a:sp3d></a:effectStyle></a:effectStyleLst><a:bgFillStyleLst><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:gradFill rotWithShape="1"><a:gsLst><a:gs pos="0"><a:schemeClr val="phClr"><a:tint val="40000"/><a:satMod val="350000"/></a:schemeClr></a:gs><a:gs pos="40000"><a:schemeClr val="phClr"><a:tint val="45000"/><a:shade val="99000"/><a:satMod val="350000"/></a:schemeClr></a:gs><a:gs pos="100000"><a:schemeClr val="phClr"><a:shade val="20000"/><a:satMod val="255000"/></a:schemeClr></a:gs></a:gsLst><a:path path="circle"><a:fillToRect l="50000" t="-80000" r="50000" b="180000"/></a:path></a:gradFill><a:gradFill rotWithShape="1"><a:gsLst><a:gs pos="0"><a:schemeClr val="phClr"><a:tint val="80000"/><a:satMod val="300000"/></a:schemeClr></a:gs><a:gs pos="100000"><a:schemeClr val="phClr"><a:shade val="30000"/><a:satMod val="200000"/></a:schemeClr></a:gs></a:gsLst><a:path path="circle"><a:fillToRect l="50000" t="50000" r="50000" b="50000"/></a:path></a:gradFill></a:bgFillStyleLst></a:fmtScheme></a:themeElements><a:objectDefaults><a:spDef><a:spPr/><a:bodyPr/><a:lstStyle/><a:style><a:lnRef idx="1"><a:schemeClr val="accent1"/></a:lnRef><a:fillRef idx="3"><a:schemeClr val="accent1"/></a:fillRef><a:effectRef idx="2"><a:schemeClr val="accent1"/></a:effectRef><a:fontRef idx="minor"><a:schemeClr val="lt1"/></a:fontRef></a:style></a:spDef><a:lnDef><a:spPr/><a:bodyPr/><a:lstStyle/><a:style><a:lnRef idx="2"><a:schemeClr val="accent1"/></a:lnRef><a:fillRef idx="0"><a:schemeClr val="accent1"/></a:fillRef><a:effectRef idx="1"><a:schemeClr val="accent1"/></a:effectRef><a:fontRef idx="minor"><a:schemeClr val="tx1"/></a:fontRef></a:style></a:lnDef></a:objectDefaults><a:extraClrSchemeLst/></a:theme>';
@@ -6579,7 +6849,7 @@ var PN_OUT = 'Shopping List.xlsx', pnOutBusy = false;
 async function pnExport(go) {
   var n = pnBuy().length, blob, ok, d, h, f = null, w, open = false, was = '', why;
   if (pnOutBusy) { return; }
-  if (!n) { pnTell('Nothing is ticked, so there is nothing to export.', 'bad'); return; }
+  if (!n) { pnTell('There is nothing left to buy, so there is nothing to export.', 'bad'); return; }
   pnOutBusy = true;
   try {
     blob = pnXlFile();
@@ -7699,6 +7969,7 @@ document.addEventListener('visibilitychange', function () { if (!document.hidden
 window.onbeforeunload = function () {
   if (edDirty()) { return 'This recipe has changes that are not saved.'; }
   if (pnDirty.m || pnDirty.s) { return 'Your menu or shopping list is not saved yet.'; }
+  if (qlDirty) { return 'Your handy recipes are not saved yet.'; }
   if (pnDirty.c) { return 'Your conversion factors are not saved yet.'; }
   if (pnDirty.f) { return 'Your food list is not saved yet.'; }
   if (pnDirty.y) { return 'Your meal diary is not saved yet.'; }

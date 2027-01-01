@@ -117,7 +117,7 @@ input.ev[hidden], select.evu[hidden], textarea.act[hidden], .stb[hidden], .stsum
 #sbTab textarea.sa, #sbTab .sview { min-width:230px; }
 /* Ingredients and Source pop-ups of the View or edit steps window */
 /* INGREDIENTS (#ingBox) and SOURCE (#srcBox) pop-ups: full-screen dark layers (z-index 48, above the steps window) with a white panel each. NOTE: the panel's class name is 'ing' (and 'srcp'), so no other element may be given the class 'ing'; it would be drawn as a boxed window. */
-#ingBox, #srcBox, #mnBox, #rlBox, #rvBox, #oeBox, #cvBox { position:fixed; inset:0; background:rgba(0,0,0,0.45); display:flex; align-items:center; justify-content:center; z-index:48; } #ingBox[hidden], #srcBox[hidden], #mnBox[hidden], #rlBox[hidden], #rvBox[hidden], #oeBox[hidden], #cvBox[hidden] { display:none; }
+#ingBox, #srcBox, #mnBox, #rlBox, #rvBox, #oeBox, #cvBox, #dpBox, #dlBox { position:fixed; inset:0; background:rgba(0,0,0,0.45); display:flex; align-items:center; justify-content:center; z-index:48; } #ingBox[hidden], #srcBox[hidden], #mnBox[hidden], #rlBox[hidden], #rvBox[hidden], #oeBox[hidden], #cvBox[hidden], #dpBox[hidden], #dlBox[hidden] { display:none; } #dlBox .srcp { width:800px; } .oer b.dlT { flex:1 1 200px; overflow-wrap:anywhere; } #dpBox .srcp { width:620px; } #dpId { width:100%; box-sizing:border-box; } #dpNew { margin:12px 0 2px; font-weight:600; overflow-wrap:anywhere; } #dpMineL { display:flex; align-items:center; gap:8px; margin:12px 0 2px; } #dpMineL[hidden] { display:none; } #dpMine { width:20px; height:20px; flex:none; margin:0; }
 .ing, .srcp { background:#fff; border:3px solid #242CA8; border-radius:12px; padding:16px 20px; width:640px; max-width:94vw; max-height:86vh; display:flex; flex-direction:column; box-shadow:0 8px 40px rgba(0,0,0,0.4); }
 .ingh { display:flex; align-items:center; gap:14px; margin:0 0 10px; } .ing h2, .srcp h2 { margin:0; color:#242CA8; font-size:21px; flex:1; } .ic { font-weight:700; color:#0E3F22; white-space:nowrap; } button.ibx { width:34px; height:34px; padding:0; font-size:20px; line-height:1; font-weight:700; background-color:#d62828; border-color:#9b1c1c; border-radius:4px; color:#fff; flex:none; }
 .ingl, .srcl { overflow:auto; } /* Purple = changed by scaling: .scd = the main amount (with .stepamt, bold), .scx = an amount after the ingredient's name (italics), .cvs = the Convert to weight table of a scaled recipe. */ .scx { font-style:italic; color:#7A1FA2; } .scd, #sbTab .sview .stepamt.scd, #vwBody .stepamt.scd, #rvBody .stepamt.scd, .ii:not(.done) .stepamt.scd { color:#7A1FA2; } .ii .stepamt { font-weight:700; color:#B02A1C; } .ii.done .scx, .ii.done .stepamt { color:inherit; } .ig { font-weight:700; color:#242CA8; margin:12px 0 4px; } .ii { display:flex; align-items:baseline; gap:10px; padding:6px 4px; border-bottom:1px solid #e4e4e4; font-size:17px; cursor:pointer; } .ii input { width:20px; height:20px; flex:none; } .ii .it { flex:none; max-width:70%; } .ii .in { font-size:13px; color:#666666; } .ii.done { background:#f0f0f0; } .ii.done .it { color:#8c8c8c; text-decoration:line-through; }
@@ -211,11 +211,11 @@ td.nx { white-space:pre-line; }
 <body><script>if (location.hash !== '#timers') { document.body.classList.add('vw'); } /* the recipe page opens first: keeps the timer page from flashing by */</script>
 <!-- PAGE TITLE. The small grey 'prototype RTnn' is the version of this page; it goes up by one with every change. -->
 <!-- TOP LINE: the menu button (upper left) switches between the timer page and the recipe page; #navSt says what the timers are doing while you read a recipe. -->
-<div id="nav"><button type="button" id="navBtn" title="Menu" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">&#9776;</button><div id="navMenu" hidden><a href="#recipe" id="navView">View a Recipe</a><a href="#timers" id="navTimers">Recipe &amp; General Timers</a><a href="#shop" id="navMenus">Shopping &amp; Menus</a><a href="#factors" id="navFac">Conversion Factors</a><a href="#dishes" id="navDish">Dish Weights, Portions &amp; Salting</a><a href="#diary" id="navDiary">Meal Diary</a><a href="#food" id="navFood">Food Inventory</a><a href="#fresh" id="navFresh">Start Fresh</a></div><h1><span id="navT">View a Recipe</span> <small style="font-size:12px;color:#888;font-weight:400"><span id="navNm">Cooking Companion, </span>prototype CC175</small></h1><span id="navH"><button type="button" id="overBtn" title="What this app does">Overview</button> <button type="button" id="infoBtn" title="How to use this page">How to Use</button></span><span id="navF" hidden></span><span id="navW"><a href="#timers" id="navSt"></a> <button type="button" id="navHush" hidden>Silence</button></span></div>
+<div id="nav"><button type="button" id="navBtn" title="Menu" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">&#9776;</button><div id="navMenu" hidden><a href="#recipe" id="navView">View a Recipe</a><a href="#timers" id="navTimers">Recipe &amp; General Timers</a><a href="#shop" id="navMenus">Shopping &amp; Menus</a><a href="#factors" id="navFac">Conversion Factors</a><a href="#dishes" id="navDish">Dish Weights, Portions &amp; Salting</a><a href="#diary" id="navDiary">Meal Diary</a><a href="#food" id="navFood">Food Inventory</a><a href="#fresh" id="navFresh">Start Fresh</a></div><h1><span id="navT">View a Recipe</span> <small style="font-size:12px;color:#888;font-weight:400"><span id="navNm">Cooking Companion, </span>prototype CC179</small></h1><span id="navH"><button type="button" id="overBtn" title="What this app does">Overview</button> <button type="button" id="infoBtn" title="How to use this page">How to Use</button></span><span id="navF" hidden></span><span id="navW"><a href="#timers" id="navSt"></a> <button type="button" id="navHush" hidden>Silence</button></span></div>
 <!-- RECIPE PAGE (filled in by vwDraw): the recipe box with its drop-down list, then the recipe in sections that open and close. -->
 <!-- MENU AND SHOPPING LIST PAGE (#pnPage, drawn by pnShow). #pnPrint is the list on paper. -->
 <div id="pnPage" hidden></div><div id="pnPrint"></div>
-<div id="vwPage" hidden><div id="vwPick"><label for="vwFind">Recipe</label><div id="vwDd"><input type="text" id="vwFind" autocomplete="off" placeholder="Click to see all your recipes, or type to search"><button type="button" id="vwX" title="Close this recipe" aria-label="Close this recipe and see the list">&#10005;</button><div id="vwHits" hidden></div></div><div id="vwAddW"><button type="button" id="vwAdd" aria-expanded="false" aria-controls="vwAddMenu">Add recipes &#9662;</button><div id="vwAddMenu" hidden><button type="button" id="drOpen"><b>Draft recipe...</b><span>From text you paste, or one text, Word or PDF file</span></button><button type="button" id="bcOpen"><b>Convert a folder...</b><span>Every PDF, Word and text recipe in a folder</span></button><button type="button" id="svOpen"><b>Paste a recipe file...</b><span>Text that is already in the recipe file format</span></button></div></div></div><div id="vwFold" hidden><span id="vwFoldN"></span> <button type="button" id="vwRe" hidden>Reconnect</button> <button type="button" id="vwPickF">Use another folder...</button> <button type="button" id="vwRef">Refresh list</button> <button type="button" id="oeOpen" title="The recipes you have changed from their originals" hidden>Edited recipes...</button> <span id="vwFoldT"></span></div><div id="ql" hidden><div id="qlRow" role="group" aria-label="Handy recipes"></div><div id="qlPane" hidden></div><div class="svs" id="qlSay" role="status" hidden></div></div><div id="vwMsg" role="status"></div><div id="vwBody"></div></div>
+<div id="vwPage" hidden><div id="vwPick"><label for="vwFind">Recipe</label><div id="vwDd"><input type="text" id="vwFind" autocomplete="off" placeholder="Click to see all your recipes, or type to search"><button type="button" id="vwX" title="Close this recipe" aria-label="Close this recipe and see the list">&#10005;</button><div id="vwHits" hidden></div></div><div id="vwAddW"><button type="button" id="vwAdd" aria-expanded="false" aria-controls="vwAddMenu">Add recipes &#9662;</button><div id="vwAddMenu" hidden><button type="button" id="drOpen"><b>Draft recipe...</b><span>From text you paste, or one text, Word or PDF file</span></button><button type="button" id="bcOpen"><b>Convert a folder...</b><span>Every PDF, Word and text recipe in a folder</span></button><button type="button" id="svOpen"><b>Paste a recipe file...</b><span>Text that is already in the recipe file format</span></button></div></div></div><div id="vwFold" hidden><span id="vwFoldN"></span> <button type="button" id="vwRe" hidden>Reconnect</button> <button type="button" id="vwPickF">Use another folder...</button> <button type="button" id="vwRef">Refresh list</button> <button type="button" id="oeOpen" title="The recipes you have changed from their originals" hidden>Edited recipes...</button><button type="button" id="dlOpen" hidden>Deleted recipes...</button> <span id="vwFoldT"></span></div><div id="ql" hidden><div id="qlRow" role="group" aria-label="Handy recipes"></div><div id="qlPane" hidden></div><div class="svs" id="qlSay" role="status" hidden></div></div><div id="vwMsg" role="status"></div><div id="vwBody"></div></div>
 
 
 
@@ -352,6 +352,19 @@ td.nx { white-space:pre-line; }
 <li><b>Use my version as the original...</b> is for a newly added recipe with mistakes in it: correct them first, then make the corrected recipe the original.</li>
 <li><b>Edited recipes...</b>, on the line under the Recipe box, lists every recipe you have changed. Tick one, several or all of them and press <b>Restore originals...</b> to put them back in one go. <b>Undo</b> brings your versions back, until you restore others or close the page. The button is there only when you have changed a recipe.</li>
 <li>Notes, ratings, links and photos do not count as a change. <b>Save as another file...</b> makes a separate recipe without an original.</li>
+</ul>
+<h3>Duplicating a recipe</h3>
+<ul>
+<li><b>Duplicate...</b>, above the recipe, makes a second copy to change as you like. Type what is different about it, such as <i>spicier</i>. The copy is called, for example, <i>Chicken Enchiladas (spicier)</i>. It is saved in the same folder and opens ready to edit.</li>
+<li>The photo is copied too. Your notes and ratings stay with the first recipe, unless you tick the box. The two recipes are linked under <b>Links</b>.</li>
+<li>The first recipe is not changed, and a duplicate never replaces another recipe.</li>
+</ul>
+<h3>Deleting a recipe</h3>
+<ul>
+<li>Press <b>Edit</b>, then <b>Delete recipe...</b>. The page asks first. The recipe, its photo and your notes then move to a folder called <b>Deleted recipes</b> in your recipes folder, and the recipe is gone from your lists and searches.</li>
+<li><b>Undo</b> restores it straight away. Later, press <b>Deleted recipes...</b>, on the line under the Recipe box, and then <b>Restore</b>. The button is there only when you have deleted a recipe.</li>
+<li>This page never erases a recipe. To remove deleted recipes for good, delete them from the folder <b>Deleted recipes</b> yourself.</li>
+<li>Saved menus and the meal diary keep the name of a deleted recipe, but it cannot be opened from there until you restore it.</li>
 </ul>
 <h3>Editing a recipe</h3>
 <ul>
@@ -689,6 +702,8 @@ td.nx { white-space:pre-line; }
 <div id="cvBox" hidden><div class="srcp"><div class="ingh"><button type="button" class="ibx" id="cvClose" title="Close" aria-label="Close">&#10005;</button><h2 id="cvTitle">Weights</h2></div><div class="srcl" id="cvBody"></div><div class="svs" id="cvSay" role="status"></div><div class="ingb"><button type="button" id="cvGet">Conversion factors</button><button type="button" class="go" id="cvDone">Close</button><input type="file" id="cvFile" accept=".xlsx,.xlsm" hidden></div></div></div>
 <div id="rvBox" hidden><div class="srcp"><div class="ingh"><button type="button" class="ibx" id="rvClose" title="Close" aria-label="Close">&#10005;</button><h2 id="rvTitle">Recipe</h2></div><div class="srcl" id="rvBody"></div><div class="svs" id="rvStatus" role="status"></div><div class="ingb"><button type="button" id="rvLoad">Load into a timer</button><button type="button" class="go" id="rvDone">Close</button></div></div></div>
 <!-- EDITED RECIPES WINDOW. The recipes that have an original (#oeList is built by oeDraw), with tick boxes to restore several originals at once. -->
+<div id="dlBox" hidden role="dialog" aria-label="Deleted recipes"><div class="srcp"><div class="ingh"><button type="button" class="ibx" id="dlX" title="Close" aria-label="Close">&#10005;</button><h2>Deleted recipes</h2></div><div class="srcl" id="dlList"></div><div class="svs" id="dlStatus" role="status"></div><div class="ingb"><span></span><button type="button" class="go" id="dlDone">Close</button></div></div></div>
+<div id="dpBox" hidden role="dialog" aria-label="Duplicate this recipe"><div class="srcp"><div class="ingh"><button type="button" class="ibx" id="dpClose" title="Close" aria-label="Close">&#10005;</button><h2>Duplicate this recipe</h2></div><label class="svl" for="dpId">What is different about this one?</label><input type="text" id="dpId" maxlength="60" autocomplete="off" placeholder="e.g. spicier, half batch, Instant Pot"><div id="dpNew"></div><label id="dpMineL"><input type="checkbox" id="dpMine"><span id="dpMineT"></span></label><div class="sbn" id="dpX" hidden>The duplicate gets the recipe's own amounts, not the scaled ones you see now.</div><div class="svs" id="dpStatus" role="status"></div><div class="ingb"><button type="button" id="dpNo">Cancel</button><button type="button" class="go" id="dpGo" disabled>Make the duplicate</button></div></div></div>
 <div id="oeBox" hidden role="dialog" aria-label="Edited recipes"><div class="srcp"><div class="ingh"><button type="button" class="ibx" id="oeClose" title="Close" aria-label="Close">&#10005;</button><h2>Edited recipes</h2></div><div class="srcl" id="oeList"></div><div class="svs" id="oeStatus" role="status"></div><div class="ingb"><button type="button" id="oeGo" disabled>Restore originals...</button><button type="button" class="go" id="oeDone">Close</button></div></div></div>
 <!-- SAVE A RECIPE WINDOW. Paste the recipe text, check the file name, then Save to a file... or Download. The status line says whether the text is a valid recipe. -->
 <div id="svBox" hidden><div class="svp"><div class="ingh"><button type="button" class="ibx" id="svClose" title="Close (the text stays until you press Clear)" aria-label="Close">&#10005;</button><h2>Save a recipe file</h2></div><div class="sbn">Paste the whole recipe text (it starts with { and ends with }), or press Choose a file... to read a recipe file (.json or .txt) into this box. The page checks it, then saves it as a .json file. It can only save text that is already in the recipe file format; nothing is sent anywhere.</div><textarea id="svText" rows="14" spellcheck="false" placeholder="Paste the recipe text here, or press Choose a file..."></textarea><label class="svl" for="svName">File name</label><input type="text" id="svName" placeholder="double-crust-chicken-pot-pie.json"><div class="svs" id="svStatus"></div><div class="ingb"><span><button type="button" id="svPick" title="Pick a recipe file (.json or .txt) and read its text into the box above">Choose a file...</button> <button type="button" id="svClear">Clear</button><input type="file" id="svFile" accept=".json,.txt,text/plain,application/json" hidden></span><span><button type="button" class="go" id="svSave" title="Opens the Save window. The page can write only the one file you choose there.">Save to a file...</button> <button type="button" id="svDl" title="Downloads the file to your Downloads folder. No permission needed.">Download</button></span></div></div></div>
@@ -3547,7 +3562,7 @@ async function rfScan() {
   rfKnown = true; rfBusy = true; rfReady = false; rfList = []; rfFill(); rfUpdate(); rfSetNote('');
   try {
     for await (e of rfRoot.values()) {
-      if (e.kind === 'directory') { seen.push(e.name + '/'); if (e.name.charAt(0) !== '.' && e.name !== PH_DIR && e.name !== PN_DIR) { subs.push({ h: e, pre: e.name + '/', deep: 1 }); } continue; }
+      if (e.kind === 'directory') { seen.push(e.name + '/'); if (e.name.charAt(0) !== '.' && e.name !== PH_DIR && e.name !== PN_DIR && e.name !== DL_DIR) { subs.push({ h: e, pre: e.name + '/', deep: 1 }); } continue; }
       seen.push(e.name);
       await rfAdd(out, e, '');
     }
@@ -3558,7 +3573,7 @@ async function rfScan() {
       }
     }
     out.sort(function (a, b) { return natCmp(a.name, b.name); });
-    rfList = out; rfReady = true;
+    rfList = out; rfReady = true; dlLoad();
     if (!out.length) {
       msg = seen.length ? ('The browser sees ' + seen.length + (seen.length === 1 ? ' item' : ' items') + ' in this folder: ' + seen.slice(0, 8).join(', ') + (seen.length > 8 ? ', ...' : '') + '. Only .json and .txt files are listed (subfolders are searched up to three deep).') : 'The browser sees nothing in this folder. Check that the recipe file is saved inside it and has finished syncing, then press Refresh list.';
       rtf = seen.filter(function (n) { return /\.rtf$/i.test(n); });
@@ -3599,7 +3614,7 @@ function fcShow(kind, title, text, btns, esc) {
 function fcHide() { fcBox.hidden = true; fcEsc = null; if (fcWas && fcWas.isConnected && fcWas !== document.body) { try { fcWas.focus(); } catch (e) {} } fcWas = null; }
 async function fcWrong(h) {
   var e, kid = null, good = false;
-  if (/^(recipe type|images|menus and shopping)$/i.test(h.name)) { return { k: 'sub' }; }
+  if (/^(recipe type|images|menus and shopping|deleted recipes)$/i.test(h.name)) { return { k: 'sub' }; }
   try { for await (e of h.values()) { if (e.kind !== 'directory') { continue; } if (/^recipe type$/i.test(e.name)) { good = true; } if (/^cooking_companion$/i.test(e.name)) { kid = e; } } } catch (x) {}
   return kid && !good ? { k: 'in', kid: kid } : { k: '' };
 }
@@ -4124,7 +4139,11 @@ function rlBtn(text, f) { var b = rlMk('button', '', text); b.type = 'button'; b
 function rlWebLink(url, text) { var a = rlMk('a', '', text); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a; }
 // rlItem(base): the entry of the recipes folder list whose file has this name, or null. rlByUrl(url): the entry whose recipe comes from this web address, or null.
 function rlItem(base) { var b = String(base || '').toLowerCase(); return (b && rfList.filter(function (it) { return !it.bad && rlBase(it.name).toLowerCase() === b; })[0]) || null; }
-function rlByUrl(url) { var k = rlKey(url); return (k && rfList.filter(function (it) { return !it.bad && it.url && rlKey(it.url) === k; })[0]) || null; }
+// Duplicates have the same web address as the recipe they were made from: then the one that is not 'Another version' of one of the others is meant.
+function rlByUrl(url) {
+  var k = rlKey(url), l = k ? rfList.filter(function (it) { return !it.bad && it.url && rlKey(it.url) === k; }) : [];
+  return l.filter(function (it) { return !it.rel.some(function (x) { return x.label === 'Another version' && l.some(function (y) { return y !== it && x.recipe && rlBase(y.name).toLowerCase() === x.recipe.toLowerCase(); }); }); })[0] || l[0] || null;
+}
 // rlBack(t): the links other recipes in the folder have to this one: [{ label, it }]. Left out when this recipe already links to that one.
 function rlBack(t) {
   var r = t && t.recipe, out = [], me, src;
@@ -5892,7 +5911,7 @@ function ogBackTo(x) { var c = ogMake(x); OG_PARTS.forEach(function (k) { if (c[
 function oeItems() { return rfList.filter(function (it) { return !it.bad && it.og; }).sort(function (a, b) { return a.og < b.og ? 1 : a.og > b.og ? -1 : natCmp(a.ttl || a.name, b.ttl || b.name); }); }
 function oeNum(n) { return n + (n === 1 ? ' recipe' : ' recipes'); }
 // oeCount(): the button under the recipe box.
-function oeCount() { var n = oeItems().length; if (rfRoot !== oeRoot) { oeLast = null; } oeBtn.hidden = !rfReady || vwEditing() || !(n || oeLast); oeBtn.textContent = 'Edited recipes (' + n + ')...'; }
+function oeCount() { dlCount(); var n = oeItems().length; if (rfRoot !== oeRoot) { oeLast = null; } oeBtn.hidden = !rfReady || vwEditing() || !(n || oeLast); oeBtn.textContent = 'Edited recipes (' + n + ')...'; }
 function oeSay(text, cls) { oeStatus.textContent = text; oeStatus.className = 'svs' + (cls ? ' ' + cls : ''); }
 function oeUndoBtn() { if (oeLast) { oeStatus.appendChild(document.createTextNode(' ')); oeStatus.appendChild(rlBtn('Undo', oeUndo)); } }
 function oeDraw() {
@@ -5973,6 +5992,8 @@ async function vwShow(top) {
   if (!rfRoot) { vwWelcome(); return; }
   if (!rfReady) { vwTell('Press Reconnect and allow access. The browser asks for this again from time to time.'); return; }
   qlNeed(); await unNeed(); if (no !== vwNo) { return; }
+  if (w) { dlLast = null; }
+  if (!w && dlLast) { vwTell(dlLast.title + ' was deleted. It is kept in the folder ' + DL_DIR + '.', 'Undo', dlUndo); vwMsg.appendChild(rlMk('p', 'sbn', DL_HOW)); vwShut0 = true; vwShutW = ''; return; }
   if (!w) { vwTell('Choose a recipe above: click the box to see all ' + rfList.filter(function (x) { return !x.bad; }).length + ', or type part of a name.'); vwShut0 = true; vwShutW = ''; if (vwXup) { vwList(); } return; }
   vwXup = false; vwShut0 = false;
   it = rlItem(w);
@@ -6175,9 +6196,9 @@ function vwDraw(it, o, w) {
   } else if (!og) {
   h.appendChild(rlBtn('Load into a timer', function () { rlLoad(it, function (m) { say.className = 'svs ok'; say.textContent = m + ' '; var a = rlMk('a', '', 'Go to the timers'); a.href = '#timers'; say.appendChild(a); }, vwX); })); h.lastChild.className = 'go';
   }
-  h.appendChild(rlBtn('Expand all', function () { vwAll(true); })); h.appendChild(rlBtn('Collapse all', function () { vwAll(false); }));
-  if (!ed) { h.appendChild(rlBtn('Add to menu', function () { pnFromRecipe(it, say, vwX); })); pb = rlBtn('Add a photo'); h.appendChild(pb); pan = rlMk('div', 'php'); pan.hidden = true; vwBody.appendChild(pan); if (og) { h.removeChild(pb); h.removeChild(h.lastChild); } if (ogHas(cur)) { vwBody.insertBefore(ogBox(cur, og), pan); } }
-  if (ed) { h.appendChild(d); h = rlMk('div', 'vwh'); vwBody.appendChild(h); } else { vwBody.appendChild(d); if (no) { d.textContent = 'This recipe cannot be edited here: ' + no; d.className = 'svs bad'; } else if (edSaid) { d.textContent = edSaid; d.className = 'svs ok'; } edSaid = ''; phStart(w, title, fig, pb, pan, say); top = r.ingredients.length || o.steps.length ? vwScaleBox(o) : vwYield; if (top) { vwBody.appendChild(top); } }
+  h.appendChild(rlBtn('Expand all', function () { vwAll(true); })); h.appendChild(rlBtn('Collapse all', function () { vwAll(false); })); if (ed || no) { h.appendChild(rlBtn('Delete recipe...', function () { dlAsk(it); })); h.lastChild.title = 'Take this recipe out of your recipes. You can restore it later'; }
+  if (!ed) { h.appendChild(rlBtn('Add to menu', function () { pnFromRecipe(it, say, vwX); })); pb = rlBtn('Add a photo'); h.appendChild(pb); pan = rlMk('div', 'php'); pan.hidden = true; vwBody.appendChild(pan); if (og) { h.removeChild(pb); h.removeChild(h.lastChild); } else { h.appendChild(rlBtn('Duplicate...', function () { dpOpen(it, cur); })); h.lastChild.title = 'Make a copy of this recipe under a new name, to change as you like'; } if (ogHas(cur)) { vwBody.insertBefore(ogBox(cur, og), pan); } }
+  if (ed) { h.appendChild(d); if (edSaid) { d.textContent = edSaid; d.className = 'svs ok'; } h = rlMk('div', 'vwh'); vwBody.appendChild(h); } else { vwBody.appendChild(d); if (no) { d.textContent = 'This recipe cannot be edited here: ' + no; d.className = 'svs bad'; } else if (edSaid) { d.textContent = edSaid; d.className = 'svs ok'; } edSaid = ''; phStart(w, title, fig, pb, pan, say); top = r.ingredients.length || o.steps.length ? vwScaleBox(o) : vwYield; if (top) { vwBody.appendChild(top); } }
   VW_SECS.forEach(function (s) {
     var sec = rlMk('section', 'vws'), hd = rlMk('h3'), b = rlBtn('', function () { vwToggle(s[0], !!vwShut[s[0]]); }), c = rlMk('div', 'vwc');
     c.id = 'vwc_' + s[0]; b.className = 'vwt'; b.setAttribute('aria-controls', c.id); hd.appendChild(b); sec.appendChild(hd); sec.appendChild(c); vwBody.appendChild(sec);
@@ -6287,6 +6308,175 @@ navHush.onclick = function () { document.getElementById('silenceAll').click(); }
 window.addEventListener('hashchange', vwRoute);
 // The buttons of the edit form stay just under the top line, however tall that is.
 if (window.ResizeObserver) { new ResizeObserver(function () { document.body.style.setProperty('--navh', document.getElementById('nav').offsetHeight + 'px'); }).observe(document.getElementById('nav')); }
+// ----- Recipe page: Delete recipe and Deleted recipes -----
+// A deleted recipe is never erased by the page: it is moved to the folder DL_DIR inside the recipes folder, which the recipe list leaves out. Each deletion gets its own folder there, named after the recipe, the day and the time, holding the recipe file, its photo and DL_FROM ({ title, path: where the recipe was, when }). Files are copied and checked first, and only then removed from their old place.
+//   dlAsk(it) asks, dlDo(it) moves, dlBack(x) moves back (never over a recipe or photo that is there now). dlL = the deleted recipes, newest first: [{ dir, title, path, when }], read with the recipes folder (dlLoad). dlLast = the one just deleted, for Undo on the recipe page, until another recipe is opened.
+var DL_HOW = 'The app never erases recipes. To remove this one for good, open the Deleted recipes folder in ' + (/Mac/.test(navigator.platform) ? 'Finder' : 'File Explorer') + ' (it is inside your recipes folder) and delete it there yourself.';
+var DL_DIR = 'Deleted recipes', DL_FROM = 'where it was.data', dlL = [], dlLast = null, dlBusy = false, dlBox = document.getElementById('dlBox'), dlList = document.getElementById('dlList'), dlStatus = document.getElementById('dlStatus'), dlBtn = document.getElementById('dlOpen');
+function dlSay(text, cls) { dlStatus.textContent = text; dlStatus.className = 'svs' + (cls ? ' ' + cls : ''); }
+function dlCount() { dlBtn.hidden = !rfReady || vwEditing() || !dlL.length; dlBtn.textContent = 'Deleted recipes (' + dlL.length + ')...'; }
+async function dlLoad() {
+  var root = rfRoot, out = [], d, e, x;
+  try {
+    d = await root.getDirectoryHandle(DL_DIR);
+    for await (e of d.values()) {
+      if (e.kind !== 'directory') { continue; }
+      try { x = JSON.parse(await readTextFile(await (await e.getFileHandle(DL_FROM)).getFile())); if (x && rs(x.path, 900)) { out.push({ dir: e.name, title: rs(x.title, 200) || rlBase(x.path), path: String(x.path), when: rs(x.when, 30) }); } } catch (e2) { /* not one of ours */ }
+    }
+  } catch (e3) { /* nothing was deleted yet */ }
+  if (root !== rfRoot) { return; }
+  out.sort(function (a, b) { return a.when < b.when ? 1 : a.when > b.when ? -1 : 0; }); dlL = out; dlCount(); if (!dlBox.hidden) { dlDraw(); }
+}
+// dlCopy(f, d, nm): writes file f as nm in folder d and checks it. dlHas(d, nm): the file nm in folder d, or null.
+async function dlCopy(f, d, nm) {
+  var a = await f.arrayBuffer(), h = await d.getFileHandle(nm, { create: true }), w = await h.createWritable(), b, i;
+  await w.write(a); await w.close(); b = new Uint8Array(await (await h.getFile()).arrayBuffer()); a = new Uint8Array(a);
+  for (i = 0; i < a.length && a[i] === b[i]; i++) { /* compare */ }
+  if (a.length !== b.length || i < a.length) { throw new Error(nm + ' did not read back as expected.'); }
+  return h;
+}
+async function dlHas(d, nm) { try { return d ? await d.getFileHandle(nm) : null; } catch (e) { if (e && e.name === 'NotFoundError') { return null; } throw e; } }
+async function dlPhotos() { try { return await rfRoot.getDirectoryHandle(PH_DIR); } catch (e) { return null; } }
+async function dlAsk(it) {
+  var b = rlBase(it.name), o, n, k, m = [], used;
+  if (dlBusy || edBusy) { return; }
+  try { o = await rcRead(it); } catch (e) { cfAsk('The recipe was not deleted', e.message, [{ t: 'OK', c: 'y' }]); return; }
+  n = mnClean(o.my_notes).length; k = rfList.filter(function (x) { return x !== it && x.rel.some(function (l) { return l.recipe && l.recipe.toLowerCase() === b.toLowerCase(); }); }).length;
+  used = timers.filter(function (t) { return t.recipe && t.recipe.path === it.name; }).map(function (t) { return t.i + 1; });
+  if (edDirty()) { m.push('The changes you have not saved will be lost.'); }
+  if (n) { m.push(n === 1 ? 'It has one of your notes.' : 'It has ' + n + ' of your notes.'); }
+  if (k) { m.push(k === 1 ? '1 other recipe links to it.' : k + ' other recipes link to it.'); }
+  if (used.length) { m.push('Timer ' + used.join(', ') + ' has it loaded, and keeps its steps.'); }
+  cfAsk('Delete ' + (rs(o.title, 200) || b) + '?', (m.length ? m.join('\n') + '\n\n' : '') + 'The recipe, its photo and your notes move to the folder ' + DL_DIR + '. You can restore them later.', [{ t: 'Keep it', c: 'y' }, { t: 'Delete recipe', c: 'n', f: function () { dlDo(it, rs(o.title, 200)); } }]);
+}
+async function dlDo(it, title) {
+  var b = rlBase(it.name), parts = it.name.split('/'), nm = parts[parts.length - 1], d = rfRoot, pd, top, to, dir, o, i, h, ph = [], x, gone = false, now = new Date(), p2 = function (n) { return (n < 10 ? '0' : '') + n; }, tm = [p2(now.getHours()), p2(now.getMinutes()), p2(now.getSeconds())].join('.'), left = '';
+  if (dlBusy) { return; }
+  dlBusy = true; vwPage.inert = true;
+  try {
+    await sfAllow(); o = await rcRead(it); if (rs(o.title, 200) !== title) { throw new Error(it.name + ' now holds a different recipe.'); }
+    for (i = 0; i < parts.length - 1; i++) { d = await d.getDirectoryHandle(parts[i]); }
+    top = await rfRoot.getDirectoryHandle(DL_DIR, { create: true }); dir = b.slice(0, 80) + ' ' + pnToday() + ' ' + tm; to = await top.getDirectoryHandle(dir, { create: true });
+    x = { dir: dir, title: title || b, path: it.name, when: pnToday() + ' ' + tm };
+    await dlCopy(await (await d.getFileHandle(nm)).getFile(), to, nm);
+    pd = await dlPhotos(); for (i = 0; i < PH_EXT.length; i++) { h = await dlHas(pd, b + PH_EXT[i]); if (h) { await dlCopy(await h.getFile(), to, h.name); ph.push(h.name); } }
+    await dlCopy(new Blob([JSON.stringify({ title: x.title, path: x.path, when: x.when }, null, 2) + '\n']), to, DL_FROM);
+    await d.removeEntry(nm); gone = true;
+    for (i = 0; i < ph.length; i++) { try { await pd.removeEntry(ph[i]); } catch (e1) { left = ph[i]; } }
+  } catch (e) {
+    if (!gone) { if (to) { try { await top.removeEntry(dir, { recursive: true }); } catch (e2) { /* nothing to tidy */ } } dlBusy = false; vwPage.inert = false; cfAsk('The recipe was not deleted', (e && e.message) || 'Unknown error', [{ t: 'OK', c: 'y' }]); return; }
+  }
+  rfList = rfList.filter(function (y) { return y.name !== it.name; }); rfSeenN = rfList.filter(function (y) { return !y.bad; }).length; vwPath = vwPath.filter(function (y) { return y !== b; });
+  x.row = qlIn(b); if (x.row) { qlD.now = qlD.now.filter(function (y) { return y.b !== b; }); qlSave(); }
+  dlL.unshift(x); dlLast = x; dlBusy = false; vwPage.inert = false; rfFill(); edGo('#recipe');
+  if (left) { cfAsk('The photo is still there', 'The recipe was deleted, but its photo ' + PH_DIR + '/' + left + ' could not be removed. A copy is kept with the deleted recipe.', [{ t: 'OK', c: 'y' }]); }
+}
+// dlBack(x): puts a deleted recipe back where it was. Returns its entry in the recipe list. Throws a plain message when nothing was put back.
+async function dlBack(x) {
+  var parts = x.path.split('/'), nm = parts[parts.length - 1], b = rlBase(nm), top, from, d = rfRoot, pd, i, h, f, ph = [], made = [], it;
+  await sfAllow();
+  try { top = await rfRoot.getDirectoryHandle(DL_DIR); from = await top.getDirectoryHandle(x.dir); f = await (await from.getFileHandle(nm)).getFile(); } catch (e) { throw new Error('its file is not in the folder ' + DL_DIR + ' any more.'); }
+  if (rlItem(b)) { throw new Error('you now have another recipe with the file name ' + b + '. Nothing was changed.'); }
+  for (i = 0; i < parts.length - 1; i++) { d = await d.getDirectoryHandle(parts[i], { create: true }); }
+  if (await dlHas(d, nm)) { throw new Error('there is already a file called ' + x.path + '. Nothing was changed.'); }
+  for (i = 0; i < PH_EXT.length; i++) { h = await dlHas(from, b + PH_EXT[i]); if (h) { ph.push(h); } }
+  if (ph.length) { pd = await rfRoot.getDirectoryHandle(PH_DIR, { create: true }); for (i = 0; i < ph.length; i++) { if (await dlHas(pd, ph[i].name)) { throw new Error('there is already a photo called ' + ph[i].name + ' in the folder ' + PH_DIR + '. Nothing was changed.'); } } }
+  try {
+    for (i = 0; i < ph.length; i++) { made.push([pd, ph[i].name]); await dlCopy(await ph[i].getFile(), pd, ph[i].name); }
+    made.push([d, nm]); h = await dlCopy(f, d, nm);
+  } catch (e2) { for (i = 0; i < made.length; i++) { try { await made[i][0].removeEntry(made[i][1]); } catch (e3) { /* nothing to tidy */ } } throw e2; }
+  // Only what the page put there is removed; the folder stays when something else is in it.
+  ph = ph.map(function (y) { return y.name; }).concat([nm, DL_FROM, '.DS_Store']); for (i = 0; i < ph.length; i++) { try { await from.removeEntry(ph[i]); } catch (e4) { /* not there */ } }
+  try { await top.removeEntry(x.dir); } catch (e5) { /* something else is in it */ }
+  dlL = dlL.filter(function (y) { return y.dir !== x.dir; }); if (dlLast && dlLast.dir === x.dir) { dlLast = null; }
+  await rfAdd(rfList, h, x.path.slice(0, x.path.length - nm.length)); rfList.sort(function (a, c) { return natCmp(a.name, c.name); }); rfFill(); vwFolder();
+  it = rlItem(b); if (x.row && it && qlD && !qlIn(b)) { qlD.now.push({ b: b, n: rlName(it) }); qlSave(); }
+  return it;
+}
+async function dlUndo() {
+  var x = dlLast; if (!x || dlBusy) { return; }
+  dlBusy = true;
+  try { await dlBack(x); dlBusy = false; edSaid = x.title + ' was restored.'; location.hash = '#recipe=' + encodeURIComponent(rlBase(x.path)); }
+  catch (e) { dlBusy = false; cfAsk('The recipe was not restored', x.title + ': ' + ((e && e.message) || 'unknown error'), [{ t: 'OK', c: 'y' }]); }
+}
+function dlDraw() {
+  dlList.innerHTML = '';
+  dlList.appendChild(rlMk('div', 'sbn', dlL.length ? 'Restore returns a recipe to the folder it was in, with its photo and your notes. The app never erases recipes: to remove them for good, open the folder ' + DL_DIR + ' (inside your recipes folder) in ' + (/Mac/.test(navigator.platform) ? 'Finder' : 'File Explorer') + ' and delete them there yourself.' : 'There are no deleted recipes.'));
+  dlL.forEach(function (x) {
+    var d = rlMk('div', 'oer'), b = rlBtn('Restore', async function () {
+      if (dlBusy) { return; }
+      dlBusy = true; dlList.inert = true; dlSay('Restoring ' + x.title + '...');
+      try { await dlBack(x); dlBusy = false; dlDraw(); dlSay(x.title + ' was restored. ', 'ok'); var a = rlMk('a', '', 'View it'); a.href = '#recipe=' + encodeURIComponent(rlBase(x.path)); a.onclick = function () { dlShut(); }; dlStatus.appendChild(a); vwShow(false); }
+      catch (e) { dlBusy = false; dlSay(x.title + ' was not restored: ' + ((e && e.message) || 'unknown error'), 'bad'); }
+      dlList.inert = false;
+    });
+    b.setAttribute('aria-label', 'Restore ' + x.title); d.appendChild(rlMk('b', 'dlT', x.title)); d.appendChild(rlMk('span', 'pnd', 'deleted ' + mnShowDate(x.when.slice(0, 10)))); d.appendChild(b); dlList.appendChild(d);
+  });
+}
+function dlShut() { if (!dlBusy) { dlBox.hidden = true; } }
+dlBtn.onclick = function () { dlSay(''); dlDraw(); dlBox.hidden = false; dlList.scrollTop = 0; document.getElementById('dlDone').focus(); dlLoad(); };
+document.getElementById('dlX').onclick = dlShut; document.getElementById('dlDone').onclick = dlShut; dlBox.onclick = function (e) { if (e.target === dlBox) { dlShut(); } };
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !dlBox.hidden && cfBox.hidden) { e.stopImmediatePropagation(); e.preventDefault(); dlShut(); } }, true);
+// ----- Recipe page: Duplicate -----
+// Duplicate... makes a second recipe file in the same folder as the first, with what you typed in brackets after the title and after a hyphen in the file name, and opens it on the edit page. The photo is copied too. The duplicate has a link 'Another version' to the first recipe (which shows it under From your other recipes; its own file is not changed). Your notes stay behind unless the box is ticked, and it has no kept original: its original is the recipe as duplicated, kept at the first change like any other.
+// dpIt = the recipe's entry in the folder list, dpO = its contents as shown, dpBusy = a duplicate is being made.
+var dpBox = document.getElementById('dpBox'), dpId = document.getElementById('dpId'), dpNew = document.getElementById('dpNew'), dpMine = document.getElementById('dpMine'), dpGo = document.getElementById('dpGo'), dpStatus = document.getElementById('dpStatus'), dpIt = null, dpO = null, dpBusy = false;
+function dpSay(text, cls) { dpStatus.textContent = text; dpStatus.className = 'svs' + (cls ? ' ' + cls : ''); }
+// dpPlan(): the title and file name (base) for what is typed, and why they cannot be used (no), or null when nothing is typed.
+function dpPlan() {
+  var w = rs(rs(dpId.value, 60).replace(/^[(\[\s]+|[)\]\s]+$/g, '')), t, s, b;
+  if (!w) { return null; }
+  t = (rs(dpO.title, 130) || rlBase(dpIt.name)) + ' (' + w + ')'; s = svSlug(w).replace(/\.json$/, ''); if (!/[a-z0-9]/i.test(w.normalize('NFD'))) { s = 'copy'; }
+  b = rlBase(dpIt.name).slice(0, 100) + '-' + s;
+  return { title: t, base: b, no: rfList.some(function (x) { return rlBase(x.name).toLowerCase() === b.toLowerCase() || pnNorm(x.ttl) === pnNorm(t); }) ? 'You already have a recipe with that name. Type something different.' : '' };
+}
+function dpLook() {
+  var p = dpPlan();
+  dpNew.textContent = p ? 'New recipe: ' + p.title : ''; dpGo.disabled = dpBusy || !p || !!p.no;
+  if (!dpBusy) { dpSay(p ? p.no : '', p && p.no ? 'bad' : ''); }
+}
+function dpOpen(it, o) {
+  var n = mnClean(o.my_notes).length;
+  dpIt = it; dpO = o; dpId.value = ''; dpMine.checked = false;
+  document.getElementById('dpMineL').hidden = !n; document.getElementById('dpMineT').textContent = 'Copy my notes and ratings too (' + n + ')';
+  document.getElementById('dpX').hidden = vwX === 1;
+  dpBox.hidden = false; dpLook(); dpId.focus();
+}
+function dpShut() { if (!dpBusy) { dpBox.hidden = true; } }
+async function dpMake() {
+  var p = dpPlan(), it = dpIt, mine = dpMine.checked, o, c, d, h, w, i, json, parts, nm, ph, f, made = false, said;
+  if (dpBusy || !p || p.no) { return; }
+  dpBusy = true; dpLook(); dpSay('Making the duplicate...');
+  try {
+    await sfAllow();
+    o = await rcRead(it); c = ogCopy(o);
+    c.title = p.title; delete c.original; if (!mine) { delete c.my_notes; }
+    c.related = (Array.isArray(c.related) ? c.related : []).concat([{ label: 'Another version', title: rs(o.title, 200) || rlBase(it.name), recipe: rlBase(it.name) }]);
+    json = JSON.stringify(c, null, 2) + '\n'; if (typeof parseRecipeText(json) === 'string') { throw new Error('this recipe has a problem that has to be corrected first. Press Edit to see it.'); }
+    d = rfRoot; parts = it.name.split('/'); nm = p.base + '.json'; for (i = 0; i < parts.length - 1; i++) { d = await d.getDirectoryHandle(parts[i]); }
+    // Nothing that exists is ever replaced: not a recipe file, and not a photo that has this name.
+    try { await d.getFileHandle(nm); i = -1; } catch (e) { if (!e || e.name !== 'NotFoundError') { throw e; } }
+    if (i === -1 || await phFind(p.base)) { throw new Error('there is already a file with the name ' + p.base + '. Type something different.'); }
+    h = await d.getFileHandle(nm, { create: true }); made = true;
+    w = await h.createWritable(); await w.write(json); await w.close();
+    if (await readTextFile(await h.getFile()) !== json) { throw new Error(nm + ' did not read back as expected.'); }
+    made = false; said = 'This is your duplicate. Change what you like, then press Save changes.';
+    ph = await phFind(rlBase(it.name));
+    if (ph) {
+      try {
+        f = await ph.getFile(); d = await rfRoot.getDirectoryHandle(PH_DIR); w = await (await d.getFileHandle(p.base + /\.[^.]*$/.exec(ph.name)[0].toLowerCase(), { create: true })).createWritable(); await w.write(f); await w.close();
+      } catch (e3) { said += ' The photo could not be copied; you can add it on the recipe page.'; }
+    }
+    await rfAdd(rfList, h, it.name.slice(0, it.name.length - parts[parts.length - 1].length)); rfList.sort(function (a, b) { return natCmp(a.name, b.name); }); rfFill(); vwFolder();
+    dpBusy = false; dpShut(); edSaid = said; location.hash = '#edit=' + encodeURIComponent(p.base);
+  } catch (e) {
+    if (made) { try { await d.removeEntry(nm); } catch (e2) { /* nothing to tidy */ } }
+    dpBusy = false; dpLook(); dpSay('The duplicate was not made: ' + ((e && e.message) || 'unknown error'), 'bad');
+  }
+}
+dpId.oninput = dpLook; dpId.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); dpMake(); } }; dpGo.onclick = dpMake;
+document.getElementById('dpClose').onclick = dpShut; document.getElementById('dpNo').onclick = dpShut; dpBox.onclick = function (e) { if (e.target === dpBox) { dpShut(); } };
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !dpBox.hidden && cfBox.hidden) { e.stopImmediatePropagation(); e.preventDefault(); dpShut(); } }, true);
 // ----- Recipe page: photos -----
 // A recipe's photo is a picture file in the folder 'images' inside the recipes folder, with the same name as the recipe file: images/split-pea-soup.jpg goes with split-pea-soup.json. Nothing about it is written in the recipe file. Photos added here are made smaller (PH_MAX pixels on the long side) and saved as .jpg; a .jpeg, .png or .webp file put in the folder by hand is shown too.
 //   A photo comes in through phTake(): from Paste photo or Ctrl/Cmd+V (after Copy Image on a web page), a picture file, or a file dragged onto the page. phAt = the recipe shown: base = its file name, title, h = the picture file or null, url = the address of the picture on the page, fig / pan / btn = the places for the picture, the photo buttons and the button that opens them, say = the status line.
@@ -6397,7 +6587,7 @@ async function phDrop(p, keep) {
   return 'Photo removed.';
 }
 // phFree(): true when the recipe page is showing a recipe and no window is open over it.
-function phFree() { return !!phAt && !vwPage.hidden && !vwE && ![].some.call(document.querySelectorAll('#cvBox, #cfBox, #infoBox, #stepBox, #ingBox, #srcBox, #svBox, #mnBox, #rlBox, #rvBox, #oeBox, #drBox, #bcBox, #alertBox'), function (b) { return !b.hidden; }); }
+function phFree() { return !!phAt && !vwPage.hidden && !vwE && ![].some.call(document.querySelectorAll('#cvBox, #cfBox, #infoBox, #stepBox, #ingBox, #srcBox, #svBox, #mnBox, #rlBox, #rvBox, #oeBox, #dpBox, #dlBox, #drBox, #bcBox, #alertBox'), function (b) { return !b.hidden; }); }
 // Ctrl/Cmd+V on the recipe page. Left alone in a text box, and when the clipboard also has text (copied cells, for example) unless the photo buttons are open.
 document.addEventListener('paste', function (e) {
   var c = e.clipboardData, f, open;

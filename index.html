@@ -86,7 +86,7 @@ input.ev[hidden], select.evu[hidden], textarea.act[hidden], .stb[hidden], .stsum
 #stepBox { position:fixed; inset:0; background:rgba(0,0,0,0.45); display:flex; align-items:center; justify-content:center; z-index:45; } #stepBox[hidden] { display:none; }
 .sb { background:#fff; border:3px solid #242CA8; border-radius:12px; padding:16px 20px; width:1260px; max-width:96vw; max-height:88vh; display:flex; flex-direction:column; box-shadow:0 8px 40px rgba(0,0,0,0.4); }
 .sb h2 { margin:0; color:#242CA8; font-size:22px; } .sbh { display:flex; align-items:center; gap:18px; margin:0 0 8px; } .sb button.sbx { width:34px; height:34px; padding:0; font-size:20px; line-height:1; font-weight:700; background-color:#d62828; border-color:#9b1c1c; border-radius:4px; color:#fff; flex:none; } .sb button.sbx:hover { background-color:#b81e1e; } .sbo { display:flex; flex-wrap:wrap; gap:14px; align-items:center; margin-bottom:8px; } .sbt { overflow:auto; }
-/* #sbTab is the table of steps. textarea.sa is the plain text box used to edit a step; input.sv the time box; td.n the row number; td.k the cell with the clock time and the Tick / Dismiss / Mute buttons. */
+/* #sbTab is the table of steps. textarea.sa is the plain text box used to edit a step; input.sv the time box; td.n the row number; td.k the cell with the clock time and the Tick / Mute buttons. */
 /* The last column heading is long, so unlike the other headings (which never wrap) it may wrap onto several lines above the three buttons. */
 #sbHd { white-space:normal; min-width:112px; line-height:1.2; } #sbTab th.cb { white-space:normal; min-width:78px; max-width:150px; line-height:1.2; font-size:13px; }
 #sbTab { width:100%; } #sbTab textarea.sa { font:inherit; border:1px solid #bbb; border-radius:4px; padding:3px 4px; background:var(--fill); color:#0000cc; width:100%; min-width:400px; box-sizing:border-box; resize:none; overflow:hidden; display:block; line-height:1.3; } #sbTab input.sv { width:90px; } #sbTab td.n { width:56px; text-align:center; white-space:nowrap; } #sbTab td.b { white-space:nowrap; } #sbTab td.k { white-space:nowrap; } .sc { font-weight:600; color:#0E3F22; } .sc.done { font-weight:400; color:#777777; } #sbTab td.r { white-space:nowrap; }
@@ -190,7 +190,7 @@ body.vw > .bar, body.vw > table, body.vw > .note { display:none !important; } bo
 #cfBox { position:fixed; inset:0; background:rgba(0,0,0,0.45); display:flex; align-items:center; justify-content:center; z-index:70; } #cfBox[hidden] { display:none; }
 .cf { background:#fff; border:3px solid #c97a5f; border-radius:12px; padding:16px 20px; width:520px; max-width:92vw; box-shadow:0 8px 40px rgba(0,0,0,0.4); } .cf h2 { margin:0 0 8px; color:#9b3d1f; font-size:21px; } .cf p { margin:0 0 16px; font-size:16px; line-height:1.4; white-space:pre-line; }
 .cfb { display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end; } .cfb button { font-size:15px; padding:6px 14px; } .cfb button:focus { outline:3px solid #242CA8; outline-offset:2px; } .cfb button.y { background:#FFE08A; border-color:#c9a227; font-weight:600; } .cfb button.n { background:#F7B09A; border-color:#c97a5f; font-weight:600; }
-.sr { font-weight:600; } .sr.bad { color:#c0392b; } .sbn { margin:8px 0; font-size:13px; color:#333; } .sbb { display:flex; gap:10px; justify-content:space-between; } #sbTick[hidden], .tkm[hidden], #sbMute[hidden], .mu[hidden], .mub[hidden] { display:none; } #sbDiag { color:#b00020; font-weight:bold; font-size:14px; padding:2px 6px; } #sbDiag[hidden] { display:none; } .tkm { background:#A8E6B0; border-color:#5aa866; color:#000; font-weight:600; background-image:var(--bev); box-shadow:inset 0 1px 0 rgba(255,255,255,0.85), inset 0 -2px 0 rgba(0,0,0,0.22), 0 2px 3px rgba(0,0,0,0.30); } #sbDismiss[hidden], .dm[hidden], .dmb[hidden] { display:none; } #sbDismiss:disabled, .dm:disabled, .dmb:disabled { opacity:0.5; cursor:not-allowed; } #sbStop:disabled { background:#d2d2d2; background-image:none; border-color:#a8a8a8; color:#777777; box-shadow:none; cursor:not-allowed; } button.pz.tick { background:#A8E6B0; border-color:#5aa866; } .tkb { background:#A8E6B0; border-color:#5aa866; font-weight:600; } .tkb[hidden] { display:none; } .skb { background:#FFE08A; border-color:#c9a227; font-weight:600; } .skb[hidden] { display:none; } #sbTab td.k .sc { display:block; } #sbTab td.k .kb { display:flex; flex-wrap:wrap; gap:6px; } #sbTab td.k .kb > button:not([hidden]) { margin-top:4px; } .sbnx { font-size:18px; font-weight:700; color:#0E3F22; margin:0 0 10px; padding:8px 12px; border:2px solid #2e9d4a; border-radius:8px; background:#f1faf2; } .sbnx.w { color:#9b3d1f; border-color:#c0392b; background:#fdecea; } .sbnx:empty { display:none; } #sbImport { margin-left:auto; } #sbBody select { font:inherit; } .sb button { font-size:15px; padding:6px 14px; }
+.sr { font-weight:600; } .sr.bad { color:#c0392b; } .sbn { margin:8px 0; font-size:13px; color:#333; } .sbb { display:flex; gap:10px; justify-content:space-between; } button.gnx { background:#1E7B34; background-image:none; border-color:#0E3F22; color:#fff; font-weight:700; white-space:nowrap; } .sbh { flex-wrap:wrap; } #sbTick.gnx { font-size:18px; padding:10px 18px; } #sbTick[hidden], .tkm[hidden], #sbMute[hidden], .mu[hidden], .mub[hidden] { display:none; } #sbDiag { color:#b00020; font-weight:bold; font-size:14px; padding:2px 6px; } #sbDiag[hidden] { display:none; } .tkm { background:#A8E6B0; border-color:#5aa866; color:#000; font-weight:600; background-image:var(--bev); box-shadow:inset 0 1px 0 rgba(255,255,255,0.85), inset 0 -2px 0 rgba(0,0,0,0.22), 0 2px 3px rgba(0,0,0,0.30); } #sbDismiss[hidden], .dm[hidden], .dmb[hidden] { display:none; } #sbDismiss:disabled, .dm:disabled, .dmb:disabled { opacity:0.5; cursor:not-allowed; } #sbStop:disabled { background:#d2d2d2; background-image:none; border-color:#a8a8a8; color:#777777; box-shadow:none; cursor:not-allowed; } button.pz.tick { background:#A8E6B0; border-color:#5aa866; } .tkb { background:#A8E6B0; border-color:#5aa866; font-weight:600; } .tkb[hidden] { display:none; } .skb { background:#FFE08A; border-color:#c9a227; font-weight:600; } .skb[hidden] { display:none; } #sbTab td.k .sc { display:block; } #sbTab td.k .kb { display:flex; flex-wrap:wrap; gap:6px; } #sbTab td.k .kb > button:not([hidden]) { margin-top:4px; } .sbnx { font-size:18px; font-weight:700; color:#0E3F22; margin:0 0 10px; padding:8px 12px; border:2px solid #2e9d4a; border-radius:8px; background:#f1faf2; } .sbnx.w { color:#9b3d1f; border-color:#c0392b; background:#fdecea; } .sbnx:empty { display:none; } #sbImport { margin-left:auto; } #sbBody select { font:inherit; } .sb button { font-size:15px; padding:6px 14px; }
 td.nx { white-space:pre-line; }
 #navH { display:flex; gap:8px; } .itxt[hidden] { display:none; } body.vw #nav { flex-wrap:wrap; } @media (max-width:600px) { #nav { flex-wrap:wrap; } #nav h1 { flex:1 1 0; min-width:0; font-size:22px; line-height:1.2; } #nav h1 small { display:block; } #navH { flex-basis:100%; } }
 /* HELP WINDOW (#infoBox, panel .ib): the 'How to Use' text. .itxt is the scrolling text area with its h3 headings and bullet lists. */
@@ -211,7 +211,7 @@ td.nx { white-space:pre-line; }
 <body><script>if (location.hash !== '#timers') { document.body.classList.add('vw'); } /* the recipe page opens first: keeps the timer page from flashing by */</script>
 <!-- PAGE TITLE. The small grey 'prototype RTnn' is the version of this page; it goes up by one with every change. -->
 <!-- TOP LINE: the menu button (upper left) switches between the timer page and the recipe page; #navSt says what the timers are doing while you read a recipe. -->
-<div id="nav"><button type="button" id="navBtn" title="Menu" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">&#9776;</button><div id="navMenu" hidden><a href="#recipe" id="navView">View a Recipe</a><a href="#timers" id="navTimers">Recipe &amp; General Timers</a><a href="#shop" id="navMenus">Shopping &amp; Menus</a><a href="#factors" id="navFac">Conversion Factors</a><a href="#dishes" id="navDish">Dish Weights, Portions &amp; Salting</a><a href="#diary" id="navDiary">Meal Diary</a><a href="#food" id="navFood">Food Inventory</a><a href="#fresh" id="navFresh">Start Fresh</a></div><h1><span id="navT">View a Recipe</span> <small style="font-size:12px;color:#888;font-weight:400"><span id="navNm">Cooking Companion, </span>prototype CC170</small></h1><span id="navH"><button type="button" id="overBtn" title="What this app does">Overview</button> <button type="button" id="infoBtn" title="How to use this page">How to Use</button></span><span id="navF" hidden></span><span id="navW"><a href="#timers" id="navSt"></a> <button type="button" id="navHush" hidden>Silence</button></span></div>
+<div id="nav"><button type="button" id="navBtn" title="Menu" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">&#9776;</button><div id="navMenu" hidden><a href="#recipe" id="navView">View a Recipe</a><a href="#timers" id="navTimers">Recipe &amp; General Timers</a><a href="#shop" id="navMenus">Shopping &amp; Menus</a><a href="#factors" id="navFac">Conversion Factors</a><a href="#dishes" id="navDish">Dish Weights, Portions &amp; Salting</a><a href="#diary" id="navDiary">Meal Diary</a><a href="#food" id="navFood">Food Inventory</a><a href="#fresh" id="navFresh">Start Fresh</a></div><h1><span id="navT">View a Recipe</span> <small style="font-size:12px;color:#888;font-weight:400"><span id="navNm">Cooking Companion, </span>prototype CC172</small></h1><span id="navH"><button type="button" id="overBtn" title="What this app does">Overview</button> <button type="button" id="infoBtn" title="How to use this page">How to Use</button></span><span id="navF" hidden></span><span id="navW"><a href="#timers" id="navSt"></a> <button type="button" id="navHush" hidden>Silence</button></span></div>
 <!-- RECIPE PAGE (filled in by vwDraw): the recipe box with its drop-down list, then the recipe in sections that open and close. -->
 <!-- MENU AND SHOPPING LIST PAGE (#pnPage, drawn by pnShow). #pnPrint is the list on paper. -->
 <div id="pnPage" hidden></div><div id="pnPrint"></div>
@@ -280,7 +280,7 @@ td.nx { white-space:pre-line; }
 <h3>Start Fresh</h3>
 <p>Clear the lists you choose, for example when you start with a folder from another cook. A backup is saved first.</p>
 <h3>Recipe &amp; General Timers</h3>
-<p>Run up to 10 timers at once. A timer can be a simple countdown, or it can follow a recipe step by step: it rings when a timed step ends, waits for you to tick off a job, and reminds you when something is due.</p>
+<p>Run up to 10 timers at once. A timer can be a simple countdown, or it can follow a recipe step by step: it rings when a timed step ends and you press <b>Start next step</b> when you are ready, waits for you to tick off a job, and reminds you when something is due.</p>
 <h3>How they work together</h3>
 <ul>
 <li>One button on the recipe page loads the recipe into a timer.</li>
@@ -370,7 +370,7 @@ td.nx { white-space:pre-line; }
 <h3>Editing the steps</h3>
 <ul>
 <li>Click a step to change its text. Put a tip on the lines below it (Shift+Enter starts a new line).</li>
-<li><b>Type</b>: a <b>Timed</b> step rings when its time is up. A <b>Check</b> waits until you tick it. A <b>Reminder</b> sounds and holds nothing up.</li>
+<li><b>Type</b>: a <b>Timed</b> step rings when its time is up, then waits until you press <b>Start next step</b>. A <b>Check</b> waits until you tick it. A <b>Reminder</b> sounds and holds nothing up.</li>
 <li>The time beside a step is the wait after the step before it. To count from the start instead, change <b>Times are</b> above the table. 1:30 means 1 hour 30 minutes.</li>
 <li>The handle, <b>+</b> and cross work as they do for ingredients. <b>Undo delete</b> under the table puts back steps you deleted.</li>
 <li>An amount typed as <i>3/4 tsp salt</i> becomes <i>salt (3/4 tsp)</i> when you leave the step. The tick box under the table turns this off.</li>
@@ -580,7 +580,7 @@ td.nx { white-space:pre-line; }
 <li><b>Interval Time</b>: how often to ring, in seconds, minutes or hours (at least 10 seconds). It is greyed out when Ring Timing is set to At the end only. With Step table it is replaced by a View or edit steps button (see Step table below). When Ring Timing is At the end only, the boxes and the Action box are greyed out and cannot be selected. Clicking them shows a note to set Ring Timing to equal interval or step table.</li>
 <li><b>Total Time</b>: how long the timer runs, in seconds, minutes, hours or days. Choose No limit to keep going until you stop it. With Ring Timing set to Step table it is filled in from the last step (see Step table below).</li>
 <li><b>Ring Timing</b>: Equal interval sounds an alarm each time the Interval Time passes. At the end only sounds one alarm when the total time is up. Step table sounds an alarm at each step of a list you build with the View or edit steps button, for example 5 and 20 minutes after you press Start (see Step table below).</li>
-<li><b>Ring Repeat</b>: how many times each alarm plays (1 to 10), or Until silenced, which repeats the sound until you dismiss it.</li>
+<li><b>Ring Repeat</b>: how many times each alarm plays (1 to 10), or Until silenced, which repeats the sound until you press <b>Mute</b>.</li>
 <li><b>Ring Sound</b>: choose Tones, Spoken label, Online sound or My audio file. Tones opens a second list with the simple alarm tones and melodies (Beep, Chime, Bell and so on), plus any sound files kept in the shared tones folder. Choosing a sound plays a short preview. See Choosing a sound and Picking a song from your music below.</li>
 </ul>
 <h3>Step table</h3>
@@ -596,8 +596,9 @@ td.nx { white-space:pre-line; }
 </ul>
 <h3>Starting, stopping and resetting</h3>
 <ul>
+<li><b>Start next step</b> is the green button that appears when a step's time is up and its alarm rings. Press it when you are ready: the sound stops and the next step begins. Until you press it the clock is held, so the next step gets its full time and every later step moves later by the time you took. Food that is still in the oven or on the stove goes on cooking while you decide. <b>Mute</b> turns off the sound, and the timer goes on waiting for you. After the last step there is no next step, so only Mute appears.</li>
 <li><b>Start</b> begins that timer. Once a timer has run, finished or been stopped, the button reads <b>Restart</b>: it runs the timer again from the beginning with the same settings, or with any changes you make to the boxes first. If a choice is missing, a message under Status says which one.</li>
-<li><b>Pause</b> freezes a running timer, for example when a step is taking longer than planned. Status shows Paused, any ringing alarm is silenced, and the countdowns stand still. Press <b>Resume</b> (the same button) and every remaining alarm moves later by the time you spent paused, so the gaps between the remaining steps stay the same. You can pause and resume as often as you like. A paused timer is not kept if you reload the page. The Pause button stays visible all the time (greyed out when nothing is running). While a Check waits for you, the clock is already held, so Pause is greyed out and a green <b>Tick</b> button sits beside it. If a button in the View or edit steps window cannot do its job, a message box now says why instead of doing nothing. While a Check waits, <b>Dismiss</b> silences only the sound that is playing (it comes back about a minute later), and <b>Mute</b> stops the repeating sound for that Check until you press Unmute or tick it. The same Mute button also sits on the waiting step's own row in the View or edit steps table, and it mutes only that Check: the next Check will sound as usual. A Check that comes up stays silent for its first minute (the big alert, if you have ticked it, still shows at once, and the waiting line counts down to the sound); then it sounds, and repeats about once a minute until you tick it.</li>
+<li><b>Pause</b> freezes a running timer, for example when a step is taking longer than planned. Status shows Paused, any ringing alarm is silenced, and the countdowns stand still. Press <b>Resume</b> (the same button) and every remaining alarm moves later by the time you spent paused, so the gaps between the remaining steps stay the same. You can pause and resume as often as you like. A paused timer is not kept if you reload the page. The Pause button stays visible all the time (greyed out when nothing is running). While a Check waits for you, the clock is already held, so Pause is greyed out and a green <b>Tick</b> button sits beside it. If a button in the View or edit steps window cannot do its job, a message box now says why instead of doing nothing. While a Check waits, <b>Mute</b> turns off its sound until you press <b>Unmute</b> or tick it. The same Mute button also sits on the waiting step's own row in the View or edit steps table, and it mutes only that Check: the next Check will sound as usual. A Check that comes up stays silent for its first minute (the big alert, if you have ticked it, still shows at once, and the waiting line counts down to the sound); then it sounds, and repeats about once a minute until you tick it.</li>
 <li><b>Stop</b> ends the timer and silences it. It also ends a paused timer. If the timer is running or paused, a warning asks first, with the safe choice highlighted: for a paused timer choose <b>Resume</b> to carry on, for a running timer choose <b>Keep running</b> or <b>Pause instead</b>. <b>Restart</b> and <b>Stop all</b> ask in the same way. Press Escape to close a warning without changing anything. To skip the warning, hold <b>Shift</b> while you click <b>Stop</b>, <b>Restart</b> or <b>Stop all</b>: it then acts at once. Shift+click does not work on a touch screen.</li>
 <li><b>Reset</b> stops the timer, clears its progress and empties Timer Label, Action, Interval Time (or the steps), Total Time and the unit boxes. It sets Ring Timing to At the end only and Ring Repeat to Until silenced, and keeps the Ring Sound. The small ▾ button beside Reset opens two choices: <b>Reset, keep sound</b> (same as Reset) and <b>Reset + sound</b>, which also clears the Ring Sound, any chosen audio file or web address, and the Stop after boxes (back to 15 s).</li>
 <li><b>Start all</b>, <b>Stop all</b>, <b>Reset all</b> and <b>Silence all</b> in the top bar work on every timer. The small ▾ beside <b>Reset all</b> offers the same two choices for every timer: keep the sounds, or clear them too.</li>
@@ -629,8 +630,8 @@ td.nx { white-space:pre-line; }
 </ul>
 <h3>When an alarm rings</h3>
 <ul>
-<li>With <b>Big alert on screen</b> ticked, a <b>big alert</b> covers the page and stays until you press Dismiss. It is off by default: tick Big alert on screen in the toolbar to turn it on.</li>
-<li>The <b>floating window</b> is a small window that stays on top of other pages and apps, showing your running timers and a red alert with a Dismiss button. It opens when you press Start, or press Show floating window. It works in Chrome, Brave and Edge. It starts small and grows taller as more timers run. If it does not shrink again when timers end, click once inside it. Leave it in a corner of the screen. If you close it, press the button again.</li>
+<li>With <b>Big alert on screen</b> ticked, a <b>big alert</b> covers the page and stays until you press one of its buttons. It is off by default: tick Big alert on screen in the toolbar to turn it on.</li>
+<li>The <b>floating window</b> is a small window that stays on top of other pages and apps, showing your running timers and a red alert with a Mute button. It opens when you press Start, or press Show floating window. It works in Chrome, Brave and Edge. It starts small and grows taller as more timers run. If it does not shrink again when timers end, click once inside it. Leave it in a corner of the screen. If you close it, press the button again.</li>
 <li><b>Pop-up notification</b> shows a banner on your computer for each alarm, and it stays until you click it. It is ticked by default. Your browser will ask permission the first time you press Start; choose Allow. If you choose Block, untick the box or change the site's notification setting in the browser.</li>
 <li><b>Speak label after sound</b> makes every alarm speak after its sound: the Action text at each interval, and The (label) is finished when the timer ends.</li>
 <li><b>Volume</b> and <b>Gap between repeats</b> in the top bar adjust loudness and the pause between repeats. Leave the gap blank for the automatic pause.</li>
@@ -669,8 +670,8 @@ td.nx { white-space:pre-line; }
 <div id="cfBox" hidden><div class="cf"><h2 id="cfTitle"></h2><p id="cfMsg"></p><div class="cfb" id="cfBtns"></div></div></div>
 <!-- IMPORT WINDOW: opened by Import recipe... (steps window). A search box over the recipes in the recipes folder; Choose a file instead... opens the ordinary file chooser. -->
 <div id="imBox" hidden><div class="ib" role="dialog" aria-modal="true" aria-labelledby="imTitle"><h2 id="imTitle"></h2><input type="text" id="imFind" autocomplete="off" aria-labelledby="imTitle" placeholder="Type to search your recipes"><div id="imMsg" class="sbn" hidden></div><div id="imHits"></div><div class="abtn"><button type="button" id="imFile">Choose a file instead...</button><button type="button" id="imClose">Cancel</button></div></div></div>
-<!-- STEPS WINDOW. Header buttons (close, Start/Restart, Pause/Resume, Tick, Dismiss, Mute, Stop, Reset, Import recipe), then the 'next alarm' line, the Time unit and Times are menus with the Ingredients and Source buttons, the steps table (its body #sbBody is filled by the script), a notes line and the Clear all and Undo delete buttons. -->
-<div id="stepBox" hidden><div class="sb"><div class="sbh"><button type="button" class="sbx" id="sbClose" title="Close this window (your steps are saved)" aria-label="Close">&#10005;</button><h2 id="sbTitle">Steps</h2><button type="button" class="st" id="sbStart" title="Start this timer">Start</button><button type="button" class="pz" id="sbPause" title="Pause this timer">Pause</button><button type="button" class="st" id="sbTick" hidden>Tick</button><button type="button" id="sbDismiss" title="Silence the sound and close the big alert. The timer keeps waiting for you." hidden>Dismiss</button><button type="button" id="sbMute" title="Stop this Check from repeating its sound" hidden>Mute</button><button type="button" class="sp" id="sbStop" title="Stop this timer">Stop</button><button type="button" id="sbReset" title="Stop this timer and clear its steps and label">Reset</button><button type="button" id="sbImport" title="Find one of your recipes and fill this table with it">Import recipe...</button><button type="button" id="sbSave" title="Save this recipe (the steps, ingredients, source and notes) as a recipe file">Save recipe file...</button><button type="button" id="sbCopy" title="Save this recipe as a new file, and leave the file it came from as it is" hidden>Save as another file...</button><input type="file" id="sbFile" accept=".json,application/json" hidden></div>
+<!-- STEPS WINDOW. Header buttons (close, Start/Restart, Pause/Resume, Tick, Mute, Stop, Reset, Import recipe), then the 'next alarm' line, the Time unit and Times are menus with the Ingredients and Source buttons, the steps table (its body #sbBody is filled by the script), a notes line and the Clear all and Undo delete buttons. -->
+<div id="stepBox" hidden><div class="sb"><div class="sbh"><button type="button" class="sbx" id="sbClose" title="Close this window (your steps are saved)" aria-label="Close">&#10005;</button><h2 id="sbTitle">Steps</h2><button type="button" class="st" id="sbStart" title="Start this timer">Start</button><button type="button" class="pz" id="sbPause" title="Pause this timer">Pause</button><button type="button" class="st" id="sbTick" hidden>Tick</button><button type="button" id="sbDismiss" title="Turn off the sound" hidden>Mute</button><button type="button" id="sbMute" title="Stop this Check from repeating its sound" hidden>Mute</button><button type="button" class="sp" id="sbStop" title="Stop this timer">Stop</button><button type="button" id="sbReset" title="Stop this timer and clear its steps and label">Reset</button><button type="button" id="sbImport" title="Find one of your recipes and fill this table with it">Import recipe...</button><button type="button" id="sbSave" title="Save this recipe (the steps, ingredients, source and notes) as a recipe file">Save recipe file...</button><button type="button" id="sbCopy" title="Save this recipe as a new file, and leave the file it came from as it is" hidden>Save as another file...</button><input type="file" id="sbFile" accept=".json,application/json" hidden></div>
 <div class="sbnx" id="sbNext"></div>
 <div class="sbo"><label>Time unit <select id="sbUnit"><option value="seconds">seconds</option><option value="minutes">minutes</option><option value="hours">hours</option></select></label> <label>Times are <select id="sbBasis"><option value="gap">the wait after the previous step</option><option value="start">counted from the start</option></select></label><span class="sbi"><button type="button" id="sbIng" title="Show the ingredients, with a tick box for each one you have prepared, or edit the list">Ingredients</button><button type="button" id="sbSrc" title="Recipe title, yield, notes and where the recipe comes from (you can edit them)">Source and notes</button><button type="button" id="sbMine" title="Your own dated notes and ratings from the times you made this recipe">My notes</button><button type="button" id="sbRel" title="Your other recipes and web pages that go with this recipe">Related</button></span></div>
 <div class="vwsc" id="sbScale" hidden></div>
@@ -719,8 +720,8 @@ Lines starting with # are comments and are ignored.</div>
 <div class="drb"><button type="button" class="go" id="bcStart" disabled>Start converting</button><button type="button" id="bcStop" disabled>Stop</button></div>
 <div class="svs" id="bcStatus"></div><div class="bcl" id="bcList"></div></div></div>
 <div id="ivTip" hidden></div>
-<!-- BIG ALERT. The list #abList is rebuilt by showAlerts() whenever a timer needs attention; 'Dismiss all' silences every timer. -->
-<div id="alertBox" hidden><div class="ab"><h2>Time is up</h2><div id="abList"></div><div class="abtn"><button type="button" class="go" id="abAll">Dismiss all</button></div></div></div>
+<!-- BIG ALERT. The list #abList is rebuilt by showAlerts() whenever a timer needs attention; 'Mute all' silences every timer. -->
+<div id="alertBox" hidden><div class="ab"><h2>Time is up</h2><div id="abList"></div><div class="abtn"><button type="button" class="go" id="abAll">Mute all</button></div></div></div>
 <!-- THE TIMER TABLE. The header names the thirteen columns; the body (#rows) is empty here and filled with ten rows by addRow() when the script starts. -->
 <table>
 <thead><tr><th>#</th><th>Timer Label</th><th>Interval Time</th><th>Total Time</th><th>Ring Timing</th><th>Ring Repeat</th><th>Ring Sound</th><th>Controls</th><th>Status</th><th>Progress</th><th>Next alarm in</th><th>Time left</th><th>Finishes at</th></tr></thead>
@@ -1282,6 +1283,7 @@ function stepProgress() {
 // stepNextText(t): the line at the top of the steps window: what a waiting Check is waiting for (with how long, and the countdown to its first sound or 'sound muted'), or the time until the next alarm (with its clock time and name), or Paused / Finished / Stopped / Not started yet.
 function stepNextText(t) {
   var now = Date.now(), e, kind, ref;
+  if (tgOn(t)) { return 'Time is up: ' + t.gate.act + '   Press Start next step when you are ready (waiting ' + fmt(now - t.pausedAt) + (t.gateMute ? ', sound muted' : '') + ')' + (tgNext(t) ? '. Next: ' + tgNext(t) : ''); }
   if (t.gate) { return 'Waiting for you: ' + t.gate.act + '   (waiting ' + fmt(now - t.pausedAt) + ')' + (t.gateMute ? ' - sound muted' : ((!t.ring && t.gateNext > now) ? ' - sound in ' + fmt(t.gateNext - now) : '')); }
   if (t.phase === 'running' || t.phase === 'paused') {
     if (!t.nextDue) { return ''; }
@@ -1296,8 +1298,8 @@ function stepNextText(t) {
 }
 // stepClockRefresh(): run every tick while the steps window is open (and after most actions). It brings the whole window up to date with the running timer.
 //   live = the timer is running or paused with a schedule. same = and the window shows the same steps it was started with. Only when 'same' is true can per-row times and states be shown.
-//   For every row: lock the Skip box for steps already done or skipped; show 'skipped', 'Started', 'Check at ...', 'Reminder at ...' or the ring time (planned time plus time paused, minus time skipped), and in the Clock time column 'done', 'waiting for you' or the real time of day it will happen; show the Tick, Dismiss and Mute buttons only on the Check that is waiting.
-//   Then the window's buttons: Pause/Resume, Tick, Start/Restart, Stop, Dismiss, Mute, the 'Next alarm' line, the Ingredients/Source buttons, the progress shading and the text-box re-fit.
+//   For every row: lock the Skip box for steps already done or skipped; show 'skipped', 'Started', 'Check at ...', 'Reminder at ...' or the ring time (planned time plus time paused, minus time skipped), and in the Clock time column 'done', 'waiting for you' or the real time of day it will happen; show the Tick and Mute buttons only on the Check that is waiting.
+//   Then the window's buttons: Pause/Resume, Tick, Start/Restart, Stop, Mute, the 'Next alarm' line, the Ingredients/Source buttons, the progress shading and the text-box re-fit.
 function stepClockRefresh() {
   var t = stepT, live, same, abs, plan, c, lock, now, ref, i, rf, a, off, done = 0, orig, lastIdx = -1, last = 0, p, k, cidx = [], cc = 0, kd, isG, pos = {};
   if (!t || !stepW) { return; }
@@ -1314,7 +1316,7 @@ function stepClockRefresh() {
     rf = stepRefs[i];
     if (!rf) { continue; }
     a = abs[i]; kd = rk(stepW.rows[i]); rf.tb.hidden = true; rf.dm.hidden = true; rf.mb.hidden = true;
-    c = cidx[i]; lock = (c < 0) || (same && ((pos[c] !== undefined && pos[c] < t.n) || !!(t.skipped && t.skipped[c])));
+    c = cidx[i]; lock = (c < 0) || (same && tgOn(t) && t.gate.k === c) || (same && ((pos[c] !== undefined && pos[c] < t.n) || !!(t.skipped && t.skipped[c])));
     rf.sc.disabled = lock; rf.sc.checked = (c >= 0) && (!!stepW.rows[i].s || (same && !!(t.skipped && t.skipped[c])));
     if (plan.drop[i]) { rf.at.textContent = 'skipped'; rf.at.title = ''; rf.ck.textContent = same ? 'skipped' : ''; rf.ck.className = 'sc done'; continue; }
     if (!same || a === null || stepBlankRow(stepW.rows[i])) {
@@ -1328,10 +1330,10 @@ function stepClockRefresh() {
     if (a === 0 && kd === 'timed') { rf.ck.textContent = 'Started'; rf.ck.className = 'sc done'; rf.at.title = ''; continue; }
     rf.at.textContent = (kd === 'check' ? 'Check at ' : (kd === 'rem' ? 'Reminder at ' : '')) + fmt(a + off) + (i === lastIdx ? ' - cooking finished' : '');
     rf.at.title = off > 0 ? ('Planned ' + fmt(a) + ', plus ' + fmt(off) + ' paused') : (off < 0 ? ('Planned ' + fmt(a) + ', minus ' + fmt(-off) + ' skipped') : '');
-    if (kd === 'check') {
-      isG = !!t.gate && t.gate.k === cidx[i];
-      rf.tb.hidden = !isG; rf.dm.hidden = !isG; rf.dm.disabled = !(t.ring || t.ack); rf.mb.hidden = !isG; rf.mb.textContent = t.gateMute ? 'Unmute' : 'Mute';
-      if (isG) { rf.ck.textContent = 'waiting for you'; rf.ck.className = 'sc'; continue; }
+    if (kd === 'check' || kd === 'timed') {
+      isG = !!t.gate && t.gate.k === cidx[i]; rf.tb.textContent = goTx(t); rf.tb.classList.toggle('gnx', tgOn(t)); rf.tb.title = isG ? goTip(t) : '';
+      rf.tb.hidden = !isG; rf.mb.hidden = !isG; rf.mb.title = muTip(t); rf.mb.textContent = t.gateMute ? 'Unmute' : 'Mute';
+      if (isG) { rf.ck.textContent = tgOn(t) ? 'time is up' : 'waiting for you'; rf.ck.className = 'sc'; continue; }
     }
     if (t.skipped && t.skipped[cidx[i]]) { rf.ck.textContent = 'skipped'; rf.ck.className = 'sc done'; continue; }
     if (pos[cidx[i]] === undefined || pos[cidx[i]] < t.n) { rf.ck.textContent = 'done'; rf.ck.className = 'sc done'; }
@@ -1340,17 +1342,17 @@ function stepClockRefresh() {
   sbPause.hidden = false;
   sbPause.disabled = !(t.phase === 'running' || (t.phase === 'paused' && !t.gate));
   sbPause.textContent = (t.phase === 'paused' && !t.gate) ? 'Resume' : 'Pause';
-  sbPause.title = t.gate ? 'The clock is already held while this check waits. Press Tick to carry on.' : (t.phase === 'paused') ? 'Resume this timer (the remaining alarms move later by the time paused)' : (t.phase === 'running') ? 'Pause this timer' : 'Pause works while the timer is running. Press Start first.';
+  sbPause.title = t.gate ? goHeld(t) : (t.phase === 'paused') ? 'Resume this timer (the remaining alarms move later by the time paused)' : (t.phase === 'running') ? 'Pause this timer' : 'Pause works while the timer is running. Press Start first.';
   sbPause.className = (t.phase === 'paused' && !t.gate) ? 'st' : 'pz';
-  sbTick.hidden = !t.gate; sbTick.title = t.gate ? ('Tick this item when it is done: ' + t.gate.act) : '';
+  sbTick.hidden = !t.gate; sbTick.textContent = goTx(t); sbTick.classList.toggle('gnx', tgOn(t)); sbTick.title = goTip(t);
   sbStart.disabled = false; sbStart.textContent = (t.phase === 'ready') ? 'Start' : 'Restart';
   sbStart.title = (t.phase === 'ready') ? 'Start this timer with the steps shown here' : 'Run this timer again from the beginning with the steps shown here. If it is running or paused, a warning asks first.';
   sbStop.disabled = !(t.phase === 'running' || t.phase === 'paused');
   sbStop.title = (t.phase === 'running' || t.phase === 'paused') ? 'Stop this timer. A warning asks first. Shift+click stops without asking.' : 'This timer is not running.';
   sbLive.hidden = !live;
   if (live) { sbLive.textContent = same ? ('This timer is ' + (t.gate ? 'waiting for you' : (t.phase === 'paused' ? 'paused' : 'running')) + '. Rings at and Clock time include any time paused. Edits apply the next time you press Start, except the Skip boxes, which apply at once.') : 'Edits apply the next time you press Start.'; }
-  sbDismiss.hidden = !(t.gate || t.ring || t.ack); sbDismiss.disabled = !(t.ring || t.ack);
-  sbMute.hidden = !t.gate; sbMute.textContent = t.gateMute ? 'Unmute' : 'Mute'; sbMute.title = t.gateMute ? 'Turn the repeating sound back on for this Check' : 'Stop this Check from repeating its sound. Dismiss only silences the sound that is playing.';
+  sbDismiss.hidden = !!t.gate || !(t.ring || t.ack);
+  sbMute.hidden = !t.gate; sbMute.textContent = t.gateMute ? 'Unmute' : 'Mute'; sbMute.title = muTip(t);
   sbNext.textContent = stepNextText(t); sbNext.className = 'sbnx' + (t.gate ? ' w' : '');
   stepInfoButtons(t);
   stepProgress();
@@ -1383,7 +1385,7 @@ function stepRefresh() {
 function stepGrow(a) { if (a.style.display === 'none') { return; } a.style.height = 'auto'; a.style.height = (a.scrollHeight + 2) + 'px'; }
 // stepGrowAll(): re-fits every step text box (only while the window is open).
 function stepGrowAll() { var i; if (sbBox.hidden && !vwE) { return; } for (i = 0; i < stepRefs.length; i++) { if (stepRefs[i]) { stepGrow(stepRefs[i].a); } } }
-/* The text boxes were sized when the table was drawn. When the layout changes (the current row turns bold, a waiting Check shows Tick, Dismiss and Mute beside it, or the window is resized) the text can wrap onto more lines, so re-fit all boxes when that signature changes, and grow any box whose text no longer fits. */
+/* The text boxes were sized when the table was drawn. When the layout changes (the current row turns bold, a waiting Check shows Tick and Mute beside it, or the window is resized) the text can wrap onto more lines, so re-fit all boxes when that signature changes, and grow any box whose text no longer fits. */
 // stepGrowSig = a signature of the layout (current step, waiting Check, phase, window width). When it changes the boxes are re-fitted.
 var stepGrowSig = '';
 // stepGrowCheck(): called from stepClockRefresh(). Re-fits all boxes when the layout signature changes, and otherwise grows any single box whose text no longer fits.
@@ -1782,7 +1784,7 @@ function stepInsert(at) {
   if (stepRefs[at] && stepRefs[at].a) { stepRefs[at].a.focus(); }
 }
 // stepRow(i): builds table row i of the steps window from stepW.rows[i] and stores its parts in stepRefs[i].
-//   Columns: number with the drag handle, Type menu (Timed / Check / Reminder), Skip box, the step text, the time box, the 'Rings at' text, the clock-time cell with the Tick / Dismiss / Mute buttons, and the last column: the move up / move down arrows (touch screens only), the + (insert) button and the delete button.
+//   Columns: number with the drag handle, Type menu (Timed / Check / Reminder), Skip box, the step text, the time box, the 'Rings at' text, the clock-time cell with the Tick / Mute buttons, and the last column: the move up / move down arrows (touch screens only), the + (insert) button and the delete button.
 //   The step text exists twice: a plain text area (for editing) and a formatted reading view (paintStep). Normally the reading view shows; clicking or tabbing into it switches to the text area, and leaving the text area switches back. Empty rows stay in edit mode. In the text area the first line is the step text and any lines below it are the tip (Shift+Enter starts a new line; Enter moves to the time box).
 function stepRow(i) {
   var r = stepW.rows[i], tr = document.createElement('tr'), c0 = document.createElement('td'), c1 = document.createElement('td'), c2 = document.createElement('td'), c3 = document.createElement('td'), c4 = document.createElement('td'), ct = document.createElement('td'), ts = document.createElement('select');
@@ -1794,7 +1796,7 @@ function stepRow(i) {
   ts.value = rk(r); ts.title = 'Timed: rings at its time. Check: waits until you tick it. Reminder: sounds at its time and never holds anything up.'; a.title = 'The step text. Select ingredient text and press Ctrl+Shift+M (or Mark ingredient) to show it in bold dark red; the marks appear here as asterisks. A tip goes on the lines below: press Shift+Enter to start a new line, then type the tip.';
   ts.onchange = function () { stepW.rows[i].k = ts.value; stepRefresh(); };
   var cs = document.createElement('td'), sc = document.createElement('input'); cs.className = 'skc'; sc.type = 'checkbox'; sc.className = 'skx'; sc.checked = !!r.s; sc.title = 'Skip this step: it is left out. For a Timed step every later step moves earlier by its length. You can tick this before or after the timer starts.'; sc.onchange = function () { stepToggleSkip(i, sc.checked); }; cs.appendChild(sc);
-  at.className = 'sr'; var ckc = document.createElement('td'), ck = document.createElement('span'); ckc.className = 'k'; ck.className = 'sc'; ckc.appendChild(ck); var kb = document.createElement('div'); kb.className = 'kb'; ckc.appendChild(kb); var tb = document.createElement('button'); tb.type = 'button'; tb.textContent = 'Tick'; tb.className = 'tkb'; tb.hidden = true; tb.onclick = function () { if (stepT) { tickGate(stepT); tick(); stepClockRefresh(); } }; kb.appendChild(tb); var dm = document.createElement('button'); dm.type = 'button'; dm.textContent = 'Dismiss'; dm.className = 'dmb'; dm.hidden = true; dm.title = 'Silence the sound and close the big alert. The timer keeps waiting for you to tick.'; dm.onclick = function () { if (stepT) { dismissSound(stepT); tick(); stepClockRefresh(); } }; kb.appendChild(dm); var mb = document.createElement('button'); mb.type = 'button'; mb.textContent = 'Mute'; mb.className = 'mub'; mb.hidden = true; mb.title = 'Mute the sound of this Check only. The next Check will sound as usual.'; mb.onclick = function () { if (stepT && stepT.gate) { muteGate(stepT); tick(); stepClockRefresh(); } }; kb.appendChild(mb); var sk = document.createElement('button'); sk.type = 'button'; sk.textContent = 'Skip'; sk.className = 'skb'; sk.hidden = true; sk.title = 'Skip this step: it is dropped and every later step moves earlier'; sk.onclick = function () { if (stepT) { askSkip(stepT); } }; kb.appendChild(sk);
+  at.className = 'sr'; var ckc = document.createElement('td'), ck = document.createElement('span'); ckc.className = 'k'; ck.className = 'sc'; ckc.appendChild(ck); var kb = document.createElement('div'); kb.className = 'kb'; ckc.appendChild(kb); var tb = document.createElement('button'); tb.type = 'button'; tb.textContent = 'Tick'; tb.className = 'tkb'; tb.hidden = true; tb.onclick = function () { if (stepT) { tickGate(stepT); tick(); stepClockRefresh(); } }; kb.appendChild(tb); var dm = document.createElement('button'); dm.type = 'button'; dm.textContent = 'Mute'; dm.className = 'dmb'; dm.hidden = true; dm.title = 'Silence the sound and close the big alert. The timer keeps waiting for you to tick.'; dm.onclick = function () { if (stepT) { dismissSound(stepT); tick(); stepClockRefresh(); } }; kb.appendChild(dm); var mb = document.createElement('button'); mb.type = 'button'; mb.textContent = 'Mute'; mb.className = 'mub'; mb.hidden = true; mb.title = 'Mute the sound of this Check only. The next Check will sound as usual.'; mb.onclick = function () { if (stepT && stepT.gate) { muteGate(stepT); tick(); stepClockRefresh(); } }; kb.appendChild(mb); var sk = document.createElement('button'); sk.type = 'button'; sk.textContent = 'Skip'; sk.className = 'skb'; sk.hidden = true; sk.title = 'Skip this step: it is dropped and every later step moves earlier'; sk.onclick = function () { if (stepT) { askSkip(stepT); } }; kb.appendChild(sk);
   bu.type = 'button'; bu.className = 'smv'; bu.textContent = '\u25B2'; bu.title = 'Move up one place'; bd.type = 'button'; bd.className = 'smv'; bd.textContent = '\u25BC'; bd.title = 'Move down one place'; bx.type = 'button'; bx.className = 'sdel'; bx.textContent = '\u2715'; bx.title = 'Delete this step';
   a.oninput = function () { var p = a.value.split(/\r?\n/), head = p.shift(); stepW.rows[i].a = head; stepW.rows[i].d = p.join(' ').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, ''); stepGrow(a); stepRefresh(); };
   v.oninput = function () { stepW.rows[i].v = v.value; stepRefresh(); };
@@ -1961,7 +1963,7 @@ sbStop.onclick = function (e) {
   if (!t || (t.phase !== 'running' && t.phase !== 'paused')) { return; }
   if (e && e.shiftKey) { stopTimer(t); tick(); stepClockRefresh(); } else { askStop(t); }
 };
-// Dismiss button: silences the sound that is playing (and closes the big alert); the timer carries on waiting.
+// Mute button for an alarm that nothing is waiting on: silences the sound that is playing (and closes the big alert); the timer carries on waiting.
 sbDismiss.onclick = function () {
   var t = stepT;
   if (!t) { return; }
@@ -2176,7 +2178,7 @@ function cfPause(t) { return function () { if (t.phase === 'running') { pauseRes
 // askStop(t): Stop with a warning. A timer that is not running or paused stops at once. A waiting Check, a running timer and a paused timer each get a warning that stopping loses your place, with a safer alternative (Keep waiting, Resume, Pause instead).
 function askStop(t) {
   var p = (t.phase === 'paused');
-  if (t.gate) { cfAsk('Stop the timer?', label(t) + ' is waiting for you to tick "' + t.gate.act + '". Stopping ends it and you would lose your place.', [{ t: 'Keep waiting' }, { t: 'Stop timer', c: 'n', f: function () { stopTimer(t); tick(); } }]); return; }
+  if (t.gate) { cfAsk('Stop the timer?', label(t) + ' is waiting for you to ' + (tgOn(t) ? 'start the next step after' : 'tick') + ' "' + t.gate.act + '". Stopping ends it and you would lose your place.', [{ t: 'Keep waiting' }, { t: 'Stop timer', c: 'n', f: function () { stopTimer(t); tick(); } }]); return; }
   if (t.phase !== 'running' && !p) { stopTimer(t); return; }
   cfAsk(p ? 'Stop the paused timer?' : 'Stop the running timer?',
     label(t) + ' is ' + (p ? 'paused' : 'running') + '. Stopping ends it, and Restart would begin again from the start, so you would lose your place. ' + (p ? 'To carry on where you left off, choose Resume.' : 'To keep your place, choose Pause instead.'),
@@ -2186,7 +2188,7 @@ function askStop(t) {
 // askRestart(t, goFn): Restart with a warning, like askStop. goFn is what 'Restart from the start' does (default: start(t) then save). A timer that is not running or paused restarts at once.
 function askRestart(t, goFn) {
   var p = (t.phase === 'paused'), go = goFn || function () { start(t); save(); };
-  if (t.gate) { cfAsk('Restart the timer?', label(t) + ' is waiting for you to tick "' + t.gate.act + '". Restart begins again from the start.', [{ t: 'Keep waiting' }, { t: 'Restart from the start', c: 'n', f: go }]); return; }
+  if (t.gate) { cfAsk('Restart the timer?', label(t) + ' is waiting for you to ' + (tgOn(t) ? 'start the next step after' : 'tick') + ' "' + t.gate.act + '". Restart begins again from the start.', [{ t: 'Keep waiting' }, { t: 'Restart from the start', c: 'n', f: go }]); return; }
   if (t.phase !== 'running' && !p) { go(); return; }
   cfAsk('Restart the ' + (p ? 'paused' : 'running') + ' timer?',
     label(t) + ' is ' + (p ? 'paused' : 'running') + '. Restart begins again from the start and clears its progress and any time paused. ' + (p ? 'To carry on where you left off, choose Resume.' : 'To leave it running, choose Keep running.'),
@@ -2256,15 +2258,23 @@ function gateStart(t, e) {
     try { new Notification(label(t) + ' - ' + e.act, { body: 'Waiting for you', tag: 'ia' + t.id, requireInteraction: true }); } catch (e5) {}
   }
 }
-/* Dismiss: silence the sound that is playing and close the big alert. The timer keeps waiting, and the once-a-minute repeat of a waiting Check carries on (it makes a sound but does not open the alert again). */
-function dismissSound(t) { stopRing(t); }
+/* Turn off the sound that is playing and close the big alert. A waiting step that was sounding stays muted. Used by the Mute button of an alarm nothing waits on, by Mute all and by Silence all. */
+function dismissSound(t) { var on = !!t.ring || tgOn(t); stopRing(t); if (t.gate && on) { t.gateMute = true; } }
+// muTip(t): the tip on the Mute / Unmute button of a waiting step.
+function muTip(t) { return t.gateMute ? 'Turn the sound back on. It plays about once a minute while the timer waits for you.' : 'Turn off the sound. The timer keeps waiting for you.'; }
+// tgOn(t): has a Timed step rung, and is the timer waiting for 'Start next step'? goTx(t) and goTip(t): the words on the button that carries on, and its tip. tgNext(t): the step that comes next.
+function tgOn(t) { return !!t.gate && t.gate.kd === 'timed'; }
+function goTx(t) { return tgOn(t) ? 'Start next step' : 'Tick'; }
+function tgNext(t) { var s = t.sched ? t.sched[t.n + 1] : null; return s && s.act ? s.act : ''; }
+function goTip(t) { return !t.gate ? '' : tgOn(t) ? 'Stop the sound and start the next step' + (tgNext(t) ? ': ' + tgNext(t) : '') : 'Tick this item when it is done: ' + t.gate.act; }
+function goHeld(t) { return tgOn(t) ? 'The clock is already held. Press Start next step to carry on.' : 'The clock is already held while this check waits. Press Tick to carry on.'; }
 /* Mute: stop a waiting Check from repeating its sound, and silence what is playing. Press it again (Unmute) to bring the sound back (the next repeat is a minute later). Ticking, Stop, Restart and Reset clear it, so the next Check sounds as usual. */
 function muteGate(t) { if (!t.gate) { return; } t.gateMute = !t.gateMute; if (t.gateMute) { stopRing(t); } else { t.gateNext = Date.now() + GATE_WAIT_MS; } }
 // tickGate(t): you ticked the waiting Check. Silences the sound, records how long the wait lasted in t.pauses, moves the start later by that wait (so every later step moves later by it), clears the gate and moves on to the next schedule item, or finishes the timer if that was the last.
 function tickGate(t) {
   var d;
   if (!t.gate || t.phase !== 'paused') { return; }
-  stopRing(t);
+  stopRing(t); if (tgOn(t)) { t.cur = ''; }
   d = Date.now() - t.pausedAt;
   if (!t.pauses) { t.pauses = []; }
   t.pauses.push({ at: t.pausedAt - t.start, len: d });
@@ -2831,12 +2841,14 @@ function stepAddEnd(rec) {
 // importInfo(title, text): shows a message box with an OK button.
 function importInfo(title, text) { cfAsk(title, text, [{ t: 'OK', c: 'y' }]); }
 // ----- Running a timer -----
+// A Timed step with more steps after it also holds the clock once it rings (t.gate = the step, kd 'timed') until Start next step is pressed; that press is tickGate() too.
 // serve(t, now): called every tick for a running timer. While the next item is due: a 'check' item holds the clock (gateStart) and stops; a 'rem' (reminder) item sounds once; a timed item rings. An item more than 'grace' late (half the interval, at most two minutes, for example after the computer slept) counts as missed instead of ringing. Then it moves to the next item, or finishes the timer after the last.
 function serve(t, now) {
   var grace = Math.min(t.intervalMs / 2, 120000), e;
   while (t.phase === 'running' && t.nextDue && now >= t.nextDue) {
     e = t.sched ? t.sched[t.n] : null;
     if (e && e.kd === 'check') { gateStart(t, e); return; }
+    if (e && e.kd === 'timed' && t.n + 1 < t.count) { t.rung++; ringNow(t); t.gate = e; t.gateMute = false; t.pausedAt = t.nextDue; t.phase = 'paused'; t.gateNext = now + GATE_WAIT_MS; return; }
     if (e && e.kd === 'rem') { if (now - t.nextDue <= grace) { t.rung++; remindNow(t, e); } else { t.missed++; } }
     else if (now - t.nextDue <= grace) { t.rung++; ringNow(t); } else { t.missed++; }
     t.n++;
@@ -2873,10 +2885,10 @@ function paintRow(t) {
 }
 // draw(t, now): updates one timer's row on screen every tick: the Status word (Ready / Running / Waiting / Ringing / Paused / Finished / Stopped, with a colour class), the Pause/Resume and Tick buttons, the ring highlight, 'Finishes at', the progress bar and percentage, 'Time left', and 'Next alarm in' (or 'Waiting for you' with the Check's text). A paused timer is measured at the moment it paused, so its clocks stand still.
 function draw(t, now) {
-  var st = t.gate ? 'Waiting' : (t.ring ? 'Ringing' : NAMES[t.phase]), ref = (t.phase === 'paused' && t.pausedAt) ? t.pausedAt : now, pz = (t.phase === 'paused');
+  var st = (t.gate && !(tgOn(t) && t.ring)) ? 'Waiting' : (t.ring ? 'Ringing' : NAMES[t.phase]), ref = (t.phase === 'paused' && t.pausedAt) ? t.pausedAt : now, pz = (t.phase === 'paused');
   var live = (t.phase === 'running' || t.phase === 'finished' || pz);
   var s = t.q('.stt'), p;
-  s.textContent = st; t.q('.pz').textContent = (pz && !t.gate) ? 'Resume' : 'Pause'; t.q('.pz').classList.remove('tick'); t.q('.tkm').hidden = !t.gate; t.q('.tkm').title = t.gate ? ('Tick this item when it is done: ' + t.gate.act) : ''; t.q('.dm').hidden = !t.gate; t.q('.dm').disabled = !(t.ring || t.ack); t.q('.mu').hidden = !t.gate; t.q('.mu').textContent = t.gateMute ? 'Unmute' : 'Mute'; t.q('.pz').title = t.gate ? 'The clock is already held while this check waits. Press Tick to carry on.' : pz ? 'Resume this timer (the remaining alarms move later by the time paused)' : 'Pause this timer'; t.q('.pz').disabled = !(t.phase === 'running' || (pz && !t.gate)); t.q('.st').textContent = (t.phase === 'ready') ? 'Start' : 'Restart'; t.q('.st').title = (t.phase === 'ready') ? 'Start this timer' : 'Run this timer again from the beginning. If it is running or paused, a warning asks first. Shift+click restarts without asking.';
+  s.textContent = st; t.q('.pz').textContent = (pz && !t.gate) ? 'Resume' : 'Pause'; t.q('.pz').classList.remove('tick'); t.q('.tkm').hidden = !t.gate; t.q('.tkm').textContent = goTx(t); t.q('.tkm').classList.toggle('gnx', tgOn(t)); t.q('.tkm').title = goTip(t); t.q('.dm').hidden = !!t.gate || !(t.ring || t.ack); t.q('.mu').hidden = !t.gate; t.q('.mu').title = muTip(t); t.q('.mu').textContent = t.gateMute ? 'Unmute' : 'Mute'; t.q('.pz').title = t.gate ? goHeld(t) : pz ? 'Resume this timer (the remaining alarms move later by the time paused)' : 'Pause this timer'; t.q('.pz').disabled = !(t.phase === 'running' || (pz && !t.gate)); t.q('.st').textContent = (t.phase === 'ready') ? 'Start' : 'Restart'; t.q('.st').title = (t.phase === 'ready') ? 'Start this timer' : 'Run this timer again from the beginning. If it is running or paused, a warning asks first. Shift+click restarts without asking.';
   s.className = 'stt s-' + st; s.parentNode.classList.toggle('sty', st === 'Ringing');
   t.tr.className = t.ring ? 'ring' : '';
   paintRow(t);
@@ -2891,12 +2903,12 @@ function draw(t, now) {
     t.q('.pc').textContent = '';
     t.q('.lf').textContent = (t.phase === 'running' || pz) ? 'No limit' : '';
   }
-  t.q('.nx').textContent = t.gate ? ('Waiting for you:\n' + t.gate.act) : ((t.phase === 'running' || pz) && t.nextDue) ? (pz ? fmt(t.nextDue - ref) + ' (paused)' : fmt(t.nextDue - now) + ' (' + new Date(t.nextDue).toLocaleTimeString() + ')') + nowAct(t) + nextAct(t) : '';
+  t.q('.nx').textContent = tgOn(t) ? ('Time is up:\n' + t.gate.act + (tgNext(t) ? '\nNext: ' + tgNext(t) : '')) : t.gate ? ('Waiting for you:\n' + t.gate.act) : ((t.phase === 'running' || pz) && t.nextDue) ? (pz ? fmt(t.nextDue - ref) + ' (paused)' : fmt(t.nextDue - now) + ' (' + new Date(t.nextDue).toLocaleTimeString() + ')') + nowAct(t) + nextAct(t) : '';
 }
 // ----- Floating window (Document Picture-in-Picture) -----
 // pip = the floating window (null when closed); pipRows = its row elements, one per timer; popPending = a window is being opened; pipFitN / pipNeedFit = bookkeeping for resizing it.
 var pip = null, pipRows = [], popPending = false, pipFitN = -1, pipNeedFit = false;
-// openPop(auto): opens the always-on-top floating window with the browser's Document Picture-in-Picture feature. It has its own small style sheet and one hidden row per timer (name, status line, Dismiss/Tick and Dismiss buttons). If it is already open it is just brought forward. 'auto' means it was opened by pressing Start, so no error message is shown if the browser cannot do it.
+// openPop(auto): opens the always-on-top floating window with the browser's Document Picture-in-Picture feature. It has its own small style sheet and one hidden row per timer (name, status line, Tick and Mute buttons). If it is already open it is just brought forward. 'auto' means it was opened by pressing Start, so no error message is shown if the browser cannot do it.
 function openPop(auto) {
   var dpp = window.documentPictureInPicture;
   if (popPending) { return; }
@@ -2914,7 +2926,7 @@ function openPop(auto) {
       '.r{display:flex;align-items:center;gap:10px;height:56px;box-sizing:border-box;padding:6px 12px;border-bottom:1px solid #ddd;overflow:hidden}' +
       '.r .t{flex:1}.r .n{font-weight:700;font-size:16px}.r .i{color:#555;font-size:13px}' +
       '.r.a{background:#fdecea}.r.a .n{color:#c0392b;font-size:18px}' +
-      '.r button{font-size:14px;padding:6px 12px}.r button:disabled{opacity:.45}#e{padding:14px 12px;color:#666}';
+      '.r button{font-size:14px;padding:6px 10px;white-space:nowrap}.r button:disabled{opacity:.45}#e{padding:14px 12px;color:#666}';
     d.head.appendChild(st);
     h.id = 'h'; h.textContent = 'Cooking Companion';
     d.body.appendChild(h);
@@ -2924,9 +2936,9 @@ function openPop(auto) {
     timers.forEach(function (t) {
       var r = d.createElement('div'), tx = d.createElement('div'), n = d.createElement('div'), i = d.createElement('div'), b = d.createElement('button'), b2 = d.createElement('button');
       r.className = 'r'; tx.className = 't'; n.className = 'n'; i.className = 'i';
-      b.type = 'button'; b.textContent = 'Dismiss';
+      b.type = 'button'; b.textContent = 'Mute';
       b.onclick = function () { if (t.gate) { tickGate(t); } else { stopRing(t); } tick(); };
-      b2.type = 'button'; b2.textContent = 'Dismiss'; b2.title = 'Silence the sound and close the big alert; the timer keeps waiting for you to tick'; b2.style.display = 'none'; b2.onclick = function () { dismissSound(t); tick(); };
+      b2.type = 'button'; b2.textContent = 'Mute'; b2.style.display = 'none'; b2.onclick = function () { muteGate(t); tick(); };
       tx.appendChild(n); tx.appendChild(i); r.appendChild(tx); r.appendChild(b); r.appendChild(b2);
       box.appendChild(r);
       pipRows.push({ r: r, n: n, i: i, b: b, b2: b2 });
@@ -2948,7 +2960,7 @@ function openPop(auto) {
 function fitPop(force) {
   var n = 0, H, dh, w = pip;
   if (!w || w.closed) { return; }
-  timers.forEach(function (t) { if (t.phase === 'running' || t.phase === 'paused' || t.ack) { n++; } });
+  timers.forEach(function (t) { if (t.phase === 'running' || t.phase === 'paused' || t.ack || t.ring) { n++; } });
   if (n === pipFitN && !force) { return; }
   H = 34 + (n > 0 ? 56 * n : 46);
   dh = H - w.innerHeight;
@@ -2965,22 +2977,22 @@ function updatePop(now) {
   if (pip && pip.closed) { pip = null; pipRows = []; }
   if (!pip || !pipRows.length) { return; }
   timers.forEach(function (t, k) {
-    var o = pipRows[k], on = (t.phase === 'running' || t.phase === 'paused' || t.ack);
+    var o = pipRows[k], on = (t.phase === 'running' || t.phase === 'paused' || t.ack || !!t.ring);
     o.r.style.display = on ? 'flex' : 'none';
     if (!on) { return; }
     any = true;
     o.n.textContent = label(t) + (t.gate ? ' - ' + t.gate.act : t.ack && t.action ? ' - ' + t.action : (t.cur ? ' - ' + t.cur : ''));
-    o.i.textContent = t.gate ? ('Waiting for you - ' + fmt(now - t.pausedAt) + ' so far') : t.ack ? (t.alarmText + (t.phase === 'finished' ? ' - finished' : '')) :
+    o.i.textContent = t.gate ? ((tgOn(t) ? 'Time is up - ' : 'Waiting for you - ') + fmt(now - t.pausedAt) + ' so far') : (t.ack || (t.ring && t.phase === 'finished')) ? (t.alarmText + (t.phase === 'finished' ? ' - finished' : '')) :
       ((t.phase === 'paused' ? 'Paused - next alarm in ' : 'Next alarm in ') + fmt(t.nextDue - ((t.phase === 'paused' && t.pausedAt) ? t.pausedAt : now)) + nextAct(t).replace('\n', ' - ') + (t.count ? ('   |   left ' + fmt(t.start + endMsOf(t) - ((t.phase === 'paused' && t.pausedAt) ? t.pausedAt : now))) : ''));
-    o.r.className = (t.ack || t.gate) ? 'r a' : 'r';
-    o.b.style.display = (t.ack || t.gate) ? '' : 'none'; o.b.textContent = t.gate ? 'Tick' : 'Dismiss'; o.b2.style.display = t.gate ? '' : 'none'; o.b2.disabled = !(t.ring || t.ack);
+    o.r.className = (t.ack || t.gate || t.ring) ? 'r a' : 'r';
+    o.b.style.display = (t.ack || t.gate || t.ring) ? '' : 'none'; o.b.textContent = t.gate ? goTx(t) : t.ring ? 'Mute' : 'Close'; o.b2.style.display = t.gate ? '' : 'none'; o.b2.textContent = t.gateMute ? 'Unmute' : 'Mute'; o.b2.title = muTip(t);
   });
   d = pip.document.getElementById('e');
   if (d) { d.style.display = any ? 'none' : 'block'; }
   fitPop(false);
 }
 // ----- Big alert -----
-// showAlerts(): builds the full-screen 'Time is up' box from every timer whose t.ack flag is set: name, step text, alarm time and a button ('Tick - done' for a waiting Check, 'Silence and dismiss' while a sound plays, else 'Dismiss'; a waiting Check also gets a Dismiss button for the sound only). A signature of the contents (abSig) means the box is rebuilt only when something changed. The box is hidden when no timer needs attention.
+// showAlerts(): builds the full-screen 'Time is up' box from every timer whose t.ack flag is set: name, step text, alarm time and a button ('Tick - done' for a waiting Check, 'Mute' while a sound plays, else 'Close'; a waiting step also gets a Mute button). A signature of the contents (abSig) means the box is rebuilt only when something changed. The box is hidden when no timer needs attention.
 function showAlerts() {
   var box = document.getElementById('alertBox'), list = document.getElementById('abList');
   var act = timers.filter(function (t) { return t.ack; });
@@ -2989,17 +3001,18 @@ function showAlerts() {
   abSig = sig;
   list.innerHTML = '';
   act.forEach(function (t) {
-    var ac, row = document.createElement('div'), tx = document.createElement('div'), nm = document.createElement('div'), dt = document.createElement('div'), b = document.createElement('button'), b2 = document.createElement('button'), b3 = document.createElement('button');
+    var ac, row = document.createElement('div'), tx = document.createElement('div'), nm = document.createElement('div'), dt = document.createElement('div'), b = document.createElement('button'), b3 = document.createElement('button');
     row.className = 'ai'; tx.className = 'txt'; nm.className = 'nm'; dt.className = 'dt';
     nm.textContent = label(t);
     dt.textContent = t.alarmText + (t.phase === 'finished' ? ' (last alarm - timer finished)' : '');
     b.type = 'button';
-    b.textContent = t.gate ? 'Tick - done' : (t.ring ? 'Silence and dismiss' : 'Dismiss');
+    if (tgOn(t)) { b.className = 'gnx'; }
+    b.textContent = tgOn(t) ? 'Start next step' : t.gate ? 'Tick - done' : (t.ring ? 'Mute' : 'Close');
     b.onclick = function () { if (t.gate) { tickGate(t); } else { stopRing(t); } tick(); };
     tx.appendChild(nm);
     if (t.action) { ac = document.createElement('div'); ac.className = 'ac'; ac.textContent = t.action; tx.appendChild(ac); }
     tx.appendChild(dt); row.appendChild(tx); row.appendChild(b);
-    if (t.gate) { b2.type = 'button'; b2.textContent = 'Dismiss'; b2.title = 'Silence the sound and close the big alert; the timer keeps waiting for you to tick'; b2.onclick = function () { dismissSound(t); tick(); }; row.appendChild(b2); b3.type = 'button'; b3.textContent = t.gateMute ? 'Unmute' : 'Mute'; b3.title = 'Stop this Check from repeating its sound'; b3.onclick = function () { muteGate(t); tick(); }; row.appendChild(b3); }
+    if (t.gate) { b3.type = 'button'; b3.textContent = t.gateMute ? 'Unmute' : 'Mute'; b3.title = muTip(t); b3.onclick = function () { muteGate(t); tick(); }; row.appendChild(b3); }
     list.appendChild(row);
   });
   box.hidden = (act.length === 0);
@@ -3013,6 +3026,7 @@ function tick() {
   timers.forEach(function (t) {
     try {
       if (t.phase === 'running') { serve(t, now); }
+      if (tgOn(t) && t.ring) { t.gateNext = now + GATE_WAIT_MS; }
       if (t.gate && !t.gateMute && t.phase === 'paused' && now >= t.gateNext) { startRing(t, 1); t.gateNext = now + GATE_WAIT_MS; }
       serviceRing(t, now);
       draw(t, now);
@@ -5639,7 +5653,7 @@ function vwNav() {
   var s, ring = timers.some(function (t) { return t.ring; }), gate = timers.filter(function (t) { return t.gate; })[0];
   if (!vwPage || (vwPage.hidden && pnPage.hidden)) { return; }
   s = document.title === 'Cooking Companion' ? '' : document.title.replace(' - Cooking Companion', '');
-  if (gate && !ring) { s = 'Waiting for your tick: ' + label(gate); }
+  if (gate && !ring) { s = (tgOn(gate) ? 'Ready for the next step: ' : 'Waiting for your tick: ') + label(gate); }
   if (navSt.textContent !== s) { navSt.textContent = s; }
   navSt.className = ring ? 'bad' : ''; navHush.hidden = !ring;
 }
@@ -8310,7 +8324,7 @@ function tmHandle(t) {
   };
 }
 // addRow(i): builds timer row i.
-//   1. Creates a table row whose cells are written as HTML text: number, Timer Label, Interval Time (number + unit), Total Time, Ring Timing menu, Ring Repeat menu, Ring Sound (a group menu with hidden sub-boxes for tones, your own file or album and song, and online sounds), Controls (Start, Pause, Tick, Dismiss, Mute, Stop, Reset with its drop-down, View or edit steps and its summary), Status, Progress, Next alarm in, Time left and Finishes at.
+//   1. Creates a table row whose cells are written as HTML text: number, Timer Label, Interval Time (number + unit), Total Time, Ring Timing menu, Ring Repeat menu, Ring Sound (a group menu with hidden sub-boxes for tones, your own file or album and song, and online sounds), Controls (Start, Pause, Tick, Mute, Stop, Reset with its drop-down, View or edit steps and its summary), Status, Progress, Next alarm in, Time left and Finishes at.
 //   2. Creates the timer object t = { i: row number, tr: the row, q(selector): find an element in this row, phase: 'ready', ring, buffer, n, rung, missed, count, intervalMs, start, nextDue } and adds it to the 'timers' array. Everything else a timer remembers is added to t while it runs.
 //   3. Connects every control in the row to its function (below).
 function addRow(i) {
@@ -8327,7 +8341,7 @@ function addRow(i) {
     '<label class="file">Stop after <input type="number" class="num cut" min="0" step="1" value="15"> s (0 = whole file)</label>' +
     '<input type="file" class="fin" hidden></div>' +
     '<div class="webbox" hidden><select class="web"></select> <input type="text" class="url" placeholder="https://.../sound.mp3" hidden><div class="wmsg file"></div><label class="file">Stop after <input type="number" class="num wcut" min="0" step="1" value="15"> s (0 = whole sound)</label></div></td>' +
-    '<td><button type="button" class="go st">Start</button> <button type="button" class="pz" title="Pause this timer">Pause</button> <button type="button" class="tkm" title="Tick this item when it is done" hidden>Tick</button> <button type="button" class="dm" title="Silence the sound and close the big alert; the timer keeps waiting for you to tick" hidden>Dismiss</button> <button type="button" class="mu" title="Stop this Check from repeating its sound" hidden>Mute</button> <button type="button" class="sp">Stop</button> <span class="rsg"><button type="button" class="rs">Reset</button><button type="button" class="rsm" title="More reset options">&#9662;</button></span></td>' +
+    '<td><button type="button" class="go st">Start</button> <button type="button" class="pz" title="Pause this timer">Pause</button> <button type="button" class="tkm" title="Tick this item when it is done" hidden>Tick</button> <button type="button" class="dm" title="Turn off the sound" hidden>Mute</button> <button type="button" class="mu" title="Stop this Check from repeating its sound" hidden>Mute</button> <button type="button" class="sp">Stop</button> <span class="rsg"><button type="button" class="rs">Reset</button><button type="button" class="rsm" title="More reset options">&#9662;</button></span></td>' +
     '<td><span class="stt s-Ready">Ready</span><div class="msg"></div></td>' +
     '<td><progress class="pg" max="1" value="0"></progress> <span class="pc"></span></td>' +
     '<td class="nx"></td><td class="lf"></td><td class="rg"></td>';
@@ -8339,7 +8353,7 @@ function addRow(i) {
   t.q('.st').onclick = function (e) { if (e && e.shiftKey) { start(t); save(); } else { askRestart(t); } };
 // Stop: Shift+click stops at once; otherwise askStop() asks first when the timer is running or paused.
   t.q('.sp').onclick = function (e) { if (e && e.shiftKey) { stopTimer(t); tick(); } else { askStop(t); } }; t.q('.sp').title = 'Stop this timer. If it is running or paused, a warning asks first. Shift+click stops without asking.'; t.q('.pz').onclick = function () { if (t.gate) { return; } pauseResume(t); tick(); }; t.q('.tkm').onclick = function () { if (t.gate) { tickGate(t); tick(); } };
-// Dismiss silences the sound only; Mute stops a waiting Check's repeating sound. Reset clears the row; the small arrow beside it opens the Reset menu (rsMenu).
+// .dm = Mute for an alarm nothing waits on; .mu = Mute / Unmute for a waiting step. Reset clears the row; the small arrow beside it opens the Reset menu (rsMenu).
   t.q('.dm').onclick = function () { dismissSound(t); tick(); }; t.q('.mu').onclick = function () { muteGate(t); tick(); };
   t.q('.rs').onclick = function () { resetTimer(t); tick(); }; t.q('.rsm').onclick = function (e) { e.stopPropagation(); if (!rsMenu.hidden && rsTimer === t) { closeRsMenu(); } else { openRsMenu(t, t.q('.rsm')); } };
 // The Clear button beside a chosen audio file forgets that file.
@@ -8433,9 +8447,9 @@ document.getElementById('overBtn').onclick = function () { helpShow('helpOver', 
 document.getElementById('infoClose').onclick = function () { infoBox.hidden = true; };
 infoBox.onclick = function (e) { if (e.target === infoBox) { infoBox.hidden = true; } };
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { infoBox.hidden = true; } });
-// 'Dismiss all' in the big alert and 'Silence all' in the toolbar silence every timer's sound.
-document.getElementById('abAll').onclick = function () { timers.forEach(stopRing); tick(); };
-document.getElementById('silenceAll').onclick = function () { timers.forEach(stopRing); };
+// 'Mute all' in the big alert and 'Silence all' in the toolbar silence every timer's sound.
+document.getElementById('abAll').onclick = function () { timers.forEach(dismissSound); tick(); };
+document.getElementById('silenceAll').onclick = function () { timers.forEach(dismissSound); tick(); };
 // 'Reset all' (after a confirmation) resets every timer but keeps the chosen sounds; its arrow opens the Reset menu with 'all' as the target.
 document.getElementById('resetAll').onclick = function () {
   if (!window.confirm('Reset all ten timers? The chosen sounds are kept.')) { return; }

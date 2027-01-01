@@ -130,7 +130,7 @@ input.ev[hidden], select.evu[hidden], textarea.act[hidden], .stb[hidden], .stsum
 #rlBox .srcp, #rvBox .srcp, #oeBox .srcp, #cvBox .srcp { width:800px; } .oer { display:flex; align-items:center; flex-wrap:wrap; gap:4px 12px; padding:7px 4px; border-bottom:1px solid #e4e4e4; font-size:17px; } .oer input { width:20px; height:20px; flex:none; margin:0; } .oer a { color:#0000cc; flex:1 1 200px; overflow-wrap:anywhere; } .oea { background:#eef3f8; cursor:pointer; } #cvTitle { overflow-wrap:anywhere; } .vwhd { display:flex; align-items:center; background:#eef3f8; border-radius:8px; padding-right:10px; } .vwhd h3 { flex:1; min-width:0; } .vwhd > button { flex:none; margin:0; } .cvt { width:100%; border-collapse:collapse; } .cvt th { text-align:left; font-size:15px; } .cvt th, .cvt td { padding:7px 8px; border-bottom:1px solid #ddd; vertical-align:top; overflow-wrap:anywhere; } .cvw { white-space:nowrap; } .cvw b { color:#8b0000; } .cvw .cva { white-space:normal; } .cva { font-size:14px; color:#555; } .cvx, .cvs .cvw b { font-weight:bold; color:#7A1FA2; } .cvs .cva { color:#7A1FA2; } .cvt select { width:100%; max-width:none; font-size:15px; } .cvt .chk td { background:#fff4e0; } .cvc { font-size:14px; color:#8a4b00; font-weight:bold; margin-top:3px; } .cvt .non select { color:#666; } @media (max-width:600px) { .cvt th, .cvt td { padding:6px 4px; } .cvt td:last-child { width:38%; } } #rlBox [hidden] { display:none !important; } #rlTitle, #rvTitle { overflow-wrap:anywhere; } .rlh { margin:14px 0 2px; font-size:16px; color:#555; } #rlBox .mnh { flex-wrap:wrap; } #rlBox .mnh span { flex:1 1 240px; overflow-wrap:anywhere; } #rlBox .mnh a { font-size:14px; } #rlForm { border:1px solid #bbb; border-radius:8px; padding:8px 12px; margin:0 0 8px; background:#f7faff; flex:none; } #rlHits button, .rldd button { display:block; width:100%; text-align:left; margin:3px 0; } .rldd { max-height:250px; overflow-y:auto; border:1px solid #9aa5b1; border-radius:6px; background:#fff; margin:2px 0 8px; } #rlHits .rldd button, #vwHits .rldd button, #rfHits .rldd button, #imHits .rldd button, #pnPage .pnhits .rldd button { font-size:15px; margin:0; border:0; border-bottom:1px solid #eee; border-radius:0; background:#fff; box-shadow:none; transform:none; padding:7px 10px; } #rlHits .rldd button:hover, #rlHits .rldd button.on, #vwHits .rldd button:hover, #vwHits .rldd button.on, #rfHits .rldd button:hover, #rfHits .rldd button.on, #imHits .rldd button:hover, #imHits .rldd button.on, #pnPage .pnhits .rldd button:hover, #pnPage .pnhits .rldd button.on { background:#dcebfb; } #rvBody { font-size:16px; line-height:1.45; } .rvl { padding:2px 0; overflow-wrap:anywhere; } .vwin { max-width:720px; margin:0; line-height:1.55; overflow-wrap:anywhere; } .vwin p { margin:0 0 8px; } .vwin p:last-child { margin:0; } .rvg { font-weight:700; margin-top:8px; } .rvs { margin:4px 0; padding-left:28px; } .rvs li { padding:4px 0; } .rvt { color:#555; font-size:15px; }
 /* MENU (#nav) AND RECIPE PAGE (#vwPage). body.vw = the recipe page is shown: the timer page is hidden but keeps running. */
 #nav { display:flex; align-items:center; gap:12px; position:relative; } #nav h1 { margin:0; } #navBtn { font-size:22px; line-height:1; padding:6px 11px; } #navMenu { position:absolute; left:0; top:44px; z-index:32; min-width:200px; background:#fff; border:1px solid #9aa5b1; border-radius:8px; box-shadow:0 4px 14px rgba(0,0,0,0.25); overflow:hidden; } #navMenu[hidden] { display:none; } #navMenu a { display:block; padding:12px 16px; font-size:16px; color:#222; text-decoration:none; } #navMenu a:hover, #navMenu a:focus { background:#eef3f8; } #navMenu a.on { font-weight:700; color:#242CA8; } #navW { display:none; margin-left:auto; font-weight:600; } #nav #navSt.bad { color:#fff; background:#c0392b; padding:4px 10px; border-radius:6px; }
-body.vw > .bar, body.vw > table, body.vw > .note { display:none !important; } body.vw #navW { display:block; } #navMenu { left:20px; top:62px; } /* The top line is a pale blue bar (--hd) with a bold blue page title, on every page. It stays in place on all pages but the timers page. */ #nav { background:var(--hd); margin:-20px -20px 14px; padding:12px 20px; border-bottom:1px solid #b4bfe2; } #nav h1 { color:var(--ac); font-weight:700; } #nav h1 small { color:#4b5170 !important; } #navSt { color:var(--ac); } body:not(.vw) #nav { box-shadow:100vw 0 0 var(--hd), 200vw 0 0 var(--hd); } body.vw #nav { position:sticky; top:0; z-index:31; margin-bottom:0; }
+body.vw > .bar, body.vw > table, body.vw > .note { display:none !important; } body.vw #navW { display:block; } #navMenu { left:20px; top:62px; } /* The top line is a pale blue bar (--hd) with a bold blue page title, on every page. It stays in place on all pages but the timers page. */ #navF { display:inline-flex; } #navF[hidden] { display:none; } #navF span, #navF button { font-size:13px; font-weight:600; line-height:1.3; border-radius:14px; padding:4px 12px; margin:0; white-space:nowrap; } #navF span { background:#DDF3E0; border:1px solid #7DBB8A; color:#0E3F22; } #navF span.rd { background:#fff; border-color:#9aa5b1; color:#444; } #navF button { background:#FFF0C2; border:1px solid #C9A227; color:#5A4300; } body:not(.vw) #nav { flex-wrap:wrap; } #vwFold { border:1px solid transparent; border-radius:8px; padding:6px 10px; transition:background-color 1s, border-color 1s, color 1s; } #vwFold.on { border-color:#7DBB8A; background:#DDF3E0; color:#0E3F22; } #vwFold.off { border-color:#C9A227; background:#FFF0C2; color:#5A4300; } #vwFold.on #vwFoldN { font-weight:600; } #vwFold.off #vwFoldN { font-weight:600; flex-basis:100%; } #vwRe[hidden] { display:none; } #vwFold #vwRe { background:#FFE08A; border-color:#c9a227; font-weight:600; } .vwel { border:1px solid #b4bfe2; border-radius:10px; background:#fff; padding:18px 22px; margin-top:16px; } .vwel h2 { margin:0 0 8px; color:#242CA8; font-size:24px; } .vwel p { margin:0 0 14px; } .vwel button { font-size:18px; font-weight:600; padding:10px 20px; background:#FFE08A; border-color:#c9a227; margin:0 0 14px; } .vwel p:last-child { margin:0; font-size:15px; color:#444; } #nav { background:var(--hd); margin:-20px -20px 14px; padding:12px 20px; border-bottom:1px solid #b4bfe2; } #nav h1 { color:var(--ac); font-weight:700; } #nav h1 small { color:#4b5170 !important; } #navSt { color:var(--ac); } body:not(.vw) #nav { box-shadow:100vw 0 0 var(--hd), 200vw 0 0 var(--hd); } body.vw #nav { position:sticky; top:0; z-index:31; margin-bottom:0; }
 /* .pnau = a quantity or unit filled in from the recipes, not yet changed by you. */ .pni input.pnau { color:#666; font-style:italic; }
 /* RECIPE SEARCH ON THE TIMER PAGE: #rfDd = the box in the recipes folder bar with its list #rfHits; #imBox = the window of the steps window's Import button, with its list #imHits. */
 #rfDd { position:relative; width:380px; max-width:100%; } #rfDd[hidden], #rfHits[hidden], #imBox[hidden], #imBox [hidden] { display:none; } #rfFind, #imFind { width:100%; box-sizing:border-box; font:inherit; font-size:16px; padding:7px 10px; } #rfHits { position:absolute; left:0; right:0; top:100%; z-index:30; background:#fff; border:1px solid #9aa5b1; border-radius:6px; box-shadow:0 4px 14px rgba(0,0,0,0.25); padding:0 8px; } #rfHits .rldd { max-height:50vh; }
@@ -185,6 +185,8 @@ body.vw > .bar, body.vw > table, body.vw > .note { display:none !important; } bo
 #drBox { position:fixed; inset:0; background:rgba(0,0,0,0.45); display:flex; align-items:center; justify-content:center; z-index:48; } #drBox[hidden] { display:none; } #bcBox { position:fixed; inset:0; background:rgba(0,0,0,0.45); display:flex; align-items:center; justify-content:center; z-index:48; } #bcBox[hidden] { display:none; } .bcl { margin:6px 0; max-height:300px; overflow:auto; font-size:13px; border:1px solid #c9d2dc; border-radius:4px; padding:4px 8px; } .bcl div { padding:2px 0; } .bcl .ok { color:#0E3F22; } .bcl .skip { color:#7A4B00; } .bcl .bad { color:#c0392b; } .drp { background:#fff; border:3px solid #242CA8; border-radius:12px; padding:16px 20px; width:940px; max-width:96vw; max-height:94vh; overflow:auto; box-shadow:0 8px 40px rgba(0,0,0,0.4); } .drp h2 { margin:0; color:#242CA8; font-size:21px; flex:1; }
 #drSrc, #drText { font:12px Menlo, 'Courier New', monospace; width:100%; box-sizing:border-box; border:1px solid #bbb; border-radius:4px; padding:6px; resize:vertical; display:block; } .drb { margin:6px 0 10px; display:flex; gap:10px; flex-wrap:wrap; } .drl { margin:6px 0; max-height:150px; overflow:auto; font-size:13px; } .drl div { padding:2px 4px; cursor:pointer; border-radius:3px; } .drl div:hover { background:#eef3f8; } .drl .bad { color:#c0392b; } .drl .warn { color:#7A4B00; } #drGuide { background:#f3f6fa; border:1px solid #c9d2dc; border-radius:6px; padding:8px 12px; font-size:13px; margin:6px 0; white-space:pre-wrap; } #drGuide[hidden] { display:none; }
 /* CONFIRMATION BOX (#cfBox, panel .cf): the question box used for 'Stop the timer?' and similar. Its z-index (70) is the highest of all the windows, so it always appears on top, even over the steps window or the big alert. .cfb holds its buttons. */
+/* FOLDER BOX (#fcBox): what to do in the folder window and how it went (.ok green, .bad red). */
+#fcBox { position:fixed; inset:0; background:rgba(0,0,0,0.45); display:flex; align-items:center; justify-content:center; z-index:69; } #fcBox[hidden] { display:none; } .fc { background:#fff; border:3px solid #242CA8; border-radius:12px; padding:16px 20px; width:540px; max-width:92vw; box-sizing:border-box; box-shadow:0 8px 40px rgba(0,0,0,0.4); outline:none; } .fc h2 { margin:0 0 8px; color:#242CA8; font-size:22px; overflow-wrap:anywhere; } .fc p { margin:0 0 16px; font-size:17px; line-height:1.45; white-space:pre-line; overflow-wrap:anywhere; } #fcBox.ok .fc { border-color:#2e7d4f; } #fcBox.ok .fc h2 { color:#0E3F22; } #fcBox.bad .fc { border-color:#c0392b; } #fcBox.bad .fc h2 { color:#a93226; }
 #cfBox { position:fixed; inset:0; background:rgba(0,0,0,0.45); display:flex; align-items:center; justify-content:center; z-index:70; } #cfBox[hidden] { display:none; }
 .cf { background:#fff; border:3px solid #c97a5f; border-radius:12px; padding:16px 20px; width:520px; max-width:92vw; box-shadow:0 8px 40px rgba(0,0,0,0.4); } .cf h2 { margin:0 0 8px; color:#9b3d1f; font-size:21px; } .cf p { margin:0 0 16px; font-size:16px; line-height:1.4; white-space:pre-line; }
 .cfb { display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end; } .cfb button { font-size:15px; padding:6px 14px; } .cfb button:focus { outline:3px solid #242CA8; outline-offset:2px; } .cfb button.y { background:#FFE08A; border-color:#c9a227; font-weight:600; } .cfb button.n { background:#F7B09A; border-color:#c97a5f; font-weight:600; }
@@ -209,11 +211,11 @@ td.nx { white-space:pre-line; }
 <body><script>if (location.hash !== '#timers') { document.body.classList.add('vw'); } /* the recipe page opens first: keeps the timer page from flashing by */</script>
 <!-- PAGE TITLE. The small grey 'prototype RTnn' is the version of this page; it goes up by one with every change. -->
 <!-- TOP LINE: the menu button (upper left) switches between the timer page and the recipe page; #navSt says what the timers are doing while you read a recipe. -->
-<div id="nav"><button type="button" id="navBtn" title="Menu" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">&#9776;</button><div id="navMenu" hidden><a href="#recipe" id="navView">View a Recipe</a><a href="#timers" id="navTimers">Recipe &amp; General Timers</a><a href="#shop" id="navMenus">Shopping &amp; Menus</a><a href="#factors" id="navFac">Conversion Factors</a><a href="#dishes" id="navDish">Dish Weights, Portions &amp; Salting</a><a href="#diary" id="navDiary">Meal Diary</a><a href="#food" id="navFood">Food Inventory</a><a href="#fresh" id="navFresh">Start Fresh</a></div><h1><span id="navT">View a Recipe</span> <small style="font-size:12px;color:#888;font-weight:400"><span id="navNm">Cooking Companion, </span>prototype CC166</small></h1><span id="navH"><button type="button" id="overBtn" title="What this app does">Overview</button> <button type="button" id="infoBtn" title="How to use this page">How to Use</button></span><span id="navW"><a href="#timers" id="navSt"></a> <button type="button" id="navHush" hidden>Silence</button></span></div>
+<div id="nav"><button type="button" id="navBtn" title="Menu" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">&#9776;</button><div id="navMenu" hidden><a href="#recipe" id="navView">View a Recipe</a><a href="#timers" id="navTimers">Recipe &amp; General Timers</a><a href="#shop" id="navMenus">Shopping &amp; Menus</a><a href="#factors" id="navFac">Conversion Factors</a><a href="#dishes" id="navDish">Dish Weights, Portions &amp; Salting</a><a href="#diary" id="navDiary">Meal Diary</a><a href="#food" id="navFood">Food Inventory</a><a href="#fresh" id="navFresh">Start Fresh</a></div><h1><span id="navT">View a Recipe</span> <small style="font-size:12px;color:#888;font-weight:400"><span id="navNm">Cooking Companion, </span>prototype CC170</small></h1><span id="navH"><button type="button" id="overBtn" title="What this app does">Overview</button> <button type="button" id="infoBtn" title="How to use this page">How to Use</button></span><span id="navF" hidden></span><span id="navW"><a href="#timers" id="navSt"></a> <button type="button" id="navHush" hidden>Silence</button></span></div>
 <!-- RECIPE PAGE (filled in by vwDraw): the recipe box with its drop-down list, then the recipe in sections that open and close. -->
 <!-- MENU AND SHOPPING LIST PAGE (#pnPage, drawn by pnShow). #pnPrint is the list on paper. -->
 <div id="pnPage" hidden></div><div id="pnPrint"></div>
-<div id="vwPage" hidden><div id="vwPick"><label for="vwFind">Recipe</label><div id="vwDd"><input type="text" id="vwFind" autocomplete="off" placeholder="Click to see all your recipes, or type to search"><button type="button" id="vwX" title="Close this recipe" aria-label="Close this recipe and see the list">&#10005;</button><div id="vwHits" hidden></div></div><div id="vwAddW"><button type="button" id="vwAdd" aria-expanded="false" aria-controls="vwAddMenu">Add recipes &#9662;</button><div id="vwAddMenu" hidden><button type="button" id="drOpen"><b>Draft recipe...</b><span>From text you paste, or one text, Word or PDF file</span></button><button type="button" id="bcOpen"><b>Convert a folder...</b><span>Every PDF, Word and text recipe in a folder</span></button><button type="button" id="svOpen"><b>Paste a recipe file...</b><span>Text that is already in the recipe file format</span></button></div></div></div><div id="vwFold" hidden><span id="vwFoldN"></span> <button type="button" id="vwPickF">Choose recipes folder...</button> <button type="button" id="vwRef">Refresh list</button> <button type="button" id="oeOpen" title="The recipes you have changed from their originals" hidden>Edited recipes...</button> <span id="vwFoldT"></span></div><div id="ql" hidden><div id="qlRow" role="group" aria-label="Handy recipes"></div><div id="qlPane" hidden></div><div class="svs" id="qlSay" role="status" hidden></div></div><div id="vwMsg" role="status"></div><div id="vwBody"></div></div>
+<div id="vwPage" hidden><div id="vwPick"><label for="vwFind">Recipe</label><div id="vwDd"><input type="text" id="vwFind" autocomplete="off" placeholder="Click to see all your recipes, or type to search"><button type="button" id="vwX" title="Close this recipe" aria-label="Close this recipe and see the list">&#10005;</button><div id="vwHits" hidden></div></div><div id="vwAddW"><button type="button" id="vwAdd" aria-expanded="false" aria-controls="vwAddMenu">Add recipes &#9662;</button><div id="vwAddMenu" hidden><button type="button" id="drOpen"><b>Draft recipe...</b><span>From text you paste, or one text, Word or PDF file</span></button><button type="button" id="bcOpen"><b>Convert a folder...</b><span>Every PDF, Word and text recipe in a folder</span></button><button type="button" id="svOpen"><b>Paste a recipe file...</b><span>Text that is already in the recipe file format</span></button></div></div></div><div id="vwFold" hidden><span id="vwFoldN"></span> <button type="button" id="vwRe" hidden>Reconnect</button> <button type="button" id="vwPickF">Use another folder...</button> <button type="button" id="vwRef">Refresh list</button> <button type="button" id="oeOpen" title="The recipes you have changed from their originals" hidden>Edited recipes...</button> <span id="vwFoldT"></span></div><div id="ql" hidden><div id="qlRow" role="group" aria-label="Handy recipes"></div><div id="qlPane" hidden></div><div class="svs" id="qlSay" role="status" hidden></div></div><div id="vwMsg" role="status"></div><div id="vwBody"></div></div>
 
 
 
@@ -250,7 +252,7 @@ td.nx { white-space:pre-line; }
 <!-- RECIPES FOLDER BAR: choose the folder that holds your recipe files; the search box (#rfFind) lists the recipes found, Refresh list reads the folder again. (The recipe page has its own folder line, and the Add recipes button.) The bar is filled in by the script. -->
 <div class="bar" id="rfBar">
   <b>Recipes folder</b>
-  <button type="button" id="rfPick">Choose recipes folder...</button>
+  <button type="button" id="rfPick">Connect recipes folder...</button>
   <button type="button" id="rfRe" hidden>Reconnect</button>
   <span id="rfName" class="file">No folder chosen</span>
   <span id="rfDd" hidden><input type="text" id="rfFind" autocomplete="off" aria-label="Find a recipe to load into the next empty timer" title="Find a recipe, then press Load into a timer"><span id="rfHits" hidden></span></span>
@@ -294,10 +296,10 @@ td.nx { white-space:pre-line; }
 <p>Use this page to find, read and change your recipes.</p>
 <h3>Connecting your recipes folder</h3>
 <ul>
-<li>The first time, press <b>Choose recipes folder...</b> and pick the folder that holds your recipe files. The page remembers it.</li>
+<li>The first time, press <b>Connect recipes folder...</b> and pick the folder that holds your recipe files: a box explains the steps, then press <b>Open the folder window</b>. Click <b>Cooking_Companion</b> once and press the button at the bottom of that window (Select Folder, Select or Open). It closes, and a green box says when your folder is connected and how many recipes were found. The page remembers the folder.</li>
 <li>You can sort your recipes into subfolders, such as Seafood or Meat/Pork. The page looks up to three folders deep. Links, notes and photos keep working when you move a recipe file to another subfolder, as long as you keep its name. Press <b>Refresh list</b> afterwards.</li>
 <li>When you open the page again, the browser may want your permission first. Press <b>Reconnect</b>.</li>
-<li>The line under the Recipe box shows which folder is in use and how many recipes it has. Press <b>Choose recipes folder...</b> there to use another one, or <b>Refresh list</b> after you add or change files in the folder.</li>
+<li>The line under the Recipe box shows which folder is in use and how many recipes it has. It turns green for a few seconds when the folder is connected. A small green label stays at the top of every page; if it turns yellow, click it to connect again. Press <b>Use another folder...</b> there to change it, or <b>Refresh list</b> after you add or change files in the folder.</li>
 <li>This works in Chrome, Edge and Brave on a computer. In Brave, first paste brave://flags/#file-system-access-api into the address bar, set File System Access API to Enabled and press Relaunch.</li>
 </ul>
 <h3>Finding a recipe</h3>
@@ -382,7 +384,7 @@ td.nx { white-space:pre-line; }
 <li><b>Paste a recipe file...</b> saves text that is already in the recipe file format.</li>
 </ul>
 <h3>Converting a whole folder of recipes</h3>
-<ul><li>Press <b>Add recipes</b>, then <b>Convert a folder...</b>, choose the folder that holds your PDF, Word (.docx) and text recipes, and press <b>Start converting</b>. Each file is turned into a recipe file the way Draft recipe does it and saved in a folder called <b>_converted recipes</b> inside your Recipes folder (choose the Recipes folder first; the page asks permission to write to it). Your originals are never changed and nothing is replaced. With <b>Save only clean conversions</b> ticked, only files that convert without problems are saved; the report lists the others and why. The results are first drafts by simple rules, so open each one in a timer to check it. Needs Chrome or Edge; PDFs need an internet connection for the PDF reader.</li></ul>
+<ul><li>Press <b>Add recipes</b>, then <b>Convert a folder...</b>, choose the folder that holds your PDF, Word (.docx) and text recipes, and press <b>Start converting</b>. Each file is turned into a recipe file the way Draft recipe does it and saved in a folder called <b>_converted recipes</b> inside your Recipes folder (connect the recipes folder first; the page asks permission to write to it). Your originals are never changed and nothing is replaced. With <b>Save only clean conversions</b> ticked, only files that convert without problems are saved; the report lists the others and why. The results are first drafts by simple rules, so open each one in a timer to check it. Needs Chrome or Edge; PDFs need an internet connection for the PDF reader.</li></ul>
 <h3>Drafting a recipe from text</h3>
 <ul><li>Press <b>Add recipes</b>, then <b>Draft recipe...</b>. Paste the recipe text, or choose a text file, and press <b>Make draft</b>. The page makes a first draft in the recipe text format by simple rules: it finds the title, the ingredients and the steps, marks a step <b>[timed n]</b> when it contains a time (the shortest time of a range) and <b>[check]</b> otherwise, and puts each ingredient's amount in brackets in the first step that names it. Lines starting with # say what it guessed.</li>
 <li>Edit the draft in the box. Problems that stop the conversion are listed in red under it, checks in amber; click one to go to its line. <b>Show or hide the format guide</b> shows the format. When there are no problems press <b>Convert to recipe file</b>: the Save recipe window opens with the finished recipe file, ready to save.</li></ul>
@@ -663,6 +665,7 @@ td.nx { white-space:pre-line; }
 </ul>
 </div><div class="abtn"><button type="button" class="go" id="infoClose">Close</button></div></div></div>
 <!-- CONFIRMATION BOX. Empty frame; the script fills in the title, message and buttons each time cfAsk() is called. -->
+<div id="fcBox" hidden><div class="fc" role="dialog" aria-modal="true" aria-labelledby="fcT" tabindex="-1"><h2 id="fcT"></h2><p id="fcP" role="status"></p><div class="cfb" id="fcB"></div></div></div>
 <div id="cfBox" hidden><div class="cf"><h2 id="cfTitle"></h2><p id="cfMsg"></p><div class="cfb" id="cfBtns"></div></div></div>
 <!-- IMPORT WINDOW: opened by Import recipe... (steps window). A search box over the recipes in the recipes folder; Choose a file instead... opens the ordinary file chooser. -->
 <div id="imBox" hidden><div class="ib" role="dialog" aria-modal="true" aria-labelledby="imTitle"><h2 id="imTitle"></h2><input type="text" id="imFind" autocomplete="off" aria-labelledby="imTitle" placeholder="Type to search your recipes"><div id="imMsg" class="sbn" hidden></div><div id="imHits"></div><div class="abtn"><button type="button" id="imFile">Choose a file instead...</button><button type="button" id="imClose">Cancel</button></div></div></div>
@@ -2043,7 +2046,7 @@ function imDraw() {
   imHits.innerHTML = '';
   if (rfBusy) { imMsg.textContent = 'Reading your recipes folder...'; }
   else if (rfRoot) { imMsg.textContent = 'The browser needs your permission to read your recipes folder again.'; imMsg.appendChild(rlBtn('Reconnect', function () { rfConnect(true); })); }
-  else { imMsg.textContent = 'Choose the folder that holds your recipes first.'; imMsg.appendChild(rlBtn('Choose recipes folder...', function () { rfPick.click(); })); }
+  else { imMsg.textContent = 'Connect the folder that holds your recipes first.'; imMsg.appendChild(rlBtn('Connect recipes folder...', function () { rfPick.click(); })); }
 }
 async function imChoose(it) {
   var txt;
@@ -3357,7 +3360,7 @@ updateMf();
 /* Choose your recipes folder once (for example OneDrive > RecipeJSONs). The page remembers it, lists the .json files in a drop-down, and loads the one you pick into the next empty timer row. The browser may ask again for permission to read the folder at the start of each session: press Reconnect. */
 // rfRoot = the chosen recipes folder. rfList = the recipe files found ({ name, h: file handle, label }). rfReady = the list is read; rfBusy = it is being read.
 // rfSel = the recipe picked in the search box, waiting for the button Load into a timer (rfLoad1).
-var rfRoot = null, rfList = [], rfReady = false, rfBusy = false, rfSel = null, rfLoad1 = document.getElementById('rfLoad');
+var rfRoot = null, rfList = [], rfReady = false, rfBusy = false, rfSeenN = 0, rfSel = null, rfLoad1 = document.getElementById('rfLoad');
 var rfPick = document.getElementById('rfPick'), rfRe = document.getElementById('rfRe'), rfDd = document.getElementById('rfDd'), rfFind = document.getElementById('rfFind'), rfHits = document.getElementById('rfHits'), rfRefresh = document.getElementById('rfRefresh');
 var rfName = document.getElementById('rfName'), rfNote = document.getElementById('rfNote');
 // rfSetNote(s): the small status text beside the recipes folder controls.
@@ -3367,11 +3370,31 @@ function rfSetNote(s, here) { rfNote.textContent = s; document.getElementById('v
 function rfFill() {
   var n = rfList.filter(function (x) { return !x.bad; }).length;
   rfFind.disabled = rfReady ? !n : rfBusy; rfFind.readOnly = !rfReady;
-  rfFind.placeholder = rfReady ? (n ? 'Find a recipe: type to search (' + n + ' found)' : 'No recipe files found') : rfBusy ? 'Reading recipes...' : rfRoot ? 'Click here to reconnect your recipes' : 'Click here to choose your recipes folder';
+  rfFind.placeholder = rfReady ? (n ? 'Find a recipe: type to search (' + n + ' found)' : 'No recipe files found') : rfBusy ? 'Reading recipes...' : rfRoot ? 'Click here to reconnect your recipes' : 'Click here to connect your recipes folder';
   rfLoad1.disabled = !(rfReady && rfSel); rfLoad1.title = rfSel ? 'Put this recipe in the next empty timer' : 'Pick a recipe in the box first';
+}
+// rfSign(): the small label in the top line of every page: green when the recipes folder is connected, yellow (and a button) when it is not. rfKnown = the page has finished looking for a remembered folder, so nothing yellow flashes by at the start.
+// rfShine: the folder line on the recipe page is green for 8 seconds after the folder is connected (not after Refresh list), then goes back to its quiet look; the label at the top stays. The time does not run while the folder box covers the page or another tab is in front.
+var rfKnown = false, rfSignWas = '', rfShine = false, rfShineT = 0, rfLit = false;
+function rfGlow() {
+  var left = 8; rfShine = true; clearInterval(rfShineT);
+  rfShineT = setInterval(function () { if (document.hidden || !fcBox.hidden) { return; } if (--left <= 0) { clearInterval(rfShineT); rfShine = false; vwFolder(); } }, 1000);
+}
+function rfSign() {
+  var b = document.getElementById('navF'), k = !CAN_DIR || !rfKnown ? '' : rfBusy ? 'busy' : rfReady ? 'ok' : rfRoot ? 'ask' : 'none', x;
+  if (k === 'ok' && !rfLit) { rfLit = true; rfGlow(); } else if (k === 'ask' || k === 'none') { rfLit = false; rfShine = false; }
+  if (k !== rfSignWas) {
+    rfSignWas = k; b.innerHTML = ''; b.hidden = !k;
+    if (k === 'busy') { b.appendChild(rlMk('span', 'rd', 'Reading recipes...')); }
+    else if (k === 'ok') { b.appendChild(rlMk('span', '', '\u2713 Recipes folder connected')); }
+    else if (k) { x = rlBtn('Not connected: click to ' + (k === 'ask' ? 'reconnect' : 'connect'), function () { if (rfRoot) { rfConnect(true); } else { rfPick.click(); } }); b.appendChild(x); }
+  }
+  if (b.firstChild) { b.firstChild.title = k === 'ask' || k === 'none' ? 'Cooking Companion is not connected to your recipes folder' : rfRoot ? 'Folder: ' + rfRoot.name : 'No folder chosen yet'; }
 }
 // rfUpdate(): shows the folder name, and shows or hides the Reconnect button and the Refresh list button (and the search box, in a browser that can open folders) to match what is possible now.
 function rfUpdate() {
+  rfSign();
+  rfPick.textContent = rfRoot ? 'Use another folder...' : 'Connect recipes folder...';
   rfName.textContent = rfRoot ? 'Folder: ' + rfRoot.name : 'No folder chosen';
   rfRe.hidden = !(rfRoot && !rfReady && !rfBusy);
   rfDd.hidden = rfLoad1.hidden = !CAN_DIR; if (!rfReady || rfBusy) { rfDropShut(); } rfFill();
@@ -3394,11 +3417,12 @@ async function rfAdd(out, e, pre) {
   try { txt = await readTextFile(await e.getFile()); ob = JSON.parse(txt); ttl = String((ob && ob.title) || ''); bad = !(ob && Array.isArray(ob.steps)); src = ob && ob.source ? rs((Array.isArray(ob.source) ? ob.source[0] || {} : ob.source).url, 1000) : ''; } catch (x) { bad = true; }
   base = e.name.replace(/\.(json|txt)$/i, '').replace(/\.json$/i, '');
   out.push({ name: pre + e.name, h: e, label: pre + base + (bad ? '  (not a readable recipe file)' : (ttl ? ' - ' + ttl : '')), bad: bad, ttl: rs(ttl, 200), url: src, rel: rlClean(ob && ob.related), rt: mnAverage(mnClean(ob && ob.my_notes)), og: ogDay(ob) });
+  rfSeenN = out.filter(function (x) { return !x.bad; }).length;
 }
 // rfScan(): lists the recipe files in the folder and in its sub-folders, up to three deep (at most 200 sub-folders, ignoring names that start with a dot and the photo folder), sorted naturally. If it finds none it says what the browser can see in the folder, and points out rich-text (.rtf) files, which cannot be read.
 async function rfScan() {
   var out = [], seen = [], subs = [], e, i, rtf, msg;
-  rfBusy = true; rfReady = false; rfList = []; rfFill(); rfUpdate(); rfSetNote('');
+  rfKnown = true; rfBusy = true; rfReady = false; rfList = []; rfFill(); rfUpdate(); rfSetNote('');
   try {
     for await (e of rfRoot.values()) {
       if (e.kind === 'directory') { seen.push(e.name + '/'); if (e.name.charAt(0) !== '.' && e.name !== PH_DIR && e.name !== PN_DIR) { subs.push({ h: e, pre: e.name + '/', deep: 1 }); } continue; }
@@ -3427,25 +3451,78 @@ async function rfConnect(ask) {
   var p;
   try { p = ask ? await rfRoot.requestPermission({ mode: 'read' }) : await rfRoot.queryPermission({ mode: 'read' }); } catch (e) { p = 'denied'; }
   if (p === 'granted') { await rfScan(); }
-  else { rfReady = false; rfSetNote('Press Reconnect so this page can read your recipes folder again.', true); rfFill(); rfUpdate(); }
+  else { rfKnown = true; rfReady = false; rfSetNote('Press Reconnect so this page can read your recipes folder again.', true); rfFill(); rfUpdate(); }
 }
 // rfLoad(): at start-up, reads the remembered recipes folder back from the database and tries to open it.
 function rfLoad() {
-  if (!CAN_DIR || !db) { rfUpdate(); return; }
+  if (!CAN_DIR || !db) { rfKnown = true; rfUpdate(); return; }
+  setTimeout(function () { if (!rfKnown) { rfKnown = true; rfUpdate(); } }, 3000);
   try {
     db.transaction('f').objectStore('f').get('recipeRoot').onsuccess = function (ev) {
-      if (ev.target.result) { rfRoot = ev.target.result; rfFill(); rfUpdate(); rfConnect(false); } else { rfUpdate(); }
+      if (ev.target.result) { rfRoot = ev.target.result; rfFill(); rfUpdate(); rfConnect(false); } else { rfKnown = true; rfUpdate(); }
     };
-  } catch (e) { rfUpdate(); }
+  } catch (e) { rfKnown = true; rfUpdate(); }
 }
-// Choose recipes folder button: opens the folder picker (starting in Documents the first time), remembers the choice and scans it. Reconnect and Refresh list rescan.
-rfPick.onclick = async function () {
-  var h, po = { mode: 'read' };
+// Connect recipes folder button: opens the folder picker (starting in Documents the first time), remembers the choice and scans it. Reconnect and Refresh list rescan.
+// ----- Choosing the recipes folder: what the page says before, during and after -----
+// #fcBox: before the browser's folder window opens, the box says what to do there, because that window can cover the page (a page cannot move it, press its button or close it). fcStart() shows those steps; fcChoose() opens the window. Afterwards the box says whether the folder was connected and how many recipes were found.
+// fcWrong(h): looks at the chosen folder before it is read. 'in' = the real Cooking_Companion folder is inside it (kid = that folder), 'sub' = it is one of the folders inside Cooking_Companion, '' = fine.
+var fcBox = document.getElementById('fcBox'), fcT = document.getElementById('fcT'), fcP = document.getElementById('fcP'), fcB = document.getElementById('fcB'), fcWas = null, fcEsc = null, fcHid = false;
+function fcShow(kind, title, text, btns, esc) {
+  if (fcBox.hidden) { fcWas = document.activeElement; }
+  fcBox.hidden = false; fcBox.className = kind; fcT.textContent = title; fcP.textContent = text; fcB.innerHTML = ''; fcEsc = esc || null;
+  (btns || []).forEach(function (b, i) { var x = rlBtn(b[0], b[1]); if (!i) { x.className = 'y'; } fcB.appendChild(x); });
+  if (fcB.firstChild) { fcB.firstChild.focus(); } else { fcBox.firstChild.focus(); }
+}
+function fcHide() { fcBox.hidden = true; fcEsc = null; if (fcWas && fcWas.isConnected && fcWas !== document.body) { try { fcWas.focus(); } catch (e) {} } fcWas = null; }
+async function fcWrong(h) {
+  var e, kid = null, good = false;
+  if (/^(recipe type|images|menus and shopping)$/i.test(h.name)) { return { k: 'sub' }; }
+  try { for await (e of h.values()) { if (e.kind !== 'directory') { continue; } if (/^recipe type$/i.test(e.name)) { good = true; } if (/^cooking_companion$/i.test(e.name)) { kid = e; } } } catch (x) {}
+  return kid && !good ? { k: 'in', kid: kid } : { k: '' };
+}
+function fcStart() {
+  fcShow('', 'Connect your recipes folder', 'A folder window will open next. In that window:\n1. Find Cooking_Companion and click it once.\n2. Press the button at the bottom of the window: Select Folder, Select or Open. The window then closes by itself.\n3. If the browser asks to view or read the files, allow it.\nA green box will tell you when your recipes are connected.', [['Open the folder window', fcChoose], ['Cancel', fcHide]], fcHide);
+}
+async function fcChoose() {
+  var h, w, po = { mode: 'read' };
   if (rfRoot) { po.startIn = rfRoot; } else { po.id = 'recipeRoot'; po.startIn = 'documents'; }
+  fcShow('', 'Waiting for your folder...', 'Click Cooking_Companion once in the folder window, then press the button at the bottom of that window.');
   try { h = await window.showDirectoryPicker(po); }
-  catch (e) { if (!e || e.name !== 'AbortError') { rfSetNote('That folder could not be opened.'); } return; }
-  rfRoot = h; rfPutRoot(h); await rfScan();
-};
+  catch (e) {
+    if (e && e.name === 'AbortError') {
+      if (rfRoot) { fcHide(); return; }
+      fcShow('', 'No folder was chosen', 'The folder window was closed, or the browser was not allowed to read the folder. Your recipes cannot be shown until you choose it.', [['Choose again', fcChoose], ['Not now', fcHide]], fcHide); return;
+    }
+    rfSetNote('That folder could not be opened.');
+    fcShow('bad', 'That folder could not be opened', 'Choose the Cooking_Companion folder itself.', [['Choose again', fcChoose], ['Close', fcHide]], fcHide); return;
+  }
+  w = await fcWrong(h);
+  if (w.k === 'in') { fcShow('bad', 'Almost there', 'You chose ' + h.name + '. The folder the app needs, ' + w.kid.name + ', is inside it.', [['Use ' + w.kid.name, function () { fcUse(w.kid); }], ['Keep ' + h.name, function () { fcUse(h); }]], fcHide); return; }
+  if (w.k === 'sub') { fcShow('bad', 'One folder too far', 'You chose ' + h.name + ', which is a folder inside Cooking_Companion. Choose Cooking_Companion itself, or the app will not find everything it needs.', [['Choose again', fcChoose], ['Keep ' + h.name, function () { fcUse(h); }]], fcHide); return; }
+  await fcUse(h);
+}
+// fcUse(h): remembers the folder, reads it (counting as it goes) and says how it went.
+async function fcUse(h) {
+  var n, t, hid = function () { fcHid = true; fcHide(); };
+  rfRoot = h; rfPutRoot(h); fcHid = false; rfSeenN = 0; rfLit = false;
+  fcShow('', 'Folder chosen. Reading your recipes...', h.name, [['Hide this', hid]], hid);
+  t = setInterval(function () { if (!fcHid && rfBusy && rfSeenN) { fcP.textContent = h.name + ': ' + rfSeenN + (rfSeenN === 1 ? ' recipe' : ' recipes') + ' so far'; } }, 300);
+  try { await rfScan(); } finally { clearInterval(t); }
+  if (rfRoot !== h) { return; }
+  n = rfList.filter(function (x) { return !x.bad; }).length;
+  if (!rfReady) { fcShow('bad', 'The folder could not be read', 'Check that ' + h.name + ' is still on this computer, then choose it again.', [['Choose again', fcChoose], ['Close', fcHide]], fcHide); return; }
+  if (!n) { fcShow('bad', 'No recipes were found in ' + h.name, 'The folder is connected, but it has no recipes the app can read.\nIf you expected some, choose the Cooking_Companion folder itself. If it came as a zip file, unzip it first. If you are starting with an empty folder, press Keep this folder.', [['Choose again', fcChoose], ['Keep this folder', fcHide]], fcHide); return; }
+  if (fcHid) { return; }
+  fcShow('ok', '\u2713 Your recipes folder is connected', h.name + ': ' + n + (n === 1 ? ' recipe' : ' recipes') + ' found.\nThe app will remember this folder. Next time, the browser may only ask you to press Reconnect.', vwWanted() === '' ? [['See my recipes', function () { fcWas = null; fcHide(); vwList(); }], ['Close', fcHide]] : [['OK', fcHide]], fcHide);
+}
+// Escape closes the box when it has buttons; Tab stays inside it. (On window, so it comes before the other windows' keys.)
+window.addEventListener('keydown', function (e) {
+  var b, i; if (fcBox.hidden) { return; }
+  if (e.key === 'Escape') { e.stopImmediatePropagation(); e.preventDefault(); if (fcEsc) { fcEsc(); } }
+  else if (e.key === 'Tab') { e.preventDefault(); b = fcB.querySelectorAll('button'); if (b.length) { i = [].indexOf.call(b, document.activeElement); b[(i + (e.shiftKey ? -1 : 1) + b.length) % b.length].focus(); } }
+}, true);
+rfPick.onclick = fcStart;
 rfRe.onclick = function () { rfConnect(true); };
 rfRefresh.onclick = function () { if (rfRoot) { rfConnect(true); } };
 // Recipe search box: a click lists every recipe, typing narrows the list (recDrop), and the one picked stays in the box (rfSel) until Load into a timer puts it in the first empty timer row. When the folder is not connected, a click on the box connects it (rfAsk). Problems (unreadable file, not a valid recipe, no empty row) are shown in a message box.
@@ -5748,9 +5825,20 @@ document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !o
 function vwFolder() {
   var n = rfList.filter(function (x) { return !x.bad; }).length;
   document.getElementById('vwFold').hidden = !rfRoot; document.getElementById('vwRef').hidden = !rfReady; oeCount();
-  document.getElementById('vwFoldN').textContent = rfRoot ? 'Folder: ' + rfRoot.name + (rfReady ? ' (' + n + (n === 1 ? ' recipe)' : ' recipes)') : '') : '';
+  document.getElementById('vwRe').hidden = !rfRoot || rfReady || rfBusy || !rfKnown;
+  document.getElementById('vwFold').className = rfReady ? (rfShine ? 'on' : '') : rfBusy || !rfKnown ? '' : 'off';
+  document.getElementById('vwFoldN').textContent = !rfRoot ? '' : rfReady ? (rfShine ? '\u2713 Connected: ' : 'Folder: ') + rfRoot.name + ' (' + n + (n === 1 ? ' recipe)' : ' recipes)') : rfBusy || !rfKnown ? 'Folder: ' + rfRoot.name : 'Cooking Companion is not connected to your recipes folder: ' + rfRoot.name;
 }
 function vwTell(text, btn, f) { vwMsg.textContent = text; if (btn) { vwMsg.appendChild(document.createTextNode(' ')); vwMsg.appendChild(rlBtn(btn, f)); } }
+// vwWelcome(): what a new person sees on the recipe page, before any folder has been chosen.
+function vwWelcome() {
+  var d = rlMk('div', 'vwel'); vwMsg.textContent = '';
+  d.appendChild(rlMk('h2', '', 'Welcome to Cooking Companion'));
+  d.appendChild(rlMk('p', '', 'Your recipes are kept in a folder on your computer, usually called Cooking_Companion. Connect that folder once, and your recipes appear here.'));
+  d.appendChild(rlBtn('Connect my recipes', function () { rfPick.click(); }));
+  d.appendChild(rlMk('p', '', 'No folder yet? Make an empty folder called Cooking_Companion and connect that. Then use Add recipes to fill it.'));
+  vwMsg.appendChild(d);
+}
 // vwShow(top): shows the recipe asked for, or what has to be done first. Called again by rfUpdate() when the recipes folder has been read.
 async function vwShow(top) {
   var w = vwWanted(), it, o, no = ++vwNo;
@@ -5759,8 +5847,9 @@ async function vwShow(top) {
   vwFind.disabled = !rfReady; vwFolder();
   if (!CAN_DIR) { vwTell('This browser cannot open your recipes folder. Use Brave, Chrome or Edge on a computer. The timers work in any browser: choose Recipe & General Timers in the menu.'); return; }
   if (rfBusy) { vwTell('Reading your recipes folder...'); return; }
-  if (!rfRoot) { vwTell('Choose the folder that holds your recipes first.', 'Choose recipes folder...', function () { rfPick.click(); }); return; }
-  if (!rfReady) { vwTell('The browser needs your permission to read your recipes folder again.', 'Reconnect', function () { rfConnect(true); }); return; }
+  if (!rfKnown) { vwTell(''); return; }
+  if (!rfRoot) { vwWelcome(); return; }
+  if (!rfReady) { vwTell('Press Reconnect and allow access. The browser asks for this again from time to time.'); return; }
   qlNeed(); await unNeed(); if (no !== vwNo) { return; }
   if (!w) { vwTell('Choose a recipe above: click the box to see all ' + rfList.filter(function (x) { return !x.bad; }).length + ', or type part of a name.'); vwShut0 = true; vwShutW = ''; if (vwXup) { vwList(); } return; }
   vwXup = false; vwShut0 = false;
@@ -6048,6 +6137,7 @@ document.getElementById('vwX').onclick = function () {
   if (!vwWanted()) { vwList(); return; }
   vwDropClose(); vwFind.value = vwName(); vwFind.blur(); vwXup = true; vwXset('', 1); location.hash = 'recipe';
 };
+document.getElementById('vwRe').onclick = function () { rfConnect(true); };
 document.getElementById('vwPickF').onclick = function () { rfPick.click(); };
 document.getElementById('vwRef').onclick = function () { rfRefresh.click(); };
 // Add recipes: a small menu with the three ways to make a recipe file. Its buttons open the Draft, Convert and Save windows.
@@ -6296,7 +6386,7 @@ async function pnShow(top) {
     pnPage.appendChild(pnSay);
     if (!CAN_DIR) { pnTell('This browser cannot open your recipes folder. Use Brave, Chrome or Edge on a computer.'); }
     else if (rfBusy) { pnTell('Reading your recipes folder...'); }
-    else if (!rfRoot) { pnTell('Choose the folder that holds your recipes first.', '', 'Choose recipes folder...', function () { rfPick.click(); }); }
+    else if (!rfRoot) { pnTell('Connect the folder that holds your recipes first.', '', 'Connect recipes folder...', function () { rfPick.click(); }); }
     else { pnTell('The browser needs your permission to read your recipes folder again.', '', 'Reconnect', function () { rfConnect(true); }); }
     return;
   }
@@ -8090,7 +8180,7 @@ async function bcUnique(dir, name) {
 async function bcRun() {
   var perm, outDir, files, i, f, txt, c, nm, fh, w, saved = 0, notClean = 0, failed = 0, onlyClean = bcClean.checked, base;
   if (!bcDir) { return; }
-  if (!rfRoot) { bcSay('Choose your Recipes folder first (Choose recipes folder...): the converted recipes are saved in a folder inside it.', 'bad'); return; }
+  if (!rfRoot) { bcSay('Choose your Recipes folder first (Connect recipes folder...): the converted recipes are saved in a folder inside it.', 'bad'); return; }
   perm = await rfRoot.requestPermission({ mode: 'readwrite' });
   if (perm !== 'granted') { bcSay('Permission to write to the Recipes folder was not given, so nothing was converted.', 'bad'); return; }
   outDir = await rfRoot.getDirectoryHandle('_converted recipes', { create: true });
